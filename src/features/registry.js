@@ -19,7 +19,7 @@
 // import shareCard from './share-card/index.js';
 // ---
 // --- 2. Live weather plan ---
-// import weather from './weather/index.js';
+import weather from './weather/index.js';
 // ---
 // --- 3. Camp challenge with badges ---
 // import challenge from './challenge/index.js';
@@ -37,7 +37,7 @@
 export const FEATURES = [
   // shareCard,
   // ---
-  // weather,
+  weather,
   // ---
   // challenge,
   // ---
