@@ -24,14 +24,15 @@ import weather from './weather/index.js';
 // --- 3. Camp challenge with badges ---
 import challenge from './challenge/index.js';
 // ---
-// --- 4. Full Arabic (core Arabic words go in src/lang/ar.js) ---
-// import arabic from './arabic/index.js';
+// --- 4. Full Arabic: built into the core in 1.3.0 (src/lang/ar.js, plus each
+//        feature's strings.ar.js), so this slot is free for the next upgrade ---
 // ---
 // --- 5. Refill map ---
 // import refillMap from './refill-map/index.js';
 // ---
-// --- 6. AI bottle counter (on-device) ---
-// import bottleCounter from './bottle-counter/index.js';
+// --- 6. Tap-to-count photo (replaces the on-device AI counter we tested
+//        and dropped; see "Tools used" in the README) ---
+// import tapCount from './tap-count/index.js';
 // ---
 
 export const FEATURES = [
@@ -41,9 +42,7 @@ export const FEATURES = [
   // ---
   challenge,
   // ---
-  // arabic,
-  // ---
   // refillMap,
   // ---
-  // bottleCounter,
+  // tapCount,
 ];
