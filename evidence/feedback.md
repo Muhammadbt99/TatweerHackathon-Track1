@@ -1,6 +1,6 @@
 # Family feedback
 
-**Status: To be filled after the 12–13 Dec 2026 trips.**
+**Status: To be filled after the family trips (planned 11–18 Dec 2026).**
 
 This file holds the families' own words. The results spreadsheet (`evidence/results.csv`) keeps only numbers, so that a comma in someone's sentence can't break it. The feedback answers come here instead.
 

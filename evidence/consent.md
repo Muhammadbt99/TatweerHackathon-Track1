@@ -1,14 +1,14 @@
 # Consent form: Refill Camp family test
 
-> **For the team:** fill in every `[PLACEHOLDER]`, then print this form. Keep signed copies **on paper** with [SUPERVISOR NAME]. Never photograph, scan or upload a signed form. In our results, each family is known only by its trip code.
+> **For the team:** fill in every `[PLACEHOLDER]`, then print this form. Keep signed copies **on paper** with [SUPERVISOR]. Never photograph, scan or upload a signed form. In our results, each family is known only by its trip code. **The Arabic is a draft and needs a fluent check** before printing.
 
 ---
 
 ## English
 
-**Who we are.** We are [TEAM NAME], high-school students at [SCHOOL NAME]. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR NAME], [SUPERVISOR CONTACT].
+**Who we are.** We are TechNebula, high-school students at GEMS Westminster School Sharjah. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR], [SUPERVISOR CONTACT].
 
-**What we are testing.** We want to know whether families who camp in Al Dhafra throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
+**What we are testing.** We want to know whether families who camp in the desert throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
 
 **What your family would do.**
 
@@ -22,7 +22,7 @@
 
 **What is recorded.**
 
-- Only numbers and short answers: people, days, the weather choice, bottles, jugs, and your answers to 3 short questions.
+- Only numbers and short answers: people, days, the weather choice, bottles, jugs, your answers to 3 short questions, and where you usually camp (one of four broad choices, such as "Liwa / Tal Moreeb", never an exact place). If you want, also how many other drinks (juice, soda or laban) you had; these are extra information only.
 - The app saves no names, phone numbers, emails, photos or locations.
 - It keeps the numbers on your phone only. Nothing about your family is sent unless you press Send.
 - **The weather button (optional).** On the plan screen you can check the weather forecast. Only when you press "Check the forecast", the app asks Open-Meteo.com, a free weather service, for the forecast of the town you pick from a list (Liwa / Tal Moreeb, Madinat Zayed, Ruwais, or somewhere else in Al Dhafra). It sends only that town's fixed map point. It never sends your phone's location or any personal data. Like any website, Open-Meteo can see your phone's internet address when it answers; its terms say its server logs are deleted after 90 days. The forecast is saved on your phone, so you can see it again with no signal.
@@ -52,9 +52,9 @@
 
 <div dir="rtl" lang="ar">
 
-**من نحن.** نحن فريق [TEAM NAME]، طلاب في المرحلة الثانوية في [SCHOOL NAME]. تطبيق Refill Camp هو مشاركتنا في هاكاثون Tatweer، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR NAME]، [SUPERVISOR CONTACT].
+**من نحن.** نحن فريق TechNebula، طلاب في المرحلة الثانوية في GEMS Westminster School Sharjah. تطبيق Refill Camp هو مشاركتنا في هاكاثون تطوير (Tatweer)، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR]، [SUPERVISOR CONTACT].
 
-**ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في منطقة الظفرة عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
+**ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في الصحراء عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
 
 **ما الذي ستقوم به عائلتكم.**
 
@@ -68,7 +68,7 @@
 
 **ما الذي يُسجَّل.**
 
-- أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة.
+- أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة، والمكان الذي تخيّمون فيه عادةً (أحد أربعة خيارات عامة مثل «ليوا / تل مرعب»، وليس مكانًا محددًا أبدًا). وإذا أردتم، عدد المشروبات الأخرى (العصير أو المشروبات الغازية أو اللبن)، وهي معلومة إضافية فقط.
 - لا يحفظ التطبيق أي أسماء أو أرقام هواتف أو بريد إلكتروني أو صور أو مواقع.
 - يحفظ التطبيق الأرقام على هاتفكم فقط، ولا يُرسَل أي شيء عن عائلتكم إلا إذا ضغطتم زر الإرسال.
 - **زر الطقس (اختياري).** يمكنكم في شاشة الخطة الاطّلاع على توقعات الطقس. لا يسأل التطبيق موقع Open-Meteo.com، وهو خدمة طقس مجانية، عن توقعات المدينة التي تختارونها من قائمة (ليوا / تل مرعب، أو مدينة زايد، أو الرويس، أو مكان آخر في الظفرة) إلا عندما تضغطون زر "Check the forecast" (اطّلعوا على التوقعات). ولا يرسل إلا نقطة تلك المدينة الثابتة على الخريطة، ولا يرسل أبدًا موقع هاتفكم أو أي بيانات شخصية. وكما في أي موقع إلكتروني، يمكن لموقع Open-Meteo أن يرى عنوان الإنترنت الخاص بهاتفكم عندما يرد؛ وتنص شروطه على حذف سجلات خوادمه بعد 90 يومًا. تُحفظ التوقعات على هاتفكم، لتروها مرة أخرى حتى دون إشارة.

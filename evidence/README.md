@@ -1,12 +1,24 @@
 # Test protocol: does Refill Camp cut plastic bottles?
 
-This folder holds our real-world test: the step-by-step plan, the consent form, the tester sheet, the results and the families' feedback.
+This folder holds our real-world tests: the step-by-step plans, the consent form, the tester sheet, the results and the feedback.
 
-**Results status: To be filled after the 12–13 Dec 2026 trips.**
+**Results status: To be filled after the tests (planned 11–18 Dec 2026).**
+
+**We run three tests.** Each one shows something different:
+
+| Test | What it shows | Plan | Results file |
+|---|---|---|---|
+| **A. Usability** | 5–10 people (classmates, teachers and family members) plan a pretend family desert trip in the app. It shows whether people can use the app, and it is our test for Milestone 3. It does **not** test the bottle claim. | [usability-test.md](usability-test.md) | [usability-results.csv](usability-results.csv) |
+| **B. Refill gathering** | A real gathering with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. It gives real bottle counts for its own draft claim, not for the family claim. | [gathering-test.md](gathering-test.md) | [gathering-results.csv](gathering-results.csv) |
+| **C. Family camping trips** | Families use the app on a real desert trip. This is the **only** test of our family claim. It depends on families' own trip plans, so we treat it as a bonus: if fewer than 2 families finish, the family claim is reported as "could not be tested". It is described in this file. | This file | `results.csv` |
 
 | File | What it is |
 |---|---|
-| `README.md` (this file) | The test protocol, step by step, and the results |
+| `README.md` (this file) | The three tests, and the family-trip protocol (test C) step by step, with its results |
+| [usability-test.md](usability-test.md) | Test A: plan, consent script, observer sheet and questions |
+| [usability-results.csv](usability-results.csv) | Test A results: one row per person (header row only until the test) |
+| [gathering-test.md](gathering-test.md) | Test B: protocol, draft claim and permission message (English and Arabic) |
+| [gathering-results.csv](gathering-results.csv) | Test B results: one row per gathering (header row only until the test) |
 | [consent.md](consent.md) | Consent form for parents or guardians (English and Arabic). Print it. Signed copies are **never** uploaded. |
 | [tester-sheet.md](tester-sheet.md) | Instructions for families (English and Arabic). Sheet A is for app families, Sheet B is a paper form for the comparison family. |
 | `results-template.csv` | The spreadsheet header only. Do not edit it; a test checks it. |
@@ -34,7 +46,7 @@ This folder holds our real-world test: the step-by-step plan, the consent form, 
 
 These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN], before the trips. The GitHub history of this file shows the date. We will not change them after seeing any results.
 
-1. **What counts as a bottle.** We count empty single-use plastic **water** bottles of any size smaller than a big jug: 200 ml, 330 ml, 500 ml and 1.5 L all count as **1 bottle each**. We do **not** count juice, laban or soft-drink bottles, cans, glass, or the big refillable jugs. The same rule applies to the last trip and to this trip. This means our claim's "single-use plastic bottles" is measured as small plastic **water** bottles.
+1. **What counts as a bottle.** We count empty single-use plastic **water** bottles of any size smaller than a big jug: 200 ml, 330 ml, 500 ml and 1.5 L all count as **1 bottle each**. We do **not** count juice, laban or soft-drink bottles, cans, glass, or the big refillable jugs. The same rule applies to the last trip and to this trip. This means our claim's "single-use plastic bottles" is measured as small plastic **water** bottles. **Other drinks** (juice, soda and laban bottles and cans) are recorded separately as extra information: in the app's optional other-drinks count, or on the "Other drinks" line of the tester sheet. They never change `claim_held`.
 2. **The main measure** is the number of empty small plastic water bottles counted in the rubbish at the end of the trip (`bottles_in_rubbish`). If a family could not count them, we use the app's "Small plastic WATER bottle opened" counter instead and mark the row `count_source = counter`.
 3. **The baseline is entered before the family leaves**, on the "Before you go" screen (or on Sheet B for the comparison family). It is never changed afterwards. If a family forgets and fills it in after the trip, we keep the row but write "baseline entered after the trip" in the tester log.
 4. **Pass or fail for one family.** The claim **held** for a family if this trip's bottles per person per day is **at most half** of the last trip's (`claim_held = yes`).
@@ -45,6 +57,8 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
    - **Could not be tested:** anything else. For example, fewer than 2 finished families had a baseline we could use.
 
    Finished families with a blank `claim_held` are listed as "could not be tested". They never count as a pass.
+
+   **In short:** the claim is supported only if at least 2 finished app families meet it and no finished family fails it. Any failure is reported honestly.
 7. **The comparison check.** If the comparison family's bottles per person per day also fall by 50% or more, we say clearly that the drop may not be caused by the app.
 
 ---
@@ -53,23 +67,24 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
 - **At least 2 app families.** Aim for 3–4, so that at least 2 finish.
 - **Ideally 1 comparison family** that camps normally without the app.
-- **Who can take part:** families who are already planning a camping trip in Al Dhafra on 12–13 Dec 2026 (or later during the festival), who have camped before, and who used small plastic water bottles on their last trip. A family that already uses only jugs cannot show a drop, so they cannot test this claim.
-- **Consent first.** A parent or guardian reads and signs [consent.md](consent.md) before anything else. Signed forms stay on paper with [SUPERVISOR NAME]. **Never photograph or upload a signed form.**
+- **Who can take part:** UAE families who camp in the desert and are already planning a trip between Fri 11 and Fri 18 Dec 2026 (the weekend after our exams, then the winter break), or later during the festival. They must have camped before, and must have used small plastic water bottles on their last trip. A family that already uses only jugs cannot show a drop, so they cannot test this claim.
+- **Where they usually camp.** Our target place is Al Dhafra's desert camps, but our team is from a school in Sharjah. So every family tells us where they usually camp: Liwa / Tal Moreeb, elsewhere in Al Dhafra, another emirate, or "we don't usually camp". We write the answer in the tester log and report it next to every result.
+- **Consent first.** A parent or guardian reads and signs [consent.md](consent.md) before anything else. Signed forms stay on paper with [SUPERVISOR]. **Never photograph or upload a signed form.**
 - **No names in this repo.** Each family is known only by its trip code. App families get a random code from the app (like `RC-4F7K`). Comparison families get a team code: `CMP-1`, `CMP-2` and so on, so they are never mixed up with app codes.
 - **Be open about who the testers are.** If a tester is a team member's own family, write that in the tester log. Judges should know.
 
 ### Tester log (no names)
 
-| trip_code | group | relation to team (team member's family / family friend / other) | consent form received | started | finished | notes |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-| | | | | | | |
-| | | | | | | |
-| | | | | | | |
+| trip_code | group | relation to team (team member's family / family friend / other) | usually camps (Liwa / Tal Moreeb, elsewhere in Al Dhafra, another emirate, don't usually camp) | other drinks this trip (optional, extra information only) | consent form received | started | finished | notes |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
 
 ---
 
-## 4. Before the trip (11 Dec night, or 12 Dec before leaving)
+## 4. Before the trip (before leaving)
 
 **App family** (the team helps, using [tester-sheet.md](tester-sheet.md), Sheet A):
 
@@ -91,7 +106,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
 ---
 
-## 5. During the trip (12–13 Dec)
+## 5. During the trip
 
 **App family:**
 
@@ -106,7 +121,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
 ---
 
-## 6. After the trip (13–14 Dec)
+## 6. After the trip
 
 **App family:**
 
@@ -122,7 +137,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 1. Add one row to `evidence/results.csv` (see section 7).
 2. Copy the feedback text, word for word, into [feedback.md](feedback.md).
 3. Check the photos (no faces, no location data) and add them to `evidence/photos/`.
-4. Update the tester log: finished yes/no, plus any notes.
+4. Update the tester log: finished yes/no, where the family usually camps, their other-drinks count (if they gave one), plus any notes. The results spreadsheet has no columns for these two answers, so the tester log is where they are kept.
 
 ---
 
@@ -201,14 +216,19 @@ Photos are optional, but they make the numbers easier to believe.
 
 | Date | What happens |
 |---|---|
-| 8–10 Dec 2026 | Recruit families; hand out consent forms and tester sheets |
+All test dates are **planned windows**. Our school calendar: Term 1 exams run Tue 8 – Thu 10 Dec, Thu 10 Dec is the last day of term, and the winter break runs Mon 14 Dec – Sun 3 Jan.
+
+| Date | What happens |
+|---|---|
+| Tue 8 – Thu 10 Dec 2026 | Exams. Recruit families and people for the usability test; hand out consent forms and tester sheets. |
 | Thu 10 Dec | Check-in 2: our plan and first piece of work ([docs/checkin-2.md](../docs/checkin-2.md)) |
-| Fri 11 Dec, night | App core usable on a phone. Families add it to their home screen and fill in "Plan your water" and "Before you go" (comparison family: Sheet B, Part 1). |
-| Sat 12 – Sun 13 Dec | Family camping trips |
-| Sun 13 – Mon 14 Dec | Families count bottles and press Send. The team adds rows within 24 hours. |
-| Tue 15 Dec, 23:59 UAE | Milestone 3: "working core, tested with at least 2 real people". Results must be in this folder. |
-| 16–18 Dec | Any extra trips we can manage; app fixes based on feedback |
-| Sat 19 Dec, 23:59 UAE | Final submission: "working MVP and all proof" |
+| Fri 11 – Mon 14 Dec | **Test A (usability):** at least 2 people by Sun 13 Dec, 5–10 in total. **Test B:** baseline gatherings. |
+| Fri 11 – Sun 13 Dec | **Test C:** first family trips, for families already going. Before leaving, each family adds the app to the home screen and fills in "Plan your water" and "Before you go" (comparison family: Sheet B, Part 1). |
+| Within 24 hours of each trip | Families count bottles and press Send. The team adds the row. |
+| Tue 15 Dec, 23:59 UAE | Milestone 3: "Your working core, tested with at least 2 real people". Test A results must be in this folder. |
+| Mon 14 – Fri 18 Dec | **Test C:** winter-break family trips. **Test B:** jug gatherings. App fixes based on feedback. |
+| Fri 18 Dec, night | Last rows that can go into the Final |
+| Sat 19 Dec, 23:59 UAE | Final submission: "Your working MVP and all proof" |
 | Until 2 Jan 2027 | More trips during the festival, added as new rows dated after the submission |
 
 ---
@@ -229,7 +249,9 @@ A failed claim is still a result. Judges score evidence, not only good news.
 
 ## 11. Results
 
-**To be filled after the 12–13 Dec 2026 trips.**
+These are the results of test C, the family camping trips. Test A results are in [usability-test.md](usability-test.md#results), and test B results are in [gathering-test.md](gathering-test.md#results).
+
+**To be filled after the family trips (planned 11–18 Dec 2026).**
 
 All 30 columns from `evidence/results-template.csv`:
 
@@ -241,11 +263,11 @@ All 30 columns from `evidence/results-template.csv`:
 
 **Summary**
 
-- App families that started (N): To be filled after the 12–13 Dec 2026 trips
-- App families that finished: To be filled after the 12–13 Dec 2026 trips
-- App families that met the claim (X of N): To be filled after the 12–13 Dec 2026 trips
-- App families that could not be tested (blank `claim_held`): To be filled after the 12–13 Dec 2026 trips
-- Comparison family's change: To be filled after the 12–13 Dec 2026 trips
-- Verdict (supported / failed / could not be tested): To be filled after the 12–13 Dec 2026 trips
-- What we think happened (our interpretation, labelled as such): To be filled after the 12–13 Dec 2026 trips
-- What we changed in the app because of this test: To be filled after the 12–13 Dec 2026 trips
+- App families that started (N): To be filled after the family trips
+- App families that finished: To be filled after the family trips
+- App families that met the claim (X of N): To be filled after the family trips
+- App families that could not be tested (blank `claim_held`): To be filled after the family trips
+- Comparison family's change: To be filled after the family trips
+- Verdict (supported / failed / could not be tested): To be filled after the family trips
+- What we think happened (our interpretation, labelled as such): To be filled after the family trips
+- What we changed in the app because of this test: To be filled after the family trips
