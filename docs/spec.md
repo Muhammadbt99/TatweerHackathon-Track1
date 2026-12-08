@@ -1,0 +1,134 @@
+# Refill Camp: build spec (Tatweer Hackathon Edition 2, Track 1: Environment)
+
+This file is the single source of truth for everyone building Refill Camp. If code or docs disagree with it, fix one or the other and say so.
+
+## The problem, the idea, the claim
+
+- **Problem.** Families who camp in Al Dhafra (Liwa, Tal Moreeb, the Liwa International Festival, 11 Dec 2026 – 2 Jan 2027) carry their water as many small single-use plastic bottles. Empty bottles end up as camp rubbish in the desert, where plastic harms camels and wildlife.
+- **Idea.** A phone web app that helps a camping family (1) plan how much water to bring in big refillable 5-gallon (18.9 L) jugs instead of small bottles, (2) count during the trip, and (3) see and share what changed.
+- **Testable claim (the team will test it on real trips, 12–13 Dec 2026 and after):** "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
+- **Track 1 brief match:** the brief's idea list includes "Help visitors and residents keep beaches and campsites clean", and a strong entry shows "What you are protecting, what threatens it, and evidence that your solution reduces the harm."
+
+## Ground rules
+
+- **Plain tech:** plain HTML, CSS and JavaScript (ES modules). No frameworks, no build step, no npm dependencies, no external CDNs, no trackers, no analytics, no fonts from the web. A high-school team must be able to read and explain every file.
+- **Works offline.** Campsites can have weak signal. A service worker caches the app after the first visit. All data stays in the phone's `localStorage`. Nothing is sent anywhere unless the user presses a Send/Share button.
+- **Every number has a source.** All figures (litres per person, prices, jug size) live in one constants file with their source name, URL and the date they were checked, and the app's "Sources" screen lists them. Never invent a number. A number that is the team's own design choice (like the safety reserve) is labelled as such.
+- **No personal data.** No names, phone numbers, emails, photos or locations are collected. Trips are identified by a random code like `RC-4F7K`.
+- **English first**, with all user-facing text in one strings object so Arabic can be added later.
+- **Mobile first**, big tap targets (at least 48 px), high contrast for bright sunlight, works on small phones (360 px wide) and on desktop.
+- **Hosting:** must run as static files from any folder, including GitHub Pages under a sub-path (use relative URLs only). Local test: `python -m http.server 8080` in the project folder.
+
+## Screens (one page; sections shown one at a time with a simple step bar)
+
+1. **Welcome + consent.** One paragraph on what this is ("a school hackathon test"). Two checkboxes before continuing: "A parent or guardian agrees to this test" and "I understand only numbers are saved on this phone, and nothing is sent unless I press Send". A short line explaining what numbers are saved.
+2. **Plan your water.** Inputs: people (1–30), days out (1–14), weather ("Normal winter day" / "Hot day, over 30 °C"), optional "extra litres per person per day for tea, cooking, washing or wudu" (default 0). Output card:
+   - total litres needed (shows the per-person-per-day figure and its source)
+   - number of 18.9 L jugs (rounded up, including the safety reserve)
+   - "That would be N small 500 ml bottles" and the money comparison (bottles vs jug refills), with prices dated and sourced
+   - a "Start this trip" button that saves the plan and creates the trip code.
+3. **Before you go (last trip).** "Think about your last camping trip": people, days, how many small plastic bottles you threw away, and "How sure are you?" (counted them / good guess / rough guess). This is the baseline.
+4. **On the trip.** Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Shows the trip code and the planned jugs. Counts save instantly.
+5. **After the trip.** Inputs: "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
+6. **Results.** Bottles per person per day last trip vs this trip, % change, bottles avoided compared with the old habit, estimated AED saved. A plain sentence that says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" (Web Share API if available, otherwise a WhatsApp `https://wa.me/?text=` link with no phone number, otherwise copy to clipboard) and "Copy as a spreadsheet row" (CSV line matching `evidence/results-template.csv`).
+7. **Sources.** Every constant with source, link and date checked. Also "About this app" and a "Delete all my data" button.
+
+## Data model (localStorage key `refillcamp.v1`)
+
+```
+{
+  version: 1,
+  consent: { parentOk: bool, understood: bool, at: ISO string },
+  trip: {
+    code: "RC-XXXX", createdAt: ISO,
+    plan: { people, days, weather: "normal"|"hot", extraLitresPerPersonDay },
+    planResult: { ...output of planWater },
+    baseline: { people, days, bottles, sureness: "counted"|"good-guess"|"rough-guess" },
+    counters: { bottlesOpened: int, jugFills: int },
+    end: { bottlesInRubbish, jugsUsed, refilledDuringTrip: bool, refillPlace: string, useAgain: "yes"|"maybe"|"no", annoying: string, other: string, finishedAt: ISO }
+  },
+  pastTrips: [ ...finished trips ]
+}
+```
+
+## Logic modules (pure functions, no DOM, unit-tested with `node --test`)
+
+`src/constants.js`: every figure with `{ value, unit, source, url, checked }`.
+
+Verified facts available (read 8 Dec 2026; re-check the page before relying on exact wording):
+- WHO Technical Note 9 "How much water is needed in emergencies", Table 9.1 "Simplified table of water requirements for survival (per person)", adapted from Sphere: survival (drinking and food) 2.5 to 3 litres per day ("depends on climate and individual physiology"); basic hygiene practices 2 to 6 litres per day; basic cooking needs 3 to 6 litres per day; total 7.5 to 15 litres per day. Table 9.2 also gives mosques 2–5 litres/person/day for washing and drinking (relevant to wudu). Box 9.2's sample calculation says "Assume 10% wastage from spills, leaks and waste". https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-how-much-water-is-needed.pdf
+- WHO "Domestic Water Quantity, Service Level and Health" (2003): adult needs about 2 L/day in average conditions, rising to about 4.5 L in hot/tropical conditions (check exact wording and table). https://iris.who.int/server/api/core/bitstreams/c1461987-2c3f-4e63-8f4c-7e44498e5644/content
+- Carrefour UAE, Al Ain water 500 ml AED 0.99 (seen 8 Dec 2026): https://www.carrefouruae.com/mafuae/en/still-water/al-ain-drinking-water-500ml/p/108814
+- Carrefour UAE, Al Ain water 1.5 L AED 1.69 (seen 8 Dec 2026): https://www.carrefouruae.com/mafuae/en/still-water/al-ain-drinking-water-1-5l/p/120
+- Amazon.ae, Al Ain 5-gallon (18.9 L) refill AED 11.55 with an empty Al Ain jug in exchange (seen 8 Dec 2026): https://www.amazon.ae/dp/B0B6D26Q14
+- Amazon.ae, empty Al Ain 5-gallon jug AED 15.00 (seen 8 Dec 2026): https://www.amazon.ae/dp/B0B6CZ6YLT
+
+How the plan is sized (each part cites WHO TN9 Table 9.1 unless stated):
+- **Drinking and food:** 3 L per person per day on a normal winter day (top of WHO's 2.5–3 L survival range, our choice of the top because it's the desert). On a hot day use the WHO 2003 hot-conditions figure only if that document clearly supports it; otherwise keep 3 L and show "drink more on hot days".
+- **Cooking:** +3 L per person per day (bottom of WHO's 3–6 L basic cooking range). A checkbox "We'll cook with this water", ticked by default.
+- **Washing and wudu:** +2 L per person per day (bottom of WHO's 2–6 L basic hygiene range). A checkbox "Washing hands, dishes and wudu", ticked by default.
+- **Extra:** the optional "extra litres per person per day" input stays, default 0.
+- **Spill and waste reserve:** +10%, citing WHO TN9 Box 9.2 ("Assume 10% wastage from spills, leaks and waste").
+- Jugs = total including reserve ÷ 18.9, rounded up.
+- The result card must say plainly: "This is a minimum. Don't count on refilling at the camp; bring it all with you." It shows drinking water separately, because only drinking water replaces small bottles.
+- `smallBottlesEquivalent` and the money comparison use **drinking water only**: small 500 ml bottles for the drinking litres vs refills of 18.9 L jugs for the same drinking litres.
+
+`src/plan.js`:
+```
+planWater({ people, days, weather, cooking = true, washing = true,
+            extraLitresPerPersonDay = 0, reserve = 0.10 })
+  -> { drinkingPerPersonDay, cookingPerPersonDay, washingPerPersonDay, extraPerPersonDay,
+       litresPerPersonDay, drinkingLitres, cookingLitres, washingLitres, extraLitres,
+       subtotalLitres, reserveLitres, totalLitres, jugs, jugLitres,
+       smallBottlesEquivalent, drinkingJugRefills, costSmallBottlesAED,
+       costJugRefillsAED, costNewJugsAED, savingRefillOnlyAED, sourcesUsed: [keys] }
+```
+- Validate inputs (integers in range); throw a clear `RangeError` on bad input.
+- `smallBottlesEquivalent` = drinking litres only (not extra) divided by 0.5, rounded up.
+
+`src/trip.js`:
+```
+newTripCode(randomFn = Math.random) -> "RC-" + 4 chars from "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+tripResults(trip) -> { beforePerPersonDay, nowPerPersonDay, changePct, bottlesAvoided,
+                       claimHeld: bool|null, aedSavedEstimate, sentence }
+toShareText(trip, results) -> short plain text for WhatsApp (trip code, numbers, no personal data)
+toCsvRow(trip, results) -> one CSV line in the column order of evidence/results-template.csv
+CSV_HEADER (exported) -> the header line of evidence/results-template.csv
+```
+- **Which count drives the results:** `end.bottlesInRubbish` (the count of empties in the rubbish at the end) is the main measure. If it is missing, fall back to `counters.bottlesOpened`, and say in the result which one was used (`countSource: "rubbish" | "counter"`).
+- `claimHeld` = true when this trip's bottles per person per day is at most 50% of the baseline; null when the baseline is 0 or missing.
+- Handle zeros and missing data without NaN or Infinity anywhere.
+
+## Evidence CSV columns (`evidence/results-template.csv`)
+
+`trip_code,group,test_date,people,days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again`
+
+- `group` is `app` for a family that used Refill Camp, or `comparison` for a family that camped normally without it (the team fills comparison rows by hand).
+- The code helper owns `evidence/results-template.csv` (header line only) and a unit test that its first line equals `CSV_HEADER`.
+- Free-text feedback stays out of the CSV row so it can't break it; it goes in the share text and the team copies it into `evidence/feedback.md`.
+
+## Two things that could ruin the test weekend
+
+- **Old versions stuck on phones.** The service worker must be network-first for the app's own files: when online, always fetch the newest version and update the cache; when offline, serve from the cache. Bump a `CACHE_VERSION` constant on every release.
+- **Data is saved per browser.** A link opened inside WhatsApp's browser and later from Chrome or a home-screen icon shows an empty app. The welcome screen and the tester sheet must say: "Always open Refill Camp the same way, for example from your home screen icon."
+
+## Demo mode and screens by link
+
+- Each screen has a URL hash: `#welcome`, `#plan`, `#before`, `#trip`, `#after`, `#results`, `#sources`.
+- `?demo=1` loads clearly labelled example data (a banner "Example data, not a real trip") and skips consent, so judges and screenshots can see every screen. Demo data is never saved over a real trip and is never included in Send.
+
+## Later upgrades (NOT in the first build; after the 12–13 Dec test weekend)
+
+1. Weather-aware plan from a free forecast (Open-Meteo, no key) for the trip dates.
+2. Refill map listing only refill points the team confirmed by phone (`data/refill-points.json`, `status: "confirmed"` with date).
+3. Camp dashboard: several families in one camp see total bottles avoided.
+4. Evidence page inside the app with the team's measured results.
+5. Arabic.
+
+## Dates
+
+- 10 Dec: Check-in 2 (plan + first piece of work).
+- 11 Dec night: core usable on a phone.
+- 12–13 Dec: real family trips.
+- 15 Dec 23:59 UAE: Milestone 3, "working core, tested with at least 2 real people" (pass/fail).
+- 19 Dec 23:59 UAE: final submission, "working MVP and all proof" (pass/fail).
