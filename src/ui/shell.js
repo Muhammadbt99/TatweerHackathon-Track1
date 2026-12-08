@@ -41,9 +41,11 @@ export function createShell({ ctx, root, onLanguage }) {
     return links;
   }
 
+  // "English" and "العربية", each written in its own language. It shows as
+  // soon as a second language has its core words (src/lang/ar.js).
   function languageSwitch() {
     const codes = availableLanguages();
-    if (codes.length < 2) return null; // hidden until Arabic words exist
+    if (codes.length < 2) return null;
     return h('div', { class: 'menu-languages', role: 'group', 'aria-label': t('nav.language') },
       h('p', { class: 'menu-heading' }, icon('globe'), h('span', {}, t('nav.language'))),
       codes.map((code) => h('button', {
@@ -51,7 +53,13 @@ export function createShell({ ctx, root, onLanguage }) {
         class: 'menu-lang',
         lang: languageInfo(code).lang,
         'aria-pressed': code === getLanguage() ? 'true' : 'false',
-        on: { click: () => onLanguage(code) },
+        on: {
+          click: () => {
+            onLanguage(code);
+            // The menu was drawn again: put the keyboard back on its button.
+            root.querySelector('.menu-button')?.focus();
+          },
+        },
       }, languageInfo(code).name)));
   }
 

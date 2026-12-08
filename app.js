@@ -10,9 +10,10 @@
 // Safety rule: text is always put on the page as text, never as HTML
 // (see src/ui/dom.js), so nothing a user types can turn into code.
 
-import { t, setLanguage, languageInfo, LANGUAGES } from './src/strings.js';
+import { t } from './src/strings.js';
 import { createStore } from './src/store.js';
 import { createKeyStore } from './src/ui/storage.js';
+import { startLanguage, applyLanguage } from './src/ui/language.js';
 import { createRouter } from './src/ui/router.js';
 import { createShell } from './src/ui/shell.js';
 import { loadFeatures, addFeatureStyles } from './src/ui/features.js';
@@ -25,8 +26,16 @@ const params = new URLSearchParams(location.search);
 // ?demo=1 shows example data. The stores make sure demo data is never
 // saved, sent or deleted (see src/store.js and src/ui/storage.js).
 const isDemo = params.get('demo') === '1';
-const store = createStore({ demo: isDemo });
 const keys = createKeyStore({ demo: isDemo });
+
+// Language first, so every word (even the example data) is in the right one.
+// ?lang=ar in the address wins, then the saved choice, then English. A link's
+// choice is saved too, so the home screen icon opens in the same language.
+const language = startLanguage({ link: params.get('lang'), saved: keys.get('lang') });
+applyLanguage(language);
+if (params.get('lang') === language) keys.set('lang', language);
+
+const store = createStore({ demo: isDemo });
 
 // Shows a red message at the top of the page (for problems like a full phone).
 function showAlert(key) {
@@ -58,32 +67,28 @@ const ctx = {
     return ok;
   },
   go: (id, message) => router.go(id, message),
+  switchLanguage: (code) => switchLanguage(code),
   featureStorage: (featureId) => keys.forFeature(featureId),
   showAlert,
 };
 for (const problem of ctx.features.problems) console.warn(`Feature problem: ${problem}`);
 
-// Language: ?lang=ar in the address wins (handy for testing right-to-left),
-// then the saved choice, then English.
-function applyLanguage(code) {
-  setLanguage(code);
-  const info = languageInfo();
-  document.documentElement.lang = info.lang;
-  document.documentElement.dir = info.dir;
+// The language switch (in the menu and on the welcome screen): remember the
+// choice, turn the page, and draw everything again in the new words.
+function switchLanguage(code) {
+  keys.set('lang', code);
+  applyLanguage(code);
+  // A ?lang= in the address would win on the next reload, so change it too.
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', code);
+    history.replaceState(null, '', url);
+  }
+  shell.build();
+  router.refresh();
 }
-const linkLang = params.get('lang');
-applyLanguage(LANGUAGES[linkLang] ? linkLang : keys.get('lang', 'en'));
 
-const shell = createShell({
-  ctx,
-  root: byId('app'),
-  onLanguage(code) {
-    keys.set('lang', code);
-    applyLanguage(code);
-    shell.build();
-    router.refresh();
-  },
-});
+const shell = createShell({ ctx, root: byId('app'), onLanguage: switchLanguage });
 
 const router = createRouter({
   ctx,

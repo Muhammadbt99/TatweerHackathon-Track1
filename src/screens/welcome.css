@@ -8,8 +8,21 @@
 
 /* The picture runs edge to edge, straight out of the sky-coloured top bar. */
 .hero-art {
+  position: relative;
   block-size: clamp(230px, 48vw, 400px);
   background: var(--sky);
+}
+
+/* "العربية" / "English": on the sky in the top corner, lined up with the
+   page column, so a family sees it before reading anything else. */
+.hero-lang {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: max(1rem, (100% - var(--page)) / 2);
+  min-block-size: 48px;
+  padding: 0.45rem 1rem;
+  font-size: 1.0625rem;
+  box-shadow: var(--shadow);
 }
 
 .hero-band {
