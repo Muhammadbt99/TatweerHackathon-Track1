@@ -93,9 +93,9 @@ function renderShareCard(ctx) {
     makeBtn.disabled = true;
     codeTick.disabled = true; // the picture must match the tick box
     status.textContent = t('share-card.making');
-    const lang = getLanguage();
-    const lines = cardLines(results, lang, { code: ctx.trip?.code, showCode: codeTick.checked, demo: ctx.isDemo });
     try {
+      const lang = getLanguage();
+      const lines = cardLines(results, lang, { code: ctx.trip?.code, showCode: codeTick.checked, demo: ctx.isDemo });
       const { blob } = await makeCardPicture(lines, { lang, kind });
       clearPicture();
       let file = null;
