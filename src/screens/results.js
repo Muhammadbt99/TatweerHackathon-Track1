@@ -41,6 +41,16 @@ function savedText(aed) {
   return t('common.aed', { n: formatMoney(aed) });
 }
 
+// Good news in blue, bad news in pink, unknown in brown, and words (not a
+// number, like "Not known yet") in smaller type so they fit.
+function statLook(value, text, name) {
+  const look = [name];
+  if (!/^[\d.,\sAED]+$/.test(text)) look.push('is-words');
+  if (value === null) look.push('is-unknown');
+  else if (value < 0) look.push('is-bad');
+  return look.join(' ');
+}
+
 // "4 people" or "1 day (planned 2)": the plan is shown only if it was different.
 function sizePart(keyBase, now, planned) {
   const text = plural(keyBase, now, { n: formatNumber(now, 0) });
@@ -64,7 +74,11 @@ function pileCard(r) {
   if (!counts) return { node: null, play: () => {} };
   const pile = createBottlePile(counts);
   const legend = h('ul', { class: 'pile-legend' },
-    h('li', {}, h('span', { class: 'swatch swatch-bottle', 'aria-hidden': 'true' }), h('span', {}, t('results.legendKept', { n: formatNumber(r.bottlesCounted, 0) }))),
+    // With extra bottles, the solid ones are the old habit and the striped
+    // ones are the extra; otherwise the solid ones are this trip's bottles.
+    h('li', {}, h('span', { class: 'swatch swatch-bottle', 'aria-hidden': 'true' }), h('span', {}, counts.extra > 0
+      ? t('results.legendOldHabit', { n: formatNumber(expected, 0) })
+      : t('results.legendKept', { n: formatNumber(r.bottlesCounted, 0) }))),
     counts.avoided > 0 && h('li', {}, h('span', { class: 'swatch swatch-ghost', 'aria-hidden': 'true' }), h('span', {}, t('results.legendAvoided', { n: formatNumber(r.bottlesAvoided, 0) }))),
     counts.extra > 0 && h('li', {}, h('span', { class: 'swatch swatch-extra', 'aria-hidden': 'true' }), h('span', {}, t('results.legendExtra', { n: formatNumber(-r.bottlesAvoided, 0) }))),
     counts.scale > 1 && h('li', { class: 'legend-scale' }, t('results.legendScale', { n: counts.scale })));
@@ -221,8 +235,8 @@ export default {
           pile.node),
         h('div', { class: 'results-side' },
           h('div', { class: 'stats' },
-            stat({ label: t('results.avoided'), value: avoidedText(r.bottlesAvoided), className: 'stat-avoided' }),
-            stat({ label: t('results.saved'), value: savedText(r.aedSavedEstimate), unit: t('results.savedNote'), className: 'stat-saved' })),
+            stat({ label: t('results.avoided'), value: avoidedText(r.bottlesAvoided), className: statLook(r.bottlesAvoided, avoidedText(r.bottlesAvoided), 'stat-avoided') }),
+            stat({ label: t('results.saved'), value: savedText(r.aedSavedEstimate), unit: t('results.savedNote'), className: statLook(r.aedSavedEstimate, savedText(r.aedSavedEstimate), 'stat-saved') })),
           barsCard(r),
           h('p', { class: 'hint count-line' }, icon('info'), h('span', {}, countLine)),
           h('div', { class: 'card actions-card' },

@@ -46,7 +46,7 @@ export default {
   // 1. Welcome + consent
   'welcome.title': 'Bring the big jug. Leave no bottles.',
   'welcome.lede': 'Refill Camp plans your desert trip\'s water in big refillable 18.9 L jugs instead of dozens of small plastic bottles.',
-  'welcome.heroNote': 'A school test. A parent or guardian agrees first. Only numbers are saved, and they stay on this phone.',
+  'welcome.heroNote': 'A school test. A parent or guardian agrees first. Only numbers and short answers are saved, and they stay on this phone.',
   'welcome.howTitle': 'How it works',
   'welcome.how1Title': 'Plan.',
   'welcome.how1': 'Tell us how many people and days. We work out how many big jugs to bring.',
@@ -178,6 +178,7 @@ export default {
   'results.pileNow': 'This trip: {n}',
   'results.pileNoCompare': 'Small plastic bottles from this trip. Fill in your last trip to compare.',
   'results.legendKept': 'Solid: {n} bottles thrown away this trip',
+  'results.legendOldHabit': 'Solid: {n} bottles, your old habit for this trip',
   'results.legendAvoided': 'Dashed outline: {n} bottles you avoided',
   'results.legendExtra': 'Striped: {n} more than your old habit',
   'results.legendScale': 'Each bottle in the picture stands for {n} bottles.',

@@ -116,6 +116,9 @@
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
 .stat-avoided .stat-value, .stat-saved .stat-value { color: var(--water-ink); }
+.stat.is-words .stat-value { font-family: var(--font-text); font-size: 1.3rem; }
+.stat.is-bad .stat-value { color: var(--plastic-ink); }
+.stat.is-unknown .stat-value { color: var(--muted); }
 
 .bar-row {
   display: grid;
