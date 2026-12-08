@@ -24,7 +24,8 @@
 
 - Only numbers and short answers: people, days, the weather choice, bottles, jugs, and your answers to 3 short questions.
 - The app saves no names, phone numbers, emails, photos or locations.
-- It keeps the numbers on your phone only. Nothing is sent unless you press Send.
+- It keeps the numbers on your phone only. Nothing about your family is sent unless you press Send.
+- **The weather button (optional).** On the plan screen you can check the weather forecast. Only when you press "Check the forecast", the app asks Open-Meteo.com, a free weather service, for the forecast of the town you pick from a list (Liwa / Tal Moreeb, Madinat Zayed, Ruwais, or somewhere else in Al Dhafra). It sends only that town's fixed map point. It never sends your phone's location or any personal data. Like any website, Open-Meteo can see your phone's internet address when it answers; its terms say its server logs are deleted after 90 days. The forecast is saved on your phone, so you can see it again with no signal.
 - If you send your results by WhatsApp, the team will see your phone number in WhatsApp, as with any message. We never write it in our results.
 
 **Where the results go.** The team publishes the numbers on GitHub, a public website for code, so judges can check our work. Your family appears only as a trip code, for example `RC-4F7K`. We may quote your answers to the questions word for word, also only under the trip code.
@@ -43,7 +44,7 @@
 **In the app, you will tick these two boxes:**
 
 - "A parent or guardian agrees to this test"
-- "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send"
+- "I understand only numbers and short answers are saved on this phone, and nothing about us is sent unless I press Send. The weather button only asks Open-Meteo for the forecast of a town I pick, with no personal data"
 
 ---
 
@@ -69,7 +70,8 @@
 
 - أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة.
 - لا يحفظ التطبيق أي أسماء أو أرقام هواتف أو بريد إلكتروني أو صور أو مواقع.
-- يحفظ التطبيق الأرقام على هاتفكم فقط، ولا يُرسَل أي شيء إلا إذا ضغطتم زر الإرسال.
+- يحفظ التطبيق الأرقام على هاتفكم فقط، ولا يُرسَل أي شيء عن عائلتكم إلا إذا ضغطتم زر الإرسال.
+- **زر الطقس (اختياري).** يمكنكم في شاشة الخطة الاطّلاع على توقعات الطقس. لا يسأل التطبيق موقع Open-Meteo.com، وهو خدمة طقس مجانية، عن توقعات المدينة التي تختارونها من قائمة (ليوا / تل مرعب، أو مدينة زايد، أو الرويس، أو مكان آخر في الظفرة) إلا عندما تضغطون زر "Check the forecast" (اطّلعوا على التوقعات). ولا يرسل إلا نقطة تلك المدينة الثابتة على الخريطة، ولا يرسل أبدًا موقع هاتفكم أو أي بيانات شخصية. وكما في أي موقع إلكتروني، يمكن لموقع Open-Meteo أن يرى عنوان الإنترنت الخاص بهاتفكم عندما يرد؛ وتنص شروطه على حذف سجلات خوادمه بعد 90 يومًا. تُحفظ التوقعات على هاتفكم، لتروها مرة أخرى حتى دون إشارة.
 - إذا أرسلتم النتائج عبر واتساب، فسيرى الفريق رقم هاتفكم في واتساب كما في أي رسالة، لكننا لن نكتبه أبدًا في نتائجنا.
 
 **أين تُنشر النتائج.** ينشر الفريق الأرقام على موقع GitHub، وهو موقع عام لنشر البرمجيات، حتى يتمكن الحكّام من التحقق من عملنا. لن تظهر عائلتكم إلا برمز الرحلة، مثل `RC-4F7K`. وقد ننقل إجاباتكم عن الأسئلة كما هي، وتحت رمز الرحلة فقط أيضًا.
@@ -88,7 +90,7 @@
 **في التطبيق ستضعون علامة على هذين المربعين (نص التطبيق باللغة الإنجليزية):**
 
 - "A parent or guardian agrees to this test" (وليّ الأمر موافق على هذه التجربة)
-- "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send" (أفهم أن الأرقام والإجابات القصيرة فقط تُحفظ على هذا الهاتف، وأنه لا يُرسَل أي شيء إلا إذا ضغطتُ زر الإرسال)
+- "I understand only numbers and short answers are saved on this phone, and nothing about us is sent unless I press Send. The weather button only asks Open-Meteo for the forecast of a town I pick, with no personal data" (أفهم أن الأرقام والإجابات القصيرة فقط تُحفظ على هذا الهاتف، وأنه لا يُرسَل أي شيء عنّا إلا إذا ضغطتُ زر الإرسال. ولا يفعل زر الطقس سوى أن يسأل موقع Open-Meteo عن توقعات الطقس في مدينة أختارها، دون أي بيانات شخصية)
 
 </div>
 

@@ -59,10 +59,10 @@ export default {
   'welcome.consentTitle': 'Before you start',
   'welcome.consentHint': 'A parent or guardian should read this page and tick the first box.',
   'welcome.savedTitle': 'What is saved',
-  'welcome.saved': 'Only the numbers you type (people, days, bottles and jugs), your short answers at the end, and a random trip code like RC-4F7K. They stay on this phone. No names, phone numbers, photos or locations.',
+  'welcome.saved': 'Only the numbers you type (people, days, bottles and jugs), your short answers at the end, and a random trip code like RC-4F7K. They stay on this phone. No names, phone numbers, photos or locations. If you press the weather button on the plan, the app asks Open-Meteo.com for the forecast of the town you pick, and keeps the answer on this phone. It sends only that town\'s map point, never your location or anything about you.',
   'welcome.sameWay': 'Always open Refill Camp the same way, for example from your home screen icon. Each browser keeps its own copy, so opening it from a WhatsApp link later can show an empty app.',
   'welcome.parentOk': 'A parent or guardian agrees to this test',
-  'welcome.understood': 'I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send',
+  'welcome.understood': 'I understand only numbers and short answers are saved on this phone, and nothing about us is sent unless I press Send. The weather button only asks Open-Meteo for the forecast of a town I pick, with no personal data',
   'welcome.continue': 'Continue',
   'welcome.needBoth': 'Please tick both boxes to continue.',
 
