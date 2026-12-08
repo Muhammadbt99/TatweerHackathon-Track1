@@ -30,8 +30,13 @@ function inLanguage(code, fn) {
 const ENGLISH_ON_PURPOSE = {};
 
 // English that may appear inside Arabic words: the {placeholders}, the
-// app's name and trip codes like RC-4F7K (a code, typed exactly as shown).
-const ALLOWED_LATIN = [/\{\w+\}/g, /Refill\s+Camp/g, /RC-\u2060?[A-Z0-9]{4}/g];
+// app's name, trip codes like RC-4F7K (a code, typed exactly as shown),
+// and two names the weather credit must keep exactly as they are: the
+// website Open-Meteo.com and its licence, CC BY 4.0.
+const ALLOWED_LATIN = [
+  /\{\w+\}/g, /Refill\s+Camp/g, /RC-\u2060?[A-Z0-9]{4}/g,
+  /Open-Meteo(\.com)?/g, /CC BY 4\.0/g,
+];
 const latinIn = (text) => ALLOWED_LATIN.reduce((rest, name) => rest.replace(name, ''), text).match(/[A-Za-z]+/g);
 
 const holes = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');

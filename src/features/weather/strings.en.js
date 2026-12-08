@@ -1,0 +1,67 @@
+// The weather feature's English words. Every key starts with "weather.".
+// strings.ar.js has the same keys and the same {placeholders}.
+
+export default {
+  // The box under the plan
+  'weather.title': 'Weather for your trip',
+  'weather.intro': 'Pick where and when, then press the button. Only then does the app ask Open-Meteo.com for that town\'s forecast. It sends only the town\'s map point: not your location, and nothing about you.',
+  'weather.where': 'Where are you camping?',
+  'weather.town.liwa': 'Liwa / Tal Moreeb',
+  'weather.town.madinat-zayed': 'Madinat Zayed',
+  'weather.town.ruwais': 'Ruwais',
+  'weather.town.al-dhafra': 'Somewhere else in Al Dhafra',
+  'weather.townHint.liwa': 'We use the map point of Mezairaa, the main town of Liwa. Tal Moreeb is about 22 km south of it.',
+  'weather.townHint.madinat-zayed': 'We use the town\'s map point.',
+  'weather.townHint.ruwais': 'We use the town\'s map point.',
+  'weather.townHint.al-dhafra': 'We use Al Dhafra\'s own map point, near Madinat Zayed. If you can, pick the nearest town instead.',
+  'weather.when': 'First day of the trip',
+  'weather.whenHint.one': 'Your plan has 1 day: {from}.',
+  'weather.whenHint.other': 'Your plan has {n} days: {from} to {to}.',
+  'weather.check': 'Check the forecast',
+  'weather.checking': 'Checking the forecast...',
+
+  // When we can't show a new forecast
+  'weather.problem.noDate': 'Pick the first day of your trip.',
+  'weather.problem.past': 'Pick today or a later day.',
+  'weather.problem.tooFar': 'Forecasts only go about {n} days ahead, so {date} is too far away for now. Check again closer to the trip. Until then, choose the weather above yourself.',
+  'weather.problem.offline': 'No connection to the weather service right now (weak signal or no internet). Your plan still works: choose the weather above yourself.',
+  'weather.problem.error': 'The weather service did not send a forecast just now. Your plan still works: choose the weather above yourself, or try again later.',
+  'weather.lastSaved': 'Here is the last forecast you checked.',
+
+  // The forecast
+  'weather.forecastFor': 'Forecast for {town}',
+  'weather.dates': '{from} to {to}',
+  'weather.checkedOn': 'Checked on {date} at {time} (UAE time)',
+  'weather.stripLabel': 'Highest temperature each day',
+  'weather.degrees': '{n} °C',
+  'weather.hotTag': 'Hot',
+  'weather.notYet': 'No forecast yet',
+  'weather.saidHot': '{day} could reach {temp}. That is our hot-day line of {line} or more, so we set the weather above to "Hot day".',
+  'weather.saidNormal': 'No day reaches our hot-day line of {line} (the hottest is {temp} on {day}), so we set the weather above to "Normal winter day".',
+  'weather.partial': 'The forecast only reaches {date}. Later days have no forecast yet, so check again closer to the trip.',
+  'weather.canChange': 'You can still change the weather above by hand.',
+  'weather.changedByHand': 'You changed the weather above by hand, so the plan uses your choice.',
+  'weather.credit': 'Weather data by Open-Meteo.com',
+  'weather.licence': 'CC BY 4.0',
+  'weather.creditNote': 'We round the temperatures to whole degrees.',
+
+  // Rows on the Sources screen
+  'weather.src.hotLine.label': 'Hot-day line for the weather check',
+  'weather.src.hotLine.value': '{v} °C',
+  'weather.src.hotLine.note': 'If any day of the trip is forecast to reach 30 °C or more (rounded to a whole degree), the weather check picks "Hot day, over 30 °C". It is the same line as the plan\'s hot-day choice.',
+  'weather.src.openMeteo.label': 'Weather forecast',
+  'weather.src.openMeteo.value': 'Up to {v} days ahead',
+  'weather.src.openMeteo.note': 'Free for non-commercial use, such as this school project. Weather data by Open-Meteo.com, under the CC BY 4.0 licence. The app asks only when you press "Check the forecast", and sends only the town\'s map point.',
+  'weather.src.liwa.label': 'Map point for Liwa / Tal Moreeb',
+  'weather.src.liwa.value': '23.13° N, 53.80° E',
+  'weather.src.liwa.note': 'Mezairaa, the main town of Liwa Oasis. Tal Moreeb is about 22 km south, so its weather can be a little different.',
+  'weather.src.madinat-zayed.label': 'Map point for Madinat Zayed',
+  'weather.src.madinat-zayed.value': '23.65° N, 53.65° E',
+  'weather.src.madinat-zayed.note': 'The town of Madinat Zayed, the main town of Al Dhafra.',
+  'weather.src.ruwais.label': 'Map point for Ruwais',
+  'weather.src.ruwais.value': '24.11° N, 52.73° E',
+  'weather.src.ruwais.note': 'The town of Ruwais. Two map sources agree on this point.',
+  'weather.src.al-dhafra.label': 'Map point for "Somewhere else in Al Dhafra"',
+  'weather.src.al-dhafra.value': '23.65° N, 53.70° E',
+  'weather.src.al-dhafra.note': 'Al Dhafra region\'s own map point, near Madinat Zayed.',
+};

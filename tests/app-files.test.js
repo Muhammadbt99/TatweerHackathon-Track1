@@ -166,16 +166,39 @@ test('no file loads anything from another website (no CDN, no font website, no t
 
 // A feature that really must call a website (like a weather forecast) is
 // added here on purpose, so the team sees it in the code review.
-const NETWORK_ALLOWED = [];
+// Each entry: the feature's folder, and the ONE website its code may ask.
+const NETWORK_ALLOWED = [
+  { folder: 'src/features/weather/', host: 'api.open-meteo.com' },
+];
 
 test('the app code never uses innerHTML and makes no network calls of its own', () => {
   for (const file of APP_JS) {
     // Comments may mention these words (to explain the rule), so skip them.
     const code = withoutComments(read(file));
     assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, `${file} writes HTML`);
-    if (NETWORK_ALLOWED.some((folder) => file.startsWith(folder))) continue;
-    assert.doesNotMatch(code, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/, `${file} makes a network call`);
+    // Nobody may ask for the phone's location, allowed folder or not.
     assert.doesNotMatch(code, /geolocation/, `${file} asks for the location`);
+    const allowed = NETWORK_ALLOWED.find((entry) => file.startsWith(entry.folder));
+    if (!allowed) {
+      assert.doesNotMatch(code, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/, `${file} makes a network call`);
+      continue;
+    }
+    // An allowed folder may use fetch, but nothing else that goes online,
+    // and a file that uses fetch may name only its one website.
+    assert.doesNotMatch(code, /XMLHttpRequest|sendBeacon|WebSocket|EventSource/, `${file} makes a network call`);
+    if (/\bfetch\b/.test(code)) {
+      for (const m of code.matchAll(/https?:\/\/([^/'"`\s]+)/g)) {
+        assert.equal(m[1], allowed.host, `${file} may only ask ${allowed.host}, not ${m[1]}`);
+      }
+    }
+  }
+});
+
+test('each allowed folder really asks its one website (else take it off the list)', () => {
+  for (const { folder, host } of NETWORK_ALLOWED) {
+    const files = APP_JS.filter((file) => file.startsWith(folder) && /\bfetch\b/.test(withoutComments(read(file))));
+    assert.ok(files.length > 0, `${folder} is allowed to go online but never does: remove it from NETWORK_ALLOWED`);
+    assert.ok(files.some((file) => read(file).includes(`https://${host}/`)), `${folder} should ask https://${host}/`);
   }
 });
 
