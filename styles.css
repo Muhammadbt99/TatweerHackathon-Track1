@@ -1,0 +1,489 @@
+/* Refill Camp styles.
+   Goals: readable in bright desert sun (dark text on white, strong colours),
+   big tap targets (at least 48 px), works from 360 px phones to desktops.
+   We use "inline-start/end" instead of left/right so an Arabic (right-to-left)
+   version flips correctly later. */
+
+:root {
+  --ink: #0d1b2a;        /* main text: near black */
+  --muted: #3d4a57;      /* hints: still 9:1 contrast on white */
+  --bg: #ffffff;
+  --card: #f3f6fa;
+  --line: #9fb0c2;
+  --blue: #0b4f8a;       /* buttons and links: 8:1 with white text */
+  --blue-soft: #e4eef8;
+  --green: #0f6b3a;
+  --green-soft: #e2f4e9;
+  --red: #b00020;
+  --red-soft: #fdeaea;
+  --warn-soft: #fff4d6;
+  --warn-line: #8a5a00;
+  --radius: 12px;
+  --tap: 56px;           /* comfortable thumb size, above the 48 px minimum */
+}
+
+* { box-sizing: border-box; }
+
+/* Elements with the hidden attribute must stay hidden, even buttons. */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 1.125rem;   /* 18 px: easier to read outdoors */
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.3rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0 0 0.75rem; }
+h1:focus { outline: none; }
+
+a { color: var(--blue); text-underline-offset: 3px; }
+
+/* A clear focus ring for keyboard users, on every control. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Banners ------------------------------------------------------------ */
+
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #ffd60a;
+  color: #000;
+  font-weight: 800;
+  text-align: center;
+  border-bottom: 3px solid #000;
+}
+
+.app-alert {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* --- Top bar and step bar -------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  font-weight: 800;
+  text-decoration: none;
+  margin-inline-end: auto;
+}
+
+.trip-chip {
+  padding: 0.15rem 0.45rem;
+  font-size: 0.9rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.toplink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.steps { border-bottom: 2px solid var(--line); background: var(--card); }
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.steps a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 60px;
+  padding: 0.25rem 0;
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.steps .num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 800;
+}
+
+.steps a.done .num { background: var(--green); border-color: var(--green); color: #fff; }
+.steps a[aria-current="step"] { font-weight: 800; background: var(--blue-soft); }
+.steps a[aria-current="step"] .num { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* --- Page layout ------------------------------------------------------------ */
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 2rem;
+}
+
+.screen { max-width: 40rem; margin-inline: auto; }
+#screen-plan { max-width: 64rem; }
+
+.flash {
+  max-width: 40rem;
+  margin: 0 auto 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  border-inline-start: 6px solid var(--green);
+  font-weight: 700;
+}
+
+/* --- Form fields ------------------------------------------------------ */
+
+form { margin: 0; }
+
+.field {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+label, legend { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+legend { padding: 0; }
+
+input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+/* Number boxes don't need the full width. */
+input[inputmode="numeric"] { max-width: 10rem; font-variant-numeric: tabular-nums; }
+
+textarea { min-height: 6rem; resize: vertical; font-size: 1.1rem; }
+
+input[aria-invalid="true"] { border-color: var(--red); border-width: 3px; }
+
+.hint { color: var(--muted); font-size: 1rem; margin-bottom: 0.4rem; }
+.hint-inline { color: var(--muted); font-weight: 400; font-size: 1rem; }
+
+.field-error, .form-error { color: var(--red); font-weight: 700; margin: 0.4rem 0 0; }
+.form-error {
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 1rem;
+  background: var(--red-soft);
+  border-inline-start: 6px solid var(--red);
+  border-radius: 8px;
+}
+
+/* Big tappable boxes for checkboxes and radio buttons: the whole box works. */
+.check, .choice {
+  position: relative;
+  margin: 0 0 0.6rem;
+}
+
+.check label, .choice label {
+  display: block;
+  min-height: var(--tap);
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  padding-inline-start: 3.4rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input, .choice input {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* Selected boxes get a strong blue border so the choice is obvious in sun. */
+.check input:checked + label, .choice input:checked + label {
+  border-color: var(--blue);
+  border-width: 3px;
+  background: var(--blue-soft);
+}
+
+.choice-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choice-row .choice { flex: 1 1 5.5rem; margin: 0; }
+
+/* --- Buttons ---------------------------------------------------------- */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap);
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--blue);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom on fast taps */
+}
+
+.btn.primary { background: var(--blue); color: #fff; }
+.btn.secondary { background: #fff; color: var(--blue); }
+.btn.danger { background: var(--red); border-color: var(--red); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- Cards and notes ---------------------------------------------------- */
+
+.card {
+  padding: 1rem;
+  margin: 0 0 1rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.card > h2:first-child { margin-top: 0; }
+
+.note {
+  padding: 0.75rem 0.9rem;
+  margin: 0 0 1rem;
+  background: var(--blue-soft);
+  border-inline-start: 6px solid var(--blue);
+  border-radius: 8px;
+}
+
+.note.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+.strong { font-weight: 800; }
+.status { min-height: 1.5em; font-weight: 700; color: var(--green); }
+
+/* --- Plan result card --------------------------------------------------- */
+
+.headline {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-bottom: 0.75rem;
+}
+
+.big-label { margin: 0; font-weight: 700; }
+.big { margin: 0 0 0.5rem; font-size: 2.4rem; font-weight: 900; line-height: 1.1; color: var(--blue); }
+
+.breakdown, .money { list-style: none; margin: 0 0 1rem; padding: 0; }
+
+.breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.breakdown .amount { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.breakdown li.total { font-weight: 800; border-bottom: 0; border-top: 3px solid var(--ink); }
+.money li { padding: 0.3rem 0; }
+
+/* --- Trip counters ------------------------------------------------------ */
+
+.trip-info p { margin: 0.2rem 0; }
+.code { font-size: 1.3rem; letter-spacing: 0.06em; }
+
+.counter {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 3px solid var(--blue);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.counter-label { font-weight: 800; font-size: 1.15rem; text-align: center; margin-bottom: 0.5rem; }
+
+.counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.btn.round {
+  width: 80px;
+  height: 80px;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 2.6rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.btn.minus { background: #fff; color: var(--blue); border-width: 3px; }
+.btn.plus { background: var(--blue); color: #fff; }
+
+.count {
+  flex: 1;
+  font-size: 3.2rem;
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Results ----------------------------------------------------------- */
+
+.verdict {
+  padding: 1rem;
+  margin: 0 0 1rem;
+  border-radius: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: 3px solid var(--line);
+  background: var(--card);
+}
+
+.verdict.held { background: var(--green-soft); border-color: var(--green); }
+.verdict.not-held { background: var(--red-soft); border-color: var(--red); }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  padding: 0.8rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+/* The last three numbers get the full width: their labels are long. */
+.stat:nth-child(n + 3) { grid-column: 1 / -1; }
+
+.stat-label { margin: 0; font-weight: 700; font-size: 1rem; }
+.stat-value { margin: 0.2rem 0; font-size: 1.9rem; font-weight: 900; line-height: 1.15; color: var(--blue); }
+.stat-unit { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.actions { margin: 1rem 0; }
+
+.manual-copy { font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem; }
+
+details.card summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preview {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+/* --- Sources ------------------------------------------------------------ */
+
+.sources { list-style: none; margin: 0; padding: 0; }
+.source h3 { margin-top: 0; }
+.source-value { font-size: 1.3rem; font-weight: 900; color: var(--blue); }
+.source-line { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
+.source-key { font-weight: 700; }
+.source a { display: inline-block; min-height: 48px; padding: 0.5rem 0; }
+
+/* --- Footer ------------------------------------------------------------- */
+
+.footer {
+  padding: 1.5rem 1rem 2.5rem;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+
+/* --- Wider screens (tablets and desktop) ---------------------------------- */
+
+@media (min-width: 600px) {
+  .steps a { font-size: 0.95rem; }
+  .btn { width: auto; min-width: 16rem; }
+  .actions .btn, .plan-side .btn { width: 100%; }
+}
+
+@media (min-width: 900px) {
+  /* Plan screen: form on one side, the live result on the other. */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .plan-side { position: sticky; top: 1rem; }
+}

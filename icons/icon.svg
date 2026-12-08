@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Refill Camp">
+  <!-- Full blue square, so phones can crop it to any shape (maskable icon). -->
+  <rect width="512" height="512" fill="#0b4f8a"/>
+  <!-- White water drop, kept inside the middle 80% safe zone. -->
+  <path d="M256 92 C256 92 140 230 140 316 A116 116 0 0 0 372 316 C372 230 256 92 256 92 Z" fill="#ffffff"/>
+  <!-- Circular "refill" arrow inside the drop. -->
+  <path d="M285 267.8 A58 58 0 1 1 227 267.8" fill="none" stroke="#0b4f8a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M247.8 255.8 L237 285.1 L217 250.5 Z" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="6" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refill Camp</title>
+  <meta name="description" content="Plan camping water in big refillable jugs instead of small plastic bottles.">
+  <meta name="theme-color" content="#0b4f8a">
+  <!-- Relative links only, so the app works from any folder (for example GitHub Pages). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- All visible words come from src/strings.js: an element with
+       data-s="key" gets its text from there (so Arabic can be added later). -->
+
+  <p id="demo-banner" class="demo-banner" data-s="demo.banner" hidden></p>
+  <p id="app-alert" class="app-alert" role="alert" hidden></p>
+
+  <header class="topbar">
+    <a class="brand" href="#welcome">
+      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <span data-s="app.name"></span>
+    </a>
+    <span id="trip-chip" class="trip-chip" hidden></span>
+    <a class="toplink" href="#sources" data-s="nav.sources"></a>
+  </header>
+
+  <nav class="steps" data-s-aria-label="nav.stepsLabel">
+    <ol>
+      <li><a href="#welcome" data-step="welcome"><span class="num">1</span><span data-s="step.welcome"></span></a></li>
+      <li><a href="#plan" data-step="plan"><span class="num">2</span><span data-s="step.plan"></span></a></li>
+      <li><a href="#before" data-step="before"><span class="num">3</span><span data-s="step.before"></span></a></li>
+      <li><a href="#trip" data-step="trip"><span class="num">4</span><span data-s="step.trip"></span></a></li>
+      <li><a href="#after" data-step="after"><span class="num">5</span><span data-s="step.after"></span></a></li>
+      <li><a href="#results" data-step="results"><span class="num">6</span><span data-s="step.results"></span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p id="flash" class="flash" role="status" hidden></p>
+    <noscript><p class="note warn" data-noscript>Refill Camp needs JavaScript turned on.</p></noscript>
+
+    <!-- 1. Welcome + consent -->
+    <section id="screen-welcome" class="screen" hidden>
+      <h1 tabindex="-1" data-s="welcome.title"></h1>
+      <p data-s="welcome.intro"></p>
+      <h2 data-s="welcome.savedTitle"></h2>
+      <p data-s="welcome.saved"></p>
+      <p class="note warn" data-s="welcome.sameWay"></p>
+      <form id="form-welcome" novalidate>
+        <div class="check">
+          <input type="checkbox" id="w-parent">
+          <label for="w-parent" data-s="welcome.parentOk"></label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="w-understood">
+          <label for="w-understood" data-s="welcome.understood"></label>
+        </div>
+        <p id="w-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary" data-s="welcome.continue"></button>
+      </form>
+    </section>
+
+    <!-- 2. Plan your water -->
+    <section id="screen-plan" class="screen" hidden>
+      <h1 tabindex="-1" data-s="plan.title"></h1>
+      <p data-s="plan.intro"></p>
+      <div class="plan-grid">
+        <form id="form-plan" novalidate>
+          <div class="field">
+            <label for="p-people" data-s="plan.people"></label>
+            <input id="p-people" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="p-people-error">
+            <p id="p-people-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="p-days" data-s="plan.days"></label>
+            <input id="p-days" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="p-days-error">
+            <p id="p-days-error" class="field-error" hidden></p>
+          </div>
+          <fieldset class="field">
+            <legend data-s="plan.weather"></legend>
+            <div class="choice">
+              <input type="radio" name="weather" id="p-weather-normal" value="normal" checked>
+              <label for="p-weather-normal" data-s="plan.weatherNormal"></label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="weather" id="p-weather-hot" value="hot">
+              <label for="p-weather-hot" data-s="plan.weatherHot"></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend data-s="plan.uses"></legend>
+            <div class="check">
+              <input type="checkbox" id="p-cooking" checked aria-describedby="p-cooking-hint">
+              <label for="p-cooking"><span data-s="plan.cooking"></span> <span id="p-cooking-hint" class="hint-inline"></span></label>
+            </div>
+            <div class="check">
+              <input type="checkbox" id="p-washing" checked aria-describedby="p-washing-hint">
+              <label for="p-washing"><span data-s="plan.washing"></span> <span id="p-washing-hint" class="hint-inline"></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="p-extra" data-s="plan.extra"></label>
+            <p id="p-extra-hint" class="hint" data-s="plan.extraHint"></p>
+            <input id="p-extra" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" value="0" aria-describedby="p-extra-hint p-extra-error">
+            <p id="p-extra-error" class="field-error" hidden></p>
+          </div>
+        </form>
+
+        <div class="plan-side">
+          <!-- Filled in by app.js every time an input changes. -->
+          <div id="plan-result" class="card result"></div>
+          <p id="plan-start-note" class="hint" hidden></p>
+          <button id="plan-start" type="button" class="btn primary"></button>
+          <p id="plan-error" class="form-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Before you go (last trip) -->
+    <section id="screen-before" class="screen" hidden>
+      <h1 tabindex="-1" data-s="before.title"></h1>
+      <p data-s="before.intro"></p>
+      <form id="form-before" novalidate>
+        <div class="field">
+          <label for="b-people" data-s="before.people"></label>
+          <input id="b-people" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="b-people-error">
+          <p id="b-people-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-days" data-s="before.days"></label>
+          <input id="b-days" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="b-days-error">
+          <p id="b-days-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-bottles" data-s="before.bottles"></label>
+          <p id="b-bottles-hint" class="hint" data-s="before.bottlesHint"></p>
+          <input id="b-bottles" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" aria-describedby="b-bottles-hint b-bottles-error">
+          <p id="b-bottles-error" class="field-error" hidden></p>
+        </div>
+        <fieldset class="field" aria-describedby="b-sureness-error">
+          <legend data-s="before.sureness"></legend>
+          <div class="choice">
+            <input type="radio" name="sureness" id="b-sure-counted" value="counted">
+            <label for="b-sure-counted" data-s="before.counted"></label>
+          </div>
+          <div class="choice">
+            <input type="radio" name="sureness" id="b-sure-good" value="good-guess">
+            <label for="b-sure-good" data-s="before.goodGuess"></label>
+          </div>
+          <div class="choice">
+            <input type="radio" name="sureness" id="b-sure-rough" value="rough-guess">
+            <label for="b-sure-rough" data-s="before.roughGuess"></label>
+          </div>
+          <p id="b-sureness-error" class="field-error" hidden></p>
+        </fieldset>
+        <p id="b-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary" data-s="before.save"></button>
+      </form>
+    </section>
+
+    <!-- 4. On the trip -->
+    <section id="screen-trip" class="screen" hidden>
+      <h1 tabindex="-1" data-s="trip.title"></h1>
+      <div class="card trip-info">
+        <p><span data-s="trip.code"></span>: <strong id="t-code" class="code"></strong></p>
+        <p id="t-planned"></p>
+      </div>
+      <p data-s="trip.intro"></p>
+
+      <div class="counter" id="counter-bottles">
+        <p class="counter-label" id="t-bottles-label" data-s="trip.bottleLabel"></p>
+        <div class="counter-row">
+          <button type="button" class="btn round minus" data-counter="bottlesOpened" data-delta="-1">−</button>
+          <output class="count" id="t-bottles" aria-live="polite" aria-labelledby="t-bottles-label"></output>
+          <button type="button" class="btn round plus" data-counter="bottlesOpened" data-delta="1">+</button>
+        </div>
+      </div>
+
+      <div class="counter" id="counter-jugs">
+        <p class="counter-label" id="t-jugs-label" data-s="trip.jugLabel"></p>
+        <div class="counter-row">
+          <button type="button" class="btn round minus" data-counter="jugFills" data-delta="-1">−</button>
+          <output class="count" id="t-jugs" aria-live="polite" aria-labelledby="t-jugs-label"></output>
+          <button type="button" class="btn round plus" data-counter="jugFills" data-delta="1">+</button>
+        </div>
+      </div>
+
+      <p id="t-status" class="status" role="status"></p>
+      <div id="t-baseline-missing" class="note" hidden>
+        <p data-s="trip.lastTripMissing"></p>
+        <a class="btn secondary" href="#before" data-s="trip.lastTripLink"></a>
+      </div>
+      <a class="btn primary" href="#after" data-s="trip.finished"></a>
+    </section>
+
+    <!-- 5. After the trip -->
+    <section id="screen-after" class="screen" hidden>
+      <h1 tabindex="-1" data-s="after.title"></h1>
+      <p data-s="after.intro"></p>
+      <form id="form-after" novalidate>
+        <div class="field">
+          <label for="a-rubbish" data-s="after.rubbish"></label>
+          <p id="a-rubbish-hint" class="hint" data-s="after.rubbishHint"></p>
+          <input id="a-rubbish" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" aria-describedby="a-rubbish-hint a-rubbish-error">
+          <p id="a-rubbish-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="a-jugs" data-s="after.jugsUsed"></label>
+          <input id="a-jugs" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="a-jugs-error">
+          <p id="a-jugs-error" class="field-error" hidden></p>
+        </div>
+        <fieldset class="field" aria-describedby="a-refilled-error">
+          <legend data-s="after.refilled"></legend>
+          <div class="choice-row">
+            <div class="choice">
+              <input type="radio" name="refilled" id="a-refilled-yes" value="yes">
+              <label for="a-refilled-yes" data-s="common.yes"></label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="refilled" id="a-refilled-no" value="no">
+              <label for="a-refilled-no" data-s="common.no"></label>
+            </div>
+          </div>
+          <p id="a-refilled-error" class="field-error" hidden></p>
+        </fieldset>
+        <div class="field">
+          <label for="a-place" data-s="after.refillPlace"></label>
+          <input id="a-place" type="text" autocomplete="off" maxlength="60">
+        </div>
+        <fieldset class="field" aria-describedby="a-again-error">
+          <legend data-s="after.useAgain"></legend>
+          <div>
+            <div class="choice">
+              <input type="radio" name="again" id="a-again-yes" value="yes">
+              <label for="a-again-yes" data-s="common.yes"></label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="again" id="a-again-maybe" value="maybe">
+              <label for="a-again-maybe" data-s="common.maybe"></label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="again" id="a-again-no" value="no">
+              <label for="a-again-no" data-s="common.no"></label>
+            </div>
+          </div>
+          <p id="a-again-error" class="field-error" hidden></p>
+        </fieldset>
+        <p class="hint" id="a-text-hint" data-s="after.textHint"></p>
+        <div class="field">
+          <label for="a-annoying" data-s="after.annoying"></label>
+          <textarea id="a-annoying" rows="3" maxlength="500" aria-describedby="a-text-hint"></textarea>
+        </div>
+        <div class="field">
+          <label for="a-other" data-s="after.other"></label>
+          <textarea id="a-other" rows="3" maxlength="500" aria-describedby="a-text-hint"></textarea>
+        </div>
+        <p id="a-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary" data-s="after.submit"></button>
+      </form>
+    </section>
+
+    <!-- 6. Results -->
+    <section id="screen-results" class="screen" hidden>
+      <h1 tabindex="-1" data-s="results.title"></h1>
+      <!-- Filled in by app.js from tripResults(). -->
+      <div id="results-body"></div>
+      <div class="actions">
+        <button id="r-send" type="button" class="btn primary" data-s="results.send"></button>
+        <button id="r-copy" type="button" class="btn secondary" data-s="results.copyRow"></button>
+        <p class="hint" data-s="results.copyRowHint"></p>
+        <p id="r-demo-note" class="note" data-s="demo.disabled" hidden></p>
+        <p id="r-status" class="status" role="status"></p>
+        <label for="r-manual" class="visually-hidden" data-s="results.copyManual"></label>
+        <textarea id="r-manual" class="manual-copy" rows="4" readonly hidden></textarea>
+      </div>
+      <details class="card">
+        <summary data-s="results.preview"></summary>
+        <pre id="r-preview" class="preview"></pre>
+      </details>
+      <button id="r-new" type="button" class="btn secondary" data-s="results.newTrip"></button>
+    </section>
+
+    <!-- 7. Sources and about -->
+    <section id="screen-sources" class="screen" hidden>
+      <h1 tabindex="-1" data-s="sources.title"></h1>
+      <p data-s="sources.intro"></p>
+      <!-- One card per figure in src/constants.js, made by app.js. -->
+      <ul id="sources-list" class="sources"></ul>
+      <h2 data-s="about.title"></h2>
+      <p data-s="about.text"></p>
+      <p id="about-version"></p>
+      <p id="about-past"></p>
+      <h2 data-s="delete.title"></h2>
+      <p data-s="delete.text"></p>
+      <button id="delete-all" type="button" class="btn danger" data-s="delete.button"></button>
+      <p id="delete-demo-note" class="note" data-s="demo.disabled" hidden></p>
+      <p id="delete-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-s="app.tagline"></p>
+    <a href="#sources" data-s="nav.sources"></a>
+  </footer>
+</body>
+</html>
