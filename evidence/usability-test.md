@@ -170,7 +170,7 @@ Add **one row per person** to [usability-results.csv](usability-results.csv) on 
 |---|---|
 | `tester_id` | `U-01`, `U-02` and so on. Never a name. |
 | `date` | `YYYY-MM-DD`, for example `2026-12-12` |
-| `app_version` | From the Sources screen, for example `1.2.0` |
+| `app_version` | From the Sources screen, for example `1.3.0` |
 | `phone` | `android` or `iphone` |
 | `language` | `en` or `ar` |
 | `age_group` | `under-18` or `18-plus` |
