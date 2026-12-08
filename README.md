@@ -7,22 +7,23 @@ Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's wa
 
 | | |
 |---|---|
-| Team | [TEAM NAME] |
-| Members | [MEMBERS] |
-| School | [SCHOOL NAME] |
+| Team | TechNebula |
+| Members | Muhammad ([ROLE]) and Abdullah ([ROLE]) |
+| School | GEMS Westminster School Sharjah |
+| Supervisor | [SUPERVISOR] |
 | Use the app | [LIVE LINK] |
 | See every screen with example data | [LIVE LINK]?demo=1 |
 | Demo video | [DEMO VIDEO] |
 
 > **Our testable claim:** "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
 >
-> We test it on real family camping trips on 12–13 Dec 2026 and after. If the claim turns out to be wrong, we will say so here.
+> We test it on real family camping trips from 11 Dec 2026 (planned). We also run a usability test and a refill-gathering test: see the [testing plan](#testing-plan-three-tests). If the claim turns out to be wrong, we will say so here.
 
 **Judges' 3-minute tour**
 
 1. Open [LIVE LINK]?demo=1 to see every screen with example data. A banner says "Example data, not a real trip".
 2. Read [the claim and how it could be proven wrong](#6-impact-and-testable-claim).
-3. Read [the test protocol and results](evidence/README.md).
+3. Read [our three tests and their results](#11-evidence-and-validation).
 4. Check any number in [docs/sources.md](docs/sources.md).
 
 **Contents:** [1. Challenge](#1-the-challenge) · [2. Problem](#2-the-problem) · [3. Who it is for](#3-who-it-is-for) · [4. Situation](#4-the-situation) · [5. Solution](#5-the-solution) · [6. Impact and claim](#6-impact-and-testable-claim) · [7. Feasibility](#7-feasibility-and-deployment) · [8. Scalability](#8-scalability) · [9. Run or verify](#9-how-to-run-or-verify-it) · [10. Tools](#10-tools-used) · [11. Evidence](#11-evidence-and-validation)
@@ -85,6 +86,13 @@ What these users need:
 - **A reason to switch.** It shows the bottles and the money they save.
 
 Later users: groups of families who share one camp (the planned camp dashboard), and campers at beaches, which the track brief also mentions.
+
+**Who tests it, and why that is still relevant to Al Dhafra**
+
+- **Our target place is Al Dhafra's desert camps:** Liwa, Tal Moreeb and the rest of Al Dhafra.
+- **We are honest about where we are.** Our team is from a school in Sharjah, not in Al Dhafra.
+- **Our testers are UAE families who camp in the desert.** Each tester tells us where they usually camp: Liwa / Tal Moreeb, elsewhere in Al Dhafra, another emirate, or "we don't usually camp". The app is getting this question too.
+- **We report that answer next to every result,** so judges can see how many results come from families who camp in Al Dhafra. We never claim results for Al Dhafra's camps that we did not measure there.
 
 ---
 
@@ -187,14 +195,16 @@ We will also report these warning signs:
 
 ### Rules we set before the test (team protocol choices)
 
-We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them to fit the results. The full version is in [evidence/README.md](evidence/README.md#2-rules-we-fixed-before-the-test).
+We wrote these down before the first family trips (planned from 11 Dec 2026), so we cannot change them to fit the results. The full version is in [evidence/README.md](evidence/README.md#2-rules-we-fixed-before-the-test).
 
-- **What we count:** empty single-use plastic **water** bottles of any size smaller than a big jug. The same rule applies to the last trip and this trip.
+- **What we count:** empty single-use plastic **water** bottles of any size smaller than a big jug. A 1.5 L bottle counts as 1. The same rule applies to the last trip and this trip.
+- **Other drinks** (juice, soda and laban bottles and cans) are recorded separately as extra information. They never change the result.
 - **The overall verdict:** we report "X of N app families met the claim". N includes every app family that started. The verdict is one of three:
   - **supported:** at least 2 finished app families met the claim, and none failed it;
   - **failed:** any finished app family did not meet it, and we explain what happened;
   - **could not be tested:** anything else.
 - **A blank result is not a pass.** If a family had no baseline (for example, 0 bottles last trip, or they could not remember), the result is "could not be tested".
+- **In short:** the claim is supported only if at least 2 app families finish and every finished family that could be tested meets it. Any failure is reported honestly.
 
 ### Honest limits
 
@@ -203,6 +213,7 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 - **The sample is small.** With 2 to 4 families, the results show whether the idea can work, not how well it works for everyone.
 - **Being watched changes behaviour.** Families who know they are in a test may use fewer bottles anyway. That is why we try to include a comparison family.
 - **We measure bottles used, not litter found.** Fewer bottles brought means fewer bottles that can become desert litter, but we do not survey litter around camps.
+- **Our testers may not camp in Al Dhafra.** We are a Sharjah school team, so we report where each tester usually camps next to their result.
 
 ---
 
@@ -231,7 +242,10 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 - [ ] Live on GitHub Pages: [LIVE LINK]
 - [ ] Tests passing (`npm test`)
 - [ ] Every source in [docs/sources.md](docs/sources.md) re-checked by a team member against the original page
-- [ ] Real family trips done (12–13 Dec 2026)
+- [ ] Test A: usability test with at least 2 people by Sun 13 Dec 2026 (5–10 in total)
+- [ ] Test B: at least 1 pair of gatherings counted (11–18 Dec 2026)
+- [ ] Test C: real family trips done (11–18 Dec 2026)
+- [ ] Outreach emails checked by our supervisor and sent ([docs/outreach/log.md](docs/outreach/log.md))
 - [ ] Milestone 3, "working core, tested with at least 2 real people" (15 Dec 2026, 23:59 UAE)
 - [ ] Final submission, "working MVP and all proof" (19 Dec 2026, 23:59 UAE)
 
@@ -241,7 +255,7 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 - **Very small trips don't save money.** Our calculation: 1 person on a 1-day trip drinks 3 L, which is 6 small bottles (AED 5.94). One jug refill costs AED 11.55. The app shows the money honestly even when bottles are cheaper. The plastic saving is still real.
 - **Refill points in the desert are not confirmed.** That is why the app tells families to bring all their water with them.
 - **Data is saved in one browser only.** If a family opens the app from WhatsApp one day and from the home-screen icon the next, it looks empty. The welcome screen and the tester sheet say: "Always open Refill Camp the same way, for example from your home screen icon."
-- **English only for now.** Arabic is a planned upgrade. Our tester sheet and consent form are already in English and Arabic.
+- **English only for now.** Arabic is being built. Our tester sheet, consent form, test sheets and outreach emails have Arabic drafts, which a fluent speaker still has to check.
 - **The data is self-reported and the baseline is a memory.** See [Honest limits](#honest-limits).
 
 ---
@@ -252,13 +266,23 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 
 **A "what if" estimate (not a result).** If 1,000 camping families each made one trip like our worked example (5 people, 2 days) in a season, they would avoid about **60,000 small bottles**. That is 1,000 × 60. We chose 1,000 because it is fewer than the about 1,700 winter camps *reported* in Al Dhafra. We do not multiply by the festival's 700,000 visitors, because nobody has published how many of them camped.
 
-**Planned upgrades (after the 12–13 Dec test weekend; not in the first build):**
+**Upgrades (not in the first build)**
 
-1. **Weather-aware plan.** Use a free forecast (Open-Meteo, no key needed) for the trip dates.
-2. **Confirmed refill map.** Show only refill points the team has confirmed by phone, each with the date it was confirmed (`data/refill-points.json`). The questions we ask are in [docs/refill-call-script.md](docs/refill-call-script.md).
-3. **Camp dashboard.** Several families in one camp see the total bottles they avoided together.
-4. **Evidence page in the app.** Show the team's measured results inside the app.
-5. **Arabic.** All app text is already kept in one place so it can be translated.
+Being built now (in progress, not in the app yet):
+
+1. **Share card.** A picture of the family's result that they can share.
+2. **Live weather.** Use a free forecast (Open-Meteo, no key needed), only when the family presses its button.
+3. **Camp challenge** with badges.
+4. **Arabic.** All app text is already kept in one place so it can be translated.
+
+Next:
+
+5. **Confirmed refill map.** Show only refill points the team has confirmed by phone, each with the date it was confirmed (`data/refill-points.json`). The questions we ask are in [docs/refill-call-script.md](docs/refill-call-script.md).
+6. **Tap-to-count photo.**
+7. **Evidence board.** Show the team's measured results inside the app.
+8. **Leaderboard.**
+
+Later: a **camp dashboard**, where several families in one camp see the total bottles they avoided together.
 
 **Other places it could work (ideas only, no agreements):**
 
@@ -298,7 +322,7 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 |---|---|
 | Every number and its source | The app's Sources screen, `src/constants.js`, [docs/sources.md](docs/sources.md) |
 | How "claim held" is decided | `src/trip.js` and its tests |
-| How we test with real families | [evidence/README.md](evidence/README.md) |
+| How we test (three tests) | [evidence/README.md](evidence/README.md), [usability test](evidence/usability-test.md), [gathering test](evidence/gathering-test.md) |
 | What the app should do | [docs/spec.md](docs/spec.md), our single source of truth |
 
 **What is in this repo:**
@@ -316,11 +340,12 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 | `tests/` | Tests, run with `npm test` |
 | `docs/spec.md` | The build spec |
 | `docs/sources.md` | Every source, with links and dates |
-| `docs/checkin-2.md` | Our plan for Check-in 2 (10 Dec 2026) |
+| `docs/checkin-2.md` | Our plan and first piece of work for Check-in 2 (10 Dec 2026) |
+| `docs/outreach/` | Draft emails (English and Arabic) to Ma Hawa, Al Dhafra Municipality and the Liwa festival organisers, and a log of replies |
 | `docs/refill-call-script.md` | What we ask when we phone a possible refill point |
 | `docs/screenshots/` | Pictures of every screen |
 | `data/refill-points.json` | Possible refill points found on public pages. All are **unconfirmed**. None is shown in the app until the team confirms it by phone. |
-| `evidence/` | Test protocol, consent form, tester sheet, results and feedback |
+| `evidence/` | The three tests (usability, refill gathering, family trips), consent form, tester sheet, results files and feedback |
 
 ---
 
@@ -339,9 +364,67 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 
 ## 11. Evidence and validation
 
-**Status: To be filled after the 12–13 Dec 2026 trips.**
+**Status: no results yet. All three tests are planned for 11–18 Dec 2026.** Every results table below stays empty until a real test fills it. We never fill a row with made-up numbers.
 
-The full test protocol is in [evidence/README.md](evidence/README.md):
+### Testing plan: three tests
+
+**Our school calendar** (from the school newsletter):
+
+- Term 1 exams run Tue 8 – Thu 10 Dec 2026;
+- Thu 10 Dec is the last day of term;
+- the winter break runs Mon 14 Dec – Sun 3 Jan.
+
+So there is no normal school day for a big school test before 15 Dec, and all three tests happen outside school. The dates below are planned windows.
+
+| Test | What it shows | Who | When (planned) | How | Results file |
+|---|---|---|---|---|---|
+| **A. Usability** | Whether people can use the app without help. This is our Milestone 3 test. It does **not** test the bottle claim. | 5–10 classmates, teachers and family members. Each one plans a pretend family desert trip while we record whether they managed it, how long it took and what confused them. | Fri 11 – Mon 14 Dec, with at least 2 people by Sun 13 Dec | [usability-test.md](evidence/usability-test.md) | [usability-results.csv](evidence/usability-results.csv) |
+| **B. Refill gathering** | Real bottle counts from a gathering with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. It has its own draft claim, separate from the family claim. | A family or friends' desert outing, a majlis or a sports practice. A school event only if one is possible. | 11–18 Dec | [gathering-test.md](evidence/gathering-test.md) | [gathering-results.csv](evidence/gathering-results.csv) |
+| **C. Family camping trips** | The **only** test of our family claim | At least 2 app families (we aim for 3–4), and ideally 1 comparison family | Fri 11 – Sun 13 Dec, and the winter break, 14–18 Dec. More trips during the festival (until 2 Jan) are added afterwards. | [evidence/README.md](evidence/README.md) | `evidence/results.csv` |
+
+**What goes into each deadline**
+
+- **Milestone 3** (Tue 15 Dec, 23:59 UAE), "Your working core, tested with at least 2 real people": test A, plus any tests B and C that are already finished.
+- **Final** (Sat 19 Dec, 23:59 UAE), "Your working MVP and all proof": all three tests, with rows added by Fri 18 Dec, night.
+
+**Rules for every test**
+
+- Only **water** bottles count toward any claim. A 1.5 L bottle counts as 1. Juice, soda and laban are recorded separately, as extra information.
+- No names and no faces. Anyone under 18 needs a parent's or guardian's OK.
+- Every person, family and gathering we test stays in the results, including the bad results and the people who stopped early.
+
+### Results: A. usability test
+
+**To be filled after the sessions (planned 11–14 Dec 2026).** Full method and results: [evidence/usability-test.md](evidence/usability-test.md).
+
+| Task | Did it alone | Needed help | Not done | Median time (s) |
+|---|---|---|---|---|
+| 1. Plan water (5 people, 2 days, hot day) | | | | |
+| 2. Record the last trip | | | | |
+| 3. Tap the counters | | | | |
+| 4. Finish the After screen | | | | |
+| 5. Read the result and explain it | | | | |
+
+- People tested (and where they usually camp): To be filled after the sessions
+- Median ease (1–5) and "would your family use it?": To be filled after the sessions
+- What we changed because of this test: To be filled after the sessions
+
+### Results: B. refill gathering test
+
+**To be filled after the gatherings (planned 11–18 Dec 2026).** Full method and results: [evidence/gathering-test.md](evidence/gathering-test.md).
+
+Draft claim for this test (**draft, team to approve**): "At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."
+
+| Pair | Kind of gathering | Baseline: water bottles per person | Jug gathering: water bottles per person | Change % | Held? | Fair pair? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+
+- Complete pairs, and the verdict: To be filled after the gatherings
+
+### Results: C. family camping trips
+
+**To be filled after the family trips (planned 11–18 Dec 2026).** The full protocol is in [evidence/README.md](evidence/README.md):
 
 - at least 2 "app" families, plus ideally 1 "comparison" family that camps normally without the app;
 - before, during and after steps;
@@ -351,24 +434,26 @@ The full test protocol is in [evidence/README.md](evidence/README.md):
 
 **Summary of results** (a subset of the spreadsheet columns; all 27 columns are in [evidence/README.md](evidence/README.md#11-results)):
 
-| trip_code | group | people | days | baseline_sureness | count_source | before_per_person_day | now_per_person_day | change_pct | claim_held |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
+| trip_code | group | usually camps | people | days | baseline_sureness | count_source | before_per_person_day | now_per_person_day | change_pct | claim_held |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | |
+| | | | | | | | | | | |
+| | | | | | | | | | | |
 
-- App families that started: To be filled after the 12–13 Dec 2026 trips
-- App families that finished: To be filled after the 12–13 Dec 2026 trips
-- App families that met the claim: To be filled after the 12–13 Dec 2026 trips
-- Comparison family's change: To be filled after the 12–13 Dec 2026 trips
-- Verdict (supported / failed / could not be tested): To be filled after the 12–13 Dec 2026 trips
+- App families that started: To be filled after the family trips
+- App families that finished: To be filled after the family trips
+- App families that met the claim: To be filled after the family trips
+- Comparison family's change: To be filled after the family trips
+- Verdict (supported / failed / could not be tested): To be filled after the family trips
 
-**What the evidence folder will hold:**
+### What the evidence folder will hold
 
-- [ ] `evidence/results.csv`: one row per family, using the columns in `evidence/results-template.csv`
+- [ ] `evidence/usability-results.csv`: one row per person (test A)
+- [ ] `evidence/gathering-results.csv`: one row per gathering (test B)
+- [ ] `evidence/results.csv`: one row per family (test C), using the columns in `evidence/results-template.csv`
 - [ ] `evidence/feedback.md`: families' own words, copied exactly
-- [ ] `evidence/photos/`: jugs at camp and counted bottles, with no faces
-- [ ] The tester log in `evidence/README.md` (trip codes only, no names)
+- [ ] `evidence/photos/`: jugs and counted bottles, with no faces
+- [ ] The tester log in `evidence/README.md`: trip codes only, no names, and where each family usually camps
 - Signed consent forms stay on paper with our supervisor. They are never uploaded.
 
 We wrote the claim, the counting rule and the pass/fail rule before the trips, on [DATE RULES WRITTEN]. The file history on GitHub shows when.
