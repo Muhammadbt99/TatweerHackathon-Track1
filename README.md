@@ -204,7 +204,7 @@ We wrote these down before the first family trips (planned from 11 Dec 2026), so
   - **failed:** any finished app family did not meet it, and we explain what happened;
   - **could not be tested:** anything else.
 - **A blank result is not a pass.** If a family had no baseline (for example, 0 bottles last trip, or they could not remember), the result is "could not be tested".
-- **In short:** the claim is supported only if at least 2 app families finish and every finished family that could be tested meets it. Any failure is reported honestly.
+- **In short:** the claim is supported only if at least 2 finished app families meet it and no finished family fails it. Any failure is reported honestly.
 
 ### Honest limits
 
@@ -380,7 +380,7 @@ So there is no normal school day for a big school test before 15 Dec, and all th
 |---|---|---|---|---|---|
 | **A. Usability** | Whether people can use the app without help. This is our Milestone 3 test. It does **not** test the bottle claim. | 5–10 classmates, teachers and family members. Each one plans a pretend family desert trip while we record whether they managed it, how long it took and what confused them. | Fri 11 – Mon 14 Dec, with at least 2 people by Sun 13 Dec | [usability-test.md](evidence/usability-test.md) | [usability-results.csv](evidence/usability-results.csv) |
 | **B. Refill gathering** | Real bottle counts from a gathering with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. It has its own draft claim, separate from the family claim. | A family or friends' desert outing, a majlis or a sports practice. A school event only if one is possible. | 11–18 Dec | [gathering-test.md](evidence/gathering-test.md) | [gathering-results.csv](evidence/gathering-results.csv) |
-| **C. Family camping trips** | The **only** test of our family claim | At least 2 app families (we aim for 3–4), and ideally 1 comparison family | Fri 11 – Sun 13 Dec, and the winter break, 14–18 Dec. More trips during the festival (until 2 Jan) are added afterwards. | [evidence/README.md](evidence/README.md) | `evidence/results.csv` |
+| **C. Family camping trips** | The **only** test of our family claim. It depends on families' own trip plans, so we treat it as a bonus: if fewer than 2 families finish, the family claim is reported as "could not be tested". | At least 2 app families (we aim for 3–4), and ideally 1 comparison family | Fri 11 – Sun 13 Dec, and the winter break, 14–18 Dec. More trips during the festival (until 2 Jan) are added afterwards. | [evidence/README.md](evidence/README.md) | `evidence/results.csv` |
 
 **What goes into each deadline**
 
@@ -432,7 +432,7 @@ Draft claim for this test (**draft, team to approve**): "At a gathering that dri
 - photos with no faces;
 - what we do if the claim fails.
 
-**Summary of results** (a subset of the spreadsheet columns; all 27 columns are in [evidence/README.md](evidence/README.md#11-results)):
+**Summary of results** (a subset of the spreadsheet columns, plus "usually camps" from the tester log; all 27 spreadsheet columns are in [evidence/README.md](evidence/README.md#11-results)):
 
 | trip_code | group | usually camps | people | days | baseline_sureness | count_source | before_per_person_day | now_per_person_day | change_pct | claim_held |
 |---|---|---|---|---|---|---|---|---|---|---|

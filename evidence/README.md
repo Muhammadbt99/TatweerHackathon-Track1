@@ -10,7 +10,7 @@ This folder holds our real-world tests: the step-by-step plans, the consent form
 |---|---|---|---|
 | **A. Usability** | 5–10 people (classmates, teachers and family members) plan a pretend family desert trip in the app. It shows whether people can use the app, and it is our test for Milestone 3. It does **not** test the bottle claim. | [usability-test.md](usability-test.md) | [usability-results.csv](usability-results.csv) |
 | **B. Refill gathering** | A real gathering with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. It gives real bottle counts for its own draft claim, not for the family claim. | [gathering-test.md](gathering-test.md) | [gathering-results.csv](gathering-results.csv) |
-| **C. Family camping trips** | Families use the app on a real desert trip. This is the **only** test of our family claim. It is described in this file. | This file | `results.csv` |
+| **C. Family camping trips** | Families use the app on a real desert trip. This is the **only** test of our family claim. It depends on families' own trip plans, so we treat it as a bonus: if fewer than 2 families finish, the family claim is reported as "could not be tested". It is described in this file. | This file | `results.csv` |
 
 | File | What it is |
 |---|---|
@@ -58,7 +58,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
    Finished families with a blank `claim_held` are listed as "could not be tested". They never count as a pass.
 
-   **In short:** the claim is supported only if at least 2 app families finish and every finished family that could be tested meets it. Any failure is reported honestly.
+   **In short:** the claim is supported only if at least 2 finished app families meet it and no finished family fails it. Any failure is reported honestly.
 7. **The comparison check.** If the comparison family's bottles per person per day also fall by 50% or more, we say clearly that the drop may not be caused by the app.
 
 ---
@@ -75,12 +75,12 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
 ### Tester log (no names)
 
-| trip_code | group | relation to team (team member's family / family friend / other) | usually camps (Liwa / Tal Moreeb, elsewhere in Al Dhafra, another emirate, don't usually camp) | consent form received | started | finished | notes |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
-| | | | | | | | |
-| | | | | | | | |
-| | | | | | | | |
+| trip_code | group | relation to team (team member's family / family friend / other) | usually camps (Liwa / Tal Moreeb, elsewhere in Al Dhafra, another emirate, don't usually camp) | other drinks this trip (optional, extra information only) | consent form received | started | finished | notes |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
 
 ---
 
@@ -137,7 +137,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 1. Add one row to `evidence/results.csv` (see section 7).
 2. Copy the feedback text, word for word, into [feedback.md](feedback.md).
 3. Check the photos (no faces, no location data) and add them to `evidence/photos/`.
-4. Update the tester log: finished yes/no, plus any notes.
+4. Update the tester log: finished yes/no, where the family usually camps, their other-drinks count (if they gave one), plus any notes. The results spreadsheet has no columns for these two answers, so the tester log is where they are kept.
 
 ---
 

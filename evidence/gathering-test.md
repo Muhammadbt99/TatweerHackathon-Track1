@@ -26,14 +26,15 @@ At both we count the single-use plastic water bottles thrown away. This gives us
 - **Jug gathering** = the gathering with big jugs, cups and a sign.
 - **A pair** = one baseline gathering and one jug gathering that are similar enough (section 4).
 
-**Pass or fail (draft, team to approve)**
+**Pass or fail (draft, team to approve: every rule and number in this file is a team choice until the team approves it)**
 
 - **For one pair,** the claim **held** if the jug gathering's water bottles per person are **at most half** of the baseline gathering's.
 - If the baseline gathering threw away **0** water bottles, there was nothing to cut. That pair is **"could not be tested"**. It is never a pass.
 - **Overall verdict:**
   - **supported:** at least 2 complete pairs, and **every** complete pair held;
   - **failed:** **any** complete pair did not hold. We report it, and what we think happened;
-  - **with only 1 complete pair:** we write "held in our only pair (early evidence)" or "did not hold in our only pair". We never call 1 pair "supported".
+  - **with only 1 complete pair:** we write "held in our only pair (early evidence)" or "did not hold in our only pair". We never call 1 pair "supported";
+  - **could not be tested:** anything else, for example no complete fair pair, or every baseline gathering had 0 water bottles.
 
 **What we count** (the same rule as the family test)
 
@@ -54,7 +55,7 @@ Any gathering that happens twice in a similar way, or two similar gatherings at 
 | A **sports practice** | The same team, the same place, every week |
 | A **school event** | Only if one is possible. Exams run 8–10 Dec, Thu 10 Dec is the last day of term, and the winter break runs Mon 14 Dec – Sun 3 Jan. So there is no normal school day for a big school test before 15 Dec, and probably no school event before the Final on 19 Dec. A school pair after the break can still be added as extra evidence. |
 
-**Size (team choice):** 10 people or more at each gathering, so that a few bottles don't decide the result.
+**Size (team choice; draft, team to approve):** 10 people or more at each gathering, so that a few bottles don't decide the result.
 
 **When (planned):**
 
@@ -133,7 +134,7 @@ Rows must be in the file by Fri 18 Dec, night, to be in the Final on Sat 19 Dec.
 
 ## 4. What makes the comparison fair
 
-These are **team choices**, set before the test:
+These are **team choices** (draft, team to approve). They are fixed before the first gathering:
 
 - **The same kind** of gathering: an outing with an outing, a majlis with a majlis.
 - **A similar number of people.** The difference is no more than a third of the bigger one. For example, 15 and 20 is fine, but 10 and 25 is not.

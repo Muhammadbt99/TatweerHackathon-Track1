@@ -20,12 +20,12 @@ USERS AND SOLUTION. Our users are UAE families who camp in the desert: whoever p
 
 CLAIM. "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
 - Only water bottles count (a 1.5 L bottle counts as 1). Juice and soda are recorded separately.
-- It is supported only if at least 2 families finish and every finished family that could be tested meets it. Any failure is reported.
+- It is supported only if at least 2 finished families meet it and no finished family fails it. Any failure is reported.
 
 TESTS (planned). Our exams end Thu 10 Dec and the winter break is 14 Dec – 3 Jan, so there is no normal school day for a big school test before 15 Dec.
 - A. Usability, 11–14 Dec. 5–10 people (classmates, teachers, family) plan a pretend family desert trip in the app. We record if they managed, how long it took and what confused them. This is our Milestone 3 test. It does not test the claim.
 - B. Refill gathering, 11–18 Dec. A gathering (desert outing, majlis or sports practice) with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. We count the plastic water bottles thrown away, for its own draft claim.
-- C. Family camping trips, 11–13 Dec and in the winter break, 14–18 Dec. The only test of the family claim. Results go into the Final (19 Dec).
+- C. Family camping trips, 11–13 Dec and in the winter break, 14–18 Dec. The only test of the family claim. It depends on families' plans, so it is a bonus: with fewer than 2 finished families we report "could not be tested". Results go into the Final (19 Dec).
 
 RELEVANCE. Our target place stays Al Dhafra's desert camps. We are a school team from Sharjah, so our testers are UAE families who camp in the desert. Each one says where they usually camp, and we report it next to every result.
 

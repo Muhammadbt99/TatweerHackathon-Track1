@@ -8,7 +8,7 @@
 
 **Who we are.** We are TechNebula, high-school students at GEMS Westminster School Sharjah. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR], [SUPERVISOR CONTACT].
 
-**What we are testing.** We want to know whether families who camp in Al Dhafra throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
+**What we are testing.** We want to know whether families who camp in the desert throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
 
 **What your family would do.**
 
@@ -51,9 +51,9 @@
 
 <div dir="rtl" lang="ar">
 
-**من نحن.** نحن فريق TechNebula، طلاب في المرحلة الثانوية في GEMS Westminster School Sharjah. تطبيق Refill Camp هو مشاركتنا في هاكاثون Tatweer، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR]، [SUPERVISOR CONTACT].
+**من نحن.** نحن فريق TechNebula، طلاب في المرحلة الثانوية في GEMS Westminster School Sharjah. تطبيق Refill Camp هو مشاركتنا في هاكاثون تطوير (Tatweer)، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR]، [SUPERVISOR CONTACT].
 
-**ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في منطقة الظفرة عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
+**ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في الصحراء عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
 
 **ما الذي ستقوم به عائلتكم.**
 
