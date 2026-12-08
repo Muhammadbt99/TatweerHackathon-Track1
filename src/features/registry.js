@@ -22,7 +22,7 @@
 // import weather from './weather/index.js';
 // ---
 // --- 3. Camp challenge with badges ---
-// import challenge from './challenge/index.js';
+import challenge from './challenge/index.js';
 // ---
 // --- 4. Full Arabic (core Arabic words go in src/lang/ar.js) ---
 // import arabic from './arabic/index.js';
@@ -39,7 +39,7 @@ export const FEATURES = [
   // ---
   // weather,
   // ---
-  // challenge,
+  challenge,
   // ---
   // arabic,
   // ---
