@@ -268,8 +268,8 @@ test('English never mentions the goal as reached unless it was', () => {
 test('Arabic card: the held story in Arabic, with Arabic plurals', () => {
   const lines = cardLines(CASES.held, 'ar');
   assert.equal(lines[2].text, '77%');
-  assert.equal(lines[3].text, 'زجاجات مياه بلاستيكية أقل');
-  assert.ok(texts(lines).includes('28 زجاجة أبعدناها عن الصحراء'), '11-99 uses the "many" form');
+  assert.equal(lines[3].text, 'عبوات ماء بلاستيكية أقل');
+  assert.ok(texts(lines).includes('28 عبوة أبعدناها عن الصحراء'), '11-99 uses the "many" form');
   assert.ok(texts(lines).includes('حققنا الهدف: أقل بنسبة 50% على الأقل'));
   assert.ok(texts(lines).includes('الرحلة: 4 أشخاص، يومان'), '3-10 people uses "few"; 2 days is "يومان"');
   assert.ok(texts(cardLines(CASES.noBaselineOne, 'ar')).includes('الرحلة: شخص واحد، يوم واحد'));

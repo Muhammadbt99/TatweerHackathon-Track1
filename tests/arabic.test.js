@@ -123,6 +123,26 @@ test('Arabic units are words, and a number never gets split from its unit', () =
   }
 });
 
+// One word for each idea, everywhere (docs/arabic-glossary.md). These are
+// words a helper once used instead of the chosen one.
+const NOT_OUR_WORDS = [
+  [/زجاج/, 'a small bottle is عبوة (not زجاجة)'],
+  [/عبوات? كبيرة/, 'the big jug is جالون (not عبوة كبيرة)'],
+  [/ادّ?عاء/, 'our claim is الفرضية (not ادعاء)'],
+  [/سلة النفايات|نفاياتكم/, 'the family\'s rubbish is القمامة'],
+  [/(^|\s)اعدّوا/, 'count is عُدّوا (اعدّوا means "get ready")'],
+  [/"/, 'quotes in Arabic are « »'],
+];
+
+test('the Arabic uses the glossary\'s words everywhere (core and every feature)', () => {
+  const tables = [['src/lang/ar.js', ar], ...FEATURES.map((f) => [`feature ${f.id}`, f.strings?.ar ?? {}])];
+  for (const [where, table] of tables) {
+    for (const [key, text] of Object.entries(table)) {
+      for (const [pattern, rule] of NOT_OUR_WORDS) assert.doesNotMatch(text, pattern, `${where} ${key}: ${rule}`);
+    }
+  }
+});
+
 test('Arabic numbers and dates use 0-9 digits', () => {
   inLanguage('ar', () => {
     assert.equal(formatNumber(1234.5), '1,234.5');

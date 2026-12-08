@@ -41,7 +41,11 @@ This list keeps every Arabic word in the app the same, whoever writes it: the co
 | AED | درهم | yes | After a number, always درهم. |
 | bottles avoided | العبوات التي تجنّبتموها | | |
 | counter / on-trip counter | عدّاد / عدّاد الرحلة | yes | |
-| rubbish / rubbish count | القمامة / عدّ القمامة | yes | |
+| fill from a jug (one tap on the jug counter) | تعبئة | | Plural: تعبئات. The same word as a jug refill. |
+| Add one / Undo (counter buttons) | أضف واحدة / تراجع | | Feminine واحدة, because both things counted (عبوة، تعبئة) are feminine. |
+| guess (rough guess) | تخمين (تخمين تقريبي) | yes | Never تقدير for the family's guess. |
+| rubbish / rubbish count | القمامة / عدّ القمامة | yes | The family's own rubbish. The "Bin check" badge is فحص القمامة. |
+| plastic waste (in the camel research) | النفايات البلاستيكية | | Only for the research paper's words, never for the family's rubbish bag. |
 | count them | عدّوها | yes | |
 | consent | الموافقة | yes | |
 | parent or guardian | وليّ الأمر | yes | |
@@ -74,24 +78,31 @@ This list keeps every Arabic word in the app the same, whoever writes it: the co
 | Al Dhafra, Liwa, Tal Moreeb | الظفرة، ليوا، تل مرعب |
 | GitHub | GitHub (kept in English) |
 
-## Suggested words for the new features
+## Words in the features
 
-These are suggestions, so the features match the core app. Each feature's helper writes its own `strings.ar.js`.
+Each feature keeps its Arabic in `src/features/<id>/strings.ar.js`, using the same words as the core app. A test (`tests/arabic.test.js`) fails if a word that is *not* ours comes back: زجاجة for a bottle, عبوة كبيرة for a jug, ادعاء for the claim, سلة النفايات for the rubbish, or English "quotes".
 
-| English | Arabic |
-|---|---|
-| other drinks (juice, soda) | مشروبات أخرى (عصير، مشروبات غازية) |
-| camp region | منطقة المخيم |
-| weather forecast | توقعات الطقس |
-| badge / challenge | شارة / تحدٍّ |
-| refill point / refill map | نقطة تعبئة / خريطة نقاط التعبئة |
+| English | Arabic | Where |
+|---|---|---|
+| other drinks (juice, soda) | مشروبات أخرى (عصير، مشروبات غازية) | Last trip, After |
+| Where do you usually camp? | أين تخيّمون عادةً؟ | Last trip |
+| elsewhere in Al Dhafra | مكان آخر في منطقة الظفرة | Last trip, weather |
+| weather forecast / Check the forecast | توقعات الطقس / اطّلعوا على التوقعات | Weather |
+| map point (of a town) | نقطة المدينة على الخريطة | Weather |
+| °C after a number | °م (joined to the number by a no-break space) | Weather |
+| badge / My badges / camp challenge | شارة / شاراتي / تحدي المخيم | Challenge |
+| share card (picture) | صورة للمشاركة | Share card |
+| refill point / refill map (next) | نقطة تعبئة / خريطة نقاط التعبئة | Not built yet |
+
+Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, Open-Meteo.com and its licence "CC BY 4.0", and trip codes like RC-4F7K.
 
 ## Questions for the fluent reviewer
 
-1. **Counter labels.** فُتحت عبوة بلاستيكية صغيرة and مُلئ كوب أو قارورة من جالون كبير come from the tester sheet. Would فتحنا عبوة... and ملأنا كوبًا... sound more natural?
+1. **Counter labels.** فُتحت عبوة ماء بلاستيكية صغيرة and مُلئ كوب أو قارورة من جالون كبير follow the tester sheet. Would فتحنا عبوة... and ملأنا كوبًا... sound more natural?
 2. **"Claim".** Is الفرضية right for families, or is الهدف (the goal) friendlier?
 3. **Counts written as units.** Is `48 عبوة صغيرة` (singular after any number, as on shop labels) fine in an app, or should we use the label form everywhere?
 4. **Jug.** Is جالون the word Emirati families use for the 5-gallon water jug? (Other options: قارورة ماء كبيرة، غالون.)
 5. **Tatweer.** The consent form writes "هاكاثون Tatweer"; the app writes هاكاثون تطوير. Which one does the team want?
 6. **Headings font.** Titles use Reem Kufi. Are they easy to read on a phone in the sun?
-7. **Printed sheets.** `evidence/tester-sheet.md` and `evidence/consent.md` quote the app's English labels because the app was English only. They can now quote the Arabic labels above instead.
+7. **Printed sheets.** `evidence/tester-sheet.md` and `evidence/consent.md` now quote the app's Arabic labels in their Arabic parts. Please check those too.
+8. **Camel fact.** The badge screen says a vet lab found lumps of rubbish in 300 camels «بعد نفوقها» (examined after they died). Is نفوق the right, respectful word for families?
