@@ -111,7 +111,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 **App family:**
 
 1. Gather **all** the empty small plastic water bottles from the trip in one place: the rubbish bags, the car and around the camp. Count them.
-2. **After the trip** screen: enter that number in "Empty small plastic bottles in your rubbish at the end (count them)", plus "Big jugs used", "Did you refill a jug anywhere during the trip?" and the 3 feedback questions.
+2. **After the trip** screen: check "How many people actually came?" and "How many days did you actually stay?" (the app fills them in from the plan; change them if the trip was different, because the results divide by these). Enter the bottle count in "Empty small plastic bottles in your rubbish at the end (count them)", plus "Big jugs used", "Did you refill a jug anywhere during the trip?" and the 3 feedback questions.
 3. **Results** screen: press **"Send results to the team"** and send it to [TEAM CONTACT]. If possible, also press "Copy as a spreadsheet row" and paste it into the same chat.
 4. Optional: one photo of the counted bottles laid out on the ground, with **no faces**.
 
@@ -140,27 +140,30 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 | 1 | `trip_code` | Random trip code | From the app (`RC-XXXX`) | Team code (`CMP-1`) |
 | 2 | `group` | `app` or `comparison` | `app` | `comparison` |
 | 3 | `test_date` | The day the family finished the trip, as `YYYY-MM-DD` (phone's own time zone) | From the app | By hand: last day of the trip, `YYYY-MM-DD` |
-| 4 | `people` | People on this trip | From the app | Sheet B, Part 2 |
-| 5 | `days` | Days out on this trip | From the app | Sheet B, Part 2 |
-| 6 | `weather` | `normal` (normal winter day) or `hot` (hot day, over 30 °C) | From the app | Sheet B, Part 2: write `normal` or `hot` |
-| 7 | `planned_litres` | Total litres the plan said to bring, including the 10% reserve | From the app | Leave blank |
-| 8 | `planned_jugs` | 18.9 L jugs the plan said to bring | From the app | Leave blank |
-| 9 | `baseline_people` | People on the last trip | From the app | Sheet B, Part 1 |
-| 10 | `baseline_days` | Days on the last trip | From the app | Sheet B, Part 1 |
-| 11 | `baseline_bottles` | Small plastic water bottles thrown away on the last trip | From the app | Sheet B, Part 1 |
-| 12 | `baseline_sureness` | `counted`, `good-guess` or `rough-guess` | From the app | Sheet B, Part 1 |
-| 13 | `bottles_opened_counter` | Taps on "Small plastic bottle opened" | From the app | Leave blank |
-| 14 | `jug_fills_counter` | Taps on "Filled a cup or bottle from a big jug" | From the app | Leave blank |
-| 15 | `bottles_in_rubbish` | Empty small plastic water bottles counted at the end (**the main measure**) | From the app | Sheet B, Part 2 |
-| 16 | `jugs_used` | Big jugs used | From the app | Sheet B, Part 2 (0 if none) |
-| 17 | `refilled_during_trip` | Was a jug refilled during the trip? `yes` or `no` | From the app | Sheet B, Part 2: write `yes` or `no` |
-| 18 | `count_source` | Which count was used: `rubbish` or `counter` | From the app | `rubbish` |
-| 19 | `before_per_person_day` | Last trip's bottles per person per day, rounded to 2 decimals | From the app | By hand (formula below) |
-| 20 | `now_per_person_day` | This trip's bottles per person per day, rounded to 2 decimals | From the app | By hand (formula below) |
-| 21 | `change_pct` | Change from before to now, in whole percent. **Negative means fewer bottles** (for example, `-66`). | From the app | By hand (formula below) |
-| 22 | `bottles_avoided` | Bottles avoided compared with the old habit, as a whole number. It can be negative if the family used more bottles than before. | From the app | By hand (formula below) |
-| 23 | `claim_held` | Did this trip reach "at least 50% fewer"? `yes`, `no`, or blank (= could not be tested) | From the app | By hand. For a comparison family it shows whether the same drop happened **without** the app. |
-| 24 | `use_again` | "Would you use Refill Camp again?": `yes`, `maybe` or `no` | From the app | Leave blank |
+| 4 | `people` | People going on this trip, from the **plan** | From the app | Sheet B, Part 2 |
+| 5 | `days` | Days out on this trip, from the **plan** | From the app | Sheet B, Part 2 |
+| 6 | `actual_people` | People who **actually** came on this trip ("How many people actually came?" on the After screen). The results use this number. | From the app | Same as `people` |
+| 7 | `actual_days` | Days the family **actually** stayed ("How many days did you actually stay?"). The results use this number. | From the app | Same as `days` |
+| 8 | `weather` | `normal` (normal winter day) or `hot` (hot day, over 30 °C) | From the app | Sheet B, Part 2: write `normal` or `hot` |
+| 9 | `planned_litres` | Total litres the plan said to bring, including the 10% reserve | From the app | Leave blank |
+| 10 | `planned_jugs` | 18.9 L jugs the plan said to bring | From the app | Leave blank |
+| 11 | `baseline_people` | People on the last trip | From the app | Sheet B, Part 1 |
+| 12 | `baseline_days` | Days on the last trip | From the app | Sheet B, Part 1 |
+| 13 | `baseline_bottles` | Small plastic water bottles thrown away on the last trip | From the app | Sheet B, Part 1 |
+| 14 | `baseline_sureness` | `counted`, `good-guess` or `rough-guess` | From the app | Sheet B, Part 1 |
+| 15 | `bottles_opened_counter` | Taps on "Small plastic bottle opened" | From the app | Leave blank |
+| 16 | `jug_fills_counter` | Taps on "Filled a cup or bottle from a big jug" | From the app | Leave blank |
+| 17 | `bottles_in_rubbish` | Empty small plastic water bottles counted at the end (**the main measure**) | From the app | Sheet B, Part 2 |
+| 18 | `jugs_used` | Big jugs used | From the app | Sheet B, Part 2 (0 if none) |
+| 19 | `refilled_during_trip` | Was a jug refilled during the trip? `yes` or `no` | From the app | Sheet B, Part 2: write `yes` or `no` |
+| 20 | `count_source` | Which count was used: `rubbish` or `counter` | From the app | `rubbish` |
+| 21 | `before_per_person_day` | Last trip's bottles per person per day, rounded to 2 decimals | From the app | By hand (formula below) |
+| 22 | `now_per_person_day` | This trip's bottles per person per day, rounded to 2 decimals | From the app | By hand (formula below) |
+| 23 | `change_pct` | Change from before to now, in whole percent. **Negative means fewer bottles** (for example, `-66`). | From the app | By hand (formula below) |
+| 24 | `bottles_avoided` | Bottles avoided compared with the old habit, as a whole number. It can be negative if the family used more bottles than before. | From the app | By hand (formula below) |
+| 25 | `claim_held` | Did this trip reach "at least 50% fewer"? `yes`, `no`, or blank (= could not be tested) | From the app | By hand. For a comparison family it shows whether the same drop happened **without** the app. |
+| 26 | `use_again` | "Would you use Refill Camp again?": `yes`, `maybe` or `no` | From the app | Leave blank |
+| 27 | `app_version` | The Refill Camp version that made the row, for example `1.1.0` (also at the end of the share text) | From the app | Leave blank |
 
 Free-text answers are **not** in the spreadsheet, so a comma in someone's sentence can't break it. They go in [feedback.md](feedback.md).
 
@@ -169,9 +172,9 @@ Free-text answers are **not** in the spreadsheet, so a comma in someone's senten
 These copy `tripResults` and `toCsvRow` in `src/trip.js`, so hand rows match app rows. Work with the **unrounded** numbers, and round only when you write the answer down.
 
 - `before_per_person_day` = `baseline_bottles` ÷ (`baseline_people` × `baseline_days`). Write it rounded to 2 decimals.
-- `now_per_person_day` = `bottles_in_rubbish` ÷ (`people` × `days`). Write it rounded to 2 decimals.
+- `now_per_person_day` = `bottles_in_rubbish` ÷ (`actual_people` × `actual_days`). Write it rounded to 2 decimals. If `actual_people` or `actual_days` is blank (a row typed from an older app version), use `people` or `days` instead, as the app does.
 - `change_pct` = (now − before) ÷ before × 100. Then **drop the decimals, rounding toward zero**: −66.7 becomes −66, and −49.9 becomes −49, never −50. Leave it blank if `baseline_bottles` is 0 or missing.
-- `bottles_avoided` = before × `people` × `days` − `bottles_in_rubbish`, rounded to the nearest whole number. It can be negative.
+- `bottles_avoided` = before × `actual_people` × `actual_days` − `bottles_in_rubbish`, rounded to the nearest whole number. It can be negative.
 - `claim_held` = `yes` if now ≤ 0.5 × before, otherwise `no`. Leave it blank if `baseline_bottles` is 0 or missing.
 
 Here "before" and "now" mean the unrounded bottles per person per day. If `src/trip.js` changes, update these lines to match it.
@@ -223,13 +226,13 @@ A failed claim is still a result. Judges score evidence, not only good news.
 
 **To be filled after the 12–13 Dec 2026 trips.**
 
-All 24 columns from `evidence/results-template.csv`:
+All 27 columns from `evidence/results-template.csv`:
 
-| trip_code | group | test_date | people | days | weather | planned_litres | planned_jugs | baseline_people | baseline_days | baseline_bottles | baseline_sureness | bottles_opened_counter | jug_fills_counter | bottles_in_rubbish | jugs_used | refilled_during_trip | count_source | before_per_person_day | now_per_person_day | change_pct | bottles_avoided | claim_held | use_again |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | | | | | | | | | | | | | |
-| | | | | | | | | | | | | | | | | | | | | | | | |
-| | | | | | | | | | | | | | | | | | | | | | | | |
+| trip_code | group | test_date | people | days | actual_people | actual_days | weather | planned_litres | planned_jugs | baseline_people | baseline_days | baseline_bottles | baseline_sureness | bottles_opened_counter | jug_fills_counter | bottles_in_rubbish | jugs_used | refilled_during_trip | count_source | before_per_person_day | now_per_person_day | change_pct | bottles_avoided | claim_held | use_again | app_version |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | | | | | | | | | | | | | |
 
 **Summary**
 

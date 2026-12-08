@@ -113,7 +113,7 @@ Refill Camp is one web page that works like a phone app. It has 7 screens, shown
 | 2 | **Plan your water** | Enters the number of people (1–30), days out (1–14), the weather ("Normal winter day" or "Hot day, over 30 °C"), two ticks that are on by default ("We'll cook with this water", +3 L, and "Washing hands, dishes and wudu", +2 L, per person per day) and optional extra litres. The app shows the total litres, the number of big 18.9 L jugs, "That would be N small 500 ml bottles", and the money compared (bottles vs jug refills). "Start this trip" saves the plan and makes a random trip code like `RC-4F7K`. |
 | 3 | **Before you go (last trip)** | "Think about your last camping trip": people, days, how many small plastic bottles were thrown away, and "How sure are you?" (I counted them / Good guess / Rough guess). This is the **baseline**: the starting number we compare against. |
 | 4 | **On the trip** | Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Counts save instantly. |
-| 5 | **After the trip** | "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no, plus an optional place name, never an address), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" and "Anything else?". |
+| 5 | **After the trip** | "How many people actually came?" and "How many days did you actually stay?" (filled in from the plan, so the results use what really happened), "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no, plus an optional place name, never an address), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" and "Anything else?". |
 | 6 | **Results** | Bottles per person per day, last trip vs this trip, the % change, bottles avoided and the estimated money saved. A plain sentence says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" and "Copy as a spreadsheet row". |
 | 7 | **Sources** | Every number with its source, link and date checked. Also "About this app" and a "Delete all my data" button. |
 
@@ -169,7 +169,7 @@ This counts **drinking water only**, because only drinking water replaces small 
 **How we measure it**
 
 - **Before** = last trip's bottles ÷ (last trip's people × days). This is entered in the app *before* the family leaves, and it is never changed afterwards.
-- **Now** = the empty small plastic water bottles counted in the rubbish at the end of this trip ÷ (people × days). If the family could not count, the app falls back to its "bottle opened" counter and says so.
+- **Now** = the empty small plastic water bottles counted in the rubbish at the end of this trip ÷ (the people who actually came × the days they actually stayed). If the family could not count, the app falls back to its "bottle opened" counter and says so.
 - For one family, the claim **held** if Now is at most half of Before.
 
 ### How the claim could be proven wrong
@@ -337,7 +337,7 @@ The full test protocol is in [evidence/README.md](evidence/README.md):
 - photos with no faces;
 - what we do if the claim fails.
 
-**Summary of results** (a subset of the spreadsheet columns; all 24 columns are in [evidence/README.md](evidence/README.md#11-results)):
+**Summary of results** (a subset of the spreadsheet columns; all 27 columns are in [evidence/README.md](evidence/README.md#11-results)):
 
 | trip_code | group | people | days | baseline_sureness | count_source | before_per_person_day | now_per_person_day | change_pct | claim_held |
 |---|---|---|---|---|---|---|---|---|---|

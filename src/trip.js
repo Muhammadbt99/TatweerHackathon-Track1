@@ -4,7 +4,7 @@
 // Rule for results: never show NaN or Infinity. A missing number is
 // `null`, and the screen shows "not entered" instead.
 
-import { CONSTANTS } from './constants.js';
+import { CONSTANTS, APP_VERSION } from './constants.js';
 import { t, formatNumber, formatMoney } from './strings.js';
 
 // No 0/O or 1/I, so a code read out loud or copied by hand can't be mixed up.
@@ -59,8 +59,13 @@ export function tripResults(trip) {
   const counters = trip?.counters ?? {};
   const end = trip?.end ?? {};
 
-  const nowPeople = positiveOrNull(plan.people);
-  const nowDays = positiveOrNull(plan.days);
+  // People and days on THIS trip: what really happened (typed on the After
+  // screen) when we have it, otherwise the plan. Without this, a family that
+  // planned 2 days but stayed 1 would look like it used half the bottles.
+  const actualPeople = positiveOrNull(end.actualPeople);
+  const actualDays = positiveOrNull(end.actualDays);
+  const nowPeople = actualPeople ?? positiveOrNull(plan.people);
+  const nowDays = actualDays ?? positiveOrNull(plan.days);
   const basePeople = positiveOrNull(baseline.people);
   const baseDays = positiveOrNull(baseline.days);
   const baseBottles = countOrNull(baseline.bottles);
@@ -131,6 +136,11 @@ export function tripResults(trip) {
     sentence: claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }),
     countSource,
     bottlesCounted: bottlesNow,
+    // Which people and days the "now" numbers used, so the screen can say
+    // "1 day (planned 2)". usedActual is true when either came from the After screen.
+    nowPeople,
+    nowDays,
+    usedActual: actualPeople !== null || actualDays !== null,
   };
 }
 
@@ -185,7 +195,7 @@ export function toShareText(trip, results) {
 
   const lines = [
     t('share.title', { code: trip?.code ?? '' }),
-    t('share.thisTrip', { people: plan.people ?? '?', days: plan.days ?? '?', weather }),
+    t('share.thisTrip', { people: r.nowPeople ?? '?', days: r.nowDays ?? '?', weather }),
     t('share.before', { n: formatNumber(r.beforePerPersonDay, 2), sureness }),
     t('share.now', { n: formatNumber(r.nowPerPersonDay, 2), source }),
     t('share.change', { n: formatNumber(r.changePct, 0) }),
@@ -203,6 +213,12 @@ export function toShareText(trip, results) {
     t('share.refilled', { answer: refilled }),
     t('share.useAgain', { answer: answerText(end.useAgain) }),
   ];
+  // The team may type a spreadsheet row from this message by hand, so say
+  // what was planned when it differs from what really happened.
+  if (r.nowPeople !== (plan.people ?? null) || r.nowDays !== (plan.days ?? null)) {
+    lines.splice(2, 0, t('share.planned', { people: plan.people ?? '?', days: plan.days ?? '?' }));
+  }
+  lines.push(t('share.version', { v: APP_VERSION }));
   const annoying = cleanText(end.annoying);
   const other = cleanText(end.other);
   if (annoying) lines.push(t('share.annoying', { text: annoying }));
@@ -212,14 +228,18 @@ export function toShareText(trip, results) {
 
 // --- CSV row (matches evidence/results-template.csv) -----------------------
 
+// people and days = the PLAN; actual_people and actual_days = what really
+// happened (typed on the After screen). The results use the actual ones.
+// app_version = the app version that made the row.
 export const CSV_COLUMNS = [
-  'trip_code', 'group', 'test_date', 'people', 'days', 'weather',
+  'trip_code', 'group', 'test_date', 'people', 'days',
+  'actual_people', 'actual_days', 'weather',
   'planned_litres', 'planned_jugs', 'baseline_people', 'baseline_days',
   'baseline_bottles', 'baseline_sureness', 'bottles_opened_counter',
   'jug_fills_counter', 'bottles_in_rubbish', 'jugs_used',
   'refilled_during_trip', 'count_source', 'before_per_person_day',
   'now_per_person_day', 'change_pct', 'bottles_avoided', 'claim_held',
-  'use_again',
+  'use_again', 'app_version',
 ];
 
 export const CSV_HEADER = CSV_COLUMNS.join(',');
@@ -265,6 +285,8 @@ export function toCsvRow(trip, results) {
     test_date: localDate(end.finishedAt ?? trip?.createdAt),
     people: plan.people,
     days: plan.days,
+    actual_people: end.actualPeople,
+    actual_days: end.actualDays,
     weather: plan.weather,
     planned_litres: trip?.planResult?.totalLitres,
     planned_jugs: trip?.planResult?.jugs,
@@ -284,6 +306,7 @@ export function toCsvRow(trip, results) {
     bottles_avoided: r.bottlesAvoided,
     claim_held: r.claimHeld,
     use_again: end.useAgain,
+    app_version: APP_VERSION,
   };
   return CSV_COLUMNS.map((column) => csvCell(values[column])).join(',');
 }

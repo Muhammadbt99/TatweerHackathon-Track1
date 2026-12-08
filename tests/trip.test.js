@@ -5,6 +5,7 @@ import {
   localDate, CSV_HEADER, CSV_COLUMNS, CODE_ALPHABET,
 } from '../src/trip.js';
 import { planWater } from '../src/plan.js';
+import { APP_VERSION } from '../src/constants.js';
 
 // A finished trip: 4 people, 2 days. Last trip 36 bottles for 4 people x 2 days.
 function makeTrip({ baseline, counters, end } = {}) {
@@ -13,7 +14,7 @@ function makeTrip({ baseline, counters, end } = {}) {
   trip.baseline = baseline === undefined ? { people: 4, days: 2, bottles: 36, sureness: 'good-guess' } : baseline;
   trip.counters = counters ?? { bottlesOpened: 10, jugFills: 30 };
   trip.end = end === undefined
-    ? { bottlesInRubbish: 8, jugsUsed: 3, refilledDuringTrip: false, refillPlace: '', useAgain: 'yes', annoying: '', other: '', finishedAt: '2026-12-13T10:00:00.000Z' }
+    ? { actualPeople: 4, actualDays: 2, bottlesInRubbish: 8, jugsUsed: 3, refilledDuringTrip: false, refillPlace: '', useAgain: 'yes', annoying: '', other: '', finishedAt: '2026-12-13T10:00:00.000Z' }
     : end;
   return trip;
 }
@@ -134,6 +135,8 @@ test('exactly 50% fewer counts as the claim holding, even with awkward fractions
   const thirds = makeTrip({ baseline: { people: 3, days: 1, bottles: 7, sureness: 'counted' } });
   thirds.plan.people = 6;
   thirds.plan.days = 1;
+  thirds.end.actualPeople = 6;
+  thirds.end.actualDays = 1;
   thirds.end.bottlesInRubbish = 7;
   const r = tripResults(thirds);
   assert.equal(r.claimHeld, true);
@@ -189,6 +192,7 @@ test('missing counts give nulls, never NaN or Infinity', () => {
   // People or days of 0 on this trip must not divide by zero.
   const zero = makeTrip();
   zero.plan.people = 0;
+  zero.end.actualPeople = 0;
   const rz = tripResults(zero);
   assert.equal(rz.nowPerPersonDay, null);
   assertNoBadNumbers(rz);
@@ -198,6 +202,62 @@ test('missing counts give nulls, never NaN or Infinity', () => {
     const re = tripResults(empty);
     assertNoBadNumbers(re);
     assert.equal(re.claimHeld, null);
+  }
+});
+
+test('results use the people and days that really came, not the plan', () => {
+  // Planned 4 people for 2 days, but only stayed 1 day. 8 bottles in 4 x 1
+  // person-days is 2 per person per day, not 1.
+  const trip = makeTrip();
+  trip.end.actualDays = 1;
+  const r = tripResults(trip);
+  assert.equal(r.nowPeople, 4);
+  assert.equal(r.nowDays, 1);
+  assert.equal(r.usedActual, true);
+  assert.equal(r.nowPerPersonDay, 2);
+  assert.equal(r.changePct, -55); // 2 vs 4.5 per person per day
+  assert.equal(r.bottlesAvoided, 10); // old habit 4.5 x 4 x 1 = 18, minus 8
+  assert.equal(r.claimHeld, true);
+});
+
+test('a family that planned 2 days but stayed 1 does not falsely pass the claim', () => {
+  // 12 bottles. Divided by the PLANNED 4 x 2 it would be 1.5 per person per
+  // day (67% fewer, a pass). Divided by the real 4 x 1 it is 3 (33% fewer).
+  const trip = makeTrip();
+  trip.end.bottlesInRubbish = 12;
+  trip.end.actualDays = 1;
+  const r = tripResults(trip);
+  assert.equal(r.nowPerPersonDay, 3);
+  assert.equal(r.changePct, -33);
+  assert.equal(r.claimHeld, false);
+  assert.match(r.sentence, /did not hold/);
+
+  // The same trip with the old maths (no actual days) would have passed.
+  delete trip.end.actualDays;
+  assert.equal(tripResults(trip).claimHeld, true);
+});
+
+test('fewer people than planned also changes the per-person numbers', () => {
+  const trip = makeTrip();
+  trip.end.actualPeople = 2;
+  const r = tripResults(trip);
+  assert.equal(r.nowPeople, 2);
+  assert.equal(r.nowDays, 2);
+  assert.equal(r.nowPerPersonDay, 2); // 8 / (2 x 2)
+  assert.equal(r.bottlesAvoided, 10); // 4.5 x 2 x 2 = 18, minus 8
+});
+
+test('missing or broken actual numbers fall back to the plan', () => {
+  for (const bad of [undefined, null, 0, -1, 2.5, '1', NaN]) {
+    const trip = makeTrip();
+    trip.end.actualPeople = bad;
+    trip.end.actualDays = bad;
+    const r = tripResults(trip);
+    assert.equal(r.nowPeople, 4, `people for ${String(bad)}`);
+    assert.equal(r.nowDays, 2, `days for ${String(bad)}`);
+    assert.equal(r.usedActual, false);
+    assert.equal(r.nowPerPersonDay, 1);
+    assertNoBadNumbers(r);
   }
 });
 
@@ -215,6 +275,20 @@ test('share text has the code and numbers, and no NaN, undefined or null', () =>
   for (const t of [makeTrip({ baseline: null, counters: {}, end: {} }), {}, makeTrip({ baseline: { people: 4, days: 2, bottles: 0 } })]) {
     assertNoBadText(toShareText(t, tripResults(t)));
   }
+});
+
+test('share text uses the actual people and days, and says what was planned', () => {
+  const same = toShareText(makeTrip());
+  assert.match(same, /This trip: 4 people, 2 days/);
+  assert.doesNotMatch(same, /Planned:/);
+  assert.match(same, new RegExp(`App version: ${APP_VERSION.replace(/\./g, '\\.')}`));
+
+  const trip = makeTrip();
+  trip.end.actualDays = 1;
+  const text = toShareText(trip);
+  assert.match(text, /This trip: 4 people, 1 days/);
+  assert.match(text, /Planned: 4 people, 2 days/);
+  assertNoBadText(text);
 });
 
 test('share text shows the refill place only when they did refill', () => {
@@ -245,9 +319,9 @@ function parseCsvLine(line) {
   return cells;
 }
 
-test('CSV header has the 24 columns from the spec, in order', () => {
-  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again');
-  assert.equal(CSV_COLUMNS.length, 24);
+test('CSV header has the 27 columns from the spec, in order', () => {
+  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version');
+  assert.equal(CSV_COLUMNS.length, 27);
 });
 
 test('toCsvRow gives one value per column, in the right order', () => {
@@ -267,12 +341,37 @@ test('toCsvRow gives one value per column, in the right order', () => {
   assert.equal(byName.change_pct, '-77');
   assert.equal(byName.claim_held, 'yes');
   assert.equal(byName.use_again, 'yes');
+  assert.equal(byName.people, '4');
+  assert.equal(byName.actual_people, '4');
+  assert.equal(byName.actual_days, '2');
+  assert.equal(byName.app_version, APP_VERSION);
   assert.doesNotMatch(row, /\n/);
 });
 
-test('toCsvRow keeps 24 columns when values are missing or contain commas and quotes', () => {
+test('toCsvRow keeps the planned and the actual people and days apart', () => {
+  const trip = makeTrip();
+  trip.end.actualPeople = 3;
+  trip.end.actualDays = 1;
+  const cells = parseCsvLine(toCsvRow(trip, tripResults(trip)));
+  const byName = Object.fromEntries(CSV_COLUMNS.map((c, i) => [c, cells[i]]));
+  assert.equal(byName.people, '4'); // the plan
+  assert.equal(byName.days, '2');
+  assert.equal(byName.actual_people, '3'); // what really happened
+  assert.equal(byName.actual_days, '1');
+  assert.equal(byName.now_per_person_day, '2.67'); // 8 / (3 x 1)
+
+  // An older trip saved before these questions existed: the cells stay empty.
+  const old = makeTrip();
+  delete old.end.actualPeople;
+  delete old.end.actualDays;
+  const oldCells = parseCsvLine(toCsvRow(old, tripResults(old)));
+  assert.equal(oldCells[CSV_COLUMNS.indexOf('actual_people')], '');
+  assert.equal(oldCells[CSV_COLUMNS.indexOf('actual_days')], '');
+});
+
+test('toCsvRow keeps 27 columns when values are missing or contain commas and quotes', () => {
   const empty = toCsvRow({}, tripResults({}));
-  assert.equal(parseCsvLine(empty).length, 24);
+  assert.equal(parseCsvLine(empty).length, 27);
   assertNoBadText(empty);
 
   const trip = makeTrip({ baseline: null });
@@ -280,9 +379,9 @@ test('toCsvRow keeps 24 columns when values are missing or contain commas and qu
   trip.plan.weather = 'hot,\nvery';
   const row = toCsvRow(trip, tripResults(trip));
   const cells = parseCsvLine(row);
-  assert.equal(cells.length, 24);
+  assert.equal(cells.length, 27);
   assert.equal(cells[0], 'RC-"A,B"');
-  assert.equal(cells[5], 'hot,\nvery');
+  assert.equal(cells[CSV_COLUMNS.indexOf('weather')], 'hot,\nvery');
   assert.equal(cells[CSV_COLUMNS.indexOf('claim_held')], '');
 });
 

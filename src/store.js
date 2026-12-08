@@ -80,6 +80,8 @@ export function makeDemoState() {
   trip.baseline = { people: 4, days: 2, bottles: 36, sureness: 'good-guess' };
   trip.counters = { bottlesOpened: 9, jugFills: 41 };
   trip.end = {
+    actualPeople: 4,
+    actualDays: 2,
     bottlesInRubbish: 8,
     jugsUsed: 3,
     refilledDuringTrip: false,

@@ -29,7 +29,7 @@ This file is the single source of truth for everyone building Refill Camp. If co
    - a "Start this trip" button that saves the plan and creates the trip code.
 3. **Before you go (last trip).** "Think about your last camping trip": people, days, how many small plastic bottles you threw away, and "How sure are you?" (counted them / good guess / rough guess). This is the baseline.
 4. **On the trip.** Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Shows the trip code and the planned jugs. Counts save instantly.
-5. **After the trip.** Inputs: "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
+5. **After the trip.** Inputs: "How many people actually came?" and "How many days did you actually stay?" (both filled in from the plan, so most families just check them), "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
 6. **Results.** Bottles per person per day last trip vs this trip, % change, bottles avoided compared with the old habit, estimated AED saved. A plain sentence that says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" (Web Share API if available, otherwise a WhatsApp `https://wa.me/?text=` link with no phone number, otherwise copy to clipboard) and "Copy as a spreadsheet row" (CSV line matching `evidence/results-template.csv`).
 7. **Sources.** Every constant with source, link and date checked. Also "About this app" and a "Delete all my data" button.
 
@@ -45,7 +45,7 @@ This file is the single source of truth for everyone building Refill Camp. If co
     planResult: { ...output of planWater },
     baseline: { people, days, bottles, sureness: "counted"|"good-guess"|"rough-guess" },
     counters: { bottlesOpened: int, jugFills: int },
-    end: { bottlesInRubbish, jugsUsed, refilledDuringTrip: bool, refillPlace: string, useAgain: "yes"|"maybe"|"no", annoying: string, other: string, finishedAt: ISO }
+    end: { actualPeople, actualDays, bottlesInRubbish, jugsUsed, refilledDuringTrip: bool, refillPlace: string, useAgain: "yes"|"maybe"|"no", annoying: string, other: string, finishedAt: ISO }
   },
   pastTrips: [ ...finished trips ]
 }
@@ -95,13 +95,17 @@ toShareText(trip, results) -> short plain text for WhatsApp (trip code, numbers,
 toCsvRow(trip, results) -> one CSV line in the column order of evidence/results-template.csv
 CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 ```
+- **Which people and days drive the results:** `end.actualPeople` and `end.actualDays` (what really happened) when they are whole numbers of 1 or more; otherwise the plan's `people` and `days` (older trips saved before these questions existed). Results return `nowPeople`, `nowDays` and `usedActual`, so the screen can say "1 day (planned 2)". Without this, a family that planned 2 days and stayed 1 would look like it used half the bottles and could falsely pass the claim.
 - **Which count drives the results:** `end.bottlesInRubbish` (the count of empties in the rubbish at the end) is the main measure. If it is missing, fall back to `counters.bottlesOpened`, and say in the result which one was used (`countSource: "rubbish" | "counter"`).
 - `claimHeld` = true when this trip's bottles per person per day is at most 50% of the baseline; null when the baseline is 0 or missing.
 - Handle zeros and missing data without NaN or Infinity anywhere.
 
 ## Evidence CSV columns (`evidence/results-template.csv`)
 
-`trip_code,group,test_date,people,days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again`
+`trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version`
+
+- `people` and `days` are the **plan**; `actual_people` and `actual_days` are what really happened (the After screen). The per-person-per-day results use the actual ones.
+- `app_version` is the app version that made the row (`APP_VERSION` in `src/constants.js`). The share text ends with the same version.
 
 - `group` is `app` for a family that used Refill Camp, or `comparison` for a family that camped normally without it (the team fills comparison rows by hand).
 - The code helper owns `evidence/results-template.csv` (header line only) and a unit test that its first line equals `CSV_HEADER`.

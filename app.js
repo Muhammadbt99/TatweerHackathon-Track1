@@ -535,7 +535,11 @@ for (const button of document.querySelectorAll('[data-counter]')) {
 // ---------------------------------------------------------------------------
 
 function renderAfter() {
-  const end = store.state.trip.end;
+  const trip = store.state.trip;
+  const end = trip.end;
+  // Start from the plan: most families come as planned, so one tap less.
+  $('a-people').value = end?.actualPeople ?? trip.plan?.people ?? '';
+  $('a-days').value = end?.actualDays ?? trip.plan?.days ?? '';
   $('a-rubbish').value = end?.bottlesInRubbish ?? '';
   $('a-jugs').value = end?.jugsUsed ?? '';
   setRadio('refilled', end ? (end.refilledDuringTrip ? 'yes' : 'no') : null);
@@ -543,7 +547,7 @@ function renderAfter() {
   setRadio('again', end?.useAgain ?? null);
   $('a-annoying').value = end?.annoying ?? '';
   $('a-other').value = end?.other ?? '';
-  for (const id of ['a-rubbish', 'a-jugs']) setFieldError($(id), null);
+  for (const id of ['a-people', 'a-days', 'a-rubbish', 'a-jugs']) setFieldError($(id), null);
   setGroupError('a-refilled-error', null);
   setGroupError('a-again-error', null);
   setFormError('a-error', null);
@@ -552,22 +556,28 @@ function renderAfter() {
 $('form-after').addEventListener('submit', (event) => {
   event.preventDefault();
   // Empty rubbish box = "not counted" (null), which is NOT the same as 0.
+  const people = readWholeNumber($('a-people'), LIMITS.people);
+  const days = readWholeNumber($('a-days'), LIMITS.days);
   const rubbish = readWholeNumber($('a-rubbish'), LIMITS.bottles, { optional: true, emptyValue: null });
   const jugs = readWholeNumber($('a-jugs'), LIMITS.jugs);
   const refilled = radioValue('refilled');
   const again = radioValue('again');
+  setFieldError($('a-people'), people.error ?? null);
+  setFieldError($('a-days'), days.error ?? null);
   setFieldError($('a-rubbish'), rubbish.error ?? null);
   setFieldError($('a-jugs'), jugs.error ?? null);
   setGroupError('a-refilled-error', refilled ? null : t('err.choose'));
   setGroupError('a-again-error', again ? null : t('err.choose'));
 
-  if (rubbish.error || jugs.error || !refilled || !again) {
+  if (people.error || days.error || rubbish.error || jugs.error || !refilled || !again) {
     setFormError('a-error', t('err.fixBoxes'));
     focusFirstError($('form-after'));
     return;
   }
   const trip = store.state.trip;
   trip.end = {
+    actualPeople: people.value,
+    actualDays: days.value,
     bottlesInRubbish: rubbish.value,
     jugsUsed: jugs.value,
     refilledDuringTrip: refilled === 'yes',

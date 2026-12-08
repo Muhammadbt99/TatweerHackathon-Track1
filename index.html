@@ -203,6 +203,17 @@
       <h1 tabindex="-1" data-s="after.title"></h1>
       <p data-s="after.intro"></p>
       <form id="form-after" novalidate>
+        <p class="hint" id="a-actual-hint" data-s="after.actualHint"></p>
+        <div class="field">
+          <label for="a-people" data-s="after.actualPeople"></label>
+          <input id="a-people" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="a-actual-hint a-people-error">
+          <p id="a-people-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="a-days" data-s="after.actualDays"></label>
+          <input id="a-days" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-describedby="a-actual-hint a-days-error">
+          <p id="a-days-error" class="field-error" hidden></p>
+        </div>
         <div class="field">
           <label for="a-rubbish" data-s="after.rubbish"></label>
           <p id="a-rubbish-hint" class="hint" data-s="after.rubbishHint"></p>

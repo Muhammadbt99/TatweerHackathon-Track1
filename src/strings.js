@@ -127,6 +127,9 @@ export const STRINGS = {
     // 5. After the trip
     'after.title': 'After the trip',
     'after.intro': 'Before you throw the rubbish away, gather all the empty small plastic water bottles from the trip (rubbish bags, car and camp) and count them. Any size counts; juice, laban and soft drinks don\'t.',
+    'after.actualHint': 'We filled these in from your plan. Change them if the trip was different.',
+    'after.actualPeople': 'How many people actually came?',
+    'after.actualDays': 'How many days did you actually stay?',
     'after.rubbish': 'Empty small plastic bottles in your rubbish at the end (count them)',
     'after.rubbishHint': 'Could not count them? Leave this empty and we will use the on-trip counter instead.',
     'after.jugsUsed': 'Big jugs used',
@@ -178,6 +181,8 @@ export const STRINGS = {
     // Share text (WhatsApp). Short, numbers only plus the feedback answers.
     'share.title': 'Refill Camp results, trip {code}',
     'share.thisTrip': 'This trip: {people} people, {days} days, {weather}',
+    'share.planned': 'Planned: {people} people, {days} days',
+    'share.version': 'App version: {v}',
     'share.weatherNormal': 'normal winter day',
     'share.weatherHot': 'hot day',
     'share.before': 'Last trip: {n} small bottles per person per day ({sureness})',

@@ -50,7 +50,7 @@ Open the app once while you have signal. After that, it works at the camp with n
 ### Step 4: at the end of the trip
 
 1. Gather **all** the empty small plastic water bottles from this trip: from the rubbish bags, the car and around the camp. Count them.
-2. **After the trip:** enter that number in "Empty small plastic bottles in your rubbish at the end (count them)", then answer the other questions.
+2. **After the trip:** check "How many people actually came?" and "How many days did you actually stay?". The app fills them in from your plan; change them if your trip was different. Then enter the bottle count in "Empty small plastic bottles in your rubbish at the end (count them)", and answer the other questions.
 3. **Results:** press **"Send results to the team"** and send it to [TEAM CONTACT]. If you can, also press "Copy as a spreadsheet row" and paste it into the same chat.
 
 ### What to count
