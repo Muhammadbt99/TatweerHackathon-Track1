@@ -1,0 +1,83 @@
+/* Last trip: a friendly look back (the words and an old photo of the camp),
+   then three short cards: the trip, its water bottles, and other drinks. */
+
+.before-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 30vw, 12rem);
+  gap: 0.75rem 1rem;
+  align-items: center;
+  max-inline-size: var(--column);
+}
+
+.before-head .lede { margin-block-end: 0; }
+.before-head-art .trip-art { inline-size: 100%; block-size: auto; }
+
+.before-form {
+  display: grid;
+  gap: 1.25rem;
+  max-inline-size: var(--column);
+}
+
+.before-part {
+  display: grid;
+  gap: 1.5rem;
+  border-block-start: 6px solid var(--rule);
+}
+
+.before-part > .card-title { margin: 0; }
+
+/* A coloured edge AND an icon for each card: sand for the trip, plastic
+   pink for the bottles. */
+.part-trip { border-block-start-color: var(--dune-light); }
+.part-bottles { border-block-start-color: var(--plastic); }
+.part-bottles > .card-title .icon { color: var(--plastic-ink); }
+
+/* Other drinks are extra: a dashed, quieter card with an "Optional" tag. */
+.part-extra {
+  border: 2px dashed var(--line);
+  box-shadow: none;
+}
+
+/* Shared with the After screen: the small "Optional" pill. */
+.tag {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.before-actions { display: grid; gap: 0.75rem; }
+.before-actions .form-error { margin: 0; }
+
+@media (max-width: 767px) {
+  .before-actions .btn { inline-size: 100%; }
+}
+
+/* Wide screens: the photo grows, and the cards sit two by two. */
+@media (min-width: 900px) {
+  .before-head {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    max-inline-size: 56rem;
+  }
+
+  /* The trip on the left; the bottles and other drinks on the right. */
+  .before-form {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "trip bottles"
+      "trip extra"
+      "actions actions";
+    align-items: start;
+    max-inline-size: var(--page);
+  }
+
+  .part-trip { grid-area: trip; }
+  .part-bottles { grid-area: bottles; }
+  .part-extra { grid-area: extra; }
+  .before-actions { grid-area: actions; justify-items: start; }
+}
