@@ -1,0 +1,231 @@
+# Tester sheet: Refill Camp
+
+> **For the team:** fill in `[LIVE LINK]` and `[TEAM CONTACT]`, then print. Give **Sheet A** to app families and **Sheet B** to the comparison family. Each sheet comes in English and Arabic. A fluent Arabic speaker on the team must read the Arabic before printing.
+
+---
+
+## Sheet A: app family (English)
+
+**Your trip code:** ______________ (write it here when the app shows it)
+
+### The golden rule
+
+**Always open Refill Camp the same way, for example from your home screen icon.**
+The app saves your numbers only in the browser where you opened it. If you open the link another way (for example, inside WhatsApp), the app will look empty.
+
+### Step 1: put Refill Camp on your home screen (before the trip, while you have signal)
+
+Do this **first**. Then only ever open the app from the new icon.
+
+**Android (Chrome)**
+
+1. Open [LIVE LINK] in **Chrome**. If it opened inside WhatsApp or another app, use that app's menu to open it in Chrome.
+2. Tap Chrome's menu (⋮, at the top of the screen).
+3. Choose **Add to Home screen**. On some phones it says **Install app**. Then confirm.
+4. Close Chrome. Open Refill Camp from the new icon.
+
+**iPhone (Safari)**
+
+1. Open [LIVE LINK] in **Safari**. If it opened inside WhatsApp, choose the option to open it in Safari.
+2. Tap the **Share** button: a square with an arrow pointing up. On some iPhones it is inside the **•••** menu.
+3. Choose **Add to Home Screen**, then tap **Add**.
+4. Close Safari. Open Refill Camp from the new icon.
+
+Open the app once while you have signal. After that, it works at the camp with no signal.
+
+### Step 2: before you leave
+
+1. **Welcome:** read it and tick both boxes. A parent or guardian must agree.
+2. **Plan your water:** enter people, days and weather. Press **Start this trip**, then write the trip code at the top of this sheet.
+3. **Before you go (last trip):** think about your last camping trip. Enter the people, the days and how many small plastic water bottles you threw away (see "What to count" below). Then choose how sure you are. Be honest: a rough guess is fine, as long as you choose "rough guess". **Don't change these numbers later.**
+4. **Bring all the water you need.** The plan is a minimum: "Don't count on refilling at the camp; bring it all with you." Never carry or drink less water to save bottles.
+
+### Step 3: on the trip
+
+- Each time someone **opens a small plastic bottle**, tap **+** on "Small plastic bottle opened".
+- Each time someone **fills a cup or bottle from a big jug**, tap **+** on "Filled a cup or bottle from a big jug".
+- If you tap by mistake, use **−**.
+- Put every empty small plastic water bottle in **one bag**. Don't throw any away before you count.
+
+### Step 4: at the end of the trip
+
+1. Gather **all** the empty small plastic water bottles from this trip: from the rubbish bags, the car and around the camp. Count them.
+2. **After the trip:** enter that number in "Empty small plastic bottles in your rubbish at the end (count them)", then answer the other questions.
+3. **Results:** press **"Send results to the team"** and send it to [TEAM CONTACT]. If you can, also press "Copy as a spreadsheet row" and paste it into the same chat.
+
+### What to count
+
+| Count it (1 each) | Don't count it |
+|---|---|
+| Empty small plastic **water** bottles of any size: 200 ml, 330 ml, 500 ml, 1.5 L | Juice, laban or soft-drink bottles |
+| Only bottles from **this** trip | Cans and glass bottles |
+| | The big refillable jugs |
+
+Use the same rule when you think about your last trip.
+
+### Photos (optional)
+
+- **Good photos:** your jugs at the camp, and the counted empty bottles laid out on the ground.
+- **No faces.** No people, no car number plates, and nothing with your name on it.
+
+### Paper backup (if your phone's battery runs out)
+
+Make one mark (|) each time. At the end, send a photo of this box to the team with your trip code.
+
+| Small plastic bottle opened | Filled a cup or bottle from a big jug |
+|---|---|
+| | |
+| | |
+| | |
+
+Questions? [TEAM CONTACT]. Thank you!
+
+---
+
+## الورقة (أ): عائلة التطبيق (العربية)
+
+<div dir="rtl" lang="ar">
+
+**رمز رحلتكم:** ______________ (اكتبوه هنا عندما يظهر في التطبيق)
+
+### القاعدة الذهبية
+
+**افتحوا Refill Camp دائمًا بالطريقة نفسها، مثلًا من أيقونته على الشاشة الرئيسية.**
+يحفظ التطبيق أرقامكم في المتصفح الذي فتحتموه فيه فقط. إذا فتحتم الرابط بطريقة أخرى (مثلًا من داخل واتساب)، فسيظهر التطبيق فارغًا.
+
+### الخطوة 1: أضيفوا Refill Camp إلى الشاشة الرئيسية (قبل الرحلة، وأنتم متصلون بالإنترنت)
+
+افعلوا هذا **أولًا**، ثم افتحوا التطبيق دائمًا من الأيقونة الجديدة فقط.
+
+**أندرويد (متصفح Chrome)**
+
+1. افتحوا [LIVE LINK] في متصفح **Chrome**. إذا فُتح الرابط داخل واتساب أو تطبيق آخر، فاستخدموا قائمة ذلك التطبيق لفتحه في Chrome.
+2. اضغطوا على قائمة Chrome (⋮ في أعلى الشاشة).
+3. اختاروا خيار الإضافة إلى الشاشة الرئيسية (Add to Home screen). في بعض الهواتف يظهر باسم تثبيت التطبيق (Install app). ثم أكّدوا.
+4. أغلقوا Chrome، وافتحوا Refill Camp من الأيقونة الجديدة.
+
+**آيفون (متصفح Safari)**
+
+1. افتحوا [LIVE LINK] في متصفح **Safari**. إذا فُتح الرابط داخل واتساب، فاختاروا فتحه في Safari.
+2. اضغطوا زر **المشاركة**، وهو مربع يخرج منه سهم إلى الأعلى. في بعض أجهزة آيفون يكون داخل قائمة **•••**.
+3. اختاروا خيار الإضافة إلى الشاشة الرئيسية (Add to Home Screen)، ثم اضغطوا إضافة (Add).
+4. أغلقوا Safari، وافتحوا Refill Camp من الأيقونة الجديدة.
+
+افتحوا التطبيق مرة واحدة وأنتم متصلون بالإنترنت. بعد ذلك يعمل في المخيم دون إنترنت.
+
+### الخطوة 2: قبل أن تنطلقوا
+
+1. **شاشة الترحيب (Welcome):** اقرؤوها وضعوا علامة على المربعين. يجب أن يوافق وليّ الأمر.
+2. **خطة الماء (Plan your water):** أدخلوا عدد الأشخاص وعدد الأيام والطقس. اضغطوا **Start this trip** (ابدأ هذه الرحلة)، ثم اكتبوا رمز الرحلة في أعلى هذه الورقة.
+3. **قبل أن تذهبوا (Before you go):** تذكّروا رحلة التخييم السابقة. أدخلوا عدد الأشخاص وعدد الأيام وعدد عبوات الماء البلاستيكية الصغيرة التي رميتموها (انظروا «ماذا تعدّون» في الأسفل)، ثم اختاروا مدى تأكدكم. كونوا صادقين: التخمين التقريبي مقبول، بشرط أن تختاروا «تخمين تقريبي» (rough guess). **لا تغيّروا هذه الأرقام لاحقًا.**
+4. **أحضروا كل الماء الذي تحتاجونه.** الخطة هي الحد الأدنى: لا تعتمدوا على إعادة التعبئة في المخيم، وأحضروا كل الماء معكم. لا تحملوا ماءً أقل ولا تشربوا أقل من أجل توفير العبوات أبدًا.
+
+### الخطوة 3: أثناء الرحلة
+
+- كلما **فتح أحدكم عبوة بلاستيكية صغيرة**، اضغطوا **+** على "Small plastic bottle opened" (فُتحت عبوة بلاستيكية صغيرة).
+- كلما **ملأ أحدكم كوبًا أو قارورة من جالون كبير**، اضغطوا **+** على "Filled a cup or bottle from a big jug" (مُلئ كوب أو قارورة من جالون كبير).
+- إذا ضغطتم بالخطأ، فاستخدموا **−**.
+- ضعوا كل عبوة ماء بلاستيكية صغيرة فارغة في **كيس واحد**. لا ترموا أي عبوة قبل العدّ.
+
+### الخطوة 4: في نهاية الرحلة
+
+1. اجمعوا **كل** عبوات الماء البلاستيكية الصغيرة الفارغة من هذه الرحلة: من أكياس القمامة والسيارة وحول المخيم، ثم عدّوها.
+2. **بعد الرحلة (After the trip):** أدخلوا هذا العدد في خانة "Empty small plastic bottles in your rubbish at the end (count them)" (العبوات البلاستيكية الصغيرة الفارغة في قمامتكم في النهاية)، ثم أجيبوا عن بقية الأسئلة.
+3. **النتائج (Results):** اضغطوا زر **"Send results to the team"** (إرسال النتائج إلى الفريق) وأرسلوها إلى [TEAM CONTACT]. وإن أمكن، اضغطوا أيضًا "Copy as a spreadsheet row" (نسخ كسطر في جدول) والصقوه في المحادثة نفسها.
+
+### ماذا تعدّون
+
+| عدّوها (كل عبوة = 1) | لا تعدّوها |
+|---|---|
+| عبوات **الماء** البلاستيكية الصغيرة الفارغة بكل أحجامها: 200 مل، 330 مل، 500 مل، 1.5 لتر | عبوات العصير أو اللبن أو المشروبات الغازية |
+| العبوات من **هذه** الرحلة فقط | العلب المعدنية والقوارير الزجاجية |
+| | الجالونات الكبيرة القابلة لإعادة التعبئة |
+
+استخدموا القاعدة نفسها عندما تتذكرون رحلتكم السابقة.
+
+### الصور (اختيارية)
+
+- **صور مناسبة:** الجالونات في المخيم، والعبوات الفارغة بعد عدّها مصفوفة على الأرض.
+- **بدون وجوه.** بدون أشخاص، وبدون لوحات أرقام السيارات، وبدون أي شيء عليه اسمكم.
+
+### نسخة ورقية احتياطية (إذا نفدت بطارية الهاتف)
+
+ضعوا خطًا (|) في كل مرة. في النهاية، أرسلوا صورة لهذا المربع إلى الفريق مع رمز الرحلة.
+
+| فُتحت عبوة بلاستيكية صغيرة | مُلئ كوب أو قارورة من جالون كبير |
+|---|---|
+| | |
+| | |
+| | |
+
+أسئلة؟ [TEAM CONTACT]. شكرًا لكم!
+
+</div>
+
+---
+
+## Sheet B: comparison family, paper form (English)
+
+You camp **exactly as you normally do**. You do not use the app. We only need these numbers.
+
+**Team code:** CMP-______ (the team writes this)
+
+**Part 1: before you leave (about your LAST camping trip)**
+
+| Question | Answer |
+|---|---|
+| How many people were on your last camping trip? | |
+| How many days was it? | |
+| How many small plastic water bottles did you throw away? (Use "What to count" on Sheet A.) | |
+| How sure are you? | ☐ I counted them &nbsp; ☐ Good guess &nbsp; ☐ Rough guess |
+
+Don't change Part 1 after the trip.
+
+**Part 2: at the end of THIS trip**
+
+| Question | Answer |
+|---|---|
+| How many people are on this trip? | |
+| How many days? | |
+| Weather | ☐ Normal winter day &nbsp; ☐ Hot day, over 30 °C |
+| Empty small plastic water bottles from this trip. Gather them from the rubbish bags, the car and around the camp, then count. | |
+| Big refillable jugs used (0 if none) | |
+| Did you refill a jug during the trip? | ☐ Yes &nbsp; ☐ No |
+
+Then send the numbers, or a photo of this sheet (with no names on it), to [TEAM CONTACT]. Photos of the bottles are welcome, but **no faces**. Thank you!
+
+---
+
+## الورقة (ب): عائلة المقارنة، نموذج ورقي (العربية)
+
+<div dir="rtl" lang="ar">
+
+خيّموا **تمامًا كما تفعلون عادةً**. لن تستخدموا التطبيق. نحتاج هذه الأرقام فقط.
+
+**رمز الفريق:** CMP-______ (يكتبه الفريق)
+
+**الجزء 1: قبل أن تنطلقوا (عن رحلة التخييم السابقة)**
+
+| السؤال | الإجابة |
+|---|---|
+| كم شخصًا كان في رحلة التخييم السابقة؟ | |
+| كم يومًا استغرقت؟ | |
+| كم عبوة ماء بلاستيكية صغيرة رميتم؟ (استخدموا «ماذا تعدّون» في الورقة أ) | |
+| ما مدى تأكدكم؟ | ☐ عددناها &nbsp; ☐ تخمين جيد &nbsp; ☐ تخمين تقريبي |
+
+لا تغيّروا الجزء 1 بعد الرحلة.
+
+**الجزء 2: في نهاية هذه الرحلة**
+
+| السؤال | الإجابة |
+|---|---|
+| كم شخصًا في هذه الرحلة؟ | |
+| كم يومًا؟ | |
+| الطقس | ☐ يوم شتوي عادي &nbsp; ☐ يوم حار، أكثر من 30 درجة مئوية |
+| عبوات الماء البلاستيكية الصغيرة الفارغة من هذه الرحلة. اجمعوها من أكياس القمامة والسيارة وحول المخيم، ثم عدّوها. | |
+| الجالونات الكبيرة المستخدمة (0 إذا لم تستخدموا أيًّا منها) | |
+| هل أعدتم تعبئة جالون أثناء الرحلة؟ | ☐ نعم &nbsp; ☐ لا |
+
+ثم أرسلوا الأرقام، أو صورة لهذه الورقة (بدون أسماء)، إلى [TEAM CONTACT]. نرحّب بصور العبوات، لكن **بدون وجوه**. شكرًا لكم!
+
+</div>

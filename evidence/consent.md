@@ -1,0 +1,113 @@
+# Consent form: Refill Camp family test
+
+> **For the team:** fill in every `[PLACEHOLDER]`, then print this form. Keep signed copies **on paper** with [SUPERVISOR NAME]. Never photograph, scan or upload a signed form. In our results, each family is known only by its trip code.
+
+---
+
+## English
+
+**Who we are.** We are [TEAM NAME], high-school students at [SCHOOL NAME]. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR NAME], [SUPERVISOR CONTACT].
+
+**What we are testing.** We want to know whether families who camp in Al Dhafra throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
+
+**What your family would do.**
+
+- **App family:**
+  - *Before the trip:* add Refill Camp to your phone. Fill in a water plan and a few numbers about your last camping trip.
+  - *During the trip:* tap two counters.
+  - *At the end:* count the empty small plastic water bottles and press "Send results to the team".
+- **Comparison family:** camp as you normally do, without the app.
+  - *Before the trip:* tell us about your last trip on a short paper form.
+  - *At the end:* count the empty small plastic water bottles and send us the numbers.
+
+**What is recorded.**
+
+- Only numbers and short answers: people, days, the weather choice, bottles, jugs, and your answers to 3 short questions.
+- The app saves no names, phone numbers, emails, photos or locations.
+- It keeps the numbers on your phone only. Nothing is sent unless you press Send.
+- If you send your results by WhatsApp, the team will see your phone number in WhatsApp, as with any message. We never write it in our results.
+
+**Where the results go.** The team publishes the numbers on GitHub, a public website for code, so judges can check our work. Your family appears only as a trip code, for example `RC-4F7K`. We may quote your answers to the questions word for word, also only under the trip code.
+
+**Photos.** Photos are optional. Any photo you send (for example, of your jugs or the counted bottles) must show no faces, no people and no car number plates. We remove location data before putting any photo online.
+
+**Safety first.** Bring all the water your family needs. The app's plan is a minimum. Never carry or drink less water to save bottles. This test is only about *how* you carry your water.
+
+**Your choice.** Taking part is voluntary. You can stop at any time without giving a reason.
+
+- To delete the numbers from your phone, use "Delete all my data" on the app's Sources screen.
+- To remove your results from our current files, tell us your trip code. (Older versions of a public GitHub page can stay in its history, but they contain only numbers and the trip code.)
+
+**Cost.** We do not pay families, and families do not pay us. You buy your water as on any trip. A refillable jug costs about AED 15 (price seen on 8 Dec 2026), and you only buy it once.
+
+**In the app, you will tick these two boxes:**
+
+- "A parent or guardian agrees to this test"
+- "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send"
+
+---
+
+## العربية
+
+<div dir="rtl" lang="ar">
+
+**من نحن.** نحن فريق [TEAM NAME]، طلاب في المرحلة الثانوية في [SCHOOL NAME]. تطبيق Refill Camp هو مشاركتنا في هاكاثون Tatweer، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR NAME]، [SUPERVISOR CONTACT].
+
+**ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في منطقة الظفرة عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
+
+**ما الذي ستقوم به عائلتكم.**
+
+- **عائلة التطبيق:**
+  - *قبل الرحلة:* أضيفوا تطبيق Refill Camp إلى هاتفكم، واملؤوا خطة الماء وبعض الأرقام عن رحلة التخييم السابقة.
+  - *أثناء الرحلة:* اضغطوا على عدّادين.
+  - *في النهاية:* عدّوا عبوات الماء البلاستيكية الصغيرة الفارغة، ثم اضغطوا زر "Send results to the team" (إرسال النتائج إلى الفريق).
+- **عائلة المقارنة:** خيّموا كما تفعلون عادةً، دون التطبيق.
+  - *قبل الرحلة:* أخبرونا عن رحلتكم السابقة في ورقة قصيرة.
+  - *في النهاية:* عدّوا عبوات الماء البلاستيكية الصغيرة الفارغة، وأرسلوا لنا الأرقام.
+
+**ما الذي يُسجَّل.**
+
+- أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة.
+- لا يحفظ التطبيق أي أسماء أو أرقام هواتف أو بريد إلكتروني أو صور أو مواقع.
+- يحفظ التطبيق الأرقام على هاتفكم فقط، ولا يُرسَل أي شيء إلا إذا ضغطتم زر الإرسال.
+- إذا أرسلتم النتائج عبر واتساب، فسيرى الفريق رقم هاتفكم في واتساب كما في أي رسالة، لكننا لن نكتبه أبدًا في نتائجنا.
+
+**أين تُنشر النتائج.** ينشر الفريق الأرقام على موقع GitHub، وهو موقع عام لنشر البرمجيات، حتى يتمكن الحكّام من التحقق من عملنا. لن تظهر عائلتكم إلا برمز الرحلة، مثل `RC-4F7K`. وقد ننقل إجاباتكم عن الأسئلة كما هي، وتحت رمز الرحلة فقط أيضًا.
+
+**الصور.** الصور اختيارية. يجب ألا تظهر في أي صورة ترسلونها (مثل صور الجالونات أو العبوات بعد عدّها) وجوه أو أشخاص أو لوحات أرقام السيارات. نحذف بيانات الموقع من أي صورة قبل نشرها.
+
+**السلامة أولًا.** أحضروا كل الماء الذي تحتاجه عائلتكم. خطة التطبيق هي الحد الأدنى. لا تحملوا ماءً أقل ولا تشربوا أقل من أجل توفير العبوات أبدًا. هذه التجربة تتعلق فقط *بطريقة* حمل الماء.
+
+**القرار لكم.** المشاركة اختيارية، ويمكنكم التوقف في أي وقت دون ذكر السبب.
+
+- لحذف الأرقام من هاتفكم، استخدموا زر "Delete all my data" (احذف كل بياناتي) في شاشة المصادر (Sources) في التطبيق.
+- لحذف نتائجكم من ملفاتنا الحالية، أخبرونا برمز رحلتكم. (قد تبقى النسخ القديمة من صفحة GitHub العامة في سجلّها، لكنها لا تحتوي إلا على الأرقام ورمز الرحلة.)
+
+**التكلفة.** لا ندفع للعائلات، ولا تدفع العائلات لنا. تشترون الماء كما في أي رحلة. سعر الجالون القابل لإعادة التعبئة نحو 15 درهمًا (السعر في 8 ديسمبر 2026)، ويُشترى مرة واحدة فقط.
+
+**في التطبيق ستضعون علامة على هذين المربعين (نص التطبيق باللغة الإنجليزية):**
+
+- "A parent or guardian agrees to this test" (وليّ الأمر موافق على هذه التجربة)
+- "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send" (أفهم أن الأرقام والإجابات القصيرة فقط تُحفظ على هذا الهاتف، وأنه لا يُرسَل أي شيء إلا إذا ضغطتُ زر الإرسال)
+
+</div>
+
+---
+
+## Agreement / الموافقة
+
+I am the parent or guardian. I have read this form, and I agree that my family takes part in the Refill Camp test.
+
+<div dir="rtl" lang="ar">
+
+أنا وليّ الأمر. قرأت هذا النموذج، وأوافق على مشاركة عائلتي في تجربة Refill Camp.
+
+</div>
+
+| | |
+|---|---|
+| Group / المجموعة | ☐ App family / عائلة التطبيق &nbsp;&nbsp; ☐ Comparison family / عائلة المقارنة |
+| Parent or guardian name / اسم وليّ الأمر | |
+| Signature / التوقيع | |
+| Date / التاريخ | |
+| Trip code (written by the team) / رمز الرحلة (يكتبه الفريق) | |
