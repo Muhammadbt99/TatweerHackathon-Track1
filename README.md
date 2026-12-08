@@ -1,0 +1,362 @@
+# Refill Camp
+
+**Fewer plastic bottles at Al Dhafra's desert camps.**
+Refill Camp is a free phone web app for camping families. It helps them (1) plan their water in big refillable jugs instead of small plastic bottles, (2) count what they use during the trip, and (3) see and share what changed.
+
+Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature."
+
+| | |
+|---|---|
+| Team | [TEAM NAME] |
+| Members | [MEMBERS] |
+| School | [SCHOOL NAME] |
+| Use the app | [LIVE LINK] |
+| See every screen with example data | [LIVE LINK]?demo=1 |
+| Demo video | [DEMO VIDEO] |
+
+> **Our testable claim:** "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
+>
+> We test it on real family camping trips on 12–13 Dec 2026 and after. If the claim turns out to be wrong, we will say so here.
+
+**Judges' 3-minute tour**
+
+1. Open [LIVE LINK]?demo=1 to see every screen with example data. A banner says "Example data, not a real trip".
+2. Read [the claim and how it could be proven wrong](#6-impact-and-testable-claim).
+3. Read [the test protocol and results](evidence/README.md).
+4. Check any number in [docs/sources.md](docs/sources.md).
+
+**Contents:** [1. Challenge](#1-the-challenge) · [2. Problem](#2-the-problem) · [3. Who it is for](#3-who-it-is-for) · [4. Situation](#4-the-situation) · [5. Solution](#5-the-solution) · [6. Impact and claim](#6-impact-and-testable-claim) · [7. Feasibility](#7-feasibility-and-deployment) · [8. Scalability](#8-scalability) · [9. Run or verify](#9-how-to-run-or-verify-it) · [10. Tools](#10-tools-used) · [11. Evidence](#11-evidence-and-validation)
+
+---
+
+## 1. The challenge
+
+We entered **Track 1 (Environment): "Protecting Al Dhafra's water and nature."** The track is sponsored by Ma Hawa, which presents the Ma Hawa Environment Award.
+
+One of the ideas in the track brief is: **"Help visitors and residents keep beaches and campsites clean."** Refill Camp works on campsites.
+
+The brief says: "A strong entry shows: What you are protecting, what threatens it, and evidence that your solution reduces the harm." Here is our answer:
+
+| The brief asks | Our answer |
+|---|---|
+| What you are protecting | Al Dhafra's desert campsites, and the camels and wildlife that live there |
+| What threatens it | Single-use plastic water bottles that become camp rubbish |
+| Evidence that the solution reduces the harm | We count the bottles each family throws away on a real trip and compare it with their last trip (see [section 6](#6-impact-and-testable-claim) and [evidence/](evidence/README.md)) |
+
+The rule for every track is: "Pick one place, one group of people and one problem, build the smallest thing that genuinely helps them, and prove that it works." Here is how we followed it:
+
+| | Refill Camp |
+|---|---|
+| One place | The desert camps of Al Dhafra, especially Liwa and Tal Moreeb during the Liwa International Festival (11 Dec 2026 – 2 Jan 2027) |
+| One group of people | Families who go camping there |
+| One problem | Their drinking water comes in many small plastic bottles, and the empty bottles become camp rubbish |
+| The smallest thing that helps | A free phone web app. No account and no download from an app store. It works offline. |
+| Prove that it works | Count the bottles on real trips, compare with the family's last trip, and publish the numbers, even if they are bad |
+
+---
+
+## 2. The problem
+
+Families who camp in Al Dhafra often carry their drinking water as many small single-use plastic bottles. Every empty bottle becomes rubbish at the camp.
+
+**How many bottles?** Here is our own calculation from shop prices and WHO figures (details in [docs/sources.md](docs/sources.md#6-team-calculations)). A family of 5 camping for 2 days, drinking 3 L each per day, needs 30 L of drinking water. In small 500 ml bottles, that is **60 bottles from one short trip**.
+
+**Why it matters.** Plastic left in the desert harms animals. A research paper, "The plight of camels eating plastic waste" (Eriksen et al., 2021, *Journal of Arid Environments*), reports this:
+
+- of more than 30,000 camels evaluated since 2008, 300 had plastic masses in their stomachs;
+- the paper gives a "regional mortality rate of 1%";
+- five of those plastic masses weighed between 6.2 and 63.6 kg.
+
+The paper is about plastic waste in general, not only bottles. But every bottle a family does not bring is one less piece of plastic that could end up there.
+
+**It is a habit, not a one-off.** A UAE resident typically uses 450 plastic water bottles a year (*reported* by Khaleej Times/WAM in 2024; the article does not name the original source).
+
+---
+
+## 3. Who it is for
+
+**Main users: families who camp in Al Dhafra in winter.** This includes families visiting the Liwa International Festival at Tal Moreeb. Inside each family, the app is for whoever plans and buys the water. That is often a parent, but a teenager can easily run the app for the family.
+
+What these users need:
+
+- **A phone that may have weak signal.** The app works offline after the first visit.
+- **No sign-up.** There are no accounts, passwords or personal details.
+- **A quick answer.** "How many big jugs should we bring?"
+- **A reason to switch.** It shows the bottles and the money they save.
+
+Later users: groups of families who share one camp (the planned camp dashboard), and campers at beaches, which the track brief also mentions.
+
+---
+
+## 4. The situation
+
+- **Lots of people visit.** The last Liwa International Festival (12 Dec 2025 – 3 Jan 2026, Tal Moreeb) had more than 700,000 visitors over 23 days (Abu Dhabi Media Office, 20 Feb 2026). Nobody has published how many of them camped, so we do not use this number in any calculation.
+- **Camping is already planned on phones.** The next festival runs 11 Dec 2026 – 2 Jan 2027. Its first official app lets visitors choose and book camping spots and RV parking (Abu Dhabi Media Office, 18 Oct 2026).
+- **Many camps.** There are about 1,700 seasonal winter camps across Al Dhafra's cities (*reported*: this is the reporter's own figure, Aletihad, 2022).
+- **Camp rubbish is already a known issue.** Al Dhafra Municipality runs a «نظافة مخيمك أمانة» ("Keep your camp clean") campaign at the festival camps (Aletihad, 23 Dec 2025).
+- **Abu Dhabi already acts on plastic bottles.** The Single-Use Plastic Policy aims to recover 50% of the single-use plastic water bottles used in the emirate, "which amounts to 7,500 tonnes" (EAD, 2023). So far EAD reports more than 470 million bags prevented, about 267 million bottles collected, and 7,386 tonnes kept out of landfill (Abu Dhabi Media Office, 22 Apr 2026).
+- **What the track sponsor says publicly.** Ma Hawa's sustainability page lists "Bottled water has to come in plastic" as an old assumption. It also says Ma Hawa does not publish plastic-saving figures until they are measured. We follow the same rule: we only report savings we have measured.
+
+**Where Refill Camp fits.** Clean-up campaigns pick up rubbish after it is made. Recycling collects bottles after they are used. Refill Camp works one step earlier. It helps a family not bring the small bottles in the first place.
+
+We have no partnership with any of the organisations above. We only cite their public pages. All sources: [docs/sources.md](docs/sources.md).
+
+---
+
+## 5. The solution
+
+Refill Camp is one web page that works like a phone app. It has 7 screens, shown one at a time with a simple step bar:
+
+| # | Screen | What the family does |
+|---|---|---|
+| 1 | **Welcome + consent** | Reads what this is ("a school hackathon test") and ticks two boxes: "A parent or guardian agrees to this test" and "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send". |
+| 2 | **Plan your water** | Enters the number of people (1–30), days out (1–14), the weather ("Normal winter day" or "Hot day, over 30 °C"), two ticks that are on by default ("We'll cook with this water", +3 L, and "Washing hands, dishes and wudu", +2 L, per person per day) and optional extra litres. The app shows the total litres, the number of big 18.9 L jugs, "That would be N small 500 ml bottles", and the money compared (bottles vs jug refills). "Start this trip" saves the plan and makes a random trip code like `RC-4F7K`. |
+| 3 | **Before you go (last trip)** | "Think about your last camping trip": people, days, how many small plastic bottles were thrown away, and "How sure are you?" (I counted them / Good guess / Rough guess). This is the **baseline**: the starting number we compare against. |
+| 4 | **On the trip** | Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Counts save instantly. |
+| 5 | **After the trip** | "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no, plus an optional place name, never an address), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" and "Anything else?". |
+| 6 | **Results** | Bottles per person per day, last trip vs this trip, the % change, bottles avoided and the estimated money saved. A plain sentence says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" and "Copy as a spreadsheet row". |
+| 7 | **Sources** | Every number with its source, link and date checked. Also "About this app" and a "Delete all my data" button. |
+
+Screenshots of the screens are in [docs/screenshots/](docs/screenshots/).
+
+**How the water plan is worked out.** Every figure comes from the World Health Organization (WHO) or is marked as our choice:
+
+| Part | Litres per person per day | Source |
+|---|---|---|
+| Drinking and food, normal winter day | 3 | WHO Technical Note 9: range 2.5–3. We use the top because this is the desert (team choice). |
+| Drinking, "Hot day, over 30 °C" | 4.5 | WHO (2003) "Domestic Water Quantity, Service Level and Health", Table 2, "Manual labour in high temperatures". WHO does not tie this to an exact temperature, so "over 30 °C" is our label. The app also says "Drink more on hot days". |
+| Cooking (box ticked by default) | +3 | WHO Technical Note 9: basic cooking range 3–6, bottom of the range (team choice) |
+| Washing hands, dishes and wudu (box ticked by default) | +2 | WHO Technical Note 9: basic hygiene range 2–6, bottom of the range (team choice) |
+| Extra (the family chooses) | +0 or more | The family's own number |
+| Spill and waste reserve | +10% | WHO: "Assume 10% wastage from spills, leaks and waste" |
+
+Jugs = total litres including the reserve ÷ 18.9, rounded up. The result card says: **"This is a minimum. Don't count on refilling at the camp; bring it all with you."** Refill Camp is about *how* water is carried. It never asks anyone to carry or drink less.
+
+**Design rules we kept:**
+
+- **Works offline.** After the first visit the phone keeps a copy of the app (using a "service worker"), so it works in the desert with no signal.
+- **No personal data.** No names, phone numbers, emails, photos or locations. Numbers are saved only on the phone, and nothing is sent unless the user presses Send.
+- **Every number has a source.** All figures live in one file, `src/constants.js`, with their source and date. The Sources screen shows them.
+- **Easy to check.** `?demo=1` shows every screen with clearly labelled example data. Each screen also has its own link (`#plan`, `#trip`, `#results` and so on).
+- **Simple enough to explain.** Plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers. Our team can explain every file.
+
+---
+
+## 6. Impact and testable claim
+
+### What one family can save
+
+This is our own calculation from the prices we saw on 8 Dec 2026 ([docs/sources.md](docs/sources.md#6-team-calculations)). A family of 5 camps for 2 days at 3 L of drinking water per person per day, so it needs 30 L of drinking water:
+
+| | Small 500 ml bottles | 18.9 L jug refills |
+|---|---|---|
+| How many | 60 bottles | 2 refills |
+| Cost | AED 59.40 | AED 23.10 |
+| **Saving per trip** | | **about 60 bottles and AED 36** |
+
+This counts **drinking water only**, because only drinking water replaces small bottles. The app's full plan also includes cooking and washing water and a 10% reserve. For this family on a normal winter day it shows 88 L, or 5 jugs.
+
+### The claim
+
+> "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
+
+**Words explained**
+
+- **Per person per day** means bottles ÷ (people × days). This lets us compare a big family on a long trip with a small family on a short one.
+- **Baseline** is the starting number we compare against: the family's bottles per person per day on their **last** trip.
+- **Falsifiable** means a test could show the claim is wrong. A good claim must be falsifiable, otherwise it proves nothing.
+
+**How we measure it**
+
+- **Before** = last trip's bottles ÷ (last trip's people × days). This is entered in the app *before* the family leaves, and it is never changed afterwards.
+- **Now** = the empty small plastic water bottles counted in the rubbish at the end of this trip ÷ (people × days). If the family could not count, the app falls back to its "bottle opened" counter and says so.
+- For one family, the claim **held** if Now is at most half of Before.
+
+### How the claim could be proven wrong
+
+**The claim is wrong for a family** if its bottles per person per day this trip are more than half of its last trip's. We will report every family where this happens.
+
+**The app may not be the cause** if the comparison family also drops a lot. A comparison family camps normally without the app. If its bottles also fall by 50% or more, the drop may come from something else (the weather, festival rules, or simply being watched). Then we cannot say the app caused it, and we will say so.
+
+We will also report these warning signs:
+
+- **The two counts disagree.** The "Small plastic bottle opened" counter is much higher than the count in the rubbish. That may mean the rubbish count missed some bottles. We publish both numbers.
+- **Families stop using the app.** They do not finish, or they answer "no" to "Would you use Refill Camp again?"
+
+### Rules we set before the test (team protocol choices)
+
+We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them to fit the results. The full version is in [evidence/README.md](evidence/README.md#2-rules-we-fixed-before-the-test).
+
+- **What we count:** empty single-use plastic **water** bottles of any size smaller than a big jug. The same rule applies to the last trip and this trip.
+- **The overall verdict:** we report "X of N app families met the claim". N includes every app family that started. The verdict is one of three:
+  - **supported:** at least 2 finished app families met the claim, and none failed it;
+  - **failed:** any finished app family did not meet it, and we explain what happened;
+  - **could not be tested:** anything else.
+- **A blank result is not a pass.** If a family had no baseline (for example, 0 bottles last trip, or they could not remember), the result is "could not be tested".
+
+### Honest limits
+
+- **The baseline is a memory.** Families remember their last trip, and memory can be wrong. The app asks "How sure are you?" and we report the answer next to every result.
+- **The data is self-reported.** Families count their own bottles. Photos of the counted bottles (no faces) help, but they are not proof.
+- **The sample is small.** With 2 to 4 families, the results show whether the idea can work, not how well it works for everyone.
+- **Being watched changes behaviour.** Families who know they are in a test may use fewer bottles anyway. That is why we try to include a comparison family.
+- **We measure bottles used, not litter found.** Fewer bottles brought means fewer bottles that can become desert litter, but we do not survey litter around camps.
+
+---
+
+## 7. Feasibility and deployment
+
+**Cost to run the app: nothing.** The app is a set of static files (files that are just sent to the phone as they are, with no server program). They are hosted free on GitHub Pages. There is no server, no database and no accounts to look after.
+
+**Cost to a family (prices seen 8 Dec 2026):**
+
+- **Refillable jugs:** AED 15 each, bought once. A family that already has a water-dispenser jug at home can use it.
+- **Refills:** AED 11.55 for 18.9 L, when an empty jug is handed in.
+- **Per litre** (our calculation): about AED 0.61 from a jug refill, compared with AED 1.98 from 500 ml bottles.
+- **First trip** (our calculation, for the worked example's drinking water): 2 new jugs plus 2 refills cost AED 53.10. That is already less than AED 59.40 for 60 small bottles.
+
+**How families get it:**
+
+1. The team shares the link by WhatsApp or a QR code.
+2. The family adds it to their home screen.
+3. From then on it opens like an app and works offline.
+
+**How we deploy:** we push the files to GitHub, and GitHub Pages serves them. The app uses only relative links, so it works from any folder, including a GitHub Pages sub-path.
+
+**Status (the team ticks these as they happen):**
+
+- [ ] Core screens usable on a phone (target: 11 Dec 2026, night)
+- [ ] Live on GitHub Pages: [LIVE LINK]
+- [ ] Logic tests passing (`node --test`)
+- [ ] Every source in [docs/sources.md](docs/sources.md) re-checked by a team member against the original page
+- [ ] Real family trips done (12–13 Dec 2026)
+- [ ] Milestone 3, "working core, tested with at least 2 real people" (15 Dec 2026, 23:59 UAE)
+- [ ] Final submission, "working MVP and all proof" (19 Dec 2026, 23:59 UAE)
+
+**Limits we know about:**
+
+- **Jugs are heavy.** 18.9 L of water weighs about 19 kg, so families need a tap or pump, and someone strong enough to lift the jug.
+- **Very small trips don't save money.** Our calculation: 1 person on a 1-day trip drinks 3 L, which is 6 small bottles (AED 5.94). One jug refill costs AED 11.55. The app shows the money honestly even when bottles are cheaper. The plastic saving is still real.
+- **Refill points in the desert are not confirmed.** That is why the app tells families to bring all their water with them.
+- **Data is saved in one browser only.** If a family opens the app from WhatsApp one day and from the home-screen icon the next, it looks empty. The welcome screen and the tester sheet say: "Always open Refill Camp the same way, for example from your home screen icon."
+- **English only for now.** Arabic is a planned upgrade. Our tester sheet and consent form are already in English and Arabic.
+- **The data is self-reported and the baseline is a memory.** See [Honest limits](#honest-limits).
+
+---
+
+## 8. Scalability
+
+**More users cost nothing more.** Each phone does its own maths and keeps its own data, so more families do not need a bigger server.
+
+**A "what if" estimate (not a result).** If 1,000 camping families each made one trip like our worked example (5 people, 2 days) in a season, they would avoid about **60,000 small bottles**. That is 1,000 × 60. We chose 1,000 because it is fewer than the about 1,700 winter camps *reported* in Al Dhafra. We do not multiply by the festival's 700,000 visitors, because nobody has published how many of them camped.
+
+**Planned upgrades (after the 12–13 Dec test weekend; not in the first build):**
+
+1. **Weather-aware plan.** Use a free forecast (Open-Meteo, no key needed) for the trip dates.
+2. **Confirmed refill map.** Show only refill points the team has confirmed by phone, each with the date it was confirmed (`data/refill-points.json`). The questions we ask are in [docs/refill-call-script.md](docs/refill-call-script.md).
+3. **Camp dashboard.** Several families in one camp see the total bottles they avoided together.
+4. **Evidence page in the app.** Show the team's measured results inside the app.
+5. **Arabic.** All app text is already kept in one place so it can be translated.
+
+**Other places it could work (ideas only, no agreements):**
+
+- Beaches, which the track brief also names.
+- School trips.
+- Next to the festival's camping-booking app, because both are used when a family plans its trip.
+
+The same app works with different numbers in the sources file.
+
+---
+
+## 9. How to run or verify it
+
+**Try it online:** [LIVE LINK]. Add `?demo=1` to see every screen with example data.
+
+**Run it on your computer** (you need Python):
+
+```
+python -m http.server 8080
+```
+
+Run this in the project folder, then open <http://localhost:8080/> in a browser. Each screen has its own link: `#welcome`, `#plan`, `#before`, `#trip`, `#after`, `#results`, `#sources`. For example: <http://localhost:8080/?demo=1#results>.
+
+**Run the logic tests** (you need Node.js; no packages to install):
+
+```
+node --test
+```
+
+The tests check the water plan maths (`src/plan.js`), the trip results and the claim check (`src/trip.js`), and that the results spreadsheet has the right columns.
+
+**Check our work:**
+
+| To check... | Look at |
+|---|---|
+| Every number and its source | The app's Sources screen, `src/constants.js`, [docs/sources.md](docs/sources.md) |
+| How "claim held" is decided | `src/trip.js` and its tests |
+| How we test with real families | [evidence/README.md](evidence/README.md) |
+| What the app should do | [docs/spec.md](docs/spec.md), our single source of truth |
+
+**What is in this repo:**
+
+| Path | What it is |
+|---|---|
+| `index.html`, `src/`, `sw.js`, the manifest | The app |
+| `tests/` | Logic tests, run with `node --test` |
+| `docs/spec.md` | The build spec |
+| `docs/sources.md` | Every source, with links and dates |
+| `docs/checkin-2.md` | Our plan for Check-in 2 (10 Dec 2026) |
+| `docs/refill-call-script.md` | What we ask when we phone a possible refill point |
+| `docs/screenshots/` | Pictures of every screen |
+| `data/refill-points.json` | Possible refill points found on public pages. All are **unconfirmed**. None is shown in the app until the team confirms it by phone. |
+| `evidence/` | Test protocol, consent form, tester sheet, results and feedback |
+
+---
+
+## 10. Tools used
+
+- **Plain HTML, CSS and JavaScript** (ES modules). No frameworks and no build step.
+- **Browser features:** a service worker (works offline), `localStorage` (saves numbers on the phone), the Web Share API (the Send button) and a web app manifest (home-screen icon).
+- **Node.js built-in test runner** (`node --test`) for the logic tests.
+- **Headless Microsoft Edge** (Edge running without a window) for the screenshots.
+- **Python's `http.server`** to run the app locally.
+- **GitHub and GitHub Pages** for the code and the free hosting.
+- **An AI assistant (Claude)** for research and coding help. The rules encourage this: "All AI tools are encouraged". Every fact it found is listed with its original link and the date it was read in [docs/sources.md](docs/sources.md), so anyone can check it. A team member re-checks each source before the final submission, and our team must be able to explain every file.
+
+---
+
+## 11. Evidence and validation
+
+**Status: To be filled after the 12–13 Dec 2026 trips.**
+
+The full test protocol is in [evidence/README.md](evidence/README.md):
+
+- at least 2 "app" families, plus ideally 1 "comparison" family that camps normally without the app;
+- before, during and after steps;
+- a results spreadsheet;
+- photos with no faces;
+- what we do if the claim fails.
+
+**Summary of results** (a subset of the spreadsheet columns; all 24 columns are in [evidence/README.md](evidence/README.md#11-results)):
+
+| trip_code | group | people | days | baseline_sureness | count_source | before_per_person_day | now_per_person_day | change_pct | claim_held |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+
+- App families that started: To be filled after the 12–13 Dec 2026 trips
+- App families that finished: To be filled after the 12–13 Dec 2026 trips
+- App families that met the claim: To be filled after the 12–13 Dec 2026 trips
+- Comparison family's change: To be filled after the 12–13 Dec 2026 trips
+- Verdict (supported / failed / could not be tested): To be filled after the 12–13 Dec 2026 trips
+
+**What the evidence folder will hold:**
+
+- [ ] `evidence/results.csv`: one row per family, using the columns in `evidence/results-template.csv`
+- [ ] `evidence/feedback.md`: families' own words, copied exactly
+- [ ] `evidence/photos/`: jugs at camp and counted bottles, with no faces
+- [ ] The tester log in `evidence/README.md` (trip codes only, no names)
+- Signed consent forms stay on paper with our supervisor. They are never uploaded.
+
+We wrote the claim, the counting rule and the pass/fail rule before the trips, on [DATE RULES WRITTEN]. The file history on GitHub shows when.
