@@ -2,7 +2,9 @@
 
 > **For the team:** fill in `[LIVE LINK]` and `[TEAM CONTACT]`, then print. Give **Sheet A** to app families and **Sheet B** to the comparison family. Each sheet comes in English and Arabic. **The Arabic is a draft and needs a fluent check:** a fluent Arabic speaker must read it before printing.
 >
-> **Two new questions.** The app is getting two new questions: "Where do you usually camp?" and an optional count of other drinks. Both sheets ask them on paper too, so the answers are kept whichever app version a family has. Only **water** bottles count toward our claim. Other drinks are extra information.
+> **Two new questions.** Since version 1.3.0 the app asks "Where do you usually camp?" and an optional count of other drinks (juice or soda bottles and cans), on the Last trip and After screens. Both sheets ask them on paper too, so the answers are kept even if a family has an older copy of the app. Only **water** bottles count toward our claim. Other drinks are extra information.
+>
+> **Arabic in the app.** The app can now be used in Arabic (the English / العربية button on the welcome screen). The Arabic sheets below quote the app's Arabic words, with the English in brackets.
 
 ---
 
@@ -11,7 +13,7 @@
 **Your trip code:** ______________ (write it here when the app shows it)
 
 **Where do you usually camp?** ☐ Liwa / Tal Moreeb &nbsp; ☐ Elsewhere in Al Dhafra &nbsp; ☐ Another emirate &nbsp; ☐ We don't usually camp
-(If the app asks this too, give the same answer.)
+(The app asks this too, on the Last trip screen. Give the same answer.)
 
 ### The golden rule
 
@@ -42,23 +44,23 @@ Open the app once while you have signal. After that, it works at the camp with n
 
 1. **Welcome:** read it and tick both boxes. A parent or guardian must agree.
 2. **Plan your water:** enter people, days and weather. Press **Start this trip**, then write the trip code at the top of this sheet.
-3. **Before you go (last trip):** think about your last camping trip. Enter the people, the days and how many small plastic **water** bottles you threw away (see "What to count" below). Then choose how sure you are: "I counted them", "Good guess" or "Rough guess". Be honest: a rough guess is fine, as long as you choose "Rough guess". **Don't change these numbers later.**
+3. **Before you go (last trip):** think about your last camping trip. Enter the people, the days, where you usually camp, and how many small plastic **water** bottles you threw away (see "What to count" below). Juice or soda bottles and cans go in the optional "Other drinks" box. Then choose how sure you are: "I counted them", "Good guess" or "Rough guess". Be honest: a rough guess is fine, as long as you choose "Rough guess". **Don't change these numbers later.**
 4. **Bring all the water you need.** The plan is a minimum: "Don't count on refilling at the camp; bring it all with you." Never carry or drink less water to save bottles.
 
 ### Step 3: on the trip
 
-- Each time someone **opens a small plastic bottle**, tap **+** on "Small plastic bottle opened".
-- Each time someone **fills a cup or bottle from a big jug**, tap **+** on "Filled a cup or bottle from a big jug".
-- If you tap by mistake, use **−**.
+- Each time someone **opens a small plastic water bottle**, tap **+ Add one** on "Small plastic WATER bottle opened".
+- Each time someone **fills a cup or bottle from a big jug**, tap **+ Add one** on "Filled a cup or bottle from a big jug".
+- If you tap by mistake, tap **Undo**.
 - Put every empty small plastic water bottle in **one bag**. Don't throw any away before you count.
 
 ### Step 4: at the end of the trip
 
 1. Gather **all** the empty small plastic water bottles from this trip: from the rubbish bags, the car and around the camp. Count them.
-2. **After the trip:** check "How many people actually came?" and "How many days did you actually stay?". The app fills them in from your plan; change them if your trip was different. Then enter the **water** bottle count in "Empty small plastic bottles in your rubbish at the end (count them)", and answer the other questions.
-3. **Other drinks (optional):** count the empty juice, soda and laban bottles and cans **separately**. They don't count toward our claim; we only record them as extra information. If the app asks about other drinks, enter the number there too.
+2. **After the trip:** check "How many people actually came?" and "How many days did you actually stay?". The app fills them in from your plan; change them if your trip was different. Then enter the **water** bottle count in "Empty small plastic WATER bottles in your rubbish at the end (count them)", and answer the other questions.
+3. **Other drinks (optional):** count the empty juice, soda and laban bottles and cans **separately**. They don't count toward our claim; we only record them as extra information. The app asks for them on the After screen ("Juice or soda bottles and cans in the rubbish"): enter the number there too.
    Other drinks from this trip: ______________
-4. **Results:** press **"Send results to the team"** and send it to [TEAM CONTACT]. If you can, also press "Copy as a spreadsheet row" and paste it into the same chat. If you counted other drinks and the app did not ask, add the number to the same chat.
+4. **Results:** press **"Send results to the team"** and send it to [TEAM CONTACT]. If you can, also press "Copy as a spreadsheet row" and paste it into the same chat.
 
 ### What to count
 
@@ -81,7 +83,7 @@ Use the same rule when you think about your last trip.
 
 Make one mark (|) each time. At the end, send a photo of this box to the team with your trip code.
 
-| Small plastic bottle opened | Filled a cup or bottle from a big jug |
+| Small plastic WATER bottle opened | Filled a cup or bottle from a big jug |
 |---|---|
 | | |
 | | |
@@ -101,8 +103,8 @@ Questions? [TEAM CONTACT]. Thank you!
 
 **رمز رحلتكم:** ______________ (اكتبوه هنا عندما يظهر في التطبيق)
 
-**أين تخيّمون عادةً؟** ☐ ليوا / تل مرعب &nbsp; ☐ مكان آخر في الظفرة &nbsp; ☐ إمارة أخرى &nbsp; ☐ لا نخيّم عادةً
-(إذا سألكم التطبيق هذا السؤال أيضًا، فأعطوا الإجابة نفسها.)
+**أين تخيّمون عادةً؟** ☐ ليوا / تل مرعب &nbsp; ☐ مكان آخر في منطقة الظفرة &nbsp; ☐ إمارة أخرى &nbsp; ☐ لا نخيّم عادةً
+(يسألكم التطبيق هذا السؤال أيضًا في شاشة «الرحلة السابقة». أعطوا الإجابة نفسها.)
 
 ### القاعدة الذهبية
 
@@ -131,31 +133,31 @@ Questions? [TEAM CONTACT]. Thank you!
 
 ### الخطوة 2: قبل أن تنطلقوا
 
-1. **شاشة الترحيب (Welcome):** اقرؤوها وضعوا علامة على المربعين. يجب أن يوافق وليّ الأمر.
-2. **خطة الماء (Plan your water):** أدخلوا عدد الأشخاص وعدد الأيام والطقس. اضغطوا **Start this trip** (ابدأ هذه الرحلة)، ثم اكتبوا رمز الرحلة في أعلى هذه الورقة.
-3. **قبل أن تذهبوا (Before you go):** تذكّروا رحلة التخييم السابقة. أدخلوا عدد الأشخاص وعدد الأيام وعدد عبوات **الماء** البلاستيكية الصغيرة التي رميتموها (انظروا «ماذا تعدّون» في الأسفل)، ثم اختاروا مدى تأكدكم: "I counted them" (عددتُها) أو "Good guess" (تخمين جيد) أو "Rough guess" (تخمين تقريبي). كونوا صادقين: التخمين التقريبي مقبول، بشرط أن تختاروا "Rough guess" (تخمين تقريبي). **لا تغيّروا هذه الأرقام لاحقًا.**
+1. **البداية (Welcome):** لاستخدام التطبيق بالعربية، اضغطوا زر «العربية» في أعلى الشاشة. اقرؤوا الصفحة وضعوا علامة على المربعين. يجب أن يوافق وليّ الأمر.
+2. **خطة الماء (Plan your water):** أدخلوا عدد الأشخاص وعدد الأيام والطقس. اضغطوا **«ابدأ هذه الرحلة»** (Start this trip)، ثم اكتبوا رمز الرحلة في أعلى هذه الورقة.
+3. **قبل أن تذهبوا: رحلتكم السابقة (Before you go):** تذكّروا رحلة التخييم السابقة. أدخلوا عدد الأشخاص وعدد الأيام وأين تخيّمون عادةً وعدد عبوات **الماء** البلاستيكية الصغيرة التي رميتموها (انظروا «ماذا تعدّون» في الأسفل). عبوات وعلب العصير أو المشروبات الغازية تُكتب في خانة «مشروبات أخرى» الاختيارية. ثم اختاروا مدى تأكدكم: «عددناها» (I counted them) أو «تخمين جيد» (Good guess) أو «تخمين تقريبي» (Rough guess). كونوا صادقين: التخمين التقريبي مقبول، بشرط أن تختاروا «تخمين تقريبي». **لا تغيّروا هذه الأرقام لاحقًا.**
 4. **أحضروا كل الماء الذي تحتاجونه.** الخطة هي الحد الأدنى: لا تعتمدوا على إعادة التعبئة في المخيم، وأحضروا كل الماء معكم. لا تحملوا ماءً أقل ولا تشربوا أقل من أجل توفير العبوات أبدًا.
 
 ### الخطوة 3: أثناء الرحلة
 
-- كلما **فتح أحدكم عبوة بلاستيكية صغيرة**، اضغطوا **+** على "Small plastic bottle opened" (فُتحت عبوة بلاستيكية صغيرة).
-- كلما **ملأ أحدكم كوبًا أو قارورة من جالون كبير**، اضغطوا **+** على "Filled a cup or bottle from a big jug" (مُلئ كوب أو قارورة من جالون كبير).
-- إذا ضغطتم بالخطأ، فاستخدموا **−**.
+- كلما **فتح أحدكم عبوة ماء بلاستيكية صغيرة**، اضغطوا **+ «أضف واحدة»** على عدّاد «فُتحت عبوة ماء بلاستيكية صغيرة» (Small plastic WATER bottle opened).
+- كلما **ملأ أحدكم كوبًا أو قارورة من جالون كبير**، اضغطوا **+ «أضف واحدة»** على عدّاد «مُلئ كوب أو قارورة من جالون كبير» (Filled a cup or bottle from a big jug).
+- إذا ضغطتم بالخطأ، فاضغطوا **«تراجع»** (Undo).
 - ضعوا كل عبوة ماء بلاستيكية صغيرة فارغة في **كيس واحد**. لا ترموا أي عبوة قبل العدّ.
 
 ### الخطوة 4: في نهاية الرحلة
 
 1. اجمعوا **كل** عبوات الماء البلاستيكية الصغيرة الفارغة من هذه الرحلة: من أكياس القمامة والسيارة وحول المخيم، ثم عدّوها.
-2. **بعد الرحلة (After the trip):** تأكدوا من "How many people actually came?" (كم شخصًا جاء فعلًا؟) و"How many days did you actually stay?" (كم يومًا بقيتم فعلًا؟). يملؤهما التطبيق من خطتكم، فغيّروهما إذا كانت رحلتكم مختلفة. ثم أدخلوا عدد عبوات **الماء** في خانة "Empty small plastic bottles in your rubbish at the end (count them)" (العبوات البلاستيكية الصغيرة الفارغة في قمامتكم في النهاية)، وأجيبوا عن بقية الأسئلة.
-3. **مشروبات أخرى (اختياري):** عدّوا عبوات وعلب العصير والمشروبات الغازية واللبن الفارغة **وحدها**. لا تُحتسب ضمن ادعائنا، ونسجّلها كمعلومة إضافية فقط. إذا سألكم التطبيق عن المشروبات الأخرى، فأدخلوا العدد هناك أيضًا.
+2. **بعد الرحلة (After the trip):** تأكدوا من «كم شخصًا جاء فعلًا؟» و«كم يومًا بقيتم فعلًا؟». يملؤهما التطبيق من خطتكم، فغيّروهما إذا كانت رحلتكم مختلفة. ثم أدخلوا عدد عبوات **الماء** في خانة «عبوات الماء البلاستيكية الصغيرة الفارغة في قمامتكم في النهاية (عدّوها)» (Empty small plastic WATER bottles in your rubbish at the end)، وأجيبوا عن بقية الأسئلة.
+3. **مشروبات أخرى (اختياري):** عدّوا عبوات وعلب العصير والمشروبات الغازية واللبن الفارغة **وحدها**. لا تُحتسب ضمن فرضيتنا، ونسجّلها كمعلومة إضافية فقط. يسألكم التطبيق عنها في شاشة «بعد الرحلة» («عبوات وعلب العصير أو المشروبات الغازية في القمامة»)، فأدخلوا العدد هناك أيضًا.
    المشروبات الأخرى من هذه الرحلة: ______________
-4. **النتائج (Results):** اضغطوا زر **"Send results to the team"** (إرسال النتائج إلى الفريق) وأرسلوها إلى [TEAM CONTACT]. وإن أمكن، اضغطوا أيضًا "Copy as a spreadsheet row" (نسخ كسطر في جدول) والصقوه في المحادثة نفسها. إذا عددتم المشروبات الأخرى ولم يسألكم التطبيق عنها، فأضيفوا العدد في المحادثة نفسها.
+4. **النتائج (Results):** اضغطوا زر **«إرسال النتائج إلى الفريق»** (Send results to the team) وأرسلوها إلى [TEAM CONTACT]. وإن أمكن، اضغطوا أيضًا «نسخ كسطر في جدول» (Copy as a spreadsheet row) والصقوه في المحادثة نفسها.
 
 ### ماذا تعدّون
 
-**عبوات الماء فقط هي التي تُحتسب ضمن ادعائنا.**
+**عبوات الماء فقط هي التي تُحتسب ضمن فرضيتنا.**
 
-| عدّوها (كل عبوة = 1) | لا تحتسبوها ضمن الادعاء |
+| عدّوها (كل عبوة = 1) | لا تحتسبوها ضمن الفرضية |
 |---|---|
 | عبوات **الماء** البلاستيكية الصغيرة الفارغة ذات الاستخدام الواحد بكل أحجامها: 200 مل، 330 مل، 500 مل، 1.5 لتر. عبوة 1.5 لتر تُحسب **1**. | عبوات وعلب العصير أو المشروبات الغازية أو اللبن: اكتبوها في سطر «مشروبات أخرى» بدلًا من ذلك (اختياري) |
 | العبوات من **هذه** الرحلة فقط | القوارير الزجاجية |
@@ -172,7 +174,7 @@ Questions? [TEAM CONTACT]. Thank you!
 
 ضعوا خطًا (|) في كل مرة. في النهاية، أرسلوا صورة لهذا المربع إلى الفريق مع رمز الرحلة.
 
-| فُتحت عبوة بلاستيكية صغيرة | مُلئ كوب أو قارورة من جالون كبير |
+| فُتحت عبوة ماء بلاستيكية صغيرة | مُلئ كوب أو قارورة من جالون كبير |
 |---|---|
 | | |
 | | |
@@ -199,6 +201,7 @@ You camp **exactly as you normally do**. You do not use the app. We only need th
 | How many days was it? | |
 | How many small plastic **water** bottles did you throw away? Water bottles only; a 1.5 L bottle counts as 1. (Use "What to count" on Sheet A.) | |
 | How sure are you? | ☐ I counted them &nbsp; ☐ Good guess &nbsp; ☐ Rough guess |
+| Other drinks (optional): juice, soda or laban bottles and cans you threw away last time. Extra information only; they don't count toward the claim. | |
 
 Don't change Part 1 after the trip.
 
@@ -234,11 +237,12 @@ Then send the numbers, or a photo of this sheet (with no names on it), to [TEAM 
 
 | السؤال | الإجابة |
 |---|---|
-| أين تخيّمون عادةً؟ | ☐ ليوا / تل مرعب &nbsp; ☐ مكان آخر في الظفرة &nbsp; ☐ إمارة أخرى &nbsp; ☐ لا نخيّم عادةً |
+| أين تخيّمون عادةً؟ | ☐ ليوا / تل مرعب &nbsp; ☐ مكان آخر في منطقة الظفرة &nbsp; ☐ إمارة أخرى &nbsp; ☐ لا نخيّم عادةً |
 | كم شخصًا كان في رحلة التخييم السابقة؟ | |
 | كم يومًا استغرقت؟ | |
 | كم عبوة **ماء** بلاستيكية صغيرة رميتم؟ عبوات الماء فقط، وعبوة 1.5 لتر تُحسب 1. (استخدموا «ماذا تعدّون» في الورقة أ) | |
-| ما مدى تأكدكم؟ | ☐ عددتُها (I counted them) &nbsp; ☐ تخمين جيد (Good guess) &nbsp; ☐ تخمين تقريبي (Rough guess) |
+| ما مدى تأكدكم؟ | ☐ عددناها (I counted them) &nbsp; ☐ تخمين جيد (Good guess) &nbsp; ☐ تخمين تقريبي (Rough guess) |
+| مشروبات أخرى (اختياري): عبوات وعلب العصير أو المشروبات الغازية أو اللبن التي رميتموها في المرة السابقة. معلومة إضافية فقط، لا تُحتسب ضمن الفرضية. | |
 
 لا تغيّروا الجزء 1 بعد الرحلة.
 
@@ -250,7 +254,7 @@ Then send the numbers, or a photo of this sheet (with no names on it), to [TEAM 
 | كم يومًا؟ | |
 | الطقس | ☐ يوم شتوي عادي &nbsp; ☐ يوم حار، أكثر من 30 درجة مئوية |
 | عبوات **الماء** البلاستيكية الصغيرة الفارغة من هذه الرحلة. اجمعوها من أكياس القمامة والسيارة وحول المخيم، ثم عدّوها. | |
-| مشروبات أخرى (اختياري): عبوات وعلب العصير أو المشروبات الغازية أو اللبن الفارغة من هذه الرحلة. عدّوها وحدها، فهي لا تُحتسب ضمن الادعاء. | |
+| مشروبات أخرى (اختياري): عبوات وعلب العصير أو المشروبات الغازية أو اللبن الفارغة من هذه الرحلة. عدّوها وحدها، فهي لا تُحتسب ضمن الفرضية. | |
 | الجالونات الكبيرة المستخدمة (0 إذا لم تستخدموا أيًّا منها) | |
 | هل أعدتم تعبئة جالون أثناء الرحلة؟ | ☐ نعم &nbsp; ☐ لا |
 

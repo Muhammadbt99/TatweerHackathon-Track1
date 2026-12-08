@@ -44,20 +44,22 @@ BUILT SO FAR.
 - Working core v0.1 (tag v0.1-core): 7 screens.
   - Welcome and consent.
   - Plan your water: people, days and weather, giving litres, big jugs, the small bottles avoided and the money compared.
-  - Last trip.
-  - On-trip counters.
+  - Last trip, including "Where do you usually camp?" and other drinks (extra info, not in the claim).
+  - On the trip: two counters, "Small plastic WATER bottle opened" and "Filled a cup or bottle from a big jug", each with a "Today" line and Undo.
   - After the trip.
   - Results, with an honest sentence on the 50% claim.
   - Sources: every number with its source and date.
   It works offline.
 - A new Liwa desert design in light and dark mode.
-- 90 automated tests passing on 8 Dec (npm test).
+- Release A, version 1.3.0 (frozen on 10 Dec for our testers). It adds a share card picture, a live weather check (Open-Meteo, only when the family presses its button), a camp challenge with 10 badges (never for having fewer bottles), and the whole app in Arabic (a draft for a fluent speaker to check).
+- We also tested 4 free on-device AI detectors for counting bottles from a photo. The best got only 2 of 8 real photos right (within 10% or 1 bottle), so we dropped it for a tap-to-count photo.
+- [TEST COUNT] automated tests passing on 10 Dec (npm test).
 - Test kits:
   - family protocol, consent form and tester sheet (English and draft Arabic);
   - usability test plan;
   - gathering test plan.
 
-IN PROGRESS. Share card, live weather, camp challenge and Arabic.
+IN PROGRESS. A fluent check of the Arabic, and the three tests from 11 Dec.
 
 NEXT. Refill map, tap-to-count photo, evidence board and leaderboard.
 

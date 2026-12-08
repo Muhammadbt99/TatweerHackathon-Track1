@@ -56,6 +56,35 @@ Link: <https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-ho
 - The **50%** line in our testable claim.
 - The **"over 30 °C"** label on the hot-day option. WHO's 4.5 L figure (section 4) is not tied to an exact temperature, so the 30 °C line is ours.
 - Using the 10% spill reserve from WHO's emergency sample calculation for a family camping trip.
+- The **10 jug fills** for the "Refill regular" badge: low enough to earn on a short trip. It is not a health figure.
+
+### 1.5 Numbers from the extra features (weather and badges)
+
+These rows are also on the app's Sources screen, under "Numbers from extra features". All pages were read on 8 Dec 2026 and opened again on 9 Dec 2026.
+
+**Weather box** (`src/features/weather/`)
+
+| Number in the app | Source and where to look | Label |
+|---|---|---|
+| **Forecasts up to 16 days ahead.** The app asks for 16 days and checks the first day of the trip against it. | Open-Meteo, Forecast API docs: <https://open-meteo.com/en/docs>. The `forecast_days` parameter: "Per default, only 7 days are returned. Up to 16 days of forecast are possible." | Source |
+| **Free for non-commercial use**, such as this school project: "Less than 10'000 API calls per day, 5'000 per hour and 600 per minute". | Open-Meteo terms: <https://open-meteo.com/en/terms>. The same page says its web server log files "will be deleted after a period of 90 days" (the consent form repeats this). | Source |
+| **Credit and licence.** The data is under CC BY 4.0. The app shows "Weather data by Open-Meteo.com" as a link next to the forecast, a link to the licence, and says what we changed (we round to whole degrees). | Open-Meteo licence: <https://open-meteo.com/en/licence>: "You must give appropriate credit, provide a link to the licence, and indicate if changes were made." Its example credit is "Weather data by Open-Meteo.com". | Source |
+| **Liwa / Tal Moreeb: 23.13° N, 53.80° E.** This is Mezairaa, "considered the largest town in Liwa Oasis". Tal Moreeb (Moreeb Dune) is "22 kilometres (14 miles) south of Muzayri`", so its weather can differ a little. | Wikipedia, Liwa Oasis: <https://en.wikipedia.org/wiki/Liwa_Oasis>. Infobox point "Mezairaa": 23°07′56″N 53°47′48″E (23.13231, 53.79662), rounded to 2 decimals. | Source |
+| **Madinat Zayed: 23.65° N, 53.65° E.** "The largest city and the administrative centre of Al Dhafra". | Wikipedia, Madinat Zayed: <https://en.wikipedia.org/wiki/Madinat_Zayed>. Infobox: 23°39′8″N 53°39′13″E (23.65222, 53.65361), rounded. | Source |
+| **Ruwais: 24.11° N, 52.73° E.** | GeoNames, Ar Ruways, populated place, ID 292688: <https://www.geonames.org/292688/ar-ruways.html>. N 24°06′37″ E 52°43′50″ (24.11028, 52.73056), rounded. We did not use Wikipedia's Ruwais point, which is about 15 km further west. | Source |
+| **"Somewhere else in Al Dhafra": 23.65° N, 53.70° E.** The region's own map point, near Madinat Zayed. | Wikipedia, Al Dhafra Region: <https://en.wikipedia.org/wiki/Al_Dhafra_Region>. Infobox: 23°39′N 53°42′E (23.650, 53.700). | Source |
+| **Hot-day line: 30 °C.** If any day of the trip is forecast to reach 30 °C or more (rounded to a whole degree), the weather box sets "Hot day, over 30 °C". | The same line as the plan's hot-day choice (section 1.4). | Team choice |
+
+The app sends Open-Meteo only the chosen town's fixed point above (2 decimals), never the phone's location.
+
+**Camp challenge badges** (`src/features/challenge/`)
+
+| Number in the app | Source and where to look | Label |
+|---|---|---|
+| **300 camels, out of more than 30,000 checked since 2008.** The "Camel friend" badge says: "Since 2008, a vet lab in Dubai has checked more than 30,000 camels from the region. In 300 of them, examined after they died, it found big lumps of rubbish in the stomach, mostly plastic bags and rope." | Eriksen, Lusher, Nixon & Wernery (2021), "The plight of camels eating plastic waste", *Journal of Arid Environments* 185:104374, doi:10.1016/j.jaridenv.2020.104374. Abstract (on AGRIS): <https://agris.fao.org/search/en/providers/122535/records/65dfd6cd0f3e94b9e5dcaa36>: "In the Central Veterinary Research Laboratory (CVRL) in Dubai, UAE, of the more than 30,000 camels evaluated from the region since 2008, there have been 300 camels observed post-mortem with polybezoars in their stomach, from both camels in the CRVL or recovered from desiccated skeletons found in the desert." The waste is "primarily plastic bags and rope". | Source |
+| **10 jug fills** for the "Refill regular" badge. | Our own choice, so the badge can be earned on a short trip. | Team choice |
+
+**Careful wording.** "Observed post-mortem" means the camels were examined after they died. Some were skeletons found in the desert. The abstract does not say all 300 died *because of* the plastic, and it does not name bottles, so the app never says bottles killed camels.
 
 ---
 
@@ -67,7 +96,7 @@ Link: <https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-ho
 | The **next edition runs 11 Dec 2026 – 2 Jan 2027**. Its **first official app** lets visitors choose and book camping spots and RV parking. | Abu Dhabi Media Office (Arabic), 18 Oct 2026: <https://www.mediaoffice.abudhabi/ar/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/> | README: the situation, scalability; email to the festival organisers |
 | The festival's "Plan your visit" page tells visitors to "make sure to carry plenty of water, as refill stations are limited." | Liwa International Festival website, read 8 Dec 2026: <https://liwainternationalfestival.ae/en/plan-your-visit> | Email to the festival organisers ([docs/outreach/liwa-festival.md](outreach/liwa-festival.md)); `data/refill-points.json` |
 | **About 1,700 seasonal winter camps** across Al Dhafra's cities. **Reported:** this is the reporter's own figure. | Aletihad, 17 Feb 2022: <https://www.aletihad.ae/news/الإمارات/4263248/1700-مخيم-شتوي-ترسم-لوحة-تراثية-في-مدن-الظفرة> | README: the situation, scalability |
-| **Camels and plastic.** Eriksen, Lusher, Nixon & Wernery (2021), "The plight of camels eating plastic waste", *Journal of Arid Environments* 185:104374, doi:10.1016/j.jaridenv.2020.104374. Of more than 30,000 camels evaluated since 2008, 300 had plastic masses in their stomachs. The paper gives a "regional mortality rate of 1%". Five of the masses weighed 6.2–63.6 kg. The paper is about plastic waste in general, not only bottles. | Abstract: <https://agris.fao.org/search/en/providers/122535/records/65dfd6cd0f3e94b9e5dcaa36> | README: the problem |
+| **Camels and plastic.** Eriksen, Lusher, Nixon & Wernery (2021), "The plight of camels eating plastic waste", *Journal of Arid Environments* 185:104374, doi:10.1016/j.jaridenv.2020.104374. Of more than 30,000 camels evaluated from the region since 2008, 300 were "observed post-mortem with polybezoars in their stomach" (packed masses of waste, "primarily plastic bags and rope"). The paper gives a "regional mortality rate of 1%". Five of the masses weighed 6.2–63.6 kg. The paper is about plastic waste in general, not only bottles. | Abstract: <https://agris.fao.org/search/en/providers/122535/records/65dfd6cd0f3e94b9e5dcaa36> | README: the problem; the app's "Camel friend" badge (section 1.5) |
 | **Al Dhafra Municipality** runs a «نظافة مخيمك أمانة» ("Keep your camp clean") campaign at the Liwa festival camps. This was reported for the 2025–26 festival; we have not found a report for this season. | Aletihad, 23 Dec 2025: <https://www.aletihad.ae/news/الرياضي/4632144/-نظافة-مخيمك-أمانة--في-مهرجان-ليوا> | README: the situation; email to the municipality ([docs/outreach/al-dhafra-municipality.md](outreach/al-dhafra-municipality.md)) |
 | A UAE resident typically uses **450 plastic water bottles a year**. **Reported:** the article does not name the original source. | Khaleej Times / WAM, 14 Mar 2024: <https://www.khaleejtimes.com/uae/environment/dubai-can-initiative-cuts-single-use-plastic-water-bottle-usage-by-nearly-18-million-in-two-years> | README: the problem |
 | Abu Dhabi's **Single-Use Plastic Policy** has a target to recover 50% of single-use plastic water bottles consumed in the emirate, "which amounts to 7,500 tonnes". | Environment Agency – Abu Dhabi (EAD), 6 Jun 2023: <https://www.ead.gov.ae/en/Media-Centre/News/EAD-collaborates-with-ADNOC> | README: the situation |

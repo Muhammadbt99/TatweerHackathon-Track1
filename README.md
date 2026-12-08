@@ -64,9 +64,9 @@ Families who camp in Al Dhafra often carry their drinking water as many small si
 
 **Why it matters.** Plastic left in the desert harms animals. A research paper, "The plight of camels eating plastic waste" (Eriksen et al., 2021, *Journal of Arid Environments*), reports this:
 
-- of more than 30,000 camels evaluated since 2008, 300 had plastic masses in their stomachs;
+- of more than 30,000 camels from the region evaluated since 2008 by the Central Veterinary Research Laboratory in Dubai, 300 were found after death with "polybezoars" in their stomachs: packed masses of waste, mostly plastic bags and rope;
 - the paper gives a "regional mortality rate of 1%";
-- five of those plastic masses weighed between 6.2 and 63.6 kg.
+- five of those masses weighed between 6.2 and 63.6 kg.
 
 The paper is about plastic waste in general, not only bottles. But every bottle a family does not bring is one less piece of plastic that could end up there.
 
@@ -312,7 +312,7 @@ Run this in the project folder, then open <http://localhost:8080/> in a browser.
 npm test
 ```
 
-The tests check the water plan maths (`src/plan.js`), the trip results and the claim check (`src/trip.js`), the pictures' numbers, the results spreadsheet columns, the words (every key exists, Arabic falls back to English), the feature registry, and that every app file is saved for offline use.
+The tests check the water plan maths (`src/plan.js`), the trip results and the claim check (`src/trip.js`), the pictures' numbers, the results spreadsheet columns, the words (every key exists in English and Arabic, with the same placeholders, the glossary's words and no stray English), the feature registry, each feature (weather, badges, share card), that only the weather box goes online, and that every app file is saved for offline use.
 
 **After adding, renaming or deleting an app file or a feature**, run `npm run precache` to update the offline file list in `sw.js`, and change `APP_VERSION` in `src/constants.js` and `CACHE_VERSION` in `sw.js`. To add a feature, copy `src/features/example/` and follow the steps at the top of `src/features/registry.js`.
 
@@ -334,7 +334,7 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 | `src/screens/` | One file per screen, plus its CSS |
 | `src/ui/` | The frame, the router, shared parts, the drawings and the colours |
 | `src/lang/` | The words: `en.js` (English) and `ar.js` (Arabic, a draft for review) |
-| `src/features/` | Extra features: `registry.js` is the list, `example/` is a template |
+| `src/features/` | Extra features: `registry.js` is the list; `weather/`, `challenge/` (badges) and `share-card/` are switched on; `example/` is a template |
 | `fonts/` | Our two fonts and their licences |
 | `tools/precache.mjs` | Makes the offline file list (`npm run precache`) |
 | `tools/check-arabic.html` | Opens every screen in Arabic and lists any English left on it |
@@ -354,12 +354,14 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 ## 10. Tools used
 
 - **Plain HTML, CSS and JavaScript** (ES modules). No frameworks and no build step.
-- **Browser features:** a service worker (works offline), `localStorage` (saves numbers on the phone), the Web Share API (the Send button) and a web app manifest (home-screen icon).
+- **Browser features:** a service worker (works offline), `localStorage` (saves numbers on the phone), the Web Share API (the Send button), a `<canvas>` (draws the share card picture) and a web app manifest (home-screen icon).
+- **Open-Meteo's free forecast API** for the weather box (data under CC BY 4.0, credited next to the forecast). It is the app's only request to another website, and only when the family presses the button.
 - **Node.js built-in test runner** (`npm test`) for the tests.
 - **Reem Kufi and Readex Pro** fonts (SIL Open Font License), kept as files in `fonts/`.
 - **Headless Microsoft Edge** (Edge running without a window) for the screenshots.
 - **Python's `http.server`** to run the app locally.
 - **GitHub and GitHub Pages** for the code and the free hosting.
+- **On-device AI bottle counting: tested, then dropped.** We wanted the app to count the empty bottles from one photo, on the phone, with no upload. We tested 4 free detectors that can run in a browser: COCO-SSD, MediaPipe EfficientDet-Lite0 and EfficientDet-Lite2, and SSD-MobileNetV2. We used 17 openly licensed photos plus 5 synthetic ones. On the held-out real photos of bottles laid out for counting, the best detector got only 2 of 8 counts right to within 10% (or within 1 bottle). Counts that wrong would spoil our evidence, so the AI counter is not in the app. Next we will build a **tap-to-count photo** instead: the family takes a photo of the laid-out bottles and taps each bottle to count it.
 - **An AI assistant (Claude)** for research and coding help. The rules encourage this: "All AI tools are encouraged". Every fact it found is listed with its original link and the date it was read in [docs/sources.md](docs/sources.md), so anyone can check it. A team member re-checks each source before the final submission, and our team must be able to explain every file.
 
 ---

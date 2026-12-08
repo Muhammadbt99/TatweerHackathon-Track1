@@ -6,7 +6,7 @@ This file is the single source of truth for everyone building Refill Camp. If co
 
 - **Problem.** Families who camp in Al Dhafra (Liwa, Tal Moreeb, the Liwa International Festival, 11 Dec 2026 – 2 Jan 2027) carry their water as many small single-use plastic bottles. Empty bottles end up as camp rubbish in the desert, where plastic harms camels and wildlife.
 - **Idea.** A phone web app that helps a camping family (1) plan how much water to bring in big refillable 5-gallon (18.9 L) jugs instead of small bottles, (2) count during the trip, and (3) see and share what changed.
-- **Testable claim (the team will test it on real trips, 12–13 Dec 2026 and after):** "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
+- **Testable claim (tested on real family camping trips from 11 Dec 2026, as a bonus test; see Dates):** "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
 - **Track 1 brief match:** the brief's idea list includes "Help visitors and residents keep beaches and campsites clean", and a strong entry shows "What you are protecting, what threatens it, and evidence that your solution reduces the harm."
 
 ## Ground rules
@@ -140,7 +140,7 @@ CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 - The code helper owns `evidence/results-template.csv` (header line only) and a unit test that its first line equals `CSV_HEADER`.
 - Free-text feedback stays out of the CSV row so it can't break it; it goes in the share text and the team copies it into `evidence/feedback.md`.
 
-## Two things that could ruin the test weekend
+## Two things that could ruin the tests
 
 - **Old versions stuck on phones.** The service worker must be network-first for the app's own files: when online, always fetch the newest version and update the cache; when offline, serve from the cache. Bump a `CACHE_VERSION` constant on every release.
 - **Data is saved per browser.** A link opened inside WhatsApp's browser and later from Chrome or a home-screen icon shows an empty app. The welcome screen and the tester sheet must say: "Always open Refill Camp the same way, for example from your home screen icon."
@@ -150,18 +150,29 @@ CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 - Each screen has a URL hash: `#welcome`, `#plan`, `#before`, `#trip`, `#after`, `#results`, `#sources`.
 - `?demo=1` loads clearly labelled example data (a banner "Example data, not a real trip") and skips consent, so judges and screenshots can see every screen. Demo data is never saved over a real trip and is never included in Send.
 
-## Later upgrades (NOT in the first build; after the 12–13 Dec test weekend)
+## Upgrades
 
-1. Weather-aware plan from a free forecast (Open-Meteo, no key) for the trip dates.
-2. Refill map listing only refill points the team confirmed by phone (`data/refill-points.json`, `status: "confirmed"` with date).
-3. Camp dashboard: several families in one camp see total bottles avoided.
-4. Evidence page inside the app with the team's measured results.
-5. Arabic (built as a draft; a fluent speaker reviews it).
+Built after the first version, in Release A (version 1.3.0, frozen on the night of 10 Dec 2026):
+
+1. **Share card** (`src/features/share-card/`): a picture of the result to share, with no names on it.
+2. **Live weather** (`src/features/weather/`): an Open-Meteo forecast for a chosen town, only when the button is pressed. 30 °C or more on any day sets "Hot day".
+3. **Camp challenge** (`src/features/challenge/`): 10 badges for planning, counting and finishing. They never reward a small number of bottles.
+4. **Arabic**: every screen and feature, right to left (a draft for a fluent speaker to review).
+
+Next:
+
+1. Refill map listing only refill points the team confirmed by phone (`data/refill-points.json`, `status: "confirmed"` with date).
+2. Tap-to-count photo: the family photographs the empty bottles laid out and taps each one to count it. (We tested 4 free on-device AI detectors first and dropped them: see the README, "Tools used".)
+3. Evidence board: the team's measured results inside the app.
+4. Leaderboard. Like the badges, it must never reward a small bottle count.
+
+Later: a camp dashboard, where several families in one camp see the total bottles avoided.
 
 ## Dates
 
-- 10 Dec: Check-in 2 (plan + first piece of work).
-- 11 Dec night: core usable on a phone.
-- 12–13 Dec: real family trips.
+- 10 Dec: Check-in 2 (plan + first piece of work). Release A (1.3.0) is frozen that night and used with real testers.
+- 11–13 Dec: **usability test** with 5 or more people (at least 2 by Sun 13 Dec, for Milestone 3; the kit allows extra sessions on Mon 14 Dec). Kit: `evidence/usability-test.md`.
+- 11–13 Dec: **refill-gathering test** at a family or friends' gathering, and maybe more gatherings in the winter break, 14–18 Dec. Kit: `evidence/gathering-test.md`.
+- 11–18 Dec: **family camping trips**, a bonus that depends on families' own plans (the only test of the family claim). Protocol: `evidence/README.md`.
 - 15 Dec 23:59 UAE: Milestone 3, "working core, tested with at least 2 real people" (pass/fail).
 - 19 Dec 23:59 UAE: final submission, "working MVP and all proof" (pass/fail).
