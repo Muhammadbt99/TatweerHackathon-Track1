@@ -53,54 +53,65 @@ function seeded(seed) {
   return () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 }
 
-// Smallest triangle (rows of c, c-1, c-2 …) that holds n bottles.
-const triangleSide = (n) => Math.max(1, Math.ceil((Math.sqrt(8 * n + 1) - 1) / 2));
+// A heap is rows of bottles: the bottom row has `base` bottles and each row
+// above has 2 fewer and sits low on the one under it, like a heap of rubbish.
+const rowSizes = (base) => {
+  const rows = [];
+  for (let n = base; n > 0; n -= 2) rows.push(n);
+  return rows;
+};
+const sum = (list) => list.reduce((a, b) => a + b, 0);
 
-// Positions in a heap: a wide bottom row and narrower rows on top.
-// Each spot knows its row and how far it is from the middle.
+// The narrowest heap that holds n bottles.
+function heapBase(n) {
+  let base = 1;
+  while (sum(rowSizes(base)) < n) base += 1;
+  return base;
+}
+
+// Positions in the heap. Each spot knows its row and how far it is from the middle.
 function heapSpots(total) {
-  const side = triangleSide(total);
+  const rows = rowSizes(heapBase(total));
   const spots = [];
-  for (let row = 0; row < side; row += 1) {
-    const inRow = side - row;
+  rows.forEach((inRow, row) => {
     for (let k = 0; k < inRow; k += 1) spots.push({ row, offset: k - (inRow - 1) / 2 });
-  }
-  return { side, spots };
+  });
+  return { rows, spots };
 }
 
 // Draws the pile. Returns { root, play } where play() starts the fade.
 export function createBottlePile(counts) {
   const total = counts.kept + counts.avoided + counts.extra;
-  const { side, spots } = heapSpots(total);
+  const { rows, spots } = heapSpots(total);
+  const side = rows[0];
   const pad = 10;
   const width = Math.min(26, (VIEW_WIDTH - 2 * pad) / (side * 1.22));
   const height = width * (BOTTLE.height / BOTTLE.width);
   const dx = width * 1.22;
-  const dy = height * 0.6;
-  const rows = side;
-  const viewHeight = pad + height + (rows - 1) * dy + 16;
+  const dy = height * 0.42;
+  const viewHeight = pad + height + (rows.length - 1) * dy + 16;
   const groundY = viewHeight - 12;
   const rnd = seeded(11);
 
   // Which spots stay solid: a smaller heap in the middle of the bottom
   // rows, so the "now" pile looks like a pile too.
-  const keptSide = triangleSide(counts.kept);
+  const keptRows = rowSizes(heapBase(counts.kept));
   const keptPerRow = [];
   let left = counts.kept;
-  for (let row = 0; row < side; row += 1) {
-    const room = Math.max(0, Math.min(keptSide - row, side - row));
-    keptPerRow.push(Math.min(room, left));
-    left -= keptPerRow[row];
-  }
+  rows.forEach((inRow, row) => {
+    const take = Math.min(keptRows[row] ?? 0, inRow, left);
+    keptPerRow.push(take);
+    left -= take;
+  });
   // Fill any left-overs on the next rows up, so every kept bottle shows.
-  for (let row = 0; left > 0 && row < side; row += 1) {
-    const add = Math.min(side - row - keptPerRow[row], left);
+  for (let row = 0; left > 0 && row < rows.length; row += 1) {
+    const add = Math.min(rows[row] - keptPerRow[row], left);
     keptPerRow[row] += add;
     left -= add;
   }
 
   const order = [];
-  for (let row = 0; row < side; row += 1) {
+  for (let row = 0; row < rows.length; row += 1) {
     const inRow = spots.filter((s) => s.row === row).sort((a, b) => Math.abs(a.offset) - Math.abs(b.offset) || a.offset - b.offset);
     inRow.forEach((spot, i) => order.push({ ...spot, kept: i < keptPerRow[row] }));
   }

@@ -8,7 +8,7 @@
 
 /* The picture runs edge to edge, straight out of the sky-coloured top bar. */
 .hero-art {
-  block-size: clamp(190px, 40vw, 380px);
+  block-size: clamp(230px, 48vw, 400px);
   background: var(--sky);
 }
 

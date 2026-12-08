@@ -82,7 +82,7 @@ export default {
   'plan.resultTitle': 'Your water plan',
   'plan.empty': 'Type how many people and how many days to see your plan.',
   'plan.totalLabel': 'Bring at least',
-  'plan.jugsLabel': 'Big {jugLitres} L jugs to bring',
+  'plan.jugsLabel': 'Big {jugLitres} L jugs',
   'plan.jugsNote': 'Rounded up. Includes the {pct}% spill reserve.',
   'plan.minimum': 'This is a minimum. Don\'t count on refilling at the camp; bring it all with you.',
   'plan.hotNote': 'Hot day: we use {n} L per person per day for drinking, the WHO figure for "manual labour in high temperatures". WHO says people need more when it is hotter or they work harder. Drink more on hot days.',

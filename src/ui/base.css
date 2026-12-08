@@ -31,10 +31,10 @@
 
   /* Dunes */
   --dune: #c4501d;           /* flat dune fields; white text 4.6:1 */
-  --dune-deep: #983a14;      /* shadowed dune; cream text 6.6:1 */
+  --dune-deep: #8f3611;      /* shadowed dune; cream text 7.1:1 */
   --dune-light: #f0894a;     /* sunlit crests */
   --dune-ink: #9a3a12;       /* dune-coloured text: 6.6:1 on card */
-  --on-dune: #fff4e6;         /* text on dune-deep: 6.6:1 */
+  --on-dune: #fff4e6;         /* text on dune-deep: 7.1:1 */
   --on-dune-field: #ffffff;   /* text on the bright dune field: 4.7:1 */
   --far-1: #f1ba80;
   --far-2: #e5975a;
