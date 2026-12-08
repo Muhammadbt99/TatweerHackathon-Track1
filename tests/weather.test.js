@@ -175,7 +175,7 @@ test('only a good saved forecast is shown again', () => {
 
 const answer = (body, { ok = true, status = 200 } = {}) => ({ ok, status, json: async () => body });
 
-test('a good answer gives the 16 days, and the request carries no cookies or page address', async () => {
+test('a good answer gives the 16 days, and the request sends no cookies and no page link', async () => {
   const calls = [];
   const fetchFn = async (url, options) => {
     calls.push({ url, options });

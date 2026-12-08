@@ -142,8 +142,9 @@ export async function getForecast(town, {
   try {
     let response;
     try {
-      // credentials: 'omit' = no cookies; referrerPolicy 'no-referrer' = it
-      // isn't even told which page asked.
+      // credentials: 'omit' = no cookies; referrerPolicy 'no-referrer' = no
+      // link to our page. (Like any request to another website, the browser
+      // still says which website asked, e.g. the GitHub Pages address.)
       response = await fetchFn(forecastUrl(town), {
         signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       });
