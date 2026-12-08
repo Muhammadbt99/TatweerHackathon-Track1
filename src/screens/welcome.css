@@ -35,6 +35,17 @@
   font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
 }
 
+.hero-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  max-inline-size: 46ch;
+  font-weight: 600;
+}
+
+.hero-note .icon { margin-block-start: 0.1rem; }
+
 .hero-text :focus-visible { outline-color: var(--on-dune); }
 
 .welcome-body {

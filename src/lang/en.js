@@ -46,6 +46,7 @@ export default {
   // 1. Welcome + consent
   'welcome.title': 'Bring the big jug. Leave no bottles.',
   'welcome.lede': 'Refill Camp plans your desert trip\'s water in big refillable 18.9 L jugs instead of dozens of small plastic bottles.',
+  'welcome.heroNote': 'A school test. A parent or guardian agrees first. Only numbers are saved, and they stay on this phone.',
   'welcome.howTitle': 'How it works',
   'welcome.how1Title': 'Plan.',
   'welcome.how1': 'Tell us how many people and days. We work out how many big jugs to bring.',

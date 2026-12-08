@@ -49,7 +49,9 @@ export default {
         h('div', { class: 'hero-band' },
           h('div', { class: 'hero-text' },
             h('h1', {}, t('welcome.title')),
-            h('p', { class: 'lede' }, t('welcome.lede'))))),
+            h('p', { class: 'lede' }, t('welcome.lede')),
+            // Said up front: this is a test, and a parent agrees first.
+            h('p', { class: 'hero-note' }, icon('people'), h('span', {}, t('welcome.heroNote')))))),
       h('div', { class: 'welcome-body' },
         h('div', { class: 'welcome-main' },
           h('h2', { class: 'section-title' }, t('welcome.howTitle')),
