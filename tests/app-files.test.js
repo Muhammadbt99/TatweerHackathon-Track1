@@ -1,18 +1,33 @@
+// Checks on the app's files as a whole: offline list, links, safety rules.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { APP_VERSION } from '../src/constants.js';
+import { appFiles, registeredFeatureIds, withAppFiles, ROOT } from '../tools/precache.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const withoutComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 
-// The service worker saves these files for offline use. If one is missing,
-// the whole offline copy fails to install, so check them all exist.
+// Every file under a folder, as "src/ui/dom.js" style paths.
+function walk(folder) {
+  return readdirSync(new URL(folder, root)).flatMap((name) => {
+    const path = `${folder}${name}`;
+    return statSync(new URL(path, root)).isDirectory() ? walk(`${path}/`) : [path];
+  });
+}
+
+const APP_JS = ['app.js', ...walk('src/').filter((path) => path.endsWith('.js'))];
+const APP_CSS = walk('src/').filter((path) => path.endsWith('.css')).concat(['fonts/fonts.css']);
+
+// The list in sw.js.
 function serviceWorkerFiles() {
-  const sw = read('sw.js');
-  const list = /const APP_FILES = \[([\s\S]*?)\];/.exec(sw);
+  const list = /const APP_FILES = \[([\s\S]*?)\];/.exec(read('sw.js'));
   assert.ok(list, 'APP_FILES list not found in sw.js');
   return [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
+
+// --- the offline list -------------------------------------------------------------
 
 test('every file the service worker saves exists', () => {
   for (const path of serviceWorkerFiles()) {
@@ -21,22 +36,115 @@ test('every file the service worker saves exists', () => {
   }
 });
 
-test('the service worker saves every JavaScript module, so the app works offline', () => {
-  const files = serviceWorkerFiles();
-  assert.ok(files.includes('./app.js'));
-  for (const name of readdirSync(new URL('src/', root))) {
-    if (name.endsWith('.js')) assert.ok(files.includes(`./src/${name}`), `sw.js is missing ./src/${name}`);
-  }
+test('the offline list in sw.js is up to date (if not: npm run precache)', async () => {
+  const expected = appFiles(ROOT, await registeredFeatureIds());
+  assert.deepEqual(serviceWorkerFiles(), expected, 'sw.js is out of date. Run: npm run precache');
+  // And the tool leaves an up-to-date sw.js exactly as it is.
+  const sw = read('sw.js').replace(/\r\n/g, '\n');
+  assert.equal(withAppFiles(sw, expected), sw);
 });
 
-test('the service worker has a CACHE_VERSION to bump on every release', () => {
-  assert.match(read('sw.js'), /const CACHE_VERSION = '[^']+';/);
+// Follows every import, stylesheet, font and feature file from index.html,
+// the way the browser does, and checks each one is saved for offline use.
+test('every file the app loads is saved for offline use', () => {
+  const saved = new Set(serviceWorkerFiles());
+  const seen = new Set();
+  const queue = [];
+  const add = (from, link) => {
+    if (/^(https?:|data:|#)/.test(link)) return;
+    const path = new URL(link, new URL(from, root)).href.slice(root.href.length).split('?')[0];
+    if (!seen.has(path)) {
+      seen.add(path);
+      queue.push(path);
+    }
+  };
+  for (const m of read('index.html').matchAll(/(?:href|src)="([^"]+)"/g)) add('index.html', m[1]);
+  while (queue.length > 0) {
+    const path = queue.shift();
+    assert.ok(existsSync(new URL(path, root)), `the app loads a missing file: ${path}`);
+    assert.ok(saved.has(`./${path}`), `not saved for offline use: ${path} (run npm run precache)`);
+    if (path.endsWith('.js')) {
+      const code = withoutComments(read(path));
+      for (const m of code.matchAll(/(?:import|export)\s[^'"]*?from\s*'([^']+)'|import\s*\(\s*'([^']+)'\s*\)|new URL\(\s*'([^']+)',\s*import\.meta\.url\)/g)) {
+        add(path, m[1] ?? m[2] ?? m[3]);
+      }
+    }
+    if (path.endsWith('.css')) {
+      for (const m of read(path).matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) add(path, m[1]);
+    }
+    if (path.endsWith('.webmanifest')) {
+      for (const icon of JSON.parse(read(path)).icons) add(path, icon.src);
+    }
+  }
+  assert.ok(seen.size > 30, 'expected to follow many files');
 });
+
+test('CACHE_VERSION in sw.js matches APP_VERSION (bump both on every release)', () => {
+  const m = /const CACHE_VERSION = '([^']+)';/.exec(read('sw.js'));
+  assert.ok(m, 'CACHE_VERSION not found');
+  assert.equal(m[1], `refillcamp-${APP_VERSION}`);
+});
+
+// Runs sw.js with a pretend browser, to see what it does with each request.
+function loadServiceWorker() {
+  const handlers = {};
+  const self = {
+    location: { origin: 'https://team.github.io' },
+    addEventListener: (type, fn) => { handlers[type] = fn; },
+    skipWaiting: () => Promise.resolve(),
+    clients: { claim: () => Promise.resolve() },
+  };
+  const fakeCaches = {
+    open: async () => ({ put: async () => {}, match: async () => undefined, addAll: async () => {} }),
+    keys: async () => [],
+    delete: async () => true,
+  };
+  const fakeFetch = async () => new Response('ok');
+  new Function('self', 'caches', 'fetch', read('sw.js'))(self, fakeCaches, fakeFetch);
+  return handlers;
+}
+
+function fetchEvent(url, method = 'GET') {
+  const event = {
+    request: { url, method, mode: 'cors' },
+    answered: false,
+    respondWith() { event.answered = true; },
+    waitUntil() {},
+  };
+  return event;
+}
+
+test('the service worker leaves other websites alone (for example a weather service)', () => {
+  const { fetch } = loadServiceWorker();
+  const weather = fetchEvent('https://api.open-meteo.com/v1/forecast?latitude=23.1&longitude=53.8');
+  fetch(weather);
+  assert.equal(weather.answered, false, 'a request to another website must go straight to the network');
+  const whatsapp = fetchEvent('https://wa.me/?text=hi');
+  fetch(whatsapp);
+  assert.equal(whatsapp.answered, false);
+});
+
+test('the service worker answers the app\'s own files (network first, saved copy offline)', () => {
+  const { fetch } = loadServiceWorker();
+  const own = fetchEvent('https://team.github.io/refill/src/ui/dom.js');
+  fetch(own);
+  assert.equal(own.answered, true);
+  const post = fetchEvent('https://team.github.io/refill/', 'POST');
+  fetch(post);
+  assert.equal(post.answered, false, 'only GET requests are handled');
+});
+
+// --- links and safety -------------------------------------------------------------------
 
 test('pages use relative links only (works from a GitHub Pages sub-path)', () => {
   const html = read('index.html');
   for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.doesNotMatch(m[1], /^(\/|https?:)/, `absolute link in index.html: ${m[1]}`);
+  }
+  for (const file of APP_CSS) {
+    for (const m of read(file).matchAll(/url\(\s*['"]?([^'")]+)/g)) {
+      assert.doesNotMatch(m[1], /^(\/|https?:)/, `absolute link in ${file}: ${m[1]}`);
+    }
   }
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.start_url, './index.html');
@@ -46,11 +154,46 @@ test('pages use relative links only (works from a GitHub Pages sub-path)', () =>
   }
 });
 
-test('the app code never uses innerHTML and makes no network calls of its own', () => {
-  for (const file of ['app.js', 'src/plan.js', 'src/trip.js', 'src/store.js', 'src/strings.js', 'src/constants.js']) {
-    // Comments may mention these words (to explain the rule), so skip them.
-    const code = read(file).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-    assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, `${file} writes HTML`);
-    assert.doesNotMatch(code, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/, `${file} makes a network call`);
+test('no file loads anything from another website (no CDN, no font website, no trackers)', () => {
+  const html = withoutComments(read('index.html'));
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic|cdn\.|unpkg|jsdelivr|googletagmanager|analytics/i);
+  for (const file of APP_CSS) assert.doesNotMatch(read(file), /@import\s+url\(\s*['"]?https?:/i, file);
+  for (const file of APP_JS) {
+    const code = withoutComments(read(file));
+    assert.doesNotMatch(code, /from\s*'https?:|import\(\s*'https?:/, `${file} imports code from a website`);
   }
+});
+
+// A feature that really must call a website (like a weather forecast) is
+// added here on purpose, so the team sees it in the code review.
+const NETWORK_ALLOWED = [];
+
+test('the app code never uses innerHTML and makes no network calls of its own', () => {
+  for (const file of APP_JS) {
+    // Comments may mention these words (to explain the rule), so skip them.
+    const code = withoutComments(read(file));
+    assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, `${file} writes HTML`);
+    if (NETWORK_ALLOWED.some((folder) => file.startsWith(folder))) continue;
+    assert.doesNotMatch(code, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/, `${file} makes a network call`);
+    assert.doesNotMatch(code, /geolocation/, `${file} asks for the location`);
+  }
+});
+
+test('CSS uses inline-start/end instead of left/right, so Arabic flips by itself', () => {
+  const physical = /(?:^|[\s;{])(?:margin|padding|border)-(?:left|right)\b|(?:^|[\s;{])(?:left|right)\s*:|text-align\s*:\s*(?:left|right)|float\s*:\s*(?:left|right)/;
+  for (const file of APP_CSS) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    css.split('\n').forEach((line, i) => {
+      assert.doesNotMatch(line, physical, `${file} line ${i + 1} uses left/right: ${line.trim()}`);
+    });
+  }
+});
+
+test('the fonts are ours: in fonts/, with their licences, and small', () => {
+  const fonts = readdirSync(new URL('fonts/', root));
+  const woff2 = fonts.filter((name) => name.endsWith('.woff2'));
+  assert.ok(woff2.length >= 2, 'expected the font files in fonts/');
+  assert.ok(fonts.some((name) => /^OFL-/.test(name)), 'the OFL licence must be next to the fonts');
+  const total = woff2.reduce((sum, name) => sum + statSync(new URL(`fonts/${name}`, root)).size, 0);
+  assert.ok(total < 150 * 1024, `fonts are ${Math.round(total / 1024)} KB; keep them under 150 KB`);
 });
