@@ -1,12 +1,12 @@
 # Consent form: Refill Camp family test
 
-> **For the team:** fill in every `[PLACEHOLDER]`, then print this form. Keep signed copies **on paper** with [SUPERVISOR NAME]. Never photograph, scan or upload a signed form. In our results, each family is known only by its trip code.
+> **For the team:** fill in every `[PLACEHOLDER]`, then print this form. Keep signed copies **on paper** with [SUPERVISOR]. Never photograph, scan or upload a signed form. In our results, each family is known only by its trip code. **The Arabic is a draft and needs a fluent check** before printing.
 
 ---
 
 ## English
 
-**Who we are.** We are [TEAM NAME], high-school students at [SCHOOL NAME]. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR NAME], [SUPERVISOR CONTACT].
+**Who we are.** We are TechNebula, high-school students at GEMS Westminster School Sharjah. Refill Camp is our entry in the Tatweer Hackathon Edition 2, Track 1 (Environment). This is a school hackathon test. Our supervisor is [SUPERVISOR], [SUPERVISOR CONTACT].
 
 **What we are testing.** We want to know whether families who camp in Al Dhafra throw away fewer small plastic water bottles when they bring their water in big refillable jugs and use our Refill Camp phone app.
 
@@ -22,7 +22,7 @@
 
 **What is recorded.**
 
-- Only numbers and short answers: people, days, the weather choice, bottles, jugs, and your answers to 3 short questions.
+- Only numbers and short answers: people, days, the weather choice, bottles, jugs, your answers to 3 short questions, and where you usually camp (one of four broad choices, such as "Liwa / Tal Moreeb", never an exact place). If you want, also how many other drinks (juice, soda or laban) you had; these are extra information only.
 - The app saves no names, phone numbers, emails, photos or locations.
 - It keeps the numbers on your phone only. Nothing is sent unless you press Send.
 - If you send your results by WhatsApp, the team will see your phone number in WhatsApp, as with any message. We never write it in our results.
@@ -51,7 +51,7 @@
 
 <div dir="rtl" lang="ar">
 
-**من نحن.** نحن فريق [TEAM NAME]، طلاب في المرحلة الثانوية في [SCHOOL NAME]. تطبيق Refill Camp هو مشاركتنا في هاكاثون Tatweer، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR NAME]، [SUPERVISOR CONTACT].
+**من نحن.** نحن فريق TechNebula، طلاب في المرحلة الثانوية في GEMS Westminster School Sharjah. تطبيق Refill Camp هو مشاركتنا في هاكاثون Tatweer، النسخة الثانية، المسار الأول (البيئة). هذه تجربة مدرسية ضمن الهاكاثون. المشرف علينا: [SUPERVISOR]، [SUPERVISOR CONTACT].
 
 **ماذا نختبر.** نريد أن نعرف: هل ترمي العائلات التي تخيّم في منطقة الظفرة عددًا أقل من عبوات الماء البلاستيكية الصغيرة عندما تحمل ماءها في جالونات كبيرة قابلة لإعادة التعبئة وتستخدم تطبيقنا Refill Camp على الهاتف؟
 
@@ -67,7 +67,7 @@
 
 **ما الذي يُسجَّل.**
 
-- أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة.
+- أرقام وإجابات قصيرة فقط: عدد الأشخاص، وعدد الأيام، واختيار الطقس، وعدد العبوات، وعدد الجالونات، وإجاباتكم عن 3 أسئلة قصيرة، والمكان الذي تخيّمون فيه عادةً (أحد أربعة خيارات عامة مثل «ليوا / تل مرعب»، وليس مكانًا محددًا أبدًا). وإذا أردتم، عدد المشروبات الأخرى (العصير أو المشروبات الغازية أو اللبن)، وهي معلومة إضافية فقط.
 - لا يحفظ التطبيق أي أسماء أو أرقام هواتف أو بريد إلكتروني أو صور أو مواقع.
 - يحفظ التطبيق الأرقام على هاتفكم فقط، ولا يُرسَل أي شيء إلا إذا ضغطتم زر الإرسال.
 - إذا أرسلتم النتائج عبر واتساب، فسيرى الفريق رقم هاتفكم في واتساب كما في أي رسالة، لكننا لن نكتبه أبدًا في نتائجنا.
