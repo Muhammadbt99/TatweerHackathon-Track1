@@ -182,7 +182,7 @@ This counts **drinking water only**, because only drinking water replaces small 
 
 We will also report these warning signs:
 
-- **The two counts disagree.** The "Small plastic bottle opened" counter is much higher than the count in the rubbish. That may mean the rubbish count missed some bottles. We publish both numbers.
+- **The two counts disagree.** The "Small plastic WATER bottle opened" counter is much higher than the count in the rubbish. That may mean the rubbish count missed some bottles. We publish both numbers.
 - **Families stop using the app.** They do not finish, or they answer "no" to "Would you use Refill Camp again?"
 
 ### Rules we set before the test (team protocol choices)

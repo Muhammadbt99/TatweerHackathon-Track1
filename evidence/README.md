@@ -35,7 +35,7 @@ This folder holds our real-world test: the step-by-step plan, the consent form, 
 These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN], before the trips. The GitHub history of this file shows the date. We will not change them after seeing any results.
 
 1. **What counts as a bottle.** We count empty single-use plastic **water** bottles of any size smaller than a big jug: 200 ml, 330 ml, 500 ml and 1.5 L all count as **1 bottle each**. We do **not** count juice, laban or soft-drink bottles, cans, glass, or the big refillable jugs. The same rule applies to the last trip and to this trip. This means our claim's "single-use plastic bottles" is measured as small plastic **water** bottles.
-2. **The main measure** is the number of empty small plastic water bottles counted in the rubbish at the end of the trip (`bottles_in_rubbish`). If a family could not count them, we use the app's "Small plastic bottle opened" counter instead and mark the row `count_source = counter`.
+2. **The main measure** is the number of empty small plastic water bottles counted in the rubbish at the end of the trip (`bottles_in_rubbish`). If a family could not count them, we use the app's "Small plastic WATER bottle opened" counter instead and mark the row `count_source = counter`.
 3. **The baseline is entered before the family leaves**, on the "Before you go" screen (or on Sheet B for the comparison family). It is never changed afterwards. If a family forgets and fills it in after the trip, we keep the row but write "baseline entered after the trip" in the tester log.
 4. **Pass or fail for one family.** The claim **held** for a family if this trip's bottles per person per day is **at most half** of the last trip's (`claim_held = yes`).
 5. **A blank is not a pass.** If the baseline is 0 or missing, `claim_held` is blank. That means "could not be tested", and we report it that way.
@@ -95,7 +95,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 
 **App family:**
 
-- Tap "Small plastic bottle opened" every time someone opens a small bottle.
+- Tap "Add one" on "Small plastic WATER bottle opened" every time someone opens a small water bottle.
 - Tap "Filled a cup or bottle from a big jug" every time someone fills from a jug.
 - Keep every empty small plastic water bottle in one bag. Don't throw any away early.
 - Optional: one photo of the jugs at the camp, with **no faces** (see section 8).
@@ -111,7 +111,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 **App family:**
 
 1. Gather **all** the empty small plastic water bottles from the trip in one place: the rubbish bags, the car and around the camp. Count them.
-2. **After the trip** screen: check "How many people actually came?" and "How many days did you actually stay?" (the app fills them in from the plan; change them if the trip was different, because the results divide by these). Enter the bottle count in "Empty small plastic bottles in your rubbish at the end (count them)", plus "Big jugs used", "Did you refill a jug anywhere during the trip?" and the 3 feedback questions.
+2. **After the trip** screen: check "How many people actually came?" and "How many days did you actually stay?" (the app fills them in from the plan; change them if the trip was different, because the results divide by these). Enter the bottle count in "Empty small plastic WATER bottles in your rubbish at the end (count them)", plus "Big jugs used", "Did you refill a jug anywhere during the trip?" and the 3 feedback questions.
 3. **Results** screen: press **"Send results to the team"** and send it to [TEAM CONTACT]. If possible, also press "Copy as a spreadsheet row" and paste it into the same chat.
 4. Optional: one photo of the counted bottles laid out on the ground, with **no faces**.
 
@@ -151,7 +151,7 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 | 12 | `baseline_days` | Days on the last trip | From the app | Sheet B, Part 1 |
 | 13 | `baseline_bottles` | Small plastic water bottles thrown away on the last trip | From the app | Sheet B, Part 1 |
 | 14 | `baseline_sureness` | `counted`, `good-guess` or `rough-guess` | From the app | Sheet B, Part 1 |
-| 15 | `bottles_opened_counter` | Taps on "Small plastic bottle opened" | From the app | Leave blank |
+| 15 | `bottles_opened_counter` | Taps on "Small plastic WATER bottle opened" | From the app | Leave blank |
 | 16 | `jug_fills_counter` | Taps on "Filled a cup or bottle from a big jug" | From the app | Leave blank |
 | 17 | `bottles_in_rubbish` | Empty small plastic water bottles counted at the end (**the main measure**) | From the app | Sheet B, Part 2 |
 | 18 | `jugs_used` | Big jugs used | From the app | Sheet B, Part 2 (0 if none) |
