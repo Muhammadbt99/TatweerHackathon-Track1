@@ -67,6 +67,10 @@ export function clearState(storage) {
   }
 }
 
+// In example mode, "today" on the trip screen is the last day of the
+// example trip, so the "Today: 4" line shows a real example.
+export const DEMO_TODAY = '2026-12-13';
+
 // Example data for judges and screenshots. Clearly fake: the code
 // RC-DEMO can never be a real code (real codes never use the letter O).
 export function makeDemoState() {
@@ -77,12 +81,19 @@ export function makeDemoState() {
     planResult: planWater(plan),
     now: '2026-12-12T08:00:00.000Z',
   });
-  trip.baseline = { people: 4, days: 2, bottles: 36, sureness: 'good-guess' };
+  // otherDrinks: juice and soda bottles and cans (extra info, not in the claim).
+  trip.baseline = { people: 4, days: 2, bottles: 36, sureness: 'good-guess', campRegion: 'liwa', otherDrinks: 14 };
   trip.counters = { bottlesOpened: 9, jugFills: 41 };
+  // The same taps, day by day (5 + 4 bottles, 22 + 19 jug fills).
+  trip.counterDays = {
+    '2026-12-12': { bottlesOpened: 5, jugFills: 22 },
+    [DEMO_TODAY]: { bottlesOpened: 4, jugFills: 19 },
+  };
   trip.end = {
     actualPeople: 4,
     actualDays: 2,
     bottlesInRubbish: 8,
+    otherDrinksInRubbish: 12,
     jugsUsed: 3,
     refilledDuringTrip: false,
     refillPlace: '',

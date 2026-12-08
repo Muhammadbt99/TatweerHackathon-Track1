@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STORAGE_KEY, emptyState, loadState, saveState, createStore, makeDemoState,
+  STORAGE_KEY, emptyState, loadState, saveState, createStore, makeDemoState, DEMO_TODAY,
 } from '../src/store.js';
-import { tripResults } from '../src/trip.js';
+import { tripResults, toCsvRow, toShareText, todayCount, CSV_COLUMNS } from '../src/trip.js';
 
 // A pretend localStorage for tests.
 function fakeStorage(initial = {}) {
@@ -88,4 +88,45 @@ test('the demo data is complete and gives sensible results', () => {
   assert.equal(r.claimHeld, true);
   // The code can never clash with a real code (real codes never use O).
   assert.match(demo.trip.code, /O/);
+});
+
+test('the demo data has believable extra answers and a "today" for the counters', () => {
+  const { trip } = makeDemoState();
+  assert.equal(trip.baseline.campRegion, 'liwa');
+  assert.ok(Number.isInteger(trip.baseline.otherDrinks) && trip.baseline.otherDrinks > 0);
+  assert.ok(Number.isInteger(trip.end.otherDrinksInRubbish) && trip.end.otherDrinksInRubbish > 0);
+  // The taps of each day add up to the totals.
+  for (const key of ['bottlesOpened', 'jugFills']) {
+    const sum = Object.values(trip.counterDays).reduce((n, day) => n + day[key], 0);
+    assert.equal(sum, trip.counters[key], key);
+    assert.ok(todayCount(trip, key, DEMO_TODAY) > 0, `today is 0 for ${key}`);
+  }
+});
+
+test('a trip saved by an older version (no extra answers, no counterDays) still loads and works', () => {
+  // What a phone saved before this version: none of the new fields.
+  const old = {
+    version: 1,
+    consent: { parentOk: true, understood: true, at: '2026-12-10T08:00:00.000Z' },
+    trip: {
+      code: 'RC-4F7K',
+      createdAt: '2026-12-12T08:00:00.000Z',
+      plan: { people: 4, days: 2, weather: 'normal', cooking: true, washing: true, extraLitresPerPersonDay: 0 },
+      planResult: { totalLitres: 70.4, jugs: 4 },
+      baseline: { people: 4, days: 2, bottles: 36, sureness: 'counted' },
+      counters: { bottlesOpened: 9, jugFills: 41 },
+      end: { actualPeople: 4, actualDays: 2, bottlesInRubbish: 8, jugsUsed: 3, refilledDuringTrip: false, refillPlace: '', useAgain: 'yes', annoying: '', other: '', finishedAt: '2026-12-13T14:00:00.000Z' },
+    },
+    pastTrips: [],
+  };
+  const state = loadState(fakeStorage({ [STORAGE_KEY]: JSON.stringify(old) }));
+  assert.deepEqual(state, old);
+  const r = tripResults(state.trip);
+  assert.equal(r.claimHeld, true);
+  assert.equal(r.changePct, -77);
+  const cells = toCsvRow(state.trip, r).split(',');
+  assert.equal(cells.length, CSV_COLUMNS.length);
+  assert.deepEqual(cells.slice(-3), ['', '', '']);
+  assert.doesNotMatch(toShareText(state.trip, r), /NaN|Infinity|undefined|null/);
+  assert.equal(todayCount(state.trip, 'jugFills', '2026-12-13'), 0);
 });
