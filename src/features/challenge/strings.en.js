@@ -20,7 +20,7 @@ export default {
   'challenge.earnedOn.other': 'Earned on {n} trips',
   'challenge.locked': 'Not yet',
   'challenge.howLabel': 'How to earn it:',
-  'challenge.camelFact': 'Why camels? Plastic rubbish hurts them. A vet lab in Dubai found lumps of rubbish, mostly plastic bags and rope, in the stomachs of 300 camels that had died, out of more than 30,000 camels it checked since 2008 (Eriksen et al. 2021).',
+  'challenge.camelFact': 'Why camels? Plastic rubbish hurts them. Since 2008, a vet lab in Dubai has checked more than 30,000 camels from the region. In 300 of them, examined after they died, it found big lumps of rubbish in the stomach, mostly plastic bags and rope (Eriksen et al. 2021).',
   'challenge.camelSource': 'Source: see the Sources screen',
 
   // The box on the "On the trip" screen
@@ -55,7 +55,7 @@ export default {
   'challenge.badge.first-pour.how': 'Fill a cup or bottle from a big jug, then press + on the jug counter.',
   'challenge.badge.day-counter.name': 'Day counter',
   'challenge.badge.day-counter.what': 'You counted on a day of your trip.',
-  'challenge.badge.day-counter.how': 'Press + on a counter during your trip. Every small bottle and every jug fill counts.',
+  'challenge.badge.day-counter.how': 'Press + on a counter during your trip. Every small water bottle and every jug fill counts.',
   'challenge.badge.refill-regular.name': 'Refill regular',
   'challenge.badge.refill-regular.what': 'You counted {n} fills from the big jugs.',
   'challenge.badge.refill-regular.how': 'Count {n} fills from the big jugs.',
@@ -63,8 +63,8 @@ export default {
   'challenge.badge.every-day.what': 'You counted on every day of your trip.',
   'challenge.badge.every-day.how': 'Press + on a counter on each day of your trip, from the first day to the last.',
   'challenge.badge.bin-check.name': 'Bin check',
-  'challenge.badge.bin-check.what': 'You counted the empty bottles in your rubbish at the end.',
-  'challenge.badge.bin-check.how': 'At the end, count the empty small bottles in your rubbish and type the number on the After screen. Any number earns this badge, even a big one.',
+  'challenge.badge.bin-check.what': 'You counted the empty water bottles in your rubbish at the end.',
+  'challenge.badge.bin-check.how': 'At the end, count the empty small water bottles in your rubbish and type the number on the After screen. Any number earns this badge, even a big one.',
   'challenge.badge.trip-complete.name': 'Trip complete',
   'challenge.badge.trip-complete.what': 'You answered the questions after your trip.',
   'challenge.badge.trip-complete.how': 'Answer the questions on the After screen.',
@@ -73,9 +73,9 @@ export default {
   'challenge.badge.camel-friend.how': 'Do every step of one trip: the plan, the last-trip questions, counting on the trip, the bin check and the after-trip questions.',
 
   // Rows on the Sources screen
-  'challenge.srcCamelLabel': 'Camels with plastic rubbish in their stomachs (Camel friend badge)',
+  'challenge.srcCamelLabel': 'Camels found with lumps of rubbish in the stomach (Camel friend badge)',
   'challenge.srcCamelValue': '{v} camels, out of more than 30,000 checked since 2008',
-  'challenge.srcCamelNote': 'Found after the camels died, by a vet lab in Dubai. The rubbish was mostly plastic bags and rope, not only bottles, so we never say bottles caused it.',
+  'challenge.srcCamelNote': 'Examined after they died by the Central Veterinary Research Laboratory in Dubai (some were skeletons found in the desert). The lumps were mostly plastic bags and rope. The paper does not name bottles, so we never say bottles caused it.',
   'challenge.srcFillsLabel': 'Fills for the Refill regular badge',
   'challenge.srcFillsValue': '{v} fills from a big jug',
   'challenge.srcFillsNote': 'Our own choice, so the badge can be earned on a short trip. It is not a health figure.',

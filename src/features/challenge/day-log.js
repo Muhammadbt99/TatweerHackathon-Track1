@@ -9,6 +9,11 @@
 // The log never looks at what a counter means or whether it went up or
 // down: ANY change is "counting". (See the key rule in badges.js.)
 //
+// Since app 1.3.0 the trip also keeps its taps per day (trip.counterDays,
+// for the "Today: 4" line). The badges still use this log, so trips saved
+// by 1.2.0 (which have no counterDays) follow exactly the same rule, and
+// the demo trip can leave "Every-day counter" for a judge to earn.
+//
 // Pure functions: no page and no storage here, so the tests can check them.
 //
 // What is saved, under "refillcamp.feature.challenge":

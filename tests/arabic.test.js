@@ -6,6 +6,7 @@
 // tools/check-arabic.html, because these tests have no browser.)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import en from '../src/lang/en.js';
 import ar from '../src/lang/ar.js';
 import { FEATURES } from '../src/features/registry.js';
@@ -50,15 +51,50 @@ test('every English core word has Arabic (or a reason why not)', () => {
   }
 });
 
+// The {placeholders} must match, so the app can fill them in. One exception:
+// Arabic ".one" and ".two" plural forms may leave out {n}, because the word
+// itself says the number (رحلة واحدة = "1 trip", يومان = "2 days").
+function assertSameHoles(where, key, arabic, english) {
+  const want = /\.(one|two)$/.test(key) ? holes(english.replace(/\{n\}/g, '')) : holes(english);
+  const have = /\.(one|two)$/.test(key) ? holes(arabic.replace(/\{n\}/g, '')) : holes(arabic);
+  assert.equal(have, want, `${where}: placeholders differ for ${key}`);
+}
+
+test('every core Arabic word has the same {placeholders} as the English', () => {
+  for (const [key, text] of Object.entries(ar)) {
+    const english = en[key] ?? en[key.replace(/\.(two|few|many)$/, '.other')];
+    assert.ok(english !== undefined, `src/lang/ar.js has a word English does not have: ${key}`);
+    assertSameHoles('src/lang/ar.js', key, text, english);
+  }
+});
+
 test('every feature with English words has the same words in Arabic', () => {
   for (const feature of FEATURES) {
     const english = feature.strings?.en ?? {};
     const arabic = feature.strings?.ar ?? {};
     for (const [key, text] of Object.entries(english)) {
       assert.ok(key in arabic, `feature ${feature.id} has no Arabic for ${key}`);
-      assert.equal(holes(arabic[key]), holes(text), `placeholders differ for ${key}`);
+      assertSameHoles(`feature ${feature.id}`, key, arabic[key], text);
+    }
+    for (const key of Object.keys(arabic)) {
+      const base = key.replace(/\.(two|few|many)$/, '.other');
+      assert.ok(key in english || base in english, `feature ${feature.id} has Arabic with no English: ${key}`);
     }
   }
+});
+
+// ar.js is kept in the same order as en.js, one line per key, so the two
+// files can be read side by side. A key written twice would silently hide
+// the first one, so the file itself is read here, not only the import.
+test('src/lang/ar.js has the keys of en.js in the same order, each once', () => {
+  const keysIn = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
+    .split(/\r?\n/).map((line) => line.match(/^\s*'([^']+)':/)?.[1]).filter(Boolean);
+  const arKeys = keysIn('../src/lang/ar.js');
+  const twice = arKeys.filter((key, i) => arKeys.indexOf(key) !== i);
+  assert.deepEqual(twice, [], `written twice in ar.js: ${twice.join(', ')}`);
+  const enOrder = keysIn('../src/lang/en.js');
+  const shared = arKeys.filter((key) => enOrder.includes(key));
+  assert.deepEqual(shared, enOrder.filter((key) => arKeys.includes(key)), 'ar.js is not in the same order as en.js');
 });
 
 test('the Arabic words have no English in them (except the app name and trip codes)', () => {
@@ -77,8 +113,12 @@ test('Arabic units are words, and a number never gets split from its unit', () =
   });
   // A normal space between a number and its unit lets the line break there
   // ("6.4" at the end of one line, "لتر" on the next). Use \u00A0 instead.
-  for (const [key, text] of Object.entries(ar)) {
-    assert.doesNotMatch(text, /(\d|\})[ \t](لتر|لترات|درهم|مل|درجة)(?=[\s.,،)]|$)/, `${key}: use \\u00A0 between the number and its unit`);
+  // The same goes for every feature's Arabic words (km and °C too).
+  const tables = [['src/lang/ar.js', ar], ...FEATURES.map((f) => [`feature ${f.id}`, f.strings?.ar ?? {}])];
+  for (const [where, table] of tables) {
+    for (const [key, text] of Object.entries(table)) {
+      assert.doesNotMatch(text, /(\d|\})[ \t](لتر|لترات|درهم|مل|درجة|كم|°م)(?=[\s.,،)]|$)/, `${where} ${key}: use \\u00A0 between the number and its unit`);
+    }
   }
 });
 
