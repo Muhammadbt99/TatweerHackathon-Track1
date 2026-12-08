@@ -31,11 +31,12 @@ function inLanguage(code, fn) {
 const ENGLISH_ON_PURPOSE = {};
 
 // English that may appear inside Arabic words: the {placeholders}, the
-// app's name, trip codes like RC-4F7K (a code, typed exactly as shown),
-// and two names the weather credit must keep exactly as they are: the
-// website Open-Meteo.com and its licence, CC BY 4.0.
+// app's name, the team's name (TechNebula, on the share card), trip codes
+// like RC-4F7K (a code, typed exactly as shown), and two names the weather
+// credit must keep exactly as they are: the website Open-Meteo.com and its
+// licence, CC BY 4.0.
 const ALLOWED_LATIN = [
-  /\{\w+\}/g, /Refill\s+Camp/g, /RC-\u2060?[A-Z0-9]{4}/g,
+  /\{\w+\}/g, /Refill\s+Camp/g, /TechNebula/g, /RC-\u2060?[A-Z0-9]{4}/g,
   /Open-Meteo(\.com)?/g, /CC BY 4\.0/g,
 ];
 const latinIn = (text) => ALLOWED_LATIN.reduce((rest, name) => rest.replace(name, ''), text).match(/[A-Za-z]+/g);
@@ -62,7 +63,7 @@ function assertSameHoles(where, key, arabic, english) {
 
 test('every core Arabic word has the same {placeholders} as the English', () => {
   for (const [key, text] of Object.entries(ar)) {
-    const english = en[key] ?? en[key.replace(/\.(two|few|many)$/, '.other')];
+    const english = en[key] ?? en[key.replace(/\.(zero|two|few|many)$/, '.other')];
     assert.ok(english !== undefined, `src/lang/ar.js has a word English does not have: ${key}`);
     assertSameHoles('src/lang/ar.js', key, text, english);
   }
@@ -77,7 +78,7 @@ test('every feature with English words has the same words in Arabic', () => {
       assertSameHoles(`feature ${feature.id}`, key, arabic[key], text);
     }
     for (const key of Object.keys(arabic)) {
-      const base = key.replace(/\.(two|few|many)$/, '.other');
+      const base = key.replace(/\.(zero|two|few|many)$/, '.other');
       assert.ok(key in english || base in english, `feature ${feature.id} has Arabic with no English: ${key}`);
     }
   }

@@ -16,7 +16,7 @@
 // - It only adds things; it never edits core files.
 
 // --- 1. Share card image ---
-// import shareCard from './share-card/index.js';
+import shareCard from './share-card/index.js';
 // ---
 // --- 2. Live weather plan ---
 import weather from './weather/index.js';
@@ -35,7 +35,7 @@ import challenge from './challenge/index.js';
 // ---
 
 export const FEATURES = [
-  // shareCard,
+  shareCard,
   // ---
   weather,
   // ---
