@@ -1,0 +1,276 @@
+/* The frame around every screen: example banner, top bar, step trail,
+   messages and footer. The top bar and step trail are one flat "sky" field
+   that runs from edge to edge; the footer is a flat dune field. */
+
+.app-alert {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--danger);
+  color: var(--on-danger);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ?demo=1: a dark bar that can't be missed, on every screen. */
+.demo-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- top bar --------------------------------------------------------------- */
+
+.topbar { background: var(--sky); }
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: min(100% - 2rem, var(--page));
+  margin-inline: auto;
+  padding-block: 0.6rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 48px;
+  margin-inline-end: auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.logo { inline-size: 40px; block-size: 40px; flex: none; }
+.logo-sky { fill: var(--sky-low); stroke: var(--dune-ink); stroke-width: 1.5; }
+.logo-sun { fill: var(--sun); }
+.logo-dune { fill: var(--dune); }
+.logo-drop { fill: var(--water); stroke: var(--card); stroke-width: 1.5; }
+.logo-shine { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; }
+
+.trip-chip {
+  padding: 0.3rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* The menu (Sources, feature screens, language). */
+.menu { position: relative; }
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 48px;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-button::-webkit-details-marker { display: none; }
+.menu[open] .menu-button { background: var(--water-soft); border-color: var(--action); }
+
+.menu-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.5rem);
+  z-index: 30;
+  min-inline-size: 16rem;
+  padding: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.menu-list { list-style: none; margin: 0; padding: 0; }
+
+.menu-list a,
+.menu-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-list a:hover,
+.menu-lang:hover { background: var(--water-soft); }
+.menu-list a[aria-current="page"],
+.menu-lang[aria-pressed="true"] { background: var(--water-soft); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.menu-languages { border-block-start: 1px solid var(--rule); margin-block-start: 0.5rem; padding-block-start: 0.5rem; }
+.menu-heading { display: flex; gap: 0.5rem; align-items: center; margin: 0.25rem 0.75rem; color: var(--muted); font-weight: 700; }
+
+/* --- step trail ------------------------------------------------------------ */
+
+.steps {
+  background: var(--sky);
+  border-block-end: 1px solid var(--rule);
+}
+
+.steps ol {
+  display: flex;
+  justify-content: space-between;
+  inline-size: min(100% - 1rem, 40rem);
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+  /* The thin line that joins the dots. */
+  background: linear-gradient(var(--rule), var(--rule)) center 29px / calc(100% - 48px) 2px no-repeat;
+}
+
+.steps li { flex: 1 1 0; display: flex; justify-content: center; }
+
+.steps a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  padding-block: 0.6rem 0.4rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.step-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.step-tick { display: none; inline-size: 1.2rem; block-size: 1.2rem; stroke-width: 3; }
+
+/* Done: a tick instead of the number. */
+.steps a.done .step-num { display: none; }
+.steps a.done .step-tick { display: block; }
+.steps a.done .step-dot { border-color: var(--water-ink); color: var(--water-ink); }
+
+/* Current step: filled dot, thick ring and bold name. */
+.steps a[aria-current="step"] .step-dot {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+  box-shadow: 0 0 0 3px var(--sky), 0 0 0 5px var(--ink);
+}
+
+.step-name { display: none; font-size: 1rem; }
+.steps a[aria-current="step"] .step-name { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.step-now {
+  margin: 0;
+  padding-block-end: 0.6rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .step-name { display: block; }
+  .step-now { display: none; }
+  .steps ol { background-position-y: 29px; }
+}
+
+/* --- messages ---------------------------------------------------------------- */
+
+.flash {
+  inline-size: min(100% - 2rem, var(--page));
+  margin: 1rem auto 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-small);
+  border-inline-start: 5px solid var(--water-ink);
+  background: var(--water-soft);
+  font-weight: 700;
+}
+
+/* --- footer ---------------------------------------------------------------- */
+
+.footer {
+  background: var(--dune);
+  color: var(--on-dune-field, #fff);
+  padding-block: 1.5rem 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  inline-size: min(100% - 2rem, var(--page));
+  margin-inline: auto;
+}
+
+.footer p { margin: 0; }
+.footer-tagline { font-family: var(--font-display); font-size: 1.15rem; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  color: inherit;
+  font-weight: 700;
+}
+
+.footer :focus-visible { outline-color: currentColor; }
+
+/* Small phones: the menu button shows only its icon (the word "Menu" is
+   still read out by screen readers), so the name, trip code and menu fit. */
+@media (max-width: 430px) {
+  .topbar-inner { gap: 0.5rem; }
+  .brand-name { font-size: 1.2rem; }
+  .logo { inline-size: 34px; block-size: 34px; }
+  .menu-button { inline-size: 48px; justify-content: center; padding: 0; }
+  .menu-button span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

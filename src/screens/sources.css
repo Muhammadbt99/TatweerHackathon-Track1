@@ -1,0 +1,46 @@
+/* Sources and about: one card per number, then About and Delete. */
+
+.sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.source-title { font-size: 1.15rem; margin-block-end: 0.4rem; }
+
+.source-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--water-ink);
+}
+
+.source-line { margin-block: 0.3rem; overflow-wrap: anywhere; }
+.source-key { font-weight: 700; }
+
+.source-basis {
+  margin-block: 0.75rem 0 !important;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px dashed var(--rule);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* "Team choice" rows get a dune edge as well as their own words. */
+.source-basis.is-choice {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 4px solid var(--dune-ink);
+  color: var(--dune-ink);
+}
+
+.about-grid { display: grid; gap: 1.25rem; }
+.danger-card { border: 2px solid var(--danger); }
+.danger-card .card-title .icon { color: var(--danger); }
+.danger-card .note { margin-block: 0.75rem 0; }
+
+@media (min-width: 768px) {
+  .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}

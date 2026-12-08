@@ -1,0 +1,85 @@
+/* On the trip: two big counters (and the last-trip / after-trip forms use
+   the shared form styles in components.css). */
+
+.trip-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.trip-info p { margin: 0; }
+.code { font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+
+.screen-trip .screen-head .lede { margin-block-start: 1rem; }
+
+.screen-trip > .counter,
+.screen-trip > .missing-baseline,
+.screen-trip > #trip-widgets { max-inline-size: var(--column); }
+
+.counter {
+  margin-block-end: 1.25rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-block-start-width: 6px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.counter-bottles { border-block-start-color: var(--plastic); }
+.counter-jugs { border-block-start-color: var(--water); }
+
+.counter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.counter-bottles .counter-label .icon { color: var(--plastic-ink); }
+.counter-jugs .counter-label .icon { color: var(--water-ink); }
+
+.counter-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.count {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.round-btn .icon { inline-size: 2rem; block-size: 2rem; stroke-width: 2.6; }
+.round-btn.plus { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.round-btn:active { transform: scale(0.96); }
+
+.missing-baseline { margin-block-end: 1.25rem; }
+.screen-trip > .btn-primary { margin-block-start: 0.5rem; }
+
+@media (max-width: 767px) {
+  .screen-trip > .btn,
+  .missing-baseline .btn,
+  .stack-form > .btn { inline-size: 100%; }
+}

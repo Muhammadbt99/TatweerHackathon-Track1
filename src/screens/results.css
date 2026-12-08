@@ -1,0 +1,192 @@
+/* Results screen: the big change, the honest claim line, the bottle pile,
+   the numbers and the send buttons. */
+
+.results-grid { display: grid; gap: 1.25rem; }
+.results-main, .results-side { display: grid; gap: 1.25rem; align-content: start; }
+
+/* --- the verdict ------------------------------------------------------------- */
+
+.verdict {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--rule);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.verdict.is-held { background: var(--water-soft); border-color: var(--water-ink); }
+.verdict.is-not-held { background: var(--plastic-soft); border-color: var(--plastic-ink); }
+
+.verdict-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.85rem; margin: 0; }
+
+.verdict-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.6rem, 2.6rem + 6vw, 6rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict.is-held .verdict-number { color: var(--water-ink); }
+.verdict.is-not-held .verdict-number { color: var(--plastic-ink); }
+.verdict.is-unknown .verdict-number { color: var(--muted); }
+.verdict-words { flex: 1 1 14rem; font-size: 1.15rem; font-weight: 600; }
+
+/* The claim: an icon AND words, never colour alone. */
+.claim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0.75rem;
+  padding: 0.4rem 1rem 0.4rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+}
+
+.claim-badge .icon { stroke-width: 3; }
+.claim-badge.is-held { color: var(--water-ink); }
+.claim-badge.is-not-held { color: var(--plastic-ink); }
+.claim-badge.is-unknown { color: var(--muted); }
+.verdict-sentence { margin: 0; }
+.trip-size { display: flex; align-items: center; gap: 0.5rem; margin: 0.85rem 0 0; font-weight: 700; }
+.trip-size .icon { color: var(--dune-ink); }
+
+/* --- the bottle pile ------------------------------------------------------------ */
+
+.pile-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.pile-arrow { color: var(--muted); }
+
+.pile-stage {
+  padding: 0.5rem 0.5rem 0;
+  border-radius: var(--radius-small);
+  background: linear-gradient(var(--sky) 0%, var(--ground-2) 100%);
+}
+
+.bottle-pile { display: block; inline-size: 100%; block-size: auto; max-block-size: 340px; }
+.pile-ground { fill: var(--dune-deep); opacity: 0.22; }
+.extra-bg { fill: var(--plastic-soft); }
+.extra-stripe { fill: var(--plastic); }
+.pile-bottle.is-extra .bottle-body { fill: url(#pile-extra); }
+
+/* The dashed outline an avoided bottle leaves behind. */
+.pile-ghost {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2.4;
+  opacity: 0;
+}
+
+.pile-bottle .pile-solid,
+.pile-bottle .pile-ghost,
+.pile-bottle.is-extra {
+  transition: opacity 0.7s ease calc(var(--i, 0) * 35ms);
+}
+
+/* Before: the old-habit pile, all solid. After: avoided bottles fade to
+   outlines, and any extra bottles appear. */
+.bottle-pile:not(.is-before) .is-avoided .pile-solid { opacity: 0; }
+.bottle-pile:not(.is-before) .is-avoided .pile-ghost { opacity: 0.9; }
+.bottle-pile.is-before .is-extra { opacity: 0; }
+
+.pile-legend {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pile-legend li { display: flex; align-items: center; gap: 0.6rem; }
+.swatch-bottle { background: linear-gradient(var(--bottle) 0 38%, var(--plastic) 38% 68%, var(--bottle) 68%); border-color: var(--bottle-line); }
+.swatch-ghost { background: transparent; border: 2px dashed var(--muted); }
+.swatch-extra { background: repeating-linear-gradient(45deg, var(--plastic) 0 3px, var(--plastic-soft) 3px 6px); border-color: var(--plastic-ink); }
+
+/* --- numbers and bars ------------------------------------------------------------ */
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.stat-avoided .stat-value, .stat-saved .stat-value { color: var(--water-ink); }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.bar-row p { margin: 0; }
+.bar-label { font-weight: 600; }
+.bar-value { font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
+
+.bar-track {
+  position: relative;
+  block-size: 1.75rem;
+  border-radius: 8px;
+  background: var(--ground-2);
+}
+
+.bar-fill { block-size: 100%; border-radius: 8px; min-inline-size: 3px; }
+.bar-row.is-before .bar-fill { background: var(--dune-ink); }
+.bar-row.is-now .bar-fill { background: var(--plastic-ink); }
+
+.bar-goal {
+  position: absolute;
+  inset-block: -5px;
+  inline-size: 0;
+  border-inline-start: 3px dashed var(--ink);
+}
+
+.bar-key { display: flex; gap: 0.6rem; align-items: center; margin: 0; color: var(--muted); }
+.goal-mark { flex: none; inline-size: 0; block-size: 1.4rem; border-inline-start: 3px dashed var(--ink); }
+
+.count-line { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; }
+
+/* --- sending -------------------------------------------------------------------- */
+
+.actions-card { display: grid; gap: 0.75rem; }
+.actions-card .hint, .actions-card .note { margin: 0; }
+.manual-copy { min-block-size: 6rem; font-size: 1rem; }
+
+.preview-card summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preview {
+  margin: 0.75rem 0 0;
+  padding: 0.85rem;
+  border-radius: var(--radius-small);
+  background: var(--ground);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-text);
+  font-size: 1rem;
+}
+
+@media (max-width: 899px) {
+  .actions-card .btn, .results-side > .btn { inline-size: 100%; }
+}
+
+@media (min-width: 900px) {
+  .results-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .results-side > .btn { justify-self: start; }
+}
