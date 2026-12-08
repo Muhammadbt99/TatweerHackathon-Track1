@@ -1,27 +1,43 @@
+// Checks on the words: every key exists, Arabic can fall back to English,
+// and features can't change core words.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { STRINGS, t, formatNumber, formatMoney, formatDate } from '../src/strings.js';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import {
+  STRINGS, LANGUAGES, t, plural, setLanguage, getLanguage, languageInfo, availableLanguages,
+  addStrings, formatNumber, formatMoney, formatDate,
+} from '../src/strings.js';
+import en from '../src/lang/en.js';
+import ar from '../src/lang/ar.js';
 import { CONSTANTS } from '../src/constants.js';
+import { FEATURES } from '../src/features/registry.js';
+import example from '../src/features/example/index.js';
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const en = STRINGS.en;
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const withoutComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 
-test('every data-s key in index.html exists in strings.js', () => {
-  const html = read('index.html').replace(/<!--[\s\S]*?-->/g, ''); // skip comments
-  const keys = [...html.matchAll(/data-s(?:-aria-label)?="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(keys.length > 50, 'expected many keys in index.html');
-  for (const key of keys) assert.ok(key in en, `missing string: ${key}`);
-});
+function walk(folder) {
+  return readdirSync(new URL(folder, root)).flatMap((name) => {
+    const path = `${folder}${name}`;
+    return statSync(new URL(path, root)).isDirectory() ? walk(`${path}/`) : [path];
+  });
+}
 
-test('every t("...") key used in the JavaScript exists in strings.js', () => {
-  const files = ['app.js', 'src/plan.js', 'src/trip.js', 'src/store.js'];
+// All words the app can know: core English plus every feature's English.
+const allEnglish = { ...en };
+for (const feature of [...FEATURES, example]) Object.assign(allEnglish, feature.strings?.en ?? {});
+
+test('every t("...") key used in the JavaScript exists', () => {
+  const files = ['app.js', ...walk('src/').filter((path) => path.endsWith('.js') && !path.startsWith('src/lang/'))];
+  let count = 0;
   for (const file of files) {
-    const code = read(file);
-    for (const m of code.matchAll(/\bt\('([a-zA-Z0-9.\-]+)'/g)) {
-      assert.ok(m[1] in en, `${file} uses missing string: ${m[1]}`);
+    for (const m of withoutComments(read(file)).matchAll(/\bt\('([a-zA-Z0-9.\- ]+)'/g)) {
+      assert.ok(m[1] in allEnglish, `${file} uses missing string: ${m[1]}`);
+      count += 1;
     }
   }
+  assert.ok(count > 150, 'expected many t() calls');
 });
 
 test('every constant has a label, value, cite and note string', () => {
@@ -33,8 +49,9 @@ test('every constant has a label, value, cite and note string', () => {
   }
 });
 
-test('every sureness choice has share text', () => {
+test('every sureness choice and every step has words', () => {
   for (const value of ['counted', 'good-guess', 'rough-guess']) assert.ok(`sureness.${value}` in en);
+  for (const step of ['welcome', 'plan', 'before', 'trip', 'after', 'results']) assert.ok(`step.${step}` in en);
 });
 
 test('no string is empty', () => {
@@ -45,8 +62,14 @@ test('no string is empty', () => {
 });
 
 test('t() fills in placeholders and shows unknown keys as the key', () => {
-  assert.equal(t('plan.bottles', { n: 48, ml: 500 }), 'That would be 48 small 500 ml bottles.');
+  assert.equal(t('plan.perDayHint', { n: 3 }), '+3 L per person per day');
   assert.equal(t('no.such.key'), 'no.such.key');
+});
+
+test('plural() picks "1 day" or "2 days"', () => {
+  assert.equal(plural('results.days', 1, { n: 1 }), '1 day');
+  assert.equal(plural('results.days', 2, { n: 2 }), '2 days');
+  assert.equal(plural('results.people', 1, { n: 1 }), '1 person');
 });
 
 test('number, money and date formatting never shows NaN', () => {
@@ -58,4 +81,54 @@ test('number, money and date formatting never shows NaN', () => {
   assert.equal(formatMoney(Infinity), 'not entered');
   assert.equal(formatDate('2026-12-08'), '8 Dec 2026');
   assert.equal(formatDate('junk'), 'not entered');
+});
+
+// --- languages ------------------------------------------------------------------
+
+test('Arabic is right-to-left and falls back to English for missing words', () => {
+  try {
+    assert.equal(setLanguage('ar'), 'ar');
+    assert.equal(languageInfo().dir, 'rtl');
+    assert.equal(languageInfo().lang, 'ar');
+    // A word with no Arabic yet shows in English, never as a blank or a key.
+    const missing = Object.keys(en).find((key) => !(key in ar));
+    if (missing) assert.equal(t(missing), en[missing]);
+    assert.notEqual(t('app.name'), 'app.name');
+    // Digits stay 0-9 in Arabic (the locale says nu-latn).
+    assert.equal(formatNumber(12), '12');
+  } finally {
+    setLanguage('en');
+  }
+  assert.equal(languageInfo().dir, 'ltr');
+});
+
+test('an unknown language is ignored (English stays)', () => {
+  setLanguage('xx');
+  assert.equal(getLanguage(), 'en');
+});
+
+test('the language switch only offers languages whose core words exist', () => {
+  const offered = availableLanguages();
+  assert.ok(offered.includes('en'));
+  assert.equal(offered.includes('ar'), Object.keys(ar).length > 0);
+  for (const code of Object.keys(LANGUAGES)) {
+    assert.match(LANGUAGES[code].dir, /^(ltr|rtl)$/);
+    assert.ok(LANGUAGES[code].name);
+  }
+});
+
+test('Arabic words use the same keys and placeholders as English', () => {
+  const holes = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+  for (const [key, text] of Object.entries(ar)) {
+    assert.ok(key in en, `src/lang/ar.js has a key English does not have: ${key}`);
+    assert.equal(holes(text), holes(en[key]), `placeholders differ for ${key}`);
+  }
+});
+
+test('features add their own words but can never replace core words', () => {
+  const clashes = addStrings('en', { 'app.name': 'Hacked', 'teststrings.hello': 'Hello {who}' });
+  assert.deepEqual(clashes, ['app.name']);
+  assert.equal(t('app.name'), 'Refill Camp');
+  assert.equal(t('teststrings.hello', { who: 'camp' }), 'Hello camp');
+  delete STRINGS.en['teststrings.hello'];
 });

@@ -1,0 +1,9 @@
+/* The example feature's own styles. Start every rule with your feature's
+   class names, so they never change the rest of the app.
+   Use the app's colour names (var(--water), var(--card), ...) from
+   src/ui/base.css, so light and dark mode both work, and "inline-start/end"
+   instead of left/right, so Arabic (right-to-left) works too. */
+
+.example-box {
+  border-inline-start: 6px solid var(--water);
+}
