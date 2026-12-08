@@ -4,7 +4,7 @@
 // Rule for results: never show NaN or Infinity. A missing number is
 // `null`, and the screen shows "not entered" instead.
 
-import { CONSTANTS, APP_VERSION } from './constants.js';
+import { CONSTANTS, APP_VERSION, LIMITS } from './constants.js';
 import { t, formatNumber, formatMoney } from './strings.js';
 
 // No 0/O or 1/I, so a code read out loud or copied by hand can't be mixed up.
@@ -36,6 +36,10 @@ export function createTrip({ code, plan, planResult, now = new Date().toISOStrin
   };
 }
 
+// Answers to "Where do you usually camp?" on the Last trip screen.
+// Extra info about who tested the app; it is not used in the results.
+export const CAMP_REGIONS = ['liwa', 'dhafra', 'other-emirate', 'none'];
+
 // --- small helpers -------------------------------------------------------
 
 // A count is a whole number 0 or more. Anything else (empty box, text,
@@ -50,6 +54,46 @@ function positiveOrNull(x) {
 }
 
 const round2 = (x) => Math.round(x * 100) / 100;
+
+// Only one of the four known answers; anything else (old trips, typos) is null.
+export function campRegionOrNull(x) {
+  return CAMP_REGIONS.includes(x) ? x : null;
+}
+
+// --- the two counters on the trip ------------------------------------------
+
+// One tap on a counter: delta is +1 (Add one) or -1 (Undo).
+// `key` is 'bottlesOpened' or 'jugFills'; `day` is today as 'YYYY-MM-DD'
+// (from localDate), so the screen can also show "Today: 4".
+// It changes the trip and returns the new total.
+//
+// - The total never goes below 0 or above the bottles limit.
+// - counterDays keeps the taps of each day: { '2026-12-12': { jugFills: 5 } }.
+//   Trips saved before this existed simply have no counterDays.
+// - Undo when today is already 0 (for example a mistake made yesterday)
+//   still takes one off the total, but today stays at 0.
+export function tapCounter(trip, key, delta, day) {
+  if (!trip.counters || typeof trip.counters !== 'object') trip.counters = {};
+  const before = countOrNull(trip.counters[key]) ?? 0;
+  const after = Math.min(LIMITS.bottles.max, Math.max(0, before + delta));
+  trip.counters[key] = after;
+  const change = after - before; // 0 when we were already at the end
+  if (change !== 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(day))) {
+    const days = trip.counterDays && typeof trip.counterDays === 'object' ? trip.counterDays : {};
+    const today = { ...days[day] };
+    today[key] = Math.max(0, (countOrNull(today[key]) ?? 0) + change);
+    trip.counterDays = { ...days, [day]: today };
+  }
+  return after;
+}
+
+// How many taps on one counter happened on `day`. Never more than the
+// total, in case something else changed the total.
+export function todayCount(trip, key, day) {
+  const today = countOrNull(trip?.counterDays?.[day]?.[key]) ?? 0;
+  const total = countOrNull(trip?.counters?.[key]) ?? 0;
+  return Math.min(today, total);
+}
 
 // --- results -------------------------------------------------------------
 
@@ -189,6 +233,8 @@ export function toShareText(trip, results) {
   if (r.countSource === 'rubbish') source = t('share.sourceRubbish');
   if (r.countSource === 'counter') source = t('share.sourceCounter');
 
+  const region = campRegionOrNull(baseline.campRegion);
+
   let refilled = yesNo(end.refilledDuringTrip ?? null);
   const place = cleanText(end.refillPlace);
   if (end.refilledDuringTrip === true && place) refilled += ` (${place})`;
@@ -212,6 +258,12 @@ export function toShareText(trip, results) {
     }),
     t('share.refilled', { answer: refilled }),
     t('share.useAgain', { answer: answerText(end.useAgain) }),
+    // Extra info, not part of the claim (the results never use these).
+    t('share.campRegion', { answer: region ? t(`region.${region}`) : t('common.notEntered') }),
+    t('share.otherDrinks', {
+      before: formatNumber(countOrNull(baseline.otherDrinks), 0),
+      now: formatNumber(countOrNull(end.otherDrinksInRubbish), 0),
+    }),
   ];
   // The team may type a spreadsheet row from this message by hand, so say
   // what was planned when it differs from what really happened.
@@ -231,6 +283,8 @@ export function toShareText(trip, results) {
 // people and days = the PLAN; actual_people and actual_days = what really
 // happened (typed on the After screen). The results use the actual ones.
 // app_version = the app version that made the row.
+// The last three are extra info, NOT part of the 50% claim. They come after
+// app_version, so rows pasted before they existed keep their order.
 export const CSV_COLUMNS = [
   'trip_code', 'group', 'test_date', 'people', 'days',
   'actual_people', 'actual_days', 'weather',
@@ -240,6 +294,7 @@ export const CSV_COLUMNS = [
   'refilled_during_trip', 'count_source', 'before_per_person_day',
   'now_per_person_day', 'change_pct', 'bottles_avoided', 'claim_held',
   'use_again', 'app_version',
+  'camp_region', 'baseline_other_drinks', 'other_drinks_in_rubbish',
 ];
 
 export const CSV_HEADER = CSV_COLUMNS.join(',');
@@ -307,6 +362,9 @@ export function toCsvRow(trip, results) {
     claim_held: r.claimHeld,
     use_again: end.useAgain,
     app_version: APP_VERSION,
+    camp_region: campRegionOrNull(baseline.campRegion),
+    baseline_other_drinks: countOrNull(baseline.otherDrinks),
+    other_drinks_in_rubbish: countOrNull(end.otherDrinksInRubbish),
   };
   return CSV_COLUMNS.map((column) => csvCell(values[column])).join(',');
 }

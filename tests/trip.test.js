@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {
   newTripCode, createTrip, tripResults, toShareText, toCsvRow, csvCell,
   localDate, CSV_HEADER, CSV_COLUMNS, CODE_ALPHABET,
+  CAMP_REGIONS, campRegionOrNull, tapCounter, todayCount,
 } from '../src/trip.js';
 import { planWater } from '../src/plan.js';
-import { APP_VERSION } from '../src/constants.js';
+import { APP_VERSION, LIMITS } from '../src/constants.js';
+import en from '../src/lang/en.js';
 
 // A finished trip: 4 people, 2 days. Last trip 36 bottles for 4 people x 2 days.
 function makeTrip({ baseline, counters, end } = {}) {
@@ -319,9 +321,11 @@ function parseCsvLine(line) {
   return cells;
 }
 
-test('CSV header has the 27 columns from the spec, in order', () => {
-  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version');
-  assert.equal(CSV_COLUMNS.length, 27);
+test('CSV header has the 30 columns from the spec, in order', () => {
+  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version,camp_region,baseline_other_drinks,other_drinks_in_rubbish');
+  assert.equal(CSV_COLUMNS.length, 30);
+  // The 3 new columns come AFTER the old 27, so older rows keep their order.
+  assert.deepEqual(CSV_COLUMNS.slice(-4), ['app_version', 'camp_region', 'baseline_other_drinks', 'other_drinks_in_rubbish']);
 });
 
 test('toCsvRow gives one value per column, in the right order', () => {
@@ -369,9 +373,9 @@ test('toCsvRow keeps the planned and the actual people and days apart', () => {
   assert.equal(oldCells[CSV_COLUMNS.indexOf('actual_days')], '');
 });
 
-test('toCsvRow keeps 27 columns when values are missing or contain commas and quotes', () => {
+test('toCsvRow keeps 30 columns when values are missing or contain commas and quotes', () => {
   const empty = toCsvRow({}, tripResults({}));
-  assert.equal(parseCsvLine(empty).length, 27);
+  assert.equal(parseCsvLine(empty).length, 30);
   assertNoBadText(empty);
 
   const trip = makeTrip({ baseline: null });
@@ -379,7 +383,7 @@ test('toCsvRow keeps 27 columns when values are missing or contain commas and qu
   trip.plan.weather = 'hot,\nvery';
   const row = toCsvRow(trip, tripResults(trip));
   const cells = parseCsvLine(row);
-  assert.equal(cells.length, 27);
+  assert.equal(cells.length, 30);
   assert.equal(cells[0], 'RC-"A,B"');
   assert.equal(cells[CSV_COLUMNS.indexOf('weather')], 'hot,\nvery');
   assert.equal(cells[CSV_COLUMNS.indexOf('claim_held')], '');
@@ -406,4 +410,150 @@ test('localDate uses the phone time zone and handles bad dates', () => {
   assert.equal(localDate(d.toISOString()), '2026-12-13');
   assert.equal(localDate('not a date'), '');
   assert.equal(localDate(undefined), '');
+});
+
+// --- extra info: where they camp and other drinks (not part of the claim) -------
+
+// The same trip with the three new answers filled in.
+function withExtraInfo(trip) {
+  trip.baseline.campRegion = 'liwa';
+  trip.baseline.otherDrinks = 14;
+  trip.end.otherDrinksInRubbish = 12;
+  return trip;
+}
+
+const cellsByName = (row) => {
+  const cells = parseCsvLine(row);
+  return Object.fromEntries(CSV_COLUMNS.map((c, i) => [c, cells[i]]));
+};
+
+test('every camp region answer has words', () => {
+  assert.deepEqual(CAMP_REGIONS, ['liwa', 'dhafra', 'other-emirate', 'none']);
+  for (const value of CAMP_REGIONS) assert.ok(`region.${value}` in en, `missing region.${value}`);
+});
+
+test('campRegionOrNull only lets the four known answers through', () => {
+  for (const value of CAMP_REGIONS) assert.equal(campRegionOrNull(value), value);
+  for (const bad of [undefined, null, '', 'mars', 'Liwa', 3]) assert.equal(campRegionOrNull(bad), null);
+});
+
+test('the new answers never change the results (the claim uses water bottles only)', () => {
+  const plain = tripResults(makeTrip());
+  const extra = tripResults(withExtraInfo(makeTrip()));
+  assert.deepEqual(extra, plain);
+  // Even a huge number of juice cans changes nothing.
+  const cans = withExtraInfo(makeTrip());
+  cans.end.otherDrinksInRubbish = 900;
+  assert.deepEqual(tripResults(cans), plain);
+});
+
+test('toCsvRow writes the new answers in the last 3 columns', () => {
+  const byName = cellsByName(toCsvRow(withExtraInfo(makeTrip())));
+  assert.equal(byName.camp_region, 'liwa');
+  assert.equal(byName.baseline_other_drinks, '14');
+  assert.equal(byName.other_drinks_in_rubbish, '12');
+  // 0 is a real answer, not "missing".
+  const zero = withExtraInfo(makeTrip());
+  zero.baseline.otherDrinks = 0;
+  zero.end.otherDrinksInRubbish = 0;
+  const zeroCells = cellsByName(toCsvRow(zero));
+  assert.equal(zeroCells.baseline_other_drinks, '0');
+  assert.equal(zeroCells.other_drinks_in_rubbish, '0');
+});
+
+test('an older trip without the new answers still gives a full row with empty cells', () => {
+  const old = makeTrip(); // saved before these questions existed
+  const row = toCsvRow(old);
+  assert.equal(parseCsvLine(row).length, 30);
+  const byName = cellsByName(row);
+  assert.equal(byName.camp_region, '');
+  assert.equal(byName.baseline_other_drinks, '');
+  assert.equal(byName.other_drinks_in_rubbish, '');
+  assert.equal(byName.app_version, APP_VERSION); // the old columns did not move
+  assert.equal(byName.claim_held, 'yes');
+});
+
+test('broken new answers become empty cells, not junk', () => {
+  const trip = makeTrip();
+  trip.baseline.campRegion = '=HYPERLINK("x")';
+  trip.baseline.otherDrinks = -4;
+  trip.end.otherDrinksInRubbish = '7';
+  const byName = cellsByName(toCsvRow(trip));
+  assert.equal(byName.camp_region, '');
+  assert.equal(byName.baseline_other_drinks, '');
+  assert.equal(byName.other_drinks_in_rubbish, '');
+});
+
+test('share text has the new answers, marked as extra info', () => {
+  const text = toShareText(withExtraInfo(makeTrip()));
+  assert.match(text, /Where do you usually camp\? Liwa \/ Tal Moreeb/);
+  assert.match(text, /not in the claim\): last trip 14, this trip 12/);
+  assertNoBadText(text);
+});
+
+test('share text without the new answers says "not entered"', () => {
+  const text = toShareText(makeTrip());
+  assert.match(text, /Where do you usually camp\? not entered/);
+  assert.match(text, /last trip not entered, this trip not entered/);
+  assertNoBadText(text);
+  assertNoBadText(toShareText({}));
+});
+
+// --- the counters on the trip ---------------------------------------------------
+
+test('tapCounter adds and undoes taps, and keeps a count for each day', () => {
+  const trip = makeTrip({ counters: { bottlesOpened: 0, jugFills: 0 } });
+  assert.equal(tapCounter(trip, 'jugFills', 1, '2026-12-12'), 1);
+  tapCounter(trip, 'jugFills', 1, '2026-12-12');
+  tapCounter(trip, 'jugFills', 1, '2026-12-13');
+  tapCounter(trip, 'bottlesOpened', 1, '2026-12-13');
+  assert.deepEqual(trip.counters, { bottlesOpened: 1, jugFills: 3 });
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-12'), 2);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-13'), 1);
+  assert.equal(todayCount(trip, 'bottlesOpened', '2026-12-13'), 1);
+  assert.equal(todayCount(trip, 'bottlesOpened', '2026-12-12'), 0);
+
+  // Undo takes one off the total and off today.
+  assert.equal(tapCounter(trip, 'jugFills', -1, '2026-12-13'), 2);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-13'), 0);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-12'), 2); // other days stay
+});
+
+test('tapCounter never goes below 0 or above the limit', () => {
+  const trip = makeTrip({ counters: { bottlesOpened: 0, jugFills: LIMITS.bottles.max } });
+  assert.equal(tapCounter(trip, 'bottlesOpened', -1, '2026-12-12'), 0);
+  assert.equal(todayCount(trip, 'bottlesOpened', '2026-12-12'), 0);
+  assert.equal(tapCounter(trip, 'jugFills', 1, '2026-12-12'), LIMITS.bottles.max);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-12'), 0); // nothing changed
+});
+
+test('undo of a tap from an earlier day still fixes the total, and today stays 0', () => {
+  const trip = makeTrip({ counters: { bottlesOpened: 0, jugFills: 0 } });
+  tapCounter(trip, 'bottlesOpened', 1, '2026-12-12');
+  tapCounter(trip, 'bottlesOpened', -1, '2026-12-13');
+  assert.equal(trip.counters.bottlesOpened, 0);
+  assert.equal(todayCount(trip, 'bottlesOpened', '2026-12-13'), 0);
+});
+
+test('old trips without counterDays (or counters) still count', () => {
+  const trip = makeTrip({ counters: { bottlesOpened: 9, jugFills: 41 } });
+  assert.equal(trip.counterDays, undefined);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-13'), 0);
+  assert.equal(tapCounter(trip, 'jugFills', 1, '2026-12-13'), 42);
+  assert.equal(todayCount(trip, 'jugFills', '2026-12-13'), 1);
+
+  const bare = {};
+  assert.equal(tapCounter(bare, 'bottlesOpened', 1, '2026-12-13'), 1);
+  assert.deepEqual(bare.counters, { bottlesOpened: 1 });
+  assert.equal(todayCount({}, 'bottlesOpened', '2026-12-13'), 0);
+  assert.equal(todayCount(null, 'bottlesOpened', '2026-12-13'), 0);
+});
+
+test('a bad day still counts the tap, and today never shows more than the total', () => {
+  const trip = makeTrip({ counters: { bottlesOpened: 2, jugFills: 0 } });
+  assert.equal(tapCounter(trip, 'bottlesOpened', 1, 'not a day'), 3);
+  assert.equal(trip.counterDays, undefined);
+  // Something else lowered the total: "today" is capped at the total.
+  trip.counterDays = { '2026-12-13': { bottlesOpened: 8 } };
+  assert.equal(todayCount(trip, 'bottlesOpened', '2026-12-13'), 3);
 });
