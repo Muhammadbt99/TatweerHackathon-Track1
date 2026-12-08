@@ -18,17 +18,22 @@ function labelledLine(label, value) {
   return h('p', { class: 'source-line' }, h('span', { class: 'source-key' }, `${label}: `), value);
 }
 
+// Document names and the places in them stay in the documents' own
+// language (English), so anyone can find them. <bdi lang="en" dir="ltr">
+// keeps their quotes and brackets in order on the Arabic page.
+const original = (text) => h('bdi', { lang: 'en', dir: 'ltr' }, text);
+
 // One card. `row` has the same fields as a figure in constants.js.
 function sourceCard({ label, value, note, row }) {
   const sourceNode = row.url
-    ? h('a', { href: row.url, target: '_blank', rel: 'noopener noreferrer' }, row.source)
-    : row.source;
+    ? original(h('a', { href: row.url, target: '_blank', rel: 'noopener noreferrer' }, row.source))
+    : original(row.source);
   return h('li', { class: 'card source' },
     h('h2', { class: 'source-title' }, label),
     h('p', { class: 'source-value' }, value),
     note && h('p', {}, note),
     labelledLine(t('sources.from'), sourceNode),
-    labelledLine(t('sources.where'), row.where),
+    labelledLine(t('sources.where'), original(row.where)),
     labelledLine(t('sources.checked'), formatDate(row.checked)),
     h('p', { class: ['source-basis', row.basis === 'team choice' && 'is-choice'] }, t(`sources.basis.${row.basis}`)));
 }

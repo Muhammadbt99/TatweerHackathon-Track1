@@ -129,12 +129,14 @@ export function checkCard({ id, label, hint, checked = false, iconName = null })
 }
 
 // A text box (one line, or several with rows > 1).
+// dir="auto": an answer typed in English on the Arabic page (or the other
+// way round) still lines up from the side its own language starts on.
 export function textField({ id, label, hint, hintId, value = '', maxLength = 500, rows = 0 }) {
   const ownHintId = hint ? `${id}-hint` : null;
   const describedBy = [ownHintId, hintId].filter(Boolean).join(' ') || undefined;
   const box = rows > 0
-    ? h('textarea', { id, rows, maxlength: maxLength, 'aria-describedby': describedBy, value })
-    : h('input', { id, type: 'text', autocomplete: 'off', maxlength: maxLength, 'aria-describedby': describedBy, value });
+    ? h('textarea', { id, rows, maxlength: maxLength, dir: 'auto', 'aria-describedby': describedBy, value })
+    : h('input', { id, type: 'text', autocomplete: 'off', maxlength: maxLength, dir: 'auto', 'aria-describedby': describedBy, value });
   return h('div', { class: 'field' },
     h('label', { for: id, class: 'field-label' }, label),
     hint && h('p', { id: ownHintId, class: 'hint' }, hint),

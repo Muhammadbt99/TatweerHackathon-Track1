@@ -44,13 +44,16 @@ const PATHS = {
 
 // Icon names that point "forward": they flip in right-to-left languages.
 const FLIPS = new Set(['arrow', 'back']);
+// The Arabic question mark is a mirror image (؟), so this one turns too,
+// but only in Arabic (see base.css).
+const FLIPS_IN_ARABIC = new Set(['question']);
 
 export const ICON_NAMES = Object.keys(PATHS);
 
 export function icon(name, { className = '' } = {}) {
   const paths = PATHS[name] ?? PATHS.info;
   return svg('svg', {
-    class: ['icon', FLIPS.has(name) && 'flip-rtl', className],
+    class: ['icon', FLIPS.has(name) && 'flip-rtl', FLIPS_IN_ARABIC.has(name) && 'flip-ar', className],
     viewBox: '0 0 24 24',
     'aria-hidden': 'true',
     focusable: 'false',

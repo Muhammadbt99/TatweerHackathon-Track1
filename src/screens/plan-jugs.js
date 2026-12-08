@@ -7,6 +7,7 @@
 
 import { svg, r1 } from '../ui/dom.js';
 import { jugDefs, fillableJug, setJugLevel, JUG } from '../ui/art.js';
+import { languageInfo } from '../strings.js';
 
 const PREFIX = 'planjug';
 const VIEW_WIDTH = 360;
@@ -33,7 +34,9 @@ export function jugLevels({ usedLitres, reserveLitres, jugLitres, pictures, scal
 }
 
 // Rows and sizes: a few big jugs, or many smaller ones.
-function layout(count) {
+// The jugs fill in reading order: left to right in English, right to left
+// in Arabic (rtl), so the last, part-full jug is always at the end.
+export function layout(count, rtl = false) {
   let cols = 8;
   if (count <= 4) cols = Math.max(1, count);
   else if (count <= 8) cols = 4;
@@ -52,7 +55,7 @@ function layout(count) {
   for (let i = 0; i < count; i += 1) {
     const row = Math.floor(i / cols);
     const inRow = Math.min(cols, count - row * cols);
-    const col = i % cols;
+    const col = rtl ? inRow - 1 - (i % cols) : i % cols;
     const rowWidth = inRow * width + (inRow - 1) * gap;
     spots.push({
       x: (VIEW_WIDTH - rowWidth) / 2 + col * (width + gap),
@@ -80,8 +83,9 @@ export function createJugPicture() {
       ? jugLevels({ usedLitres: result.subtotalLitres, reserveLitres: result.reserveLitres, jugLitres: result.jugLitres, pictures, scale })
       : [{ used: 0, reserve: 0 }];
 
-    const plan = layout(pictures);
-    const key = `${pictures}`;
+    const rtl = languageInfo().dir === 'rtl';
+    const plan = layout(pictures, rtl);
+    const key = `${pictures} ${rtl}`;
     if (key !== shape) {
       // New number of jugs: draw them again. Each new jug starts at the level
       // the jug in its place had before, so the change still animates.
