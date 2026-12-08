@@ -3,7 +3,7 @@
 // per day than on their last trip? Honest either way. The maths is in
 // src/trip.js (tripResults); this file only shows it.
 
-import { t, plural, formatNumber, formatMoney } from '../strings.js';
+import { t, plural, formatNumber, formatMoney, languageInfo } from '../strings.js';
 import { CONSTANTS } from '../constants.js';
 import { tripResults, toShareText, toCsvRow } from '../trip.js';
 import { h, byId } from '../ui/dom.js';
@@ -16,7 +16,7 @@ const claimPct = () => Math.round(CONSTANTS.claimTarget.value * 100);
 
 // The big headline number and what it means.
 function changeHeadline(r) {
-  if (r.changePct === null) return { big: '?', words: t('results.changeUnknown') };
+  if (r.changePct === null) return { big: languageInfo().questionMark, words: t('results.changeUnknown') };
   if (r.changePct < 0) return { big: `${formatNumber(-r.changePct, 0)}%`, words: t('results.changeFewer') };
   if (r.changePct > 0) return { big: `${formatNumber(r.changePct, 0)}%`, words: t('results.changeMore') };
   return { big: '0%', words: t('results.changeSame') };

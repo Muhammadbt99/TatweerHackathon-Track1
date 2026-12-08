@@ -2,7 +2,7 @@
 //
 // Where the words live:
 //   src/lang/en.js                     core English (every screen)
-//   src/lang/ar.js                     core Arabic (empty for now)
+//   src/lang/ar.js                     core Arabic (a draft for review)
 //   src/features/<name>/strings.*.js   each feature's own words, added
 //                                      with addStrings() when the app starts
 //
@@ -17,11 +17,12 @@ import ar from './lang/ar.js';
 // Facts about each language that are NOT words: writing direction, and the
 // locale used for numbers and dates. They live here, not in the word lists,
 // so Arabic is right-to-left even while its word list is still empty.
-// (ar-AE with "nu-latn" writes 0-9 digits, like most UAE apps. The Arabic
-// helper can change it to 'ar-AE' for Arabic-Indic digits.)
+// (ar-AE with "nu-latn" writes 0-9 digits, like most UAE apps. 'ar-AE'
+// alone would write Arabic-Indic digits.) Arabic also has its own question
+// mark, a mirror image of the English one.
 export const LANGUAGES = {
-  en: { lang: 'en', dir: 'ltr', locale: 'en-GB', name: 'English' },
-  ar: { lang: 'ar', dir: 'rtl', locale: 'ar-AE-u-nu-latn', name: 'العربية' },
+  en: { lang: 'en', dir: 'ltr', locale: 'en-GB', name: 'English', questionMark: '?' },
+  ar: { lang: 'ar', dir: 'rtl', locale: 'ar-AE-u-nu-latn', name: 'العربية', questionMark: '؟' },
 };
 
 // The merged word lists: core words first, then each feature's words.
