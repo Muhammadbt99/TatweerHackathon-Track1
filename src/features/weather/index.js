@@ -102,9 +102,10 @@ function dayTile(day) {
 // and to say what we changed.
 function credit() {
   const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+  // <bdi> keeps the English link text from jumbling the brackets in Arabic.
   return h('p', { class: 'weather-credit' },
-    link('https://open-meteo.com/', t('weather.credit')), ' (',
-    link('https://creativecommons.org/licenses/by/4.0/', t('weather.licence')), '). ',
+    h('bdi', {}, link('https://open-meteo.com/', t('weather.credit'))), ' (',
+    h('bdi', {}, link('https://creativecommons.org/licenses/by/4.0/', t('weather.licence'))), '). ',
     t('weather.creditNote'));
 }
 
@@ -302,7 +303,7 @@ export default {
       noteKey: 'weather.src.liwa.note',
       source: 'Wikipedia: Liwa Oasis',
       url: 'https://en.wikipedia.org/wiki/Liwa_Oasis',
-      where: 'Infobox point "Mezairaa": 23°07′56″N 53°47′48″E (23.13231, 53.79662), rounded. GeoNames "Muzayri‘" (23.1436, 53.7880) is within 1.5 km. The article says Moreeb Dune is "22 kilometres (14 miles) south of Muzayri`"',
+      where: 'Infobox point "Mezairaa": 23°07′56″N 53°47′48″E (23.13231, 53.79662), rounded. GeoNames "Muzayri‘" (23.1436, 53.7880) is within 1.5 km. The article says Moreeb Dune is "22 kilometres (14 miles) south of Muzayri‘"',
       checked: CHECKED,
       basis: 'source',
     },

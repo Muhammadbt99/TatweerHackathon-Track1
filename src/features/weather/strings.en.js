@@ -4,7 +4,7 @@
 export default {
   // The box under the plan
   'weather.title': 'Weather for your trip',
-  'weather.intro': 'Pick where and when, then check the forecast. Only when you press the button, the app asks Open-Meteo.com for that town\'s forecast. It sends only the town\'s map point: not your location, and nothing about you.',
+  'weather.intro': 'Pick where and when, then press the button. Only then does the app ask Open-Meteo.com for that town\'s forecast. It sends only the town\'s map point: not your location, and nothing about you.',
   'weather.where': 'Where are you camping?',
   'weather.town.liwa': 'Liwa / Tal Moreeb',
   'weather.town.madinat-zayed': 'Madinat Zayed',
