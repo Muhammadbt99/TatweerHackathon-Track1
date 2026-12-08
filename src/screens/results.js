@@ -3,7 +3,7 @@
 // per day than on their last trip? Honest either way. The maths is in
 // src/trip.js (tripResults); this file only shows it.
 
-import { t, plural, formatNumber, formatMoney } from '../strings.js';
+import { t, plural, formatNumber, formatMoney, languageInfo } from '../strings.js';
 import { CONSTANTS } from '../constants.js';
 import { tripResults, toShareText, toCsvRow } from '../trip.js';
 import { h, byId } from '../ui/dom.js';
@@ -16,7 +16,7 @@ const claimPct = () => Math.round(CONSTANTS.claimTarget.value * 100);
 
 // The big headline number and what it means.
 function changeHeadline(r) {
-  if (r.changePct === null) return { big: '?', words: t('results.changeUnknown') };
+  if (r.changePct === null) return { big: languageInfo().questionMark, words: t('results.changeUnknown') };
   if (r.changePct < 0) return { big: `${formatNumber(-r.changePct, 0)}%`, words: t('results.changeFewer') };
   if (r.changePct > 0) return { big: `${formatNumber(r.changePct, 0)}%`, words: t('results.changeMore') };
   return { big: '0%', words: t('results.changeSame') };
@@ -29,23 +29,27 @@ function claimBadge(held) {
   return h('p', { class: 'claim-badge is-unknown' }, icon('question'), h('span', {}, t('results.claimUnknown')));
 }
 
-function avoidedText(n) {
-  if (n === null) return t('results.unknown');
-  if (n < 0) return t('results.avoidedMore', { n: formatNumber(-n, 0) });
-  return formatNumber(n, 0);
+// What the two number boxes show: { text, words }. `words` is true when the
+// box shows words instead of a number (like "Not known yet"). We decide it
+// from the value, not by reading the text, so it works in every language
+// ("23.10 درهم" is still a number).
+export function avoidedStat(n) {
+  if (n === null) return { text: t('results.unknown'), words: true };
+  if (n < 0) return { text: t('results.avoidedMore', { n: formatNumber(-n, 0) }), words: true };
+  return { text: formatNumber(n, 0), words: false };
 }
 
-function savedText(aed) {
-  if (aed === null) return t('results.unknown');
-  if (aed <= 0) return t('results.none');
-  return t('common.aed', { n: formatMoney(aed) });
+export function savedStat(aed) {
+  if (aed === null) return { text: t('results.unknown'), words: true };
+  if (aed <= 0) return { text: t('results.none'), words: true };
+  return { text: t('common.aed', { n: formatMoney(aed) }), words: false };
 }
 
-// Good news in blue, bad news in pink, unknown in brown, and words (not a
-// number, like "Not known yet") in smaller type so they fit.
-function statLook(value, text, name) {
+// Good news in blue, bad news in pink, unknown in brown, and words in
+// smaller type so they fit.
+export function statLook(value, shown, name) {
   const look = [name];
-  if (!/^[\d.,\sAED]+$/.test(text)) look.push('is-words');
+  if (shown.words) look.push('is-words');
   if (value === null) look.push('is-unknown');
   else if (value < 0) look.push('is-bad');
   return look.join(' ');
@@ -152,6 +156,8 @@ export default {
     const head = changeHeadline(r);
     const verdictClass = { true: 'is-held', false: 'is-not-held', null: 'is-unknown' }[String(r.claimHeld)];
     const pile = pileCard(r);
+    const avoided = avoidedStat(r.bottlesAvoided);
+    const saved = savedStat(r.aedSavedEstimate);
 
     let countLine = t('results.countMissing');
     if (r.countSource === 'rubbish') countLine = t('results.countRubbish');
@@ -235,8 +241,8 @@ export default {
           pile.node),
         h('div', { class: 'results-side' },
           h('div', { class: 'stats' },
-            stat({ label: t('results.avoided'), value: avoidedText(r.bottlesAvoided), className: statLook(r.bottlesAvoided, avoidedText(r.bottlesAvoided), 'stat-avoided') }),
-            stat({ label: t('results.saved'), value: savedText(r.aedSavedEstimate), unit: t('results.savedNote'), className: statLook(r.aedSavedEstimate, savedText(r.aedSavedEstimate), 'stat-saved') })),
+            stat({ label: t('results.avoided'), value: avoided.text, className: statLook(r.bottlesAvoided, avoided, 'stat-avoided') }),
+            stat({ label: t('results.saved'), value: saved.text, unit: t('results.savedNote'), className: statLook(r.aedSavedEstimate, saved, 'stat-saved') })),
           barsCard(r),
           h('p', { class: 'hint count-line' }, icon('info'), h('span', {}, countLine)),
           h('div', { class: 'card actions-card' },

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic check - Refill Camp</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; max-width: 60rem; }
+    li { margin-block: 0.4rem; }
+    .pass { color: #05568a; }
+    .fail { color: #a80b4e; font-weight: 700; }
+    iframe { inline-size: 390px; block-size: 844px; border: 1px solid #8a5a2b; }
+  </style>
+</head>
+<body>
+  <!-- A check for the team (not part of the app, not saved for offline use).
+       Serve the project folder, open tools/check-arabic.html, and wait.
+       It opens every screen in Arabic with the example data (?demo=1, so
+       nothing real is saved or sent) and looks for English letters on the
+       page that should be Arabic. Allowed: the name Refill Camp, trip codes
+       like RC-4F7K, {placeholders}, and anything inside an element marked
+       lang="en" (the source documents' own English titles, and the button
+       that says "English"). -->
+  <h1>Arabic check</h1>
+  <p id="summary">Checking...</p>
+  <ul id="results"></ul>
+  <iframe id="app" title="Refill Camp in Arabic"></iframe>
+
+  <script type="module">
+    const CORE = ['welcome', 'plan', 'before', 'trip', 'after', 'results', 'sources'];
+    const WORD_JOINER = String.fromCharCode(0x2060);
+    const frame = document.getElementById('app');
+    const list = document.getElementById('results');
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // Opens one screen and waits until the app says it has started.
+    async function open(screen) {
+      frame.src = `../index.html?demo=1&lang=ar&check=${Date.now()}#${screen}`;
+      await new Promise((r) => frame.addEventListener('load', r, { once: true }));
+      for (let i = 0; i < 100 && frame.contentDocument.documentElement.dataset.ready !== '1'; i += 1) await sleep(50);
+      await frame.contentDocument.fonts.ready;
+      await sleep(screen === 'results' ? 1500 : 400);
+      return frame.contentDocument;
+    }
+
+    // English letters left over after removing the allowed names.
+    function latin(text) {
+      const rest = text
+        .split(WORD_JOINER).join('')
+        .replace(/\{\w+\}/g, '')
+        .replace(/Refill\s+Camp/g, '')
+        .replace(/RC-[A-Z0-9]{4}/g, '');
+      return /[A-Za-z]/.test(rest);
+    }
+
+    function problemsOn(doc) {
+      const found = [];
+      const skip = (el) => el.closest('[lang]:not([lang="ar"]), script, style, noscript');
+      const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.textContent.trim() || skip(node.parentElement)) continue;
+        if (latin(node.textContent)) found.push(`text: "${node.textContent.trim().slice(0, 80)}"`);
+      }
+      for (const el of doc.querySelectorAll('[aria-label], [title], [placeholder], [alt]')) {
+        if (skip(el)) continue;
+        for (const name of ['aria-label', 'title', 'placeholder', 'alt']) {
+          const value = el.getAttribute(name);
+          if (value && latin(value)) found.push(`${name}: "${value.slice(0, 80)}"`);
+        }
+      }
+      if (latin(doc.title)) found.push(`page title: "${doc.title}"`);
+      const html = doc.documentElement;
+      if (html.lang !== 'ar' || html.dir !== 'rtl') found.push(`<html lang="${html.lang}" dir="${html.dir}"> should be lang="ar" dir="rtl"`);
+      // The Arabic letters of both fonts must really be loaded (not a system font).
+      const arabicFonts = [...doc.fonts].filter((f) => f.unicodeRange.includes('U+600') && f.status === 'loaded');
+      if (arabicFonts.length < 2) found.push('the Arabic font files (Readex Pro, Reem Kufi) did not load');
+      return found;
+    }
+
+    function report(screen, found) {
+      const item = document.createElement('li');
+      item.className = found.length ? 'fail' : 'pass';
+      item.textContent = `#${screen}: ${found.length ? `${found.length} problem(s)` : 'all Arabic'}`;
+      if (found.length) {
+        const inner = document.createElement('ul');
+        for (const text of found) {
+          const li = document.createElement('li');
+          li.textContent = text;
+          inner.append(li);
+        }
+        item.append(inner);
+      }
+      list.append(item);
+    }
+
+    let failed = 0;
+    // Feature screens are in the app's menu, so the list grows by itself.
+    const first = await open('welcome');
+    const screens = [...new Set([...CORE, ...[...first.querySelectorAll('[data-nav]')].map((a) => a.dataset.nav)])];
+    for (const screen of screens) {
+      const doc = screen === 'welcome' ? first : await open(screen);
+      const found = problemsOn(doc);
+      if (found.length) failed += 1;
+      report(screen, found);
+    }
+    document.getElementById('summary').textContent = failed
+      ? `${failed} of ${screens.length} screens have English text that should be Arabic.`
+      : `All ${screens.length} screens are in Arabic.`;
+    document.body.dataset.done = failed ? 'fail' : 'pass';
+  </script>
+</body>
+</html>

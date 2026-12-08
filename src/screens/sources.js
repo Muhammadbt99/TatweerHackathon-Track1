@@ -50,6 +50,11 @@ function siteName(url) {
   }
 }
 
+// Document names and the places in them stay in the documents' own
+// language (English), so anyone can find them. <bdi lang="en" dir="ltr">
+// keeps their quotes and brackets in order on the Arabic page.
+const original = (text) => h('bdi', { lang: 'en', dir: 'ltr' }, text);
+
 // One card. `row` has the same fields as a figure in constants.js.
 function sourceCard({ label, value, note, row, iconName }) {
   const site = row.url ? siteName(row.url) : '';
@@ -57,10 +62,10 @@ function sourceCard({ label, value, note, row, iconName }) {
     ? h('a', { class: 'source-link', href: row.url, target: '_blank', rel: 'noopener noreferrer' },
       icon('book'),
       h('span', { class: 'source-link-text' },
-        h('span', { class: 'source-name' }, row.source),
+        h('span', { class: 'source-name' }, original(row.source)),
         site && h('span', { class: 'source-site' }, site)),
       icon('arrow', { className: 'source-go' }))
-    : h('p', { class: 'source-link is-plain' }, icon('book'), h('span', { class: 'source-name' }, row.source));
+    : h('p', { class: 'source-link is-plain' }, icon('book'), h('span', { class: 'source-name' }, original(row.source)));
   const isChoice = row.basis === 'team choice';
   return h('li', { class: ['card', 'source', isChoice && 'is-choice'] },
     h('div', { class: 'source-head' },
@@ -72,7 +77,7 @@ function sourceCard({ label, value, note, row, iconName }) {
     h('div', { class: 'source-ref' },
       h('p', { class: 'visually-hidden' }, t('sources.from')),
       source,
-      row.where && h('p', { class: 'source-line' }, h('span', { class: 'source-key' }, `${t('sources.where')}: `), row.where),
+      row.where && h('p', { class: 'source-line' }, h('span', { class: 'source-key' }, `${t('sources.where')}: `), original(row.where)),
       h('p', { class: 'source-line source-checked' }, icon('calendar'),
         h('span', {}, h('span', { class: 'source-key' }, `${t('sources.checked')}: `), formatDate(row.checked)))),
     // Copied from the source, or our own choice: an icon and words.

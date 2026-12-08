@@ -62,6 +62,7 @@ const APP_FILES = [
   './src/ui/features.js',
   './src/ui/forms.js',
   './src/ui/icons.js',
+  './src/ui/language.js',
   './src/ui/router.js',
   './src/ui/shell.css',
   './src/ui/shell.js',

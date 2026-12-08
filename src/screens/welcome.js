@@ -7,6 +7,7 @@ import { icon } from '../ui/icons.js';
 import { button, checkCard, note } from '../ui/components.js';
 import { setMessage } from '../ui/forms.js';
 import { duneScene } from '../ui/art.js';
+import { languageToggle } from '../ui/language.js';
 
 function howStep(iconName, title, text) {
   return h('li', { class: 'how-step' },
@@ -42,10 +43,20 @@ export default {
       ctx.go('plan');
     });
 
+    // English or Arabic, right on the first screen (it is in the menu too).
+    // The button names the other language in its own writing.
+    const language = languageToggle({
+      className: 'hero-lang',
+      onPick: (code) => {
+        ctx.switchLanguage?.(code);
+        document.querySelector('.hero-lang')?.focus(); // keep the keyboard here
+      },
+    });
+
     return [
       // The picture and the title share one dune-coloured band.
       h('div', { class: 'hero' },
-        h('div', { class: 'hero-art' }, duneScene('welcome')),
+        h('div', { class: 'hero-art' }, duneScene('welcome'), language),
         h('div', { class: 'hero-band' },
           h('div', { class: 'hero-text' },
             h('h1', {}, t('welcome.title')),

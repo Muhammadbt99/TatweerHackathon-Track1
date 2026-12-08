@@ -140,7 +140,7 @@ Jugs = total litres including the reserve ÷ 18.9, rounded up. The result card s
 - **Easy to check.** `?demo=1` shows every screen with clearly labelled example data. Each screen also has its own link (`#plan`, `#trip`, `#results` and so on).
 - **Readable in the desert sun.** Big buttons (at least 48 px), text at least 16 px, strong contrast, and nothing shown by colour alone. It follows the phone's light or dark setting.
 - **Simple enough to explain.** Plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers. Our two fonts (Reem Kufi and Readex Pro, both free under the SIL Open Font License) are files in `fonts/`, not loaded from a font website. Our team can explain every file.
-- **Ready for Arabic and new features.** All words are in `src/lang/en.js`; Arabic goes in `src/lang/ar.js` (missing words show in English). New features plug in through one list, `src/features/registry.js`, without changing the core screens.
+- **English and Arabic.** Every screen works in Arabic, right to left, with a button on the welcome screen and in the menu (the choice is remembered). The words are in `src/lang/en.js` and `src/lang/ar.js`; the Arabic is a draft for a fluent speaker to check, using [docs/arabic-glossary.md](docs/arabic-glossary.md). New features plug in through one list, `src/features/registry.js`, without changing the core screens.
 
 ---
 
@@ -241,7 +241,7 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 - **Very small trips don't save money.** Our calculation: 1 person on a 1-day trip drinks 3 L, which is 6 small bottles (AED 5.94). One jug refill costs AED 11.55. The app shows the money honestly even when bottles are cheaper. The plastic saving is still real.
 - **Refill points in the desert are not confirmed.** That is why the app tells families to bring all their water with them.
 - **Data is saved in one browser only.** If a family opens the app from WhatsApp one day and from the home-screen icon the next, it looks empty. The welcome screen and the tester sheet say: "Always open Refill Camp the same way, for example from your home screen icon."
-- **English only for now.** Arabic is a planned upgrade. Our tester sheet and consent form are already in English and Arabic.
+- **The Arabic is a draft.** A fluent Arabic speaker on the team must read it before families use it. Our tester sheet and consent form are already in English and Arabic.
 - **The data is self-reported and the baseline is a memory.** See [Honest limits](#honest-limits).
 
 ---
@@ -258,7 +258,7 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 2. **Confirmed refill map.** Show only refill points the team has confirmed by phone, each with the date it was confirmed (`data/refill-points.json`). The questions we ask are in [docs/refill-call-script.md](docs/refill-call-script.md).
 3. **Camp dashboard.** Several families in one camp see the total bottles they avoided together.
 4. **Evidence page in the app.** Show the team's measured results inside the app.
-5. **Arabic.** All app text is already kept in one place so it can be translated.
+5. **Arabic review.** The app is already in Arabic; a fluent speaker checks the words with families.
 
 **Other places it could work (ideas only, no agreements):**
 
@@ -309,13 +309,15 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 | `src/plan.js`, `src/trip.js`, `src/store.js`, `src/constants.js` | The maths and the saving (no page code, fully tested) |
 | `src/screens/` | One file per screen, plus its CSS |
 | `src/ui/` | The frame, the router, shared parts, the drawings and the colours |
-| `src/lang/` | The words: `en.js` (English) and `ar.js` (Arabic, still empty) |
+| `src/lang/` | The words: `en.js` (English) and `ar.js` (Arabic, a draft for review) |
 | `src/features/` | Extra features: `registry.js` is the list, `example/` is a template |
 | `fonts/` | Our two fonts and their licences |
 | `tools/precache.mjs` | Makes the offline file list (`npm run precache`) |
+| `tools/check-arabic.html` | Opens every screen in Arabic and lists any English left on it |
 | `tests/` | Tests, run with `npm test` |
 | `docs/spec.md` | The build spec |
 | `docs/sources.md` | Every source, with links and dates |
+| `docs/arabic-glossary.md` | The Arabic words the app uses, kept the same everywhere |
 | `docs/checkin-2.md` | Our plan for Check-in 2 (10 Dec 2026) |
 | `docs/refill-call-script.md` | What we ask when we phone a possible refill point |
 | `docs/screenshots/` | Pictures of every screen |

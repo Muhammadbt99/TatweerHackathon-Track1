@@ -117,11 +117,26 @@ test('the language switch only offers languages whose core words exist', () => {
   }
 });
 
+// Arabic has more plural forms than English (zero, two, few, many). Such a
+// key may be in ar.js when English has the same word with ".other". In the
+// ".zero", ".one" and ".two" forms Arabic may leave out {n} ("يومان" is
+// "2 days"), but it may never add a placeholder English doesn't fill in.
+const PLURAL_KEY = /^(.+)\.(zero|one|two|few|many|other)$/;
+
 test('Arabic words use the same keys and placeholders as English', () => {
   const holes = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
   for (const [key, text] of Object.entries(ar)) {
-    assert.ok(key in en, `src/lang/ar.js has a key English does not have: ${key}`);
-    assert.equal(holes(text), holes(en[key]), `placeholders differ for ${key}`);
+    const form = PLURAL_KEY.exec(key);
+    const twin = key in en ? key : (form && `${form[1]}.other` in en ? `${form[1]}.other` : null);
+    assert.ok(twin, `src/lang/ar.js has a key English does not have: ${key}`);
+    if (form && ['zero', 'one', 'two'].includes(form[2])) {
+      const allowed = holes(en[twin]).split(',');
+      for (const hole of holes(text).split(',').filter(Boolean)) {
+        assert.ok(allowed.includes(hole), `placeholder {${hole}} in ${key} is not in English`);
+      }
+    } else {
+      assert.equal(holes(text), holes(en[twin]), `placeholders differ for ${key}`);
+    }
   }
 });
 

@@ -15,7 +15,7 @@ This file is the single source of truth for everyone building Refill Camp. If co
 - **Works offline.** Campsites can have weak signal. A service worker caches the app after the first visit. Its file list is made by `npm run precache`; a test fails if it is out of date. Requests to other websites (for example a future weather feature) are never cached by it. All data stays in the phone's `localStorage`. Nothing is sent anywhere unless the user presses a Send/Share button.
 - **Every number has a source.** All figures (litres per person, prices, jug size) live in one constants file with their source name, URL and the date they were checked, and the app's "Sources" screen lists them. Never invent a number. A number that is the team's own design choice (like the safety reserve) is labelled as such.
 - **No personal data.** No names, phone numbers, emails, photos or locations are collected. Trips are identified by a random code like `RC-4F7K`.
-- **English first, Arabic ready.** All user-facing text is in `src/lang/en.js` (core) and `src/features/<id>/strings.en.js` (each feature). `src/lang/ar.js` is empty for now; a missing Arabic word shows the English one. `?lang=ar` switches the page to right-to-left for testing. All CSS uses inline-start/end instead of left/right, so Arabic flips by itself.
+- **English and Arabic.** All user-facing text is in `src/lang/en.js` and `src/lang/ar.js` (core) and `src/features/<id>/strings.en.js` and `strings.ar.js` (each feature); a missing Arabic word shows the English one, and a test lists any that are missing. The Arabic is a draft for a fluent speaker to review; the chosen words are in `docs/arabic-glossary.md`. The language button is on the welcome screen and in the menu; the choice is saved on the phone, and `?lang=ar` in the address also works. Arabic sets `<html lang="ar" dir="rtl">`, and all CSS uses inline-start/end instead of left/right, so the page flips by itself. Digits stay 0-9. `tools/check-arabic.html` opens every screen in Arabic and lists any English left on it.
 - **Mobile first, readable in sunlight:** tap targets at least 48 px, body text at least 16 px, text contrast at least WCAG AA everywhere (AAA for body text), never colour alone (always a word, icon, outline or stripes too). Works on small phones (360 px wide) and on desktop, in light and dark mode (it follows the phone's setting).
 - **Hosting:** must run as static files from any folder, including GitHub Pages under a sub-path (use relative URLs only). Local test: `python -m http.server 8080` in the project folder.
 
@@ -155,7 +155,7 @@ CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 2. Refill map listing only refill points the team confirmed by phone (`data/refill-points.json`, `status: "confirmed"` with date).
 3. Camp dashboard: several families in one camp see total bottles avoided.
 4. Evidence page inside the app with the team's measured results.
-5. Arabic.
+5. Arabic (built as a draft; a fluent speaker reviews it).
 
 ## Dates
 
