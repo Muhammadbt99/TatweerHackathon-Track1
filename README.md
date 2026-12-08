@@ -110,14 +110,14 @@ Refill Camp is one web page that works like a phone app. It has 7 screens, shown
 | # | Screen | What the family does |
 |---|---|---|
 | 1 | **Welcome + consent** | Reads what this is ("a school hackathon test") and ticks two boxes: "A parent or guardian agrees to this test" and "I understand only numbers and short answers are saved on this phone, and nothing is sent unless I press Send". |
-| 2 | **Plan your water** | Enters the number of people (1–30), days out (1–14), the weather ("Normal winter day" or "Hot day, over 30 °C"), two ticks that are on by default ("We'll cook with this water", +3 L, and "Washing hands, dishes and wudu", +2 L, per person per day) and optional extra litres. The app shows the total litres, the number of big 18.9 L jugs, "That would be N small 500 ml bottles", and the money compared (bottles vs jug refills). "Start this trip" saves the plan and makes a random trip code like `RC-4F7K`. |
+| 2 | **Plan your water** | Enters the number of people (1–30), days out (1–14), the weather ("Normal winter day" or "Hot day, over 30 °C"), two ticks that are on by default ("We'll cook with this water", +3 L, and "Washing hands, dishes and wudu", +2 L, per person per day) and optional extra litres (every number has big − and + buttons). A picture shows the right number of big 18.9 L jugs filling up to the planned litres (the 10% spill reserve is striped), with "instead of N small 500 ml bottles" and the money compared (bottles vs jug refills). "Start this trip" saves the plan and makes a random trip code like `RC-4F7K`. |
 | 3 | **Before you go (last trip)** | "Think about your last camping trip": people, days, how many small plastic bottles were thrown away, and "How sure are you?" (I counted them / Good guess / Rough guess). This is the **baseline**: the starting number we compare against. |
 | 4 | **On the trip** | Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Counts save instantly. |
 | 5 | **After the trip** | "How many people actually came?" and "How many days did you actually stay?" (filled in from the plan, so the results use what really happened), "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no, plus an optional place name, never an address), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" and "Anything else?". |
-| 6 | **Results** | Bottles per person per day, last trip vs this trip, the % change, bottles avoided and the estimated money saved. A plain sentence says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" and "Copy as a spreadsheet row". |
+| 6 | **Results** | The % change in big numbers, and a picture of the old-habit bottle pile shrinking to this trip's pile (the avoided bottles fade to dashed outlines). Bottles per person per day, last trip vs this trip, bottles avoided and the estimated money saved. A plain sentence says honestly whether the 50% claim held for this family, and which people and days were used ("1 day (planned 2)"). Buttons: "Send results to the team" and "Copy as a spreadsheet row". |
 | 7 | **Sources** | Every number with its source, link and date checked. Also "About this app" and a "Delete all my data" button. |
 
-Screenshots of the screens are in [docs/screenshots/](docs/screenshots/).
+Screenshots of every screen, in light and dark mode, are in [docs/screenshots/](docs/screenshots/). Welcome, Plan and Results are there at 360, 390, 768 and 1280 px wide, for example [plan-390-light.png](docs/screenshots/plan-390-light.png) and [results-390-dark.png](docs/screenshots/results-390-dark.png).
 
 **How the water plan is worked out.** Every figure comes from the World Health Organization (WHO) or is marked as our choice:
 
@@ -138,7 +138,9 @@ Jugs = total litres including the reserve ÷ 18.9, rounded up. The result card s
 - **No personal data.** No names, phone numbers, emails, photos or locations. Numbers are saved only on the phone, and nothing is sent unless the user presses Send.
 - **Every number has a source.** All figures live in one file, `src/constants.js`, with their source and date. The Sources screen shows them.
 - **Easy to check.** `?demo=1` shows every screen with clearly labelled example data. Each screen also has its own link (`#plan`, `#trip`, `#results` and so on).
-- **Simple enough to explain.** Plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers. Our team can explain every file.
+- **Readable in the desert sun.** Big buttons (at least 48 px), text at least 16 px, strong contrast, and nothing shown by colour alone. It follows the phone's light or dark setting.
+- **Simple enough to explain.** Plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers. Our two fonts (Reem Kufi and Readex Pro, both free under the SIL Open Font License) are files in `fonts/`, not loaded from a font website. Our team can explain every file.
+- **Ready for Arabic and new features.** All words are in `src/lang/en.js`; Arabic goes in `src/lang/ar.js` (missing words show in English). New features plug in through one list, `src/features/registry.js`, without changing the core screens.
 
 ---
 
@@ -227,7 +229,7 @@ We wrote these down before the 12–13 Dec 2026 trips, so we cannot change them 
 
 - [ ] Core screens usable on a phone (target: 11 Dec 2026, night)
 - [ ] Live on GitHub Pages: [LIVE LINK]
-- [ ] Logic tests passing (`node --test`)
+- [ ] Tests passing (`npm test`)
 - [ ] Every source in [docs/sources.md](docs/sources.md) re-checked by a team member against the original page
 - [ ] Real family trips done (12–13 Dec 2026)
 - [ ] Milestone 3, "working core, tested with at least 2 real people" (15 Dec 2026, 23:59 UAE)
@@ -280,13 +282,15 @@ python -m http.server 8080
 
 Run this in the project folder, then open <http://localhost:8080/> in a browser. Each screen has its own link: `#welcome`, `#plan`, `#before`, `#trip`, `#after`, `#results`, `#sources`. For example: <http://localhost:8080/?demo=1#results>.
 
-**Run the logic tests** (you need Node.js; no packages to install):
+**Run the tests** (you need Node.js; no packages to install):
 
 ```
-node --test
+npm test
 ```
 
-The tests check the water plan maths (`src/plan.js`), the trip results and the claim check (`src/trip.js`), and that the results spreadsheet has the right columns.
+The tests check the water plan maths (`src/plan.js`), the trip results and the claim check (`src/trip.js`), the pictures' numbers, the results spreadsheet columns, the words (every key exists, Arabic falls back to English), the feature registry, and that every app file is saved for offline use.
+
+**After adding, renaming or deleting an app file or a feature**, run `npm run precache` to update the offline file list in `sw.js`, and change `APP_VERSION` in `src/constants.js` and `CACHE_VERSION` in `sw.js`. To add a feature, copy `src/features/example/` and follow the steps at the top of `src/features/registry.js`.
 
 **Check our work:**
 
@@ -301,8 +305,15 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 
 | Path | What it is |
 |---|---|
-| `index.html`, `src/`, `sw.js`, the manifest | The app |
-| `tests/` | Logic tests, run with `node --test` |
+| `index.html`, `app.js`, `sw.js`, the manifest | The app's page, start-up code and offline support |
+| `src/plan.js`, `src/trip.js`, `src/store.js`, `src/constants.js` | The maths and the saving (no page code, fully tested) |
+| `src/screens/` | One file per screen, plus its CSS |
+| `src/ui/` | The frame, the router, shared parts, the drawings and the colours |
+| `src/lang/` | The words: `en.js` (English) and `ar.js` (Arabic, still empty) |
+| `src/features/` | Extra features: `registry.js` is the list, `example/` is a template |
+| `fonts/` | Our two fonts and their licences |
+| `tools/precache.mjs` | Makes the offline file list (`npm run precache`) |
+| `tests/` | Tests, run with `npm test` |
 | `docs/spec.md` | The build spec |
 | `docs/sources.md` | Every source, with links and dates |
 | `docs/checkin-2.md` | Our plan for Check-in 2 (10 Dec 2026) |
@@ -317,7 +328,8 @@ The tests check the water plan maths (`src/plan.js`), the trip results and the c
 
 - **Plain HTML, CSS and JavaScript** (ES modules). No frameworks and no build step.
 - **Browser features:** a service worker (works offline), `localStorage` (saves numbers on the phone), the Web Share API (the Send button) and a web app manifest (home-screen icon).
-- **Node.js built-in test runner** (`node --test`) for the logic tests.
+- **Node.js built-in test runner** (`npm test`) for the tests.
+- **Reem Kufi and Readex Pro** fonts (SIL Open Font License), kept as files in `fonts/`.
 - **Headless Microsoft Edge** (Edge running without a window) for the screenshots.
 - **Python's `http.server`** to run the app locally.
 - **GitHub and GitHub Pages** for the code and the free hosting.

@@ -11,15 +11,31 @@ This file is the single source of truth for everyone building Refill Camp. If co
 
 ## Ground rules
 
-- **Plain tech:** plain HTML, CSS and JavaScript (ES modules). No frameworks, no build step, no npm dependencies, no external CDNs, no trackers, no analytics, no fonts from the web. A high-school team must be able to read and explain every file.
-- **Works offline.** Campsites can have weak signal. A service worker caches the app after the first visit. All data stays in the phone's `localStorage`. Nothing is sent anywhere unless the user presses a Send/Share button.
+- **Plain tech:** plain HTML, CSS and JavaScript (ES modules). No frameworks, no build step, no npm dependencies, no external CDNs, no trackers, no analytics. Fonts are our own copies in `fonts/` (Reem Kufi and Readex Pro, SIL Open Font License), never loaded from a font website. A high-school team must be able to read and explain every file.
+- **Works offline.** Campsites can have weak signal. A service worker caches the app after the first visit. Its file list is made by `npm run precache`; a test fails if it is out of date. Requests to other websites (for example a future weather feature) are never cached by it. All data stays in the phone's `localStorage`. Nothing is sent anywhere unless the user presses a Send/Share button.
 - **Every number has a source.** All figures (litres per person, prices, jug size) live in one constants file with their source name, URL and the date they were checked, and the app's "Sources" screen lists them. Never invent a number. A number that is the team's own design choice (like the safety reserve) is labelled as such.
 - **No personal data.** No names, phone numbers, emails, photos or locations are collected. Trips are identified by a random code like `RC-4F7K`.
-- **English first**, with all user-facing text in one strings object so Arabic can be added later.
-- **Mobile first**, big tap targets (at least 48 px), high contrast for bright sunlight, works on small phones (360 px wide) and on desktop.
+- **English first, Arabic ready.** All user-facing text is in `src/lang/en.js` (core) and `src/features/<id>/strings.en.js` (each feature). `src/lang/ar.js` is empty for now; a missing Arabic word shows the English one. `?lang=ar` switches the page to right-to-left for testing. All CSS uses inline-start/end instead of left/right, so Arabic flips by itself.
+- **Mobile first, readable in sunlight:** tap targets at least 48 px, body text at least 16 px, text contrast at least WCAG AA everywhere (AAA for body text), never colour alone (always a word, icon, outline or stripes too). Works on small phones (360 px wide) and on desktop, in light and dark mode (it follows the phone's setting).
 - **Hosting:** must run as static files from any folder, including GitHub Pages under a sub-path (use relative URLs only). Local test: `python -m http.server 8080` in the project folder.
 
-## Screens (one page; sections shown one at a time with a simple step bar)
+## Files
+
+```
+index.html, app.js        the page and the start-up code
+src/constants.js, plan.js, trip.js, store.js   the maths and the saving (no page code, tested)
+src/strings.js, src/lang/ the words engine and the word lists
+src/ui/                   the frame (shell), the router, shared parts (buttons, steppers, cards),
+                          the drawings (art.js) and the colours (base.css)
+src/screens/              one file per screen (+ its CSS)
+src/features/registry.js  THE ONE shared list of extra features
+src/features/<id>/        one folder per feature: index.js, strings.en.js, its CSS
+tools/precache.mjs        makes the offline file list in sw.js
+```
+
+A feature can add: boxes under the plan, on the trip screen and on the results screen; whole new screens with a `#link` and a menu entry; a step that runs once when a trip is finished; and rows on the Sources screen. `src/features/example/` shows all of them and is not switched on. Feature words start with `<id>.`, feature screens with `<id>`, and feature saved data lives under `refillcamp.feature.<id>`. A broken feature is skipped; it can never stop the core app.
+
+## Screens (one page; one screen at a time with a step trail)
 
 1. **Welcome + consent.** One paragraph on what this is ("a school hackathon test"). Two checkboxes before continuing: "A parent or guardian agrees to this test" and "I understand only numbers are saved on this phone, and nothing is sent unless I press Send". A short line explaining what numbers are saved.
 2. **Plan your water.** Inputs: people (1–30), days out (1–14), weather ("Normal winter day" / "Hot day, over 30 °C"), optional "extra litres per person per day for tea, cooking, washing or wudu" (default 0). Output card:
@@ -31,7 +47,9 @@ This file is the single source of truth for everyone building Refill Camp. If co
 4. **On the trip.** Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Shows the trip code and the planned jugs. Counts save instantly.
 5. **After the trip.** Inputs: "How many people actually came?" and "How many days did you actually stay?" (both filled in from the plan, so most families just check them), "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
 6. **Results.** Bottles per person per day last trip vs this trip, % change, bottles avoided compared with the old habit, estimated AED saved. A plain sentence that says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" (Web Share API if available, otherwise a WhatsApp `https://wa.me/?text=` link with no phone number, otherwise copy to clipboard) and "Copy as a spreadsheet row" (CSV line matching `evidence/results-template.csv`).
-7. **Sources.** Every constant with source, link and date checked. Also "About this app" and a "Delete all my data" button.
+7. **Sources.** Every constant with source, link and date checked (plus any rows features add). Also "About this app" and a "Delete all my data" button, which removes every `refillcamp.` key on the phone.
+
+The look: Liwa desert camping at golden hour (dusk in dark mode). Welcome shows a drawn dune scene with a tent and two big jugs. Plan shows the right number of 18.9 L jugs filling to the planned litres (water to use solid, the 10% reserve striped, spare space empty), "instead of N small bottles" and the AED saving, with − and + buttons for every number. Results shows the old-habit bottle pile shrinking to this trip's pile (avoided bottles fade to dashed outlines), the big % change, an honest line on the 50% claim, and the people and days used ("1 day (planned 2)"). The animations are switched off when the phone asks for less motion.
 
 ## Data model (localStorage key `refillcamp.v1`)
 
@@ -51,7 +69,7 @@ This file is the single source of truth for everyone building Refill Camp. If co
 }
 ```
 
-## Logic modules (pure functions, no DOM, unit-tested with `node --test`)
+## Logic modules (pure functions, no DOM, unit-tested with `npm test`)
 
 `src/constants.js`: every figure with `{ value, unit, source, url, checked }`.
 
