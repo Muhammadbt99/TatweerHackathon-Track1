@@ -225,5 +225,9 @@
 
 /* The empties lined up next to the rubbish bag (After) */
 .art-bag { fill: var(--tent-door); }
+/* At night a black bag would vanish on the dark stage, so it turns tan. */
+@media (prefers-color-scheme: dark) {
+  .art-bag { fill: var(--line); }
+}
 .art-bag-fold { fill: none; stroke: var(--ground); stroke-opacity: 0.3; stroke-width: 2.5; stroke-linecap: round; }
 .art-tally { fill: none; stroke: var(--plastic-ink); stroke-width: 4; stroke-linecap: round; }
