@@ -179,6 +179,9 @@ a { color: var(--water-ink); text-underline-offset: 3px; text-decoration-thickne
 
 .lede { font-size: 1.125rem; max-width: 60ch; }
 .hint { color: var(--muted); font-size: 1rem; }
+/* A link at the end of a hint still gets a 48 px tall tap area, so it is easy
+   to hit outdoors. inline-flex keeps it inside the sentence. */
+.hint a { display: inline-flex; align-items: center; min-height: 48px; }
 .strong { font-weight: 700; }
 .kicker { margin: 0; color: var(--muted); font-weight: 600; font-size: 1rem; }
 

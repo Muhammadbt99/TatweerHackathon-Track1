@@ -105,6 +105,6 @@
 
 .weather-why { font-weight: 600; }
 .weather-credit { color: var(--muted); font-size: 1rem; margin-block-end: 0; }
-.weather-credit a { color: var(--water-ink); }
+.weather-credit a { color: var(--water-ink); display: inline-flex; align-items: center; min-height: 48px; }
 /* Keep "Open-Meteo.com" and "CC BY 4.0" whole, so a line break can't jumble them in Arabic. */
 .weather-credit bdi { white-space: nowrap; }

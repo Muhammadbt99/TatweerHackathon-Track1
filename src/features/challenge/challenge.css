@@ -110,6 +110,8 @@
 
 .ch-progress { margin: 0; font-weight: 700; color: var(--dune-ink); }
 .ch-camel { margin-block: 0.75rem; }
+/* The source link gets a 48 px tall tap area, like every other button. */
+.ch-camel a { display: inline-flex; align-items: center; min-height: 48px; }
 
 /* --- the box on the "On the trip" screen ----------------------------------------- */
 
