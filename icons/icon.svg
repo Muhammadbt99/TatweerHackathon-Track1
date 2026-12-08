@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Refill Camp">
-  <!-- Full blue square, so phones can crop it to any shape (maskable icon). -->
-  <rect width="512" height="512" fill="#0b4f8a"/>
-  <!-- White water drop, kept inside the middle 80% safe zone. -->
-  <path d="M256 92 C256 92 140 230 140 316 A116 116 0 0 0 372 316 C372 230 256 92 256 92 Z" fill="#ffffff"/>
-  <!-- Circular "refill" arrow inside the drop. -->
-  <path d="M285 267.8 A58 58 0 1 1 227 267.8" fill="none" stroke="#0b4f8a" stroke-width="20" stroke-linecap="round"/>
-  <path d="M247.8 255.8 L237 285.1 L217 250.5 Z" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- The app's look: a golden-hour sky, a Liwa dune and a big water drop.
+       The square is filled to the edges, so phones can crop it to any shape
+       (maskable icon); the drop stays inside the middle 80% safe zone. -->
+  <rect width="512" height="512" fill="#fde8c6"/>
+  <!-- Low sun -->
+  <circle cx="352" cy="196" r="70" fill="#fff7e2"/>
+  <!-- Far dune and camp dune -->
+  <path d="M0 330C110 292 220 300 300 318S440 338 512 318V512H0Z" fill="#f1ba80"/>
+  <path d="M0 384C120 340 250 346 340 372S470 400 512 388V512H0Z" fill="#c4501d"/>
+  <path d="M0 384C120 340 250 346 340 372S470 400 512 388" fill="none" stroke="#f0894a" stroke-width="8"/>
+  <!-- Water drop with a white edge and a shine -->
+  <path d="M232 96C232 96 128 222 128 300A104 104 0 0 0 336 300C336 222 232 96 232 96Z" fill="#0a81cb" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M182 300A50 50 0 0 0 220 352" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
 </svg>
