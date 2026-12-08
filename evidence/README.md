@@ -164,6 +164,11 @@ These are **team protocol choices**. We wrote them down on [DATE RULES WRITTEN],
 | 25 | `claim_held` | Did this trip reach "at least 50% fewer"? `yes`, `no`, or blank (= could not be tested) | From the app | By hand. For a comparison family it shows whether the same drop happened **without** the app. |
 | 26 | `use_again` | "Would you use Refill Camp again?": `yes`, `maybe` or `no` | From the app | Leave blank |
 | 27 | `app_version` | The Refill Camp version that made the row, for example `1.1.0` (also at the end of the share text) | From the app | Leave blank |
+| 28 | `camp_region` | "Where do you usually camp?": `liwa` (Liwa / Tal Moreeb), `dhafra` (elsewhere in Al Dhafra), `other-emirate` or `none` (we don't usually camp). Extra info, not part of the claim. | From the app | Leave blank (not on Sheet B) |
+| 29 | `baseline_other_drinks` | Juice or soda bottles and cans thrown away on the last trip. **Extra info, not part of the 50% claim**: the app swaps water bottles for water jugs. Blank = not answered. | From the app | Leave blank |
+| 30 | `other_drinks_in_rubbish` | Juice or soda bottles and cans in the rubbish at the end of this trip. **Extra info, not part of the 50% claim.** Blank = not answered. | From the app | Leave blank |
+
+Columns 28 to 30 were added after the first version of the app. They come last, so rows pasted from an older version keep every other column in place; those rows simply end after `app_version`. The results (`claim_held` and the rest) never use these 3 columns.
 
 Free-text answers are **not** in the spreadsheet, so a comma in someone's sentence can't break it. They go in [feedback.md](feedback.md).
 
@@ -226,13 +231,13 @@ A failed claim is still a result. Judges score evidence, not only good news.
 
 **To be filled after the 12–13 Dec 2026 trips.**
 
-All 27 columns from `evidence/results-template.csv`:
+All 30 columns from `evidence/results-template.csv`:
 
-| trip_code | group | test_date | people | days | actual_people | actual_days | weather | planned_litres | planned_jugs | baseline_people | baseline_days | baseline_bottles | baseline_sureness | bottles_opened_counter | jug_fills_counter | bottles_in_rubbish | jugs_used | refilled_during_trip | count_source | before_per_person_day | now_per_person_day | change_pct | bottles_avoided | claim_held | use_again | app_version |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| trip_code | group | test_date | people | days | actual_people | actual_days | weather | planned_litres | planned_jugs | baseline_people | baseline_days | baseline_bottles | baseline_sureness | bottles_opened_counter | jug_fills_counter | bottles_in_rubbish | jugs_used | refilled_during_trip | count_source | before_per_person_day | now_per_person_day | change_pct | bottles_avoided | claim_held | use_again | app_version | camp_region | baseline_other_drinks | other_drinks_in_rubbish |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
 
 **Summary**
 

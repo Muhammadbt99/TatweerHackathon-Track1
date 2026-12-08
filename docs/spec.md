@@ -43,9 +43,9 @@ A feature can add: boxes under the plan, on the trip screen and on the results s
    - number of 18.9 L jugs (rounded up, including the safety reserve)
    - "That would be N small 500 ml bottles" and the money comparison (bottles vs jug refills), with prices dated and sourced
    - a "Start this trip" button that saves the plan and creates the trip code.
-3. **Before you go (last trip).** "Think about your last camping trip": people, days, how many small plastic bottles you threw away, and "How sure are you?" (counted them / good guess / rough guess). This is the baseline.
-4. **On the trip.** Two big counters with + and − buttons: "Small plastic bottle opened" and "Filled a cup or bottle from a big jug". Shows the trip code and the planned jugs. Counts save instantly.
-5. **After the trip.** Inputs: "How many people actually came?" and "How many days did you actually stay?" (both filled in from the plan, so most families just check them), "Empty small plastic bottles in your rubbish at the end (count them)", "Big jugs used", "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses), and 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
+3. **Before you go (last trip).** "Think about your last camping trip": people, days, "Where do you usually camp?" (Liwa / Tal Moreeb; elsewhere in Al Dhafra; another emirate; we don't usually camp), how many small plastic WATER bottles you threw away, and "How sure are you?" (counted them / good guess / rough guess). This is the baseline. Optional: "Juice or soda bottles and cans thrown away last time", labelled "Extra info. Not part of the 50% claim: the app swaps water bottles for water jugs."
+4. **On the trip.** Two big counters: "Small plastic WATER bottle opened" and "Filled a cup or bottle from a big jug". Each has a drawing, the total so far, a "Today: N" line, a small "Undo" and a big "Add one" button. Shows the trip code and the planned jugs. Counts save instantly, on every tap.
+5. **After the trip.** A short checklist; each step's number turns into a tick when it is filled in. (1) "Empty small plastic WATER bottles in your rubbish at the end (count them)", the main measure, with an optional "Juice or soda bottles and cans in the rubbish" (extra info, not part of the claim). (2) "How many people actually came?" and "How many days did you actually stay?" (both filled in from the plan, so most families just check them). (3) "Big jugs used" and "Did you refill a jug anywhere during the trip?" (yes/no + optional place name, no addresses). (4) 3 feedback questions: "Would you use Refill Camp again?" (yes / maybe / no), "What was annoying or confusing?" (text), "Anything else?" (text).
 6. **Results.** Bottles per person per day last trip vs this trip, % change, bottles avoided compared with the old habit, estimated AED saved. A plain sentence that says honestly whether the 50% claim held for this family. Buttons: "Send results to the team" (Web Share API if available, otherwise a WhatsApp `https://wa.me/?text=` link with no phone number, otherwise copy to clipboard) and "Copy as a spreadsheet row" (CSV line matching `evidence/results-template.csv`).
 7. **Sources.** Every constant with source, link and date checked (plus any rows features add). Also "About this app" and a "Delete all my data" button, which removes every `refillcamp.` key on the phone.
 
@@ -61,13 +61,19 @@ The look: Liwa desert camping at golden hour (dusk in dark mode). Welcome shows 
     code: "RC-XXXX", createdAt: ISO,
     plan: { people, days, weather: "normal"|"hot", extraLitresPerPersonDay },
     planResult: { ...output of planWater },
-    baseline: { people, days, bottles, sureness: "counted"|"good-guess"|"rough-guess" },
+    baseline: { people, days, bottles, sureness: "counted"|"good-guess"|"rough-guess",
+                campRegion: "liwa"|"dhafra"|"other-emirate"|"none", otherDrinks: int|null },
     counters: { bottlesOpened: int, jugFills: int },
-    end: { actualPeople, actualDays, bottlesInRubbish, jugsUsed, refilledDuringTrip: bool, refillPlace: string, useAgain: "yes"|"maybe"|"no", annoying: string, other: string, finishedAt: ISO }
+    counterDays: { "YYYY-MM-DD": { bottlesOpened: int, jugFills: int } },
+    end: { actualPeople, actualDays, bottlesInRubbish, otherDrinksInRubbish: int|null, jugsUsed, refilledDuringTrip: bool, refillPlace: string, useAgain: "yes"|"maybe"|"no", annoying: string, other: string, finishedAt: ISO }
   },
   pastTrips: [ ...finished trips ]
 }
 ```
+
+- `campRegion`, `otherDrinks` (juice or soda bottles and cans on the last trip) and `otherDrinksInRubbish` (the same at the end of this trip) are **extra info**. They are never used in the results: the claim counts small plastic water bottles only. `null` means "not answered" (0 is a real answer).
+- `counterDays` keeps each day's taps on the two counters, for the "Today: N" line. The totals in `counters` are what everything else uses.
+- Trips saved by older versions have none of these fields. They still load and give the same results; their CSV cells for the new columns stay empty.
 
 ## Logic modules (pure functions, no DOM, unit-tested with `npm test`)
 
@@ -109,7 +115,10 @@ planWater({ people, days, weather, cooking = true, washing = true,
 newTripCode(randomFn = Math.random) -> "RC-" + 4 chars from "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 tripResults(trip) -> { beforePerPersonDay, nowPerPersonDay, changePct, bottlesAvoided,
                        claimHeld: bool|null, aedSavedEstimate, sentence }
-toShareText(trip, results) -> short plain text for WhatsApp (trip code, numbers, no personal data)
+toShareText(trip, results) -> short plain text for WhatsApp (trip code, numbers, no personal data;
+                               also where they usually camp and the juice/soda counts, marked as extra info)
+tapCounter(trip, key, delta, day) -> one tap on a counter: +1 or -1, never below 0; also counts it in counterDays[day]
+todayCount(trip, key, day) -> that day's taps on one counter (never more than the total)
 toCsvRow(trip, results) -> one CSV line in the column order of evidence/results-template.csv
 CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 ```
@@ -120,10 +129,11 @@ CSV_HEADER (exported) -> the header line of evidence/results-template.csv
 
 ## Evidence CSV columns (`evidence/results-template.csv`)
 
-`trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version`
+`trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version,camp_region,baseline_other_drinks,other_drinks_in_rubbish`
 
 - `people` and `days` are the **plan**; `actual_people` and `actual_days` are what really happened (the After screen). The per-person-per-day results use the actual ones.
 - `app_version` is the app version that made the row (`APP_VERSION` in `src/constants.js`). The share text ends with the same version.
+- `camp_region`, `baseline_other_drinks` and `other_drinks_in_rubbish` are extra info, **not part of the 50% claim** (the app swaps water bottles for water jugs, so only water bottles count). They come after `app_version`, so rows made before they existed keep their columns in the same order; those rows just have 3 fewer cells.
 
 - `group` is `app` for a family that used Refill Camp, or `comparison` for a family that camped normally without it (the team fills comparison rows by hand).
 - The code helper owns `evidence/results-template.csv` (header line only) and a unit test that its first line equals `CSV_HEADER`.
