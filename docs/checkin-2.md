@@ -1,73 +1,64 @@
-# Check-in 2 (Thu 10 Dec 2026): plan and first piece of work
+# Check-in 2 (Thu 10 Dec 2026, 23:59 UAE): plan and first piece of work
 
-**Team TechNebula** · Muhammad ([ROLE]) and Abdullah ([ROLE]) · GEMS Westminster School Sharjah · Supervisor: [SUPERVISOR] · Track 1 (Environment): "Protecting Al Dhafra's water and nature."
+**Team TechNebula** · Muhammad ([ROLE]) and Abdullah ([ROLE]) · GEMS Westminster School Sharjah · Track 1 (Environment): "Protecting Al Dhafra's water and nature."
 
-The schedule says Check-in 2 is "a check-in to help you stay on track, not pass or fail". The two boxes below are plain text, ready to paste into the form: one for "Plan" and one for "First piece of work". If the form has only one box, paste both.
-
-**Before pasting:**
-
-- fill in [ROLE], [SUPERVISOR], [LIVE LINK] and [REPO LINK];
-- update the test count;
-- delete anything that is not working on the day.
+The two boxes below are plain text with nothing to fill in. Paste Box 1 into "Plan" and Box 2 into "First piece of work". If the form has only one box, paste both.
 
 ---
 
 ## Box 1: Plan (paste this)
 
-PROBLEM. Families who camp in Al Dhafra's desert (Liwa, Tal Moreeb and the Liwa International Festival, 11 Dec 2026 – 2 Jan 2027) often carry their drinking water as many small plastic bottles. The empty bottles become camp rubbish, and plastic waste harms camels. By our own calculation, a family of 5 on a 2-day trip drinks about 60 small 500 ml bottles of water.
+PROBLEM. People leave rubbish at desert camps in Al Dhafra, around Liwa and Tal Moreeb. The municipality runs clean-camp campaigns there, and a Liwa camp owner told CNN they hired 60 people for two weeks to clear old camp rubbish. We think small plastic water bottles are the part families can prevent. One honest gap: we read 25 reports about Al Dhafra and none named bottles. We also found no published count of what rubbish at a Gulf desert camp is made of. So we will count it ourselves.
 
-USERS AND SOLUTION. Our users are UAE families who camp in the desert: whoever plans and buys the water, often a parent. Refill Camp is a free phone web app that works offline, with no accounts and no personal data. It plans the water in big refillable 18.9 L jugs, counts bottles on the trip, and compares the trip with the family's last trip.
+USERS. UAE families and friends who camp in the desert, starting with family camps away from the Liwa festival.
 
-CLAIM. "A family camping with Refill Camp throws away at least 50% fewer single-use plastic bottles per person per day than on their last trip."
-- Only water bottles count (a 1.5 L bottle counts as 1). Juice and soda are recorded separately.
-- It is supported only if at least 2 finished families meet it and no finished family fails it. Any failure is reported.
+SOLUTION. The Refill Camp kit: two refillable 18.9 L jugs, a pump and reusable cups, lent to a family or gathering. With it comes a free phone app that works offline. You don't need an app to buy a jug. The jug cuts the bottles. Our app sizes the order and measures whether it worked.
 
-TESTS (planned). Our exams end Thu 10 Dec and the winter break is 14 Dec – 3 Jan, so there is no normal school day for a big school test before 15 Dec.
-- A. Usability, 11–14 Dec. 5–10 people (classmates, teachers, family) plan a pretend family desert trip in the app. We record if they managed, how long it took and what confused them. This is our Milestone 3 test. It does not test the claim.
-- B. Refill gathering, 11–18 Dec. A gathering (desert outing, majlis or sports practice) with big jugs and cups planned with Refill Camp, compared with a similar gathering without jugs. We count the plastic water bottles thrown away, for its own draft claim.
-- C. Family camping trips, 11–13 Dec and in the winter break, 14–18 Dec. The only test of the family claim. It depends on families' plans, so it is a bonus: with fewer than 2 finished families we report "could not be tested". Results go into the Final (19 Dec).
+CLAIM. "At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."
 
-RELEVANCE. Our target place stays Al Dhafra's desert camps. We are a school team from Sharjah, so our testers are UAE families who camp in the desert. Each one says where they usually camp, and we report it next to every result.
+TESTS (all planned; our exams end 10 Dec)
+1. Litter count, 11–14 Dec. We count rubbish by type at one public camping spot: in Al Dhafra if we can get there, otherwise in Sharjah. Our rule, set now: if water bottles are under 10% of the pieces, we widen the project to all camp rubbish.
+2. Two gatherings, 11–14 Dec, with more up to 18 Dec. Similar size and length, the first without the kit and the second with it. We count what gets thrown away.
+3. App test, by 14 Dec. At least 5 people use the app on a pretend trip.
+4. Bonus: real family camping trips.
 
-RISKS AND FALLBACKS.
-- Exams until 10 Dec: all tests start 11 Dec. The test kits are ready.
-- Families' plans change: we recruit 3–4 families and use the winter break. Tests A and B need no camping trip.
-- A Sharjah school, not Al Dhafra: we record where testers usually camp, and never claim Al Dhafra results we did not measure.
-- Self-reported counts: photos of counted bottles (no faces), the on-trip counter as a cross-check, and "how sure" reported. In test B the team counts.
+LIMITS. Our tests are tiny, not random and probably near Sharjah. Two gatherings can differ by luck, so one pair is early evidence, not proof. We will publish every result, good or bad.
 
 ## Box 2: First piece of work (paste this)
 
-Repo: [REPO LINK]
-Live app: [LIVE LINK]. Add ?demo=1 to see every screen with example data.
+BUILT AND WORKING: Refill Camp 1.3.0
+- A complete phone web app. It plans a camp's water in big jugs, counts bottles during the trip and compares the result with the family's last trip.
+- It works offline and needs no account.
+- English and Arabic (a fluent speaker still has to check the Arabic).
+- 197 automated tests pass.
+- This version is our tested backup.
 
-BUILT SO FAR.
-- Working core v0.1 (tag v0.1-core): 7 screens.
-  - Welcome and consent.
-  - Plan your water: people, days and weather, giving litres, big jugs, the small bottles avoided and the money compared.
-  - Last trip, including "Where do you usually camp?" and other drinks (extra info, not in the claim).
-  - On the trip: two counters, "Small plastic WATER bottle opened" and "Filled a cup or bottle from a big jug", each with a "Today" line and Undo.
-  - After the trip.
-  - Results, with an honest sentence on the 50% claim.
-  - Sources: every number with its source and date.
-  It works offline.
-- A new Liwa desert design in light and dark mode.
-- Release A, version 1.3.0 (frozen on 10 Dec for our testers). It adds a share card picture, a live weather check (Open-Meteo, only when the family presses its button), a camp challenge with 10 badges (never for having fewer bottles), and the whole app in Arabic (a draft for a fluent speaker to check).
-- We also tested 4 free on-device AI detectors for counting bottles from a photo. The best got only 2 of 8 real photos right (within 10% or 1 bottle), so we dropped it for a tap-to-count photo.
-- 197 automated tests passing on 9 Dec (npm test).
-- Test kits:
-  - family protocol, consent form and tester sheet (English and draft Arabic);
-  - usability test plan;
-  - gathering test plan.
+ALSO READY: our test kits
+- Step-by-step plans for the gatherings and the app test, plus consent forms. The litter count plan is being written. Our pass and fail rules were written before any test.
 
-IN PROGRESS. A fluent check of the Arabic, and the three tests from 11 Dec.
+IN PROGRESS: version 2.0 (not finished)
+We are making the app simpler, with three tabs:
+- Plan: how many jugs to bring.
+- Camp: tap to count jug refills and small bottles.
+- Result: count your rubbish by type (water bottles, juice and soda, bags, food packs, charcoal and wood, other), then see if it worked.
+It also gets a "count rubbish at a spot" tool for our litter count. It will stay offline, with no network calls at all. We removed the weather and badges because they were extra.
 
-NEXT. Refill map, tap-to-count photo, evidence board and leaderboard.
+WHAT WE CHANGED, AND WHY
+- The problem. We started with water bottles only. Our research showed that rubbish left at camps is the problem people report, so bottles are now the part we try to prevent, and we will count every type of rubbish.
+- No AI counter. We tested 4 free AI tools that count bottles in a photo. The best got 2 of 8 real photos right, so we dropped it.
+- Simple on purpose. The organisers' guide says: "A simple project that is honest, tested, and well argued beats an ambitious one built on hype."
+
+NOT DONE YET
+We have no test results. Testing starts on 11 Dec.
+
+NEXT
+Finish 2.0, then run the litter count, two gatherings and at least 5 app tests by 14 Dec. If 2.0 is not ready in time, we test with 1.3.0.
 
 ---
 
 ## Questions we could ask the organisers (optional)
 
-1. Is a usability test with 5–10 real people, each using the app on a pretend trip, enough for "tested with at least 2 real people" at Milestone 3?
-2. Will Edition 2's judging criteria be published? We are following last edition's rubric.
+1. Is an app test with at least 5 real people, on a pretend trip, enough for "tested with at least 2 real people" at Milestone 3?
+2. Does our GitHub repo have to be public for Edition 2, and by when? (Last edition's rules said yes.)
 
-Full details: [README.md](../README.md), [evidence/README.md](../evidence/README.md), [usability test](../evidence/usability-test.md), [gathering test](../evidence/gathering-test.md).
+More detail: [README.md](../README.md), [gathering test](../evidence/gathering-test.md), [app test](../evidence/usability-test.md).
