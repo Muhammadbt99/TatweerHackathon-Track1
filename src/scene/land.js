@@ -126,8 +126,8 @@ function stars() {
 // A crescent moon: a bright disc with a bite taken out of it.
 function moon(prefix) {
   return svg('g', { class: 'rises' },
-    svg('circle', { cx: 1222, cy: 236, r: 200, fill: `url(#${prefix}-moonglow)` }),
-    svg('path', { fill: '#fff6dd', d: 'M1228 186a54 54 0 1 0 40 78a44 44 0 0 1-40-78z' }));
+    svg('circle', { cx: 1240, cy: 246, r: 200, fill: `url(#${prefix}-moonglow)` }),
+    svg('path', { fill: '#fff6dd', d: 'M1246 196a54 54 0 1 0 40 78a44 44 0 0 1-40-78z' }));
 }
 
 function sun(prefix, s, rays) {

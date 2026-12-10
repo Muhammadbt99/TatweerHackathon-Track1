@@ -44,8 +44,7 @@ This list keeps every Arabic word in the app the same, whoever writes it: the co
 | fill from a jug (one tap on the jug counter) | تعبئة | | Plural: تعبئات. The same word as a jug refill. |
 | Add one / Undo (counter buttons) | أضف واحدة / تراجع | | Feminine واحدة, because both things counted (عبوة، تعبئة) are feminine. |
 | guess (rough guess) | تخمين (تخمين تقريبي) | yes | Never تقدير for the family's guess. |
-| rubbish / rubbish count | القمامة / عدّ القمامة | yes | The family's own rubbish. The "Bin check" badge is فحص القمامة. |
-| plastic waste (in the camel research) | النفايات البلاستيكية | | Only for the research paper's words, never for the family's rubbish bag. |
+| rubbish / rubbish count | القمامة / عدّ القمامة | yes | The family's own rubbish. |
 | count them | عدّوها | yes | |
 | consent | الموافقة | yes | |
 | parent or guardian | وليّ الأمر | yes | |
@@ -84,17 +83,23 @@ Each feature keeps its Arabic in `src/features/<id>/strings.ar.js`, using the sa
 
 | English | Arabic | Where |
 |---|---|---|
-| other drinks (juice, soda) | مشروبات أخرى (عصير، مشروبات غازية) | Last trip, After |
+| other drinks (juice, soda) | مشروبات أخرى (عصير، مشروبات غازية) | Count rubbish |
 | Where do you usually camp? | أين تخيّمون عادةً؟ | Last trip |
-| elsewhere in Al Dhafra | مكان آخر في منطقة الظفرة | Last trip, weather |
-| weather forecast / Check the forecast | توقعات الطقس / اطّلعوا على التوقعات | Weather |
-| map point (of a town) | نقطة المدينة على الخريطة | Weather |
-| °C after a number | °م (joined to the number by a no-break space) | Weather |
-| badge / My badges / camp challenge | شارة / شاراتي / تحدي المخيم | Challenge |
+| elsewhere in Al Dhafra | مكان آخر في منطقة الظفرة | Last trip, Count rubbish |
+| °C after a number | °م (joined to the number by a no-break space) | Plan |
 | share card (picture) | صورة للمشاركة | Share card |
+| tabs: Plan / Camp / Result | الخطة / المخيم / النتيجة | Bottom of every screen |
+| Tap each time | اضغطوا كل مرة | Camp |
+| Filled from a jug / Opened a small bottle | تعبئة من الجالون / فتح عبوة صغيرة | Camp |
+| Trip finished | انتهت الرحلة | Camp |
+| I don't remember | لا نتذكر | Last trip |
+| We didn't count | لم نعدّها | Count rubbish |
+| Count rubbish at a spot | عدّ القمامة في مكان عام | Menu |
+| bags / food packs / charcoal and wood / other | أكياس / أغلفة طعام / فحم وحطب / غير ذلك | Count rubbish |
+| Example data (the strip at the top) | بيانات مثال | `?demo=1` |
 | refill point / refill map (next) | نقطة تعبئة / خريطة نقاط التعبئة | Not built yet |
 
-Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, Open-Meteo.com and its licence "CC BY 4.0", and trip codes like RC-4F7K.
+Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, trip codes like RC-4F7K and spot counts like LC-4F7K.
 
 ## Questions for the fluent reviewer
 
@@ -105,4 +110,4 @@ Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, Op
 5. **Tatweer.** The consent form writes "هاكاثون Tatweer"; the app writes هاكاثون تطوير. Which one does the team want?
 6. **Headings font.** Titles use Reem Kufi. Are they easy to read on a phone in the sun?
 7. **Printed sheets.** `evidence/tester-sheet.md` and `evidence/consent.md` now quote the app's Arabic labels in their Arabic parts. Please check those too.
-8. **Camel fact.** The badge screen says a vet lab found lumps of rubbish in 300 camels «بعد نفوقها» (examined after they died). Is نفوق the right, respectful word for families?
+8. **Version 2 words.** The app is now three tabs: الخطة، المخيم، النتيجة. Please check the new short words: «اضغطوا كل مرة» (Tap each time), «فتح عبوة صغيرة» (Opened a small bottle), «لم نعدّها» (We didn't count) and the six kinds of rubbish below.

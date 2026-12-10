@@ -41,10 +41,9 @@ const PATHS = {
 
 // Icon names that point "forward": they flip in right-to-left languages.
 const FLIPS = new Set(['arrow', 'undo']);
-export const ICON_NAMES = Object.keys(PATHS);
 
 export function icon(name, { className = '' } = {}) {
-  const paths = PATHS[name] ?? PATHS.info;
+  const paths = PATHS[name] ?? PATHS.warn;
   return svg('svg', {
     class: ['icon', FLIPS.has(name) && 'flip-rtl', className],
     viewBox: '0 0 24 24',

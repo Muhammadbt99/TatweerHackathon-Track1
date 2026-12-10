@@ -1,7 +1,7 @@
 /* What is special on each screen. The shared pieces are in src/ui/parts.css. */
 
 /* --- first open: a big sky, the camp, and a short panel ------------------- */
-.screen-start .sky { block-size: auto; flex: 1; padding-block-end: 27vh; }
+.screen-start .sky { block-size: auto; flex: 1; padding-block-end: 23vh; }
 .screen-start .sky h1 { font-size: clamp(2.25rem, 6vh, 3.2rem); color: #7a2d0c; }
 .screen-start .panel { flex: none; padding-block: 1rem 0.75rem; }
 .screen-start .stack { gap: 0.5rem; }
