@@ -151,6 +151,7 @@ test('rounding: a shortage rounds UP and an extra rounds DOWN (to 0.1 L)', () =>
   const enough = checkOrder(trip, { smallBottles: 10 }); // 5.0 L: 0.05 L over
   assert.equal(enough.status, 'enough');
   assert.equal(enough.extraLitres, 0);
+  assert.equal(enough.spareSmallBottles, 0);
 });
 
 test('more than needed: the small bottles that may come home or be thrown away', () => {
@@ -158,6 +159,7 @@ test('more than needed: the small bottles that may come home or be thrown away',
   assert.equal(c.status, 'extra');
   assert.equal(c.extraLitres, 29.6);
   assert.equal(c.spareSmallBottles, 59); // 29.6 L / 0.5 L, whole bottles only
+  assert.equal(checkOrder(family, { jugs: 4 }).spareSmallBottles, 0);
   const jugsOnly = checkOrder(family, { jugs: 6 });
   assert.equal(jugsOnly.status, 'extra');
   assert.equal(jugsOnly.spareSmallBottles, 0); // no small bottles to leave out
@@ -268,6 +270,11 @@ test('the English answers', () => {
     const enough = answerWords(checkOrder(family, { jugs: 4 }));
     assert.equal(enough.headline, 'Enough water');
     assert.deepEqual(enough.lines, ['About 5.2 L spare. That is fine: the plan rounds up to whole jugs.']);
+    // Only small bottles, enough, but some are not needed: never blame jug rounding.
+    const bottlesOnly = checkOrder(family, { smallBottles: 151 }); // 75.5 L
+    assert.equal(bottlesOnly.status, 'enough');
+    assert.equal(bottlesOnly.spareSmallBottles, 10);
+    assert.deepEqual(answerWords(bottlesOnly).lines, ['About 5.1 L spare.', 'That\'s 10 small bottles that may come home or be thrown away.']);
     assert.equal(enough.includes, 'The trip total includes drinking and food, cooking, washing and wudu and 10% for spills.');
 
     const extra = answerWords(checkOrder(family, { smallBottles: 200 }));

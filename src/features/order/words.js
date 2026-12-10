@@ -31,8 +31,11 @@ export function answerWords(check) {
   } else if (check.status === 'extra') {
     lines.push(t('order.extraBy', { n: litres(check.extraLitres) }));
     lines.push(check.spareSmallBottles > 0 ? plural('order.spareSmall', check.spareSmallBottles) : t('order.extraKeep'));
+  } else if (check.spareSmallBottles > 0) {
+    // Enough, but some small bottles are not needed: say so plainly.
+    lines.push(t('order.spare', { n: litres(check.extraLitres) }), plural('order.spareSmall', check.spareSmallBottles));
   } else if (check.extraLitres > 0) {
-    lines.push(t('order.spare', { n: litres(check.extraLitres) }));
+    lines.push(t('order.spareJugs', { n: litres(check.extraLitres) }));
   }
   return {
     status: check.status,

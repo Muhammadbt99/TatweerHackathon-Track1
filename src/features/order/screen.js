@@ -160,7 +160,8 @@ function render(ctx) {
       ruleWords(check).map((line) => h('p', {}, line)),
       h('p', { class: 'hint' }, sourcesLine(input.trip)),
       h('a', { class: 'link', href: '#sources' }, t('plan.seeSources')));
-    fill(sheet, printSheet(printLines(input.trip, check)));
+    // Only a group trip has a printed plan (the sheet is empty for a shop).
+    fill(sheet, input.trip.mode === 'group' && printSheet(printLines(input.trip, check)));
     ctx.scene.setPlan({ people: Math.min(SCENE_PEOPLE, input.trip.people) }, check.plan);
   }
 

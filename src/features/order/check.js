@@ -127,8 +127,9 @@ export function checkOrder(trip = {}, bought = {}) {
   const shortMl = Math.max(0, neededMl - boughtMl);
   const overMl = Math.max(0, boughtMl - neededMl);
   // Small bottles in this order that are not needed: they may come home
-  // unopened, or be opened and thrown away half full.
-  const spareSmallBottles = status === 'extra' ? Math.min(counts.smallBottles, Math.floor(overMl / smallMl)) : 0;
+  // unopened, or be opened and thrown away half full. Counted for "enough"
+  // too: an order of only small bottles can be enough and still have spares.
+  const spareSmallBottles = Math.min(counts.smallBottles, Math.floor(overMl / smallMl));
   // Only drinking water would come in small bottles (like the Plan screen),
   // so at most the trip's drinking water can move from small bottles to jugs.
   const swapSmallBottles = Math.min(counts.smallBottles, plan.smallBottlesEquivalent);
