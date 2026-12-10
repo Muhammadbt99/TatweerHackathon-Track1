@@ -16,23 +16,21 @@ import { parseCsv } from './csv.js';
 
 // The columns the board uses. tools/board-data.mjs keeps only these, so
 // nothing else from the spreadsheet ends up in the app.
-export const TRIP_FIELDS = [
-  'trip_code', 'group', 'test_date', 'count_source',
-  'before_per_person_day', 'now_per_person_day', 'change_pct', 'bottles_avoided', 'claim_held',
-];
+// (No dates: a spreadsheet may rewrite them, and the board doesn't show them.)
+export const TRIP_FIELDS = ['trip_code', 'group', 'count_source', 'change_pct', 'bottles_avoided', 'claim_held'];
 
 // How many cells a row from each app version has. New columns are always
 // added at the end (see CSV_COLUMNS in src/trip.js), so every older row is
 // the start of today's row:
 //   27 = version 1.x (up to app_version)
 //   30 = + camp_region, baseline_other_drinks, other_drinks_in_rubbish
-//   34 = + the four litter columns (today)
+//   34 = + the four litter columns (version 2.2)
+// If a column is added later, today's 34-cell rows still count.
 // Rows from before version 1 had a different order, so they are refused.
-export const TRIP_ROW_LENGTHS = [27, 30, CSV_COLUMNS.length];
+export const TRIP_ROW_LENGTHS = [...new Set([27, 30, 34, CSV_COLUMNS.length])];
 
 const WHOLE = /^-?\d+$/;
 const DECIMAL = /^\d+(\.\d+)?$/;
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 const clean = (text) => String(text ?? '').trim();
 
@@ -94,13 +92,11 @@ export function recordsFromHeaderCsv(text, fields, source = 'file') {
 function tripProblem(v) {
   if (!v.trip_code) return { reason: 'noCode' };
   if (v.group !== 'app' && v.group !== 'comparison') return { reason: 'oneOf', column: 'group', allowed: ['app', 'comparison'] };
-  if (v.test_date && !DAY.test(v.test_date)) return { reason: 'badDate', column: 'test_date' };
   for (const column of ['change_pct', 'bottles_avoided']) {
     if (v[column] && !WHOLE.test(v[column])) return { reason: 'badNumber', column };
   }
-  for (const column of ['before_per_person_day', 'now_per_person_day']) {
-    if (v[column] && !DECIMAL.test(v[column])) return { reason: 'badNumber', column };
-  }
+  // Where the bottle count came from: the rubbish at the end, or the taps.
+  if (!['', 'rubbish', 'counter'].includes(v.count_source)) return { reason: 'oneOf', column: 'count_source', allowed: ['rubbish', 'counter'] };
   if (!['', 'yes', 'no'].includes(v.claim_held)) return { reason: 'oneOf', column: 'claim_held', allowed: ['yes', 'no'] };
   // The app writes claim_held only next to a change, and "yes" means at
   // least 50% fewer: change_pct is -50 or lower. If they disagree, one of
@@ -140,7 +136,7 @@ export function checkTrips(records) {
       source: record.source,
       code: values.trip_code,
       group: values.group,
-      date: values.test_date || null,
+      countSource: values.count_source || null,
       changePct: numberOrNull(values.change_pct),
       bottlesAvoided: numberOrNull(values.bottles_avoided),
       claimHeld: values.claim_held === '' ? null : values.claim_held === 'yes',
@@ -154,7 +150,7 @@ export function checkTrips(records) {
 // notes_without_names is free text, so it is not copied into the app. The
 // tool turns it into one yes/no: did the team write "not a fair pair"?
 export const GATHERING_FIELDS = [
-  'test_id', 'date', 'type', 'place_type', 'people', 'hours', 'water_bottles_thrown', 'comparison_test_id', 'marked_not_fair',
+  'test_id', 'type', 'place_type', 'people', 'hours', 'water_bottles_thrown', 'comparison_test_id', 'marked_not_fair',
 ];
 
 export function checkGatherings(records) {

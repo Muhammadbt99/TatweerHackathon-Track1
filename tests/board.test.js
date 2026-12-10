@@ -57,11 +57,11 @@ function row(changes = {}) {
 }
 
 const tripRecord = (values, source = 'file', line = 1) => ({
-  source, line, values: { trip_code: 'RC-T', group: 'app', test_date: '', count_source: '', before_per_person_day: '', now_per_person_day: '', change_pct: '', bottles_avoided: '', claim_held: '', ...values },
+  source, line, values: { trip_code: 'RC-T', group: 'app', count_source: '', change_pct: '', bottles_avoided: '', claim_held: '', ...values },
 });
 
 const trip = (changePct, { group = 'app', avoided = null, held, code = `RC-${changePct}`, source = 'file' } = {}) => ({
-  source, code, group, date: null, changePct, bottlesAvoided: avoided, claimHeld: held === undefined ? (changePct === null ? null : changePct <= -50) : held,
+  source, code, group, countSource: null, changePct, bottlesAvoided: avoided, claimHeld: held === undefined ? (changePct === null ? null : changePct <= -50) : held,
 });
 
 const gathering = (id, type, people, bottles, extra = {}) => ({
@@ -181,11 +181,10 @@ describe('trip rows (pasted, or from evidence/results.csv)', () => {
     const reasons = (values) => checkTrips([tripRecord(values)]).skipped.map((s) => s.reason);
     assert.deepEqual(reasons({ trip_code: '' }), ['noCode']);
     assert.deepEqual(reasons({ group: 'family' }), ['oneOf']);
-    assert.deepEqual(reasons({ test_date: '13/12/2026' }), ['badDate']);
+    assert.deepEqual(reasons({ count_source: 'guess' }), ['oneOf']);
     assert.deepEqual(reasons({ change_pct: 'abc' }), ['badNumber']);
     assert.deepEqual(reasons({ change_pct: '-50.5' }), ['badNumber']);
     assert.deepEqual(reasons({ bottles_avoided: '1e3' }), ['badNumber']);
-    assert.deepEqual(reasons({ now_per_person_day: '-1' }), ['badNumber']);
     assert.deepEqual(reasons({ claim_held: 'maybe', change_pct: '-60' }), ['oneOf']);
     assert.deepEqual(reasons({ claim_held: 'yes' }), ['heldWithoutChange']);
     assert.deepEqual(reasons({ claim_held: 'yes', change_pct: '-49' }), ['heldDisagrees']);
@@ -484,6 +483,17 @@ describe('the words on the board', () => {
     inLanguage('ar', () => {
       const v = boardView(boardModel({ files: EXAMPLE_FILES }));
       assert.equal(v.gatherings.pairs[0].head[2], 'مع الجالونات (\u2068EX-\u2060G2\u2069)');
+    });
+  });
+
+  it('a trip counted from taps (not the rubbish) says so, in English and Arabic', () => {
+    const data = files({ trips: [tripRecord({ trip_code: 'RC-TAP', count_source: 'counter', change_pct: '-60', claim_held: 'yes' })] });
+    const v = boardView(boardModel({ files: data }));
+    assert.deepEqual(v.trips.chart.bars[0].tags, ['from taps, not the rubbish count']);
+    assert.ok(v.trips.stats[0].notes.includes('Counted from taps at camp, not from the rubbish at the end: 1'));
+    inLanguage('ar', () => {
+      const ar = boardView(boardModel({ files: data }));
+      assert.deepEqual(ar.trips.chart.bars[0].tags, ['من الضغطات، لا من عدّ القمامة']);
     });
   });
 

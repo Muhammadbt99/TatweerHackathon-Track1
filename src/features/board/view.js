@@ -93,7 +93,7 @@ function tripsView(model) {
     emptyText: t('board.empty.section'),
     fileNote: model.tripsFound ? null : t('board.fileMissing', { file: iso(model.tripsFile) }),
     stats: [
-      { id: 'trips', label: t('board.trips.count'), value: count(s.trips), notes: [t('board.trips.countNote'), from] },
+      { id: 'trips', label: t('board.trips.count'), value: count(s.trips), notes: [t('board.trips.countNote'), s.fromTaps > 0 && t('board.trips.fromTaps', { n: count(s.fromTaps) }), from].filter(Boolean) },
       { id: 'held', label: t('board.trips.held'), value: s.trips > 0 ? t('board.trips.xOfN', { x: count(s.held), n: count(s.trips) }) : none(), notes: goalNotes },
       { id: 'avoided', label: t('board.trips.avoided'), value: s.avoided === null ? none() : count(s.avoided), notes: [t('board.trips.avoidedHow'), fromOf(s.avoidedFrom)] },
       { id: 'median', label: t('board.trips.median'), value: changeText(s.medianChange), notes: [t('board.trips.medianHow'), fromOf(s.medianFrom)] },
@@ -106,7 +106,7 @@ function tripsView(model) {
       goal: t('board.chart.goal'),
       bars: bars.map((bar) => ({
         code: bar.code,
-        tags: [bar.group === 'comparison' && t('board.chart.comparison'), bar.source === 'pasted' && t('board.chart.pasted')].filter(Boolean),
+        tags: [bar.group === 'comparison' && t('board.chart.comparison'), bar.source === 'pasted' && t('board.chart.pasted'), bar.countSource === 'counter' && t('board.chart.taps')].filter(Boolean),
         valueText: changeText(bar.changePct),
         // Drawn from -100 to +100. A bigger rise is cut at the edge, and
         // the words still give the real number.

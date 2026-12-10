@@ -37,6 +37,9 @@ export function tripSummary(trips) {
     fromPasted: app.filter((trip) => trip.source === 'pasted').length,
     held,
     notHeld,
+    // Counted from the taps at camp, not from the rubbish at the end (rule 3
+    // in evidence/README.md: the rubbish count is the main number).
+    fromTaps: app.filter((trip) => trip.countSource === 'counter').length,
     cantTell: n - held - notHeld,
     // A percentage only from MIN_FOR_PERCENT trips up, rounded down.
     heldPct: n >= MIN_FOR_PERCENT ? Math.floor((100 * held) / n) : null,
@@ -55,7 +58,7 @@ export function changeBars(trips) {
   const sorted = [...trips].sort((a, b) => (a.group === b.group ? 0 : a.group === 'app' ? -1 : 1));
   return {
     bars: sorted.filter((trip) => trip.changePct !== null).map((trip) => ({
-      code: trip.code, group: trip.group, source: trip.source, changePct: trip.changePct, held: trip.claimHeld,
+      code: trip.code, group: trip.group, source: trip.source, changePct: trip.changePct, held: trip.claimHeld, countSource: trip.countSource,
     })),
     noChange: sorted.filter((trip) => trip.changePct === null).map((trip) => trip.code),
   };

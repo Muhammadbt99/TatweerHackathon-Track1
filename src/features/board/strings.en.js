@@ -36,6 +36,7 @@ export default {
   'board.trips.goal': 'Goal: at least 50% fewer small water bottles per person per day than on the family\'s last trip.',
   'board.trips.count': 'Family trips sent to the team',
   'board.trips.countNote': 'Families who stopped early may have sent nothing.',
+  'board.trips.fromTaps': 'Counted from taps at camp, not from the rubbish at the end: {n}',
   'board.trips.held': 'Reached the 50% goal',
   'board.trips.xOfN': '{x} of {n}',
   'board.trips.tooFew': 'Too few trips to give a percentage.',
@@ -55,6 +56,7 @@ export default {
   'board.chart.goal': '50% goal',
   'board.chart.comparison': 'comparison, no app',
   'board.chart.pasted': 'pasted',
+  'board.chart.taps': 'from taps, not the rubbish count',
   'board.chart.cut': 'Bars stop at 100%. The number is the real change.',
 
   // --- the gathering test ---
@@ -127,7 +129,6 @@ export default {
   'board.why.tooManyCells': 'it has more cells than the header line. Put text with commas in double quotes',
   'board.why.noCode': 'the first cell (the code) is empty',
   'board.why.oneOf': '{column} must be one of: {list}',
-  'board.why.badDate': '{column} is not a date like 2026-12-11',
   'board.why.badNumber': '{column} is not a number',
   'board.why.notPositive': '{column} must be 1 or more',
   'board.why.missing': '{column} is empty',

@@ -5,9 +5,8 @@
 
 const record = (line, values) => ({ source: 'example', line, values });
 
-const trip = (line, trip_code, group, change_pct, bottles_avoided, claim_held) => record(line, {
-  trip_code, group, test_date: '2026-12-13', count_source: 'rubbish',
-  before_per_person_day: '', now_per_person_day: '', change_pct, bottles_avoided, claim_held,
+const trip = (line, trip_code, group, change_pct, bottles_avoided, claim_held, count_source = 'rubbish') => record(line, {
+  trip_code, group, count_source, change_pct, bottles_avoided, claim_held,
 });
 
 export const EXAMPLE_FILES = {
@@ -15,7 +14,7 @@ export const EXAMPLE_FILES = {
     file: 'example', found: true, skipped: [],
     records: [
       trip(1, 'EX-1', 'app', '-70', '28', 'yes'),
-      trip(2, 'EX-2', 'app', '-55', '18', 'yes'),
+      trip(2, 'EX-2', 'app', '-55', '18', 'yes', 'counter'),
       trip(3, 'EX-3', 'app', '-20', '6', 'no'),
       trip(4, 'EX-4', 'app', '', '', ''), // no last trip: could not be tested
       trip(5, 'EX-5', 'comparison', '-10', '3', 'no'),
@@ -24,8 +23,8 @@ export const EXAMPLE_FILES = {
   gatherings: {
     file: 'example', found: true, skipped: [],
     records: [
-      record(1, { test_id: 'EX-G1', date: '2026-12-11', type: 'baseline', place_type: 'majlis', people: '24', hours: '3', water_bottles_thrown: '31', comparison_test_id: 'EX-G2', marked_not_fair: 'no' }),
-      record(2, { test_id: 'EX-G2', date: '2026-12-13', type: 'jugs', place_type: 'majlis', people: '22', hours: '3', water_bottles_thrown: '9', comparison_test_id: 'EX-G1', marked_not_fair: 'no' }),
+      record(1, { test_id: 'EX-G1', type: 'baseline', place_type: 'majlis', people: '24', hours: '3', water_bottles_thrown: '31', comparison_test_id: 'EX-G2', marked_not_fair: 'no' }),
+      record(2, { test_id: 'EX-G2', type: 'jugs', place_type: 'majlis', people: '22', hours: '3', water_bottles_thrown: '9', comparison_test_id: 'EX-G1', marked_not_fair: 'no' }),
     ],
   },
   appTests: {

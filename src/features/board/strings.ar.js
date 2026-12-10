@@ -44,6 +44,7 @@ export default {
   'board.trips.goal': 'الهدف: عبوات ماء صغيرة أقل بنسبة 50% على الأقل لكل شخص في اليوم، مقارنةً برحلة العائلة السابقة.',
   'board.trips.count': 'رحلات العائلات المرسلة إلى الفريق',
   'board.trips.countNote': 'العائلات التي توقفت مبكرًا ربما لم ترسل شيئًا.',
+  'board.trips.fromTaps': 'عُدّت من الضغطات في المخيم، لا من القمامة في النهاية: {n}',
   'board.trips.held': 'حققت هدف 50%',
   'board.trips.xOfN': '{x} من {n}',
   'board.trips.tooFew': 'عدد الرحلات قليل جدًا لإعطاء نسبة مئوية.',
@@ -63,6 +64,7 @@ export default {
   'board.chart.goal': 'هدف 50%',
   'board.chart.comparison': 'مقارنة، بلا تطبيق',
   'board.chart.pasted': 'ملصق',
+  'board.chart.taps': 'من الضغطات، لا من عدّ القمامة',
   'board.chart.cut': 'الأعمدة تتوقف عند 100%. الرقم هو التغيّر الحقيقي.',
 
   // --- the gathering test ---
@@ -135,7 +137,6 @@ export default {
   'board.why.tooManyCells': 'فيه خلايا أكثر من سطر العناوين. ضعوا النص الذي فيه فواصل بين علامتَي اقتباس',
   'board.why.noCode': 'الخلية الأولى (الرمز) فارغة',
   'board.why.oneOf': '{column} يجب أن يكون أحد هذه: {list}',
-  'board.why.badDate': '{column} ليس تاريخًا مثل 2026-12-11',
   'board.why.badNumber': '{column} ليس رقمًا',
   'board.why.notPositive': '{column} يجب أن يكون 1 أو أكثر',
   'board.why.missing': '{column} فارغ',
