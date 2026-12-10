@@ -1,12 +1,12 @@
 # Family feedback
 
-**Status: To be filled after the family trips (planned 11–18 Dec 2026).**
+**Status: to be filled after the family trips (bonus test, 11–18 Dec 2026).**
 
 This file holds the families' own words. The results spreadsheet (`evidence/results.csv`) keeps only numbers, so that a comma in someone's sentence can't break it. The feedback answers come here instead.
 
 ## Rules for this file
 
-- **Copy answers exactly**, including spelling, from the text the family sent with "Send results to the team".
+- **Copy answers exactly**, including spelling, from the text the family sent with "Send to the team".
 - **If an answer is in Arabic,** keep the original and add an English translation under it, marked "Translation (team)".
 - **No names, phone numbers or addresses.** If a family wrote one by mistake, replace it with `[removed]`. For a refill place, keep only the place name the family gave, never an address.
 - **Never delete or soften negative feedback.** Complaints show what to fix, and judges value them.
@@ -31,7 +31,7 @@ Copy this block once for each family.
 ### Trip `[TRIP CODE]` (group: app)
 
 - **Would you use Refill Camp again?** (yes / maybe / no):
-- **What was annoying or confusing?**
+- **Anything to tell us?** (their comment)
   > (copy exactly)
 - **Anything else?**
   > (copy exactly)
