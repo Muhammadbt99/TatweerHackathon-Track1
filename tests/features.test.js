@@ -59,3 +59,20 @@ test('a feature widget that crashes does not stop the others', () => {
     console.error = quiet;
   }
 });
+
+test('a feature can add its own screens and menu rows', () => {
+  const screen = { id: 'demo-x-board', time: 'morning', titleKey: 'demo-x.title', render: () => [] };
+  const good = { id: 'demo-x', screens: [screen], menuItems: [{ screen: 'demo-x-board', iconName: 'chart', labelKey: 'demo-x.title' }] };
+  assert.deepEqual(featureProblems(good), []);
+  const loaded = loadFeatures([good]);
+  assert.deepEqual(loaded.screens.map((s) => s.id), ['demo-x-board']);
+  assert.equal(loaded.menuItems.length, 1);
+});
+
+test('feature screens must be named after the feature and complete', () => {
+  const bad = (screens, menuItems = []) => featureProblems({ id: 'demo-y', screens, menuItems });
+  assert.ok(bad([{ id: 'plan', time: 'morning', titleKey: 'x', render: () => [] }]).length > 0); // can't replace a core screen
+  assert.ok(bad([{ id: 'demo-y-a', time: 'noon', titleKey: 'x', render: () => [] }]).length > 0);
+  assert.ok(bad([{ id: 'demo-y-a', time: 'night', render: () => [] }]).length > 0);
+  assert.ok(bad([], [{ screen: 'somewhere-else', labelKey: 'x' }]).length > 0);
+});

@@ -38,7 +38,10 @@ export function createRouter({ ctx, mount, screens, onShow }) {
 
   function route({ moveFocus = true } = {}) {
     const wanted = location.hash.replace('#', '');
-    const id = pickScreen(wanted, { consent: ctx.hasConsent(), trip: ctx.state.trip });
+    const id = pickScreen(wanted, {
+      consent: ctx.hasConsent(), trip: ctx.state.trip,
+      extraIds: screens.map((s) => s.id), openIds: screens.filter((s) => s.open).map((s) => s.id),
+    });
     // Fix the address bar without adding an extra Back step.
     if (id !== wanted) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
     show(id, moveFocus);

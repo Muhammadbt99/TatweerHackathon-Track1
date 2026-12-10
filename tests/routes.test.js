@@ -37,3 +37,11 @@ test('without consent every link opens the first screen, except the sources', ()
   }
   assert.equal(pickScreen('sources', { consent: false, trip: null }), 'sources');
 });
+
+test('feature screens open by link; "open" ones even before consent', () => {
+  const extra = { extraIds: ['kits', 'stage'], openIds: ['stage'] };
+  assert.equal(pickScreen('kits', { consent: true, trip: null, ...extra }), 'kits');
+  assert.equal(pickScreen('kits', { consent: false, trip: null, ...extra }), 'start');
+  assert.equal(pickScreen('stage', { consent: false, trip: null, ...extra }), 'stage');
+  assert.equal(pickScreen('nowhere', { consent: true, trip: null, ...extra }), 'plan');
+});

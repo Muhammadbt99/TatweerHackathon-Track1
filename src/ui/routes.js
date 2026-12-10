@@ -14,10 +14,13 @@ function homeTab(trip) {
   return trip.end ? 'result' : 'camp';
 }
 
-export function pickScreen(link, { consent, trip }) {
+// extraIds: screens added by features. openIds: feature screens that work
+// before consent (nothing is saved on them, e.g. a demo-day screen).
+export function pickScreen(link, { consent, trip, extraIds = [], openIds = [] }) {
   const wanted = OLD_LINKS[link] ?? HIDDEN[link] ?? link;
   if (wanted === 'sources') return wanted; // judges can read the sources first
+  if (openIds.includes(wanted)) return wanted;
   if (!consent) return 'start';
-  if (wanted === 'start' || !SCREEN_IDS.includes(wanted)) return homeTab(trip);
+  if (wanted === 'start' || !(SCREEN_IDS.includes(wanted) || extraIds.includes(wanted))) return homeTab(trip);
   return wanted;
 }

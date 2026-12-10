@@ -4,6 +4,12 @@
 //   strings        { en: {...}, ar: {...} }  its own words, keys "<id>.something"
 //   styles         [url]                     its own CSS file(s)
 //   resultsWidgets [{ id, render(ctx) }]     something on the Result tab
+//   screens        [screen]                  whole screens of its own, opened by
+//                                            "#<screen id>" (same shape as src/screens/*.js;
+//                                            ids must start with the feature id). A screen
+//                                            with open: true works before consent (for
+//                                            judges and a demo-day audience).
+//   menuItems      [{ screen, iconName, labelKey }]  a row in the menu that opens one
 //
 // A broken feature must never break the core app, so a feature with a wrong
 // shape is skipped and every render is wrapped in try/catch.
@@ -26,6 +32,19 @@ export function featureProblems(feature) {
   }
   if (!isList(feature.styles)) problems.push('styles must be a list of addresses');
   if (!isList(feature.resultsWidgets)) problems.push('resultsWidgets must be a list');
+  if (!isList(feature.screens)) problems.push('screens must be a list');
+  if (!isList(feature.menuItems)) problems.push('menuItems must be a list');
+  for (const screen of feature.screens ?? []) {
+    if (typeof screen?.id !== 'string' || !screen.id.startsWith(feature.id)) problems.push(`screen "${screen?.id}" must have an id starting with "${feature.id}"`);
+    if (typeof screen?.render !== 'function') problems.push(`screen "${screen?.id}" needs a render(ctx) function`);
+    if (!['morning', 'night', 'sunrise'].includes(screen?.time)) problems.push(`screen "${screen?.id}" needs a time: morning, night or sunrise`);
+    if (typeof screen?.titleKey !== 'string') problems.push(`screen "${screen?.id}" needs a titleKey`);
+  }
+  const screenIds = (feature.screens ?? []).map((s) => s?.id);
+  for (const item of feature.menuItems ?? []) {
+    if (!screenIds.includes(item?.screen)) problems.push(`menu item must open one of this feature's screens (got "${item?.screen}")`);
+    if (typeof item?.labelKey !== 'string') problems.push('each menu item needs a labelKey');
+  }
   for (const widget of feature.resultsWidgets ?? []) {
     if (typeof widget?.id !== 'string' || typeof widget?.render !== 'function') problems.push('each widget needs an id and a render(ctx) function');
   }
@@ -35,7 +54,7 @@ export function featureProblems(feature) {
 // Collects every feature's additions into one object the screens can use.
 // Problems are returned (and shown in the console) instead of crashing.
 export function loadFeatures(features) {
-  const loaded = { ids: [], resultsWidgets: [], styles: [], problems: [] };
+  const loaded = { ids: [], resultsWidgets: [], styles: [], screens: [], menuItems: [], problems: [] };
   for (const feature of features) {
     const problems = featureProblems(feature);
     if (problems.length > 0) {
@@ -47,6 +66,8 @@ export function loadFeatures(features) {
       for (const key of addStrings(lang, table)) loaded.problems.push(`${feature.id}: string "${key}" already exists`);
     }
     loaded.resultsWidgets.push(...(feature.resultsWidgets ?? []));
+    loaded.screens.push(...(feature.screens ?? []));
+    loaded.menuItems.push(...(feature.menuItems ?? []));
     loaded.styles.push(...(feature.styles ?? []));
   }
   return loaded;

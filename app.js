@@ -96,7 +96,7 @@ function switchLanguage(code) {
 }
 
 const shell = createShell({ ctx, root: byId('app'), onLanguage: switchLanguage });
-const router = createRouter({ ctx, screens: SCREENS, mount: () => shell.mount, onShow: (id) => shell.update(id) });
+const router = createRouter({ ctx, screens: [...SCREENS, ...ctx.features.screens], mount: () => shell.mount, onShow: (id) => shell.update(id) });
 
 // Wait for the features' CSS, so nothing flashes unstyled, then start.
 await addFeatureStyles(ctx.features.styles);
