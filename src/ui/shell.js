@@ -11,7 +11,7 @@ import { openSheet, askSure } from './sheet.js';
 
 export const TABS = [
   { id: 'plan', iconName: 'jug' },
-  { id: 'camp', iconName: 'count' },
+  { id: 'camp', iconName: 'tent' },
   { id: 'result', iconName: 'sunrise' },
 ];
 

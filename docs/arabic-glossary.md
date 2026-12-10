@@ -88,7 +88,7 @@ Each feature keeps its Arabic in `src/features/<id>/strings.ar.js`, using the sa
 | elsewhere in Al Dhafra | مكان آخر في منطقة الظفرة | Last trip, Count rubbish |
 | °C after a number | °م (joined to the number by a no-break space) | Plan |
 | share card (picture) | صورة للمشاركة | Share card |
-| tabs: Plan / Count / Result | الخطة / العدّ / النتيجة | Bottom of every screen |
+| tabs: Plan / Camp / Result | الخطة / المخيم / النتيجة | Bottom of every screen |
 | Tap each time | اضغطوا كل مرة | Camp |
 | Filled from a jug / Opened a small bottle | تعبئة من الجالون / فتح عبوة صغيرة | Camp |
 | Trip finished | انتهت الرحلة | Camp |
@@ -110,4 +110,4 @@ Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, tr
 5. **Tatweer.** The consent form writes "هاكاثون Tatweer"; the app writes هاكاثون تطوير. Which one does the team want?
 6. **Headings font.** Titles use Reem Kufi. Are they easy to read on a phone in the sun?
 7. **Printed sheets.** `evidence/tester-sheet.md` and `evidence/consent.md` now quote the app's Arabic labels in their Arabic parts. Please check those too.
-8. **Version 2 words.** The app is now three tabs: الخطة، العدّ، النتيجة. Please check the new short words: «اضغطوا كل مرة» (Tap each time), «فتح عبوة صغيرة» (Opened a small bottle), «لم نعدّها» (We didn't count) and the six kinds of rubbish below.
+8. **Version 2 words.** The app is now three tabs: الخطة، المخيم، النتيجة. Please check the new short words: «اضغطوا كل مرة» (Tap each time), «فتح عبوة صغيرة» (Opened a small bottle), «لم نعدّها» (We didn't count) and the six kinds of rubbish below.

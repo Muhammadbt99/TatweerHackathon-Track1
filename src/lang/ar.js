@@ -33,7 +33,7 @@ export default {
   'nav.language': 'اللغة',
   'nav.sources': 'المصادر',
   'tab.plan': 'الخطة',
-  'tab.camp': 'العدّ',
+  'tab.camp': 'المخيم',
   'tab.result': 'النتيجة',
   'ui.less': 'إنقاص واحد: {label}',
   'ui.more': 'زيادة واحد: {label}',

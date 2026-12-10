@@ -1,4 +1,4 @@
-# Refill Camp: build spec (version 2.1.0)
+# Refill Camp: build spec (version 2.1.1)
 
 This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: until 19 Dec 2026 we only fix problems.**
 
@@ -25,7 +25,7 @@ This file says what the app should do. If the code and this page disagree, fix o
 |---|---|---|
 | `#start` | First screen | One sentence and two ticks. Shown until both are ticked. |
 | `#plan` | **Plan** tab | People, days, normal or hot weather. Shows big jugs, litres, small bottles replaced and money. "Adjust" has cooking, washing and extra litres. **Start trip** first asks about the last trip ("I don't remember" is a real answer). |
-| `#camp` | **Count** tab | Two buttons, "Filled from a jug" and "Opened a small bottle", each with undo. **Trip finished** opens the rubbish count, then "Who came?". |
+| `#camp` | **Camp** tab | Two buttons, "Filled from a jug" and "Opened a small bottle", each with undo. **Trip finished** opens the rubbish count, then "Who came?". |
 | `#result` | **Result** tab | % change, whether the goal was reached, fewer bottles than the old habit, money, what the rubbish was made of, Send, and a picture to share. |
 | `#sources` | Sources | Every number and where it comes from. Opens without consent, for judges. |
 | Menu | | Language, Sources, What is saved, Delete all my data, trip code and version |

@@ -26,7 +26,7 @@ Open [APP LINK] in **Chrome** (Android) or **Safari** (iPhone). Not inside Whats
 
 ### 3. At camp
 
-On the **Count** tab, tap **Filled from a jug** or **Opened a small bottle** each time. If you tap by mistake, press the small undo arrow.
+On the **Camp** tab, tap **Filled from a jug** or **Opened a small bottle** each time. If you tap by mistake, press the small undo arrow.
 
 Keep your rubbish in bags until you have counted it.
 

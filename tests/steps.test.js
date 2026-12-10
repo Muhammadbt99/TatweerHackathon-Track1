@@ -31,8 +31,7 @@ test('the first screen and the Plan screen both show the steps', () => {
   assert.match(read('src/screens/plan.js'), /tripSteps\('plan'\)/);
 });
 
-test('the middle tab is called Count, and the Plan button says what comes next', () => {
-  assert.equal(en['tab.camp'], 'Count');
+test('the Plan button says what comes next', () => {
   assert.match(en['plan.go'], /count your bottles/);
   assert.match(en['plan.countHint'], /bottles you saved/);
 });

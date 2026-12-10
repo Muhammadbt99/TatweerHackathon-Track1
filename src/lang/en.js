@@ -16,7 +16,7 @@ export default {
   'nav.language': 'Language',
   'nav.sources': 'Sources',
   'tab.plan': 'Plan',
-  'tab.camp': 'Count',
+  'tab.camp': 'Camp',
   'tab.result': 'Result',
   'ui.less': 'One less: {label}',
   'ui.more': 'One more: {label}',
