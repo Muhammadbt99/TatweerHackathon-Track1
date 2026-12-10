@@ -203,4 +203,4 @@ Then open <http://localhost:8080/?demo=1>. If the page stays blank, reload it: t
 
 - Plain HTML, CSS and JavaScript. No frameworks, trackers or build step. Node.js for the tests.
 - Our fonts are free and kept in `fonts/`, with their licences.
-- **An AI assistant (Claude)** helped with research, code and writing. The rules say "All AI tools are encouraged". We check its work, and every fact has a link in [docs/sources.md](docs/sources.md).
+- **An AI assistant (Claude)** helped with research, code and writing. The rules say "All AI tools are encouraged". We check its work, and our sources are linked in [docs/sources.md](docs/sources.md).
