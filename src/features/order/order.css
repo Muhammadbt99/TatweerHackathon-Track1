@@ -1,0 +1,33 @@
+/* The order check (#order). Colour is never the only sign: the headline
+   always says "Enough water", "Too little" or "More than needed". */
+/* A light card, so the answer reads well over the picture behind it. */
+.order-answer { display: flex; flex-direction: column; gap: 0.25rem; margin-block-start: 1rem; padding: 0.75rem 1rem; inline-size: fit-content; max-inline-size: 100%; border-radius: 1.25rem; background: rgb(255 246 231 / 0.9); box-shadow: 0 0.3rem 1rem var(--shade); }
+.order-headline { font: 700 clamp(2.2rem, 6vh, 3.2rem)/1.05 var(--head); color: var(--giant); }
+.order-headline.is-short { color: var(--plastic-ink); }
+.order-headline.is-extra { color: #7a2d0c; }
+.order-headline.is-fix { font-size: 1.4rem; color: var(--ink); }
+.order-line { font: 600 1.2rem/1.3 var(--text); }
+.order-buying { font-size: 1.25rem; margin-block-start: 0.5rem; }
+.order-details { display: flex; flex-direction: column; gap: 0.5rem; }
+.order-compare { font-weight: 600; }
+.order-swap { padding: 0.75rem 1rem; border-radius: 1rem; background: var(--water-soft); color: var(--water-ink); font-weight: 500; }
+.order-swap .hint { font-weight: 400; }
+
+/* The printed group plan: hidden on screen, alone on paper. */
+.order-print { display: none; }
+
+@media print {
+  html[data-view="order"], html[data-view="order"] body { background: #fff; color: #000; }
+  html[data-view="order"] #app > :not(main),
+  html[data-view="order"] #app-alert,
+  html[data-view="order"] .screen-order > :not(.order-print) { display: none !important; }
+  html[data-view="order"] main, html[data-view="order"] .screen-order { display: block; margin: 0; padding: 0; }
+  .order-print { display: block; max-inline-size: 40rem; margin-inline: auto; padding: 1rem; color: #000; font: 400 12pt/1.45 var(--text); }
+  .order-print h2 { font: 700 20pt/1.2 var(--head); margin-block-end: 0.5rem; }
+  .order-print p { margin-block: 0.5rem; }
+  .order-print .sums { margin-block: 0.75rem; }
+  .order-print .sums li { border-block-end: 1px solid #ccc; padding-block: 0.25rem; }
+  .order-print-big { font-size: 16pt; }
+  .order-print-minimum { font-weight: 700; font-size: 14pt; }
+  .order-print-small { font-size: 10pt; color: #333; }
+}
