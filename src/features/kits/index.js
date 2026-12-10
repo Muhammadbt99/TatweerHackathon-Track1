@@ -14,6 +14,7 @@
 // under "refillcamp.kits". Example mode (?demo=1) shows made-up kits and
 // never writes to the phone (ctx.keys keeps them in memory).
 
+import { shareAddress } from '../../ui/address.js';
 import { h } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
 import { button, choices, tickBox } from '../../ui/components.js';
@@ -146,7 +147,7 @@ async function openKit(ctx, code) {
         } }),
       ],
       button({ id: 'kit-show-qr', label: t('kits.showQr'), kind: 'soft', iconName: 'qr', onClick: () => {
-        show(t('kits.stickerTitle', { code }), stickerPage(code, location.href, () => close({ print: code })));
+        show(t('kits.stickerTitle', { code }), stickerPage(code, shareAddress(location.href), () => close({ print: code })));
       } }),
       lendHistory(library, code),
       canRemove(library, code) && button({ id: 'kit-remove', label: t('kits.remove'), kind: 'quiet', iconName: 'trash', onClick: () => close({ remove: code }) }),
@@ -154,7 +155,7 @@ async function openKit(ctx, code) {
   });
 
   // Printing starts from the screen, after the sheet has closed.
-  if (answer?.print) printStickers([answer.print], { address: location.href, demo: ctx.isDemo });
+  if (answer?.print) printStickers([answer.print], { address: shareAddress(location.href), demo: ctx.isDemo });
   if (answer?.remove) {
     if (!await askSure({ title: t('kits.remove'), text: t('kits.removeSure', { code }), yes: t('kits.remove'), danger: true })) return;
     const next = removeKit(load(ctx), code);
@@ -225,7 +226,7 @@ const kitsScreen = {
           : h('p', { class: 'hint' }, t('kits.empty')),
         add,
         library.kits.length > 0 && button({ id: 'kits-print', label: t('kits.print'), kind: 'soft', iconName: 'print', onClick: () => {
-          printStickers(library.kits.map((kit) => kit.code), { address: location.href, demo: ctx.isDemo });
+          printStickers(library.kits.map((kit) => kit.code), { address: shareAddress(location.href), demo: ctx.isDemo });
         } }),
         library.lends.length > 0 && button({ id: 'kits-copy', label: t('kits.copy'), kind: 'soft', iconName: 'copy', onClick: () => {
           copyText(ctx, lendsCsv(load(ctx)), t('kits.copied'));

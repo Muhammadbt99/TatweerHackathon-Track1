@@ -53,10 +53,11 @@ test('the avalanche saves nothing (no store, no saved keys, no phone storage)', 
   }
 });
 
-test('there is a QR code slot, and no import of a file that does not exist yet', () => {
-  const code = readFileSync(new URL('index.js', folder), 'utf8');
+test('the QR code opens this screen at the public address', () => {
+  const code = withoutComments(readFileSync(new URL('index.js', folder), 'utf8'));
   assert.match(code, /class: 'avalanche-qr'/);
-  assert.doesNotMatch(withoutComments(code), /qr\.js/);
+  assert.match(code, /screenLink\(location\.href, 'avalanche'\)/);
+  assert.match(code, /qrSvg\(qrLink/);
 });
 
 // --- the numbers --------------------------------------------------------------------

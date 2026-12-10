@@ -262,3 +262,12 @@ test('the drawing covers every dark square once, inside the empty border', () =>
   assert.equal(drawn.size, dark);
   assert.equal(d.replace(/M\d+ \d+h\d+v1h-\d+z/g, ''), '', 'nothing else in the path');
 });
+
+test('QR links never hold a local address that other phones cannot open', async () => {
+  const { shareAddress, screenLink, PUBLIC_URL } = await import('../src/ui/address.js');
+  assert.equal(shareAddress('http://localhost:8090/index.html?kit=K-01#kits'), PUBLIC_URL);
+  assert.equal(shareAddress('http://127.0.0.1:8090/'), PUBLIC_URL);
+  assert.equal(shareAddress('https://example.org/app/'), 'https://example.org/app/');
+  assert.equal(screenLink('http://localhost:8090/?demo=1#plan', 'avalanche'), `${PUBLIC_URL}#avalanche`);
+  assert.equal(screenLink('https://example.org/app/index.html?lang=ar#plan', 'avalanche'), 'https://example.org/app/index.html#avalanche');
+});

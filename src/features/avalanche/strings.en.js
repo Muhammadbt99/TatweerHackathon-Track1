@@ -34,4 +34,8 @@ export default {
   'avalanche.realTitle': 'Our real results',
   'avalanche.realLabel': 'At our gathering',
   'avalanche.realChange': '{before} → {after}',
+
+  // --- the QR code under the panel ---
+  'avalanche.qrLabel': 'QR code that opens Bottle Avalanche',
+  'avalanche.qrHint': 'Scan to try it on your own phone.',
 };

@@ -15,6 +15,8 @@
 //   real-results.js  the team's real results, shown under the picture once filled in
 
 import { h, fill } from '../../ui/dom.js';
+import { qrSvg } from '../../ui/qr.js';
+import { screenLink } from '../../ui/address.js';
 import { t, getLanguage, languageInfo } from '../../strings.js';
 import { LIMITS } from '../../constants.js';
 import { button, stepper, choices, fold } from '../../ui/components.js';
@@ -144,12 +146,12 @@ function render() {
 
   const real = realResultsLine(lang, REAL_RESULTS);
 
-  // QR CODE SLOT: the lead will put a QR code here that opens this screen
-  // (the app's address + "#avalanche"), using qrSvg(text, { size }) from
-  // src/ui/qr.js once that file exists, for example:
-  //   qrSlot.append(qrSvg(link, { size: 180 }));
-  // Until then it stays empty, and the CSS hides it.
-  const qrSlot = h('div', { class: 'avalanche-qr', 'data-screen': 'avalanche' });
+  // A QR code that opens this screen, so a demo-day audience can try it on
+  // their own phones. It always holds the public address (see address.js).
+  const qrLink = screenLink(location.href, 'avalanche');
+  const qrSlot = h('div', { class: 'avalanche-qr', 'data-screen': 'avalanche' },
+    qrSvg(qrLink, { size: 180, label: t('avalanche.qrLabel') }),
+    h('p', { class: 'hint' }, t('avalanche.qrHint')));
 
   return [
     h('div', { class: 'sky' }, h('h1', {}, t('avalanche.title')), h('p', { class: 'lede' }, t('avalanche.lede'))),

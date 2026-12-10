@@ -1,6 +1,6 @@
-# Refill Camp: build spec (version 2.2.1)
+# Refill Camp: build spec (version 2.3.0)
 
-This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: until 19 Dec 2026 we only fix problems.**
+This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 10 Dec features below, until 19 Dec 2026 we only fix problems.**
 
 ## What we are building, and why
 
@@ -68,7 +68,17 @@ This file says what the app should do. If the code and this page disagree, fix o
 
 ## Extra features
 
-They plug in through `src/features/registry.js`. Two are switched on: the **share picture** (`src/features/share-card/`) and the **kit library** (`src/features/kits/`, `#kits` in the menu): which kits are lent, which came back ("X of N", never a %), deposits held, and a QR sticker per kit whose link (`?kit=K-03#kits`) opens that kit. QR codes are made by `src/ui/qr.js` (no library). A broken feature is skipped and can't stop the app.
+They plug in through `src/features/registry.js`. A feature can add a box to the Result tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Five are switched on:
+
+| Feature | Where | What it does | Open before consent? |
+|---|---|---|---|
+| Share picture | Result tab | A picture of the result to share | No |
+| Check a water order | `#order`, menu | A shop or teacher checks if an order is enough water, too little or too much; group trips up to 200 people, with a printable plan. Saves nothing. | Yes |
+| Team results | `#board`, menu | Adds up the CSV files in `evidence/` (`npm run board`) and pasted rows: trips that reached 50% ("X of N", no % under 5), the gathering test by its pass rules, app-test tasks | Yes (only numbers; pasted rows stay on that phone) |
+| Bottle Avalanche | `#avalanche`, menu | Pick people, days and weather: the small bottles fall and fill the screen, then the big jugs that hold the same drinking water replace them. A QR code opens it on the audience's phones. Saves nothing. | Yes |
+| Kit library | `#kits`, menu | Which kits are lent, which came back ("X of N", never a %), deposits held, and a QR sticker per kit whose link (`?kit=K-03#kits`) opens that kit | No (it saves lends) |
+
+QR codes are made by `src/ui/qr.js` (no library) and always hold the public address (`src/ui/address.js`), so a sticker printed from a laptop still works on any phone. All numbers about water come from `planWater()`; no feature has maths of its own for how much to bring.
 
 Dropped because they were extra: live weather, badges and automatic bottle counting from photos (the best of 4 free AI tools got 2 of 8 real photos right).
 

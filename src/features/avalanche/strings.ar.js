@@ -58,4 +58,8 @@ export default {
   'avalanche.realTitle': 'نتائجنا الحقيقية',
   'avalanche.realLabel': 'في تجمّعنا',
   'avalanche.realChange': '{before} ← {after}',
+
+  // --- رمز الاستجابة السريعة تحت اللوحة ---
+  'avalanche.qrLabel': 'رمز يفتح سيل العبوات',
+  'avalanche.qrHint': 'امسح الرمز لتجربته على هاتفك.',
 };
