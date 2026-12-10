@@ -88,7 +88,7 @@ export function plural(keyBase, count, vars = {}) {
   const form = new Intl.PluralRules(languageInfo().locale).select(count);
   const key = `${keyBase}.${form}`;
   const known = key in STRINGS[language] || key in STRINGS.en;
-  return t(known ? key : `${keyBase}.other`, vars);
+  return t(known ? key : `${keyBase}.other`, { n: formatNumber(count, 0), ...vars });
 }
 
 // The locale used to write numbers and dates (en-GB writes "8 Dec 2026").

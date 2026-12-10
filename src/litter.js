@@ -3,6 +3,7 @@
 
 import { APP_VERSION } from './constants.js';
 import { CODE_ALPHABET, csvCell } from './trip.js';
+import { t, formatNumber, formatDate } from './strings.js';
 
 // The six kinds of rubbish, in the order they are shown and saved.
 // Only the first one, small WATER bottles, is used for the 50% goal.
@@ -97,4 +98,15 @@ export function spotCsvRow(spot) {
     app_version: spot?.appVersion,
   };
   return SPOT_CSV_COLUMNS.map((column) => csvCell(values[column])).join(',');
+}
+
+// The message to send: the same numbers in words.
+export function spotShareText(spot) {
+  return [
+    t('share.spotTitle', { id: spot.id }),
+    t('share.spotWhere', { place: t(`place.${spot.place}`), date: formatDate(spot.date), minutes: formatNumber(spot.minutes, 0) }),
+    ...LITTER_KINDS.map((kind) => `${t(`litter.${kind}`)}: ${formatNumber(spot.counts[kind], 0)}`),
+    `${t('plan.rowTotal')}: ${formatNumber(litterTotal(spot.counts), 0)}`,
+    t('share.version', { v: spot.appVersion }),
+  ].join('\n');
 }

@@ -13,8 +13,7 @@ import { FEATURES } from '../src/features/registry.js';
 import { t, plural, setLanguage, getLanguage, formatNumber, formatMoney, formatDate } from '../src/strings.js';
 import { startLanguage, applyLanguage, otherLanguage } from '../src/ui/language.js';
 import { createKeyStore } from '../src/ui/storage.js';
-import { avoidedStat, savedStat, statLook } from '../src/screens/results.js';
-import { layout } from '../src/screens/plan-jugs.js';
+import { resultFacts } from '../src/screens/result.js';
 
 // Runs `fn` with the app in one language, then goes back to English.
 function inLanguage(code, fn) {
@@ -32,12 +31,9 @@ const ENGLISH_ON_PURPOSE = {};
 
 // English that may appear inside Arabic words: the {placeholders}, the
 // app's name, the team's name (TechNebula, on the share card), trip codes
-// like RC-4F7K (a code, typed exactly as shown), and two names the weather
-// credit must keep exactly as they are: the website Open-Meteo.com and its
-// licence, CC BY 4.0.
+// like RC-4F7K (a code, typed exactly as shown).
 const ALLOWED_LATIN = [
   /\{\w+\}/g, /Refill\s+Camp/g, /TechNebula/g, /RC-\u2060?[A-Z0-9]{4}/g,
-  /Open-Meteo(\.com)?/g, /CC BY 4\.0/g,
 ];
 const latinIn = (text) => ALLOWED_LATIN.reduce((rest, name) => rest.replace(name, ''), text).match(/[A-Za-z]+/g);
 
@@ -154,8 +150,8 @@ test('Arabic numbers and dates use 0-9 digits', () => {
 
 test('Arabic plurals: 1 شخص واحد, 2 شخصان, 3-10 أشخاص, 11+ شخصًا', () => {
   inLanguage('ar', () => {
-    const people = (n) => plural('results.people', n, { n: formatNumber(n, 0) });
-    const days = (n) => plural('results.days', n, { n: formatNumber(n, 0) });
+    const people = (n) => plural('result.people', n, { n: formatNumber(n, 0) });
+    const days = (n) => plural('result.days', n, { n: formatNumber(n, 0) });
     assert.equal(people(1), 'شخص واحد');
     assert.equal(people(2), 'شخصان');
     assert.equal(people(3), '3 أشخاص');
@@ -219,39 +215,10 @@ test('the swap button offers the other language', () => {
   assert.equal(otherLanguage('en', ['en']), null);
 });
 
-// The results boxes show big numbers, or words in smaller type. This used
-// to be decided by looking for 0-9 and "AED" in the text, which made
-// "23.10 درهم" look like words. Now it comes from the value itself.
-test('results boxes: number or words is decided by the value, in both languages', () => {
-  for (const lang of ['en', 'ar']) {
-    inLanguage(lang, () => {
-      const money = savedStat(19.16);
-      assert.equal(money.words, false, `${lang}: money is a number`);
-      assert.equal(statLook(19.16, money, 'stat-saved'), 'stat-saved');
-      assert.equal(avoidedStat(28).words, false);
-      assert.equal(avoidedStat(0).words, false);
-      assert.equal(statLook(null, savedStat(null), 'stat-saved'), 'stat-saved is-words is-unknown');
-      assert.equal(statLook(-3, savedStat(-3), 'stat-saved'), 'stat-saved is-words is-bad');
-      assert.equal(statLook(-5, avoidedStat(-5), 'stat-avoided'), 'stat-avoided is-words is-bad');
-      assert.equal(statLook(null, avoidedStat(null), 'stat-avoided'), 'stat-avoided is-words is-unknown');
-    });
-  }
-  inLanguage('ar', () => assert.equal(savedStat(19.16).text, '19.16\u00A0درهم'));
-});
-
-test('the jugs fill in reading order: from the right in Arabic', () => {
-  for (const count of [1, 3, 7, 13]) {
-    const ltr = layout(count, false);
-    const rtl = layout(count, true);
-    assert.equal(rtl.spots.length, count);
-    // Same places, same rows, mirrored order: jug 1 is on the left in
-    // English and on the right in Arabic.
-    rtl.spots.forEach((spot, i) => {
-      assert.equal(spot.y, ltr.spots[i].y);
-      const row = ltr.spots.filter((s) => s.y === spot.y).map((s) => s.x).sort((a, b) => a - b);
-      assert.ok(row.includes(spot.x), `jug ${i} stays in its row`);
-    });
-    if (count > 1) assert.ok(rtl.spots[0].x > rtl.spots[1].x, `${count} jugs: jug 1 is right of jug 2 in Arabic`);
-    if (count > 1) assert.ok(ltr.spots[0].x < ltr.spots[1].x);
-  }
+test('the result facts are in Arabic, with the number next to its unit', () => {
+  inLanguage('ar', () => {
+    const facts = resultFacts({ bottlesAvoided: 28, aedSavedEstimate: 19.16 });
+    assert.deepEqual(facts.map((f) => f.number), ['28', '19\u00A0درهم']);
+    for (const fact of facts) assert.equal(latinIn(fact.words), null);
+  });
 });

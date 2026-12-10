@@ -67,14 +67,5 @@ export function createKeyStore({ demo = false, storage = browserStorage() } = {}
     }
   }
 
-  // One feature's own box: storage.forFeature('challenge').get() / .set(x)
-  function forFeature(featureId) {
-    return {
-      get: (fallback = null) => get(`feature.${featureId}`, fallback),
-      set: (value) => set(`feature.${featureId}`, value),
-      remove: () => remove(`feature.${featureId}`),
-    };
-  }
-
-  return { get, set, remove, clearAll, forFeature, isDemo: demo };
+  return { get, set, remove, clearAll };
 }

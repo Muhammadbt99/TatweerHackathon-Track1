@@ -9,7 +9,7 @@ import { bottleCounts } from '../scene/camp.js';
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { button, fold } from '../ui/components.js';
-import { litterArt, LITTER_COLOURS } from '../ui/litter-art.js';
+import { rubbishBar } from '../ui/rubbish-bar.js';
 import { renderWidgets } from '../ui/features.js';
 import { copyText, sendText } from '../ui/send.js';
 import { askLastTrip } from './before-sheet.js';
@@ -59,20 +59,6 @@ export function tripSizeText(r, plan) {
   ].filter(Boolean).join(t('common.comma'));
 }
 
-// The rubbish bar: one strip, with a picture, a name and a number for each
-// part under it, so colour is never the only sign.
-function rubbishBar(end) {
-  const parts = litterParts(tripLitter(end));
-  if (parts.length === 0) return null;
-  return h('section', { class: 'made-of' },
-    h('h2', {}, t('result.madeOf')),
-    h('div', { class: 'bar', 'aria-hidden': 'true' }, parts.map((p) => h('span', { style: { 'flex-grow': String(p.count), 'background-color': LITTER_COLOURS[p.kind] } }))),
-    h('ul', { class: 'key' }, parts.map((p) => h('li', {},
-      h('span', { class: 'key-dot', 'aria-hidden': 'true', style: { 'background-color': LITTER_COLOURS[p.kind] } }),
-      litterArt(p.kind),
-      h('span', {}, t(`litter.${p.kind}`)), ' ', h('b', {}, formatNumber(p.count, 0)), ' ', h('span', { class: 'key-pct' }, `${formatNumber(p.pct, 0)}%`)))));
-}
-
 // Before there is a result: a line and one button.
 function waiting(title, label, onClick) {
   return [
@@ -117,7 +103,7 @@ export default {
       h('div', { class: 'panel stack' },
         h('p', { class: ['goal', r.claimHeld && 'is-held'] }, icon(r.claimHeld ? 'check' : 'chart'), h('span', {}, r.sentence)),
         facts(resultFacts(r)),
-        rubbishBar(trip.end),
+        litterParts(tripLitter(trip.end)).length > 0 && h('section', { class: 'made-of' }, h('h2', {}, t('result.madeOf')), rubbishBar(tripLitter(trip.end))),
         h('div', { class: 'stack actions' },
           noBaseline && button({ id: 'r-add-before', label: t('result.addBefore'), kind: 'soft', iconName: 'calendar', onClick: addLastTrip }),
           button({ id: 'r-send', label: t('result.send'), iconName: 'share', onClick: () => sendText(ctx, toShareText(trip, r)) }),

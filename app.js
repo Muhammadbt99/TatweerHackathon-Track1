@@ -30,6 +30,9 @@ const params = new URLSearchParams(location.search);
 const isDemo = params.get('demo') === '1';
 const keys = createKeyStore({ demo: isDemo });
 
+// Version 1's weather and badge features are gone: tidy up what they saved.
+for (const old of ['feature.weather', 'feature.challenge']) keys.remove(old);
+
 // Language first, so every word (even the example data) is in the right one.
 // ?lang=ar in the address wins, then the saved choice, then English. A link's
 // choice is saved too, so the home screen icon opens in the same language.

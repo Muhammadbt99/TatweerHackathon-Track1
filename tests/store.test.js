@@ -126,7 +126,7 @@ test('a trip saved by an older version (no extra answers, no counterDays) still 
   assert.equal(r.changePct, -77);
   const cells = toCsvRow(state.trip, r).split(',');
   assert.equal(cells.length, CSV_COLUMNS.length);
-  assert.deepEqual(cells.slice(-3), ['', '', '']);
+  assert.deepEqual(cells.slice(27), ['', '', '', '', '', '', '']);
   assert.doesNotMatch(toShareText(state.trip, r), /NaN|Infinity|undefined|null/);
   assert.equal(todayCount(state.trip, 'jugFills', '2026-12-13'), 0);
 });

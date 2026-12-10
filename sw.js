@@ -48,6 +48,7 @@ const APP_FILES = [
   './src/scene/tap-art.js',
   './src/screens/before-sheet.js',
   './src/screens/camp.js',
+  './src/screens/count.js',
   './src/screens/finish-sheet.js',
   './src/screens/index.js',
   './src/screens/plan.js',
@@ -70,6 +71,7 @@ const APP_FILES = [
   './src/ui/parts.css',
   './src/ui/router.js',
   './src/ui/routes.js',
+  './src/ui/rubbish-bar.js',
   './src/ui/send.js',
   './src/ui/sheet.js',
   './src/ui/shell.js',
@@ -154,7 +156,7 @@ async function networkFirst(request, fromNetwork) {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   // Only our own files. Anything from another website (WhatsApp, the
-  // sources, or a weather service a feature asks) goes straight to the
+  // sources) goes straight to the
   // network, untouched: we never save other websites' answers.
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   const fromNetwork = fetchAndSave(request);

@@ -5,6 +5,7 @@ import { t, availableLanguages, languageInfo, getLanguage } from '../strings.js'
 import { APP_VERSION } from '../constants.js';
 import { h, svg, byId } from './dom.js';
 import { icon } from './icons.js';
+import { languageToggle } from './language.js';
 import { button } from './components.js';
 import { openSheet, askSure } from './sheet.js';
 
@@ -37,13 +38,6 @@ export function createShell({ ctx, root, onLanguage }) {
       }, code === getLanguage() && icon('check'), languageInfo(code).name)));
   }
 
-  // On the first screen: one button with the other language's name.
-  function otherLanguageButton() {
-    const code = availableLanguages().find((c) => c !== getLanguage());
-    return h('button', { type: 'button', class: 'start-language', id: 'start-language', lang: languageInfo(code).lang, on: { click: () => onLanguage(code) } },
-      icon('globe'), languageInfo(code).name);
-  }
-
   async function openMenu() {
     const row = (id, iconName, label, className) => h('button', { type: 'button', class: ['menu-row', className], id: `menu-${id}`, on: { click: () => pick(id) } },
       icon(iconName), h('span', {}, label));
@@ -55,6 +49,7 @@ export function createShell({ ctx, root, onLanguage }) {
         return [
           languageButtons((code) => close(`lang:${code}`)),
           h('div', { class: 'menu-list' },
+            row('count', 'count', t('count.title')),
             row('sources', 'book', t('nav.sources')),
             row('saved', 'lock', t('start.whatSaved')),
             row('delete', 'trash', t('delete.button'), 'is-danger')),
@@ -116,7 +111,7 @@ export function createShell({ ctx, root, onLanguage }) {
       ctx.isDemo ? h('p', { id: 'demo-label', class: 'demo-label' }, t('demo.label')) : '',
       h('header', { class: 'top' },
         h('p', { class: 'brand' }, logo(), h('span', {}, t('app.name'))),
-        otherLanguageButton(), // only on the first screen
+        languageToggle({ onPick: onLanguage }), // only on the first screen
         h('button', { type: 'button', class: 'round-button', id: 'menu-button', 'aria-label': t('nav.menu'), 'aria-haspopup': 'dialog', on: { click: openMenu } }, icon('dots'))),
       mount,
       h('nav', { class: 'tabs', 'aria-label': t('nav.tabs') }, tabLinks),

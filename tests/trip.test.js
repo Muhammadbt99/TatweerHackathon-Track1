@@ -68,7 +68,7 @@ test('results use the rubbish count when it is there', () => {
   assert.equal(r.bottlesAvoided, 28); // 36 expected - 8 real
   assert.equal(r.claimHeld, true);
   assert.equal(r.aedSavedEstimate, 19.16); // 28 x (0.99 - 11.55 x 0.5 / 18.9)
-  assert.match(r.sentence, /claim held/);
+  assert.match(r.sentence, /goal was at least 50%/);
 });
 
 test('results fall back to the counter when the rubbish count is missing', () => {
@@ -104,7 +104,7 @@ test('claimHeld is false when the cut is less than 50%', () => {
   const r = tripResults(trip);
   assert.equal(r.claimHeld, false);
   assert.equal(r.changePct, -44);
-  assert.match(r.sentence, /did not hold/);
+  assert.match(r.sentence, /goal is 50%/);
   assert.match(r.sentence, /44% fewer/);
 });
 
@@ -124,7 +124,7 @@ test('claimHeld is false, with an honest sentence, when bottles went up or staye
   assert.equal(rSame.claimHeld, false);
   assert.equal(rSame.changePct, 0);
   assert.equal(rSame.bottlesAvoided, 0);
-  assert.match(rSame.sentence, /same number/);
+  assert.match(rSame.sentence, /The same as last trip/);
 });
 
 test('exactly 50% fewer counts as the claim holding, even with awkward fractions', () => {
@@ -159,7 +159,7 @@ test('claimHeld is null when the last trip had 0 bottles, and nothing becomes In
   assert.equal(r.beforePerPersonDay, 0);
   assert.equal(r.bottlesAvoided, -8);
   assertNoBadNumbers(r);
-  assert.match(r.sentence, /no small plastic bottles/);
+  assert.match(r.sentence, /no small water bottles/);
 
   trip.end.bottlesInRubbish = 0;
   const r0 = tripResults(trip);
@@ -178,7 +178,7 @@ test('claimHeld is null when the last trip is missing or broken', () => {
     assert.equal(r.bottlesAvoided, null);
     assert.equal(r.aedSavedEstimate, null);
     assertNoBadNumbers(r);
-    assert.match(r.sentence, /last-trip numbers are missing/);
+    assert.match(r.sentence, /don't know your last trip/);
   }
 });
 
@@ -189,7 +189,7 @@ test('missing counts give nulls, never NaN or Infinity', () => {
   assert.equal(r.nowPerPersonDay, null);
   assert.equal(r.claimHeld, null);
   assertNoBadNumbers(r);
-  assert.match(r.sentence, /count is missing/);
+  assert.match(r.sentence, /need this trip's bottle count/);
 
   // People or days of 0 on this trip must not divide by zero.
   const zero = makeTrip();
@@ -232,7 +232,7 @@ test('a family that planned 2 days but stayed 1 does not falsely pass the claim'
   assert.equal(r.nowPerPersonDay, 3);
   assert.equal(r.changePct, -33);
   assert.equal(r.claimHeld, false);
-  assert.match(r.sentence, /did not hold/);
+  assert.match(r.sentence, /goal is 50%/);
 
   // The same trip with the old maths (no actual days) would have passed.
   delete trip.end.actualDays;
@@ -321,11 +321,11 @@ function parseCsvLine(line) {
   return cells;
 }
 
-test('CSV header has the 30 columns from the spec, in order', () => {
-  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version,camp_region,baseline_other_drinks,other_drinks_in_rubbish');
-  assert.equal(CSV_COLUMNS.length, 30);
-  // The 3 new columns come AFTER the old 27, so older rows keep their order.
-  assert.deepEqual(CSV_COLUMNS.slice(-4), ['app_version', 'camp_region', 'baseline_other_drinks', 'other_drinks_in_rubbish']);
+test('CSV header has the 34 columns from the spec, in order', () => {
+  assert.equal(CSV_HEADER, 'trip_code,group,test_date,people,days,actual_people,actual_days,weather,planned_litres,planned_jugs,baseline_people,baseline_days,baseline_bottles,baseline_sureness,bottles_opened_counter,jug_fills_counter,bottles_in_rubbish,jugs_used,refilled_during_trip,count_source,before_per_person_day,now_per_person_day,change_pct,bottles_avoided,claim_held,use_again,app_version,camp_region,baseline_other_drinks,other_drinks_in_rubbish,litter_bags,litter_food_packs,litter_charcoal_wood,litter_other');
+  assert.equal(CSV_COLUMNS.length, 34);
+  // New columns always come after the old ones, so older rows keep their order.
+  assert.deepEqual(CSV_COLUMNS.slice(26, 30), ['app_version', 'camp_region', 'baseline_other_drinks', 'other_drinks_in_rubbish']);
 });
 
 test('toCsvRow gives one value per column, in the right order', () => {
@@ -373,9 +373,9 @@ test('toCsvRow keeps the planned and the actual people and days apart', () => {
   assert.equal(oldCells[CSV_COLUMNS.indexOf('actual_days')], '');
 });
 
-test('toCsvRow keeps 30 columns when values are missing or contain commas and quotes', () => {
+test('toCsvRow keeps 34 columns when values are missing or contain commas and quotes', () => {
   const empty = toCsvRow({}, tripResults({}));
-  assert.equal(parseCsvLine(empty).length, 30);
+  assert.equal(parseCsvLine(empty).length, 34);
   assertNoBadText(empty);
 
   const trip = makeTrip({ baseline: null });
@@ -383,7 +383,7 @@ test('toCsvRow keeps 30 columns when values are missing or contain commas and qu
   trip.plan.weather = 'hot,\nvery';
   const row = toCsvRow(trip, tripResults(trip));
   const cells = parseCsvLine(row);
-  assert.equal(cells.length, 30);
+  assert.equal(cells.length, 34);
   assert.equal(cells[0], 'RC-"A,B"');
   assert.equal(cells[CSV_COLUMNS.indexOf('weather')], 'hot,\nvery');
   assert.equal(cells[CSV_COLUMNS.indexOf('claim_held')], '');
@@ -464,7 +464,7 @@ test('toCsvRow writes the new answers in the last 3 columns', () => {
 test('an older trip without the new answers still gives a full row with empty cells', () => {
   const old = makeTrip(); // saved before these questions existed
   const row = toCsvRow(old);
-  assert.equal(parseCsvLine(row).length, 30);
+  assert.equal(parseCsvLine(row).length, 34);
   const byName = cellsByName(row);
   assert.equal(byName.camp_region, '');
   assert.equal(byName.baseline_other_drinks, '');
@@ -487,14 +487,14 @@ test('broken new answers become empty cells, not junk', () => {
 test('share text has the new answers, marked as extra info', () => {
   const text = toShareText(withExtraInfo(makeTrip()));
   assert.match(text, /Where do you usually camp\? Liwa \/ Tal Moreeb/);
-  assert.match(text, /not in the claim\): last trip 14, this trip 12/);
+  assert.match(text, /Rubbish \(only small water bottles count for the goal\): Juice and soda 12/);
   assertNoBadText(text);
 });
 
 test('share text without the new answers says "not entered"', () => {
   const text = toShareText(makeTrip());
   assert.match(text, /Where do you usually camp\? not entered/);
-  assert.match(text, /last trip not entered, this trip not entered/);
+  assert.doesNotMatch(text, /Rubbish \(/);
   assertNoBadText(text);
   assertNoBadText(toShareText({}));
 });

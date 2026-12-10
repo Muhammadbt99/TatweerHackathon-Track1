@@ -18,7 +18,7 @@ test('a new figure that is not in a group still shows, under "More numbers"', ()
 });
 
 test('every Sources group has a heading in English', () => {
-  for (const id of [...SOURCE_GROUPS.map((g) => g.id), 'other', 'features']) {
+  for (const id of [...SOURCE_GROUPS.map((g) => g.id), 'other']) {
     assert.ok(`sources.group.${id}` in en, `missing sources.group.${id}`);
   }
 });
