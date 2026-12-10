@@ -95,7 +95,9 @@ export function createScene() {
 
   // --- night: the family round the fire, and the bottles they opened ----------------
   function setCamp({ people, bottles }) {
-    seats.replaceChildren(...SEATS.slice(0, Math.max(1, Math.min(SEATS.length, people))).map((seat, i) => seated(i, seat)));
+    // Only redrawn when the number changes, so a bottle tap doesn't jolt them.
+    const sitting = Math.max(1, Math.min(SEATS.length, people));
+    if (seats.children.length !== sitting) seats.replaceChildren(...SEATS.slice(0, sitting).map((seat, i) => seated(i, seat)));
     const spots = bottleSpots(MAX_NIGHT_BOTTLES, { top: 604, bottom: 664, seed: 5 });
     // Spread them out: every fifth place first, then the gaps.
     const order = spots.map((_, i) => (i * 5 + 2) % spots.length);

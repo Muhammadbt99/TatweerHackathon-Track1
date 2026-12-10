@@ -1,6 +1,8 @@
 /* The scene behind the app: three drawings of the camp, cross-fading.
    Only transform and opacity change, so it stays smooth on a cheap phone.
-   Nothing here loops for ever: the fire flickers a few times, then rests. */
+   The fire flickers a few times, then rests. Only the people keep moving,
+   very slowly and only by a pixel or two, and only on the picture that is
+   showing. Reduced motion stops all of it (base.css). */
 
 .scene {
   position: fixed;
@@ -38,6 +40,79 @@
   animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(max(0, var(--i, 0)) * 50ms) both;
 }
 @keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+
+/* A new person walks in a few steps, with their shadow, instead of popping
+   up. (Jugs keep the pop.) setPlan() takes .pops off the people who were
+   already there, so only the new ones walk. */
+.pops.arrives {
+  animation: arrive 0.9s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+@keyframes arrive {
+  0% { transform: translateX(44px); opacity: 0; }
+  20% { transform: translate(35px, -2px); opacity: 1; }
+  40% { transform: translateX(24px); }
+  60% { transform: translate(13px, -2px); }
+  80% { transform: translateX(4px); }
+  100% { transform: none; }
+}
+
+/* The people are alive: grown-ups sway a little, as if breathing, children
+   bob. Each has their own pace and starts at a different point (--n), so
+   nobody moves in step. Turned at the feet, so the feet stay on the sand. */
+.alive, .leans {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: breathe calc(3.6s + var(--n, 0) * 0.17s) ease-in-out calc(var(--n, 0) * -0.83s) infinite;
+}
+.alive.is-child { animation-name: bob; animation-duration: calc(2.6s + var(--n, 0) * 0.13s); }
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1) rotate(-0.5deg); }
+  50% { transform: scale(1, 1.014) rotate(0.5deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-1.5px); }
+}
+
+/* The waving man waves now and then, from the shoulder, then rests. */
+.waves {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: wave 9s ease-in-out calc(var(--n, 0) * -1.3s - 2s) infinite;
+}
+@keyframes wave {
+  0%, 16%, 100% { transform: none; }
+  4%, 12% { transform: rotate(-14deg); }
+  8% { transform: rotate(6deg); }
+}
+
+/* At night they lean in to the fire, slowly. (Each figure is drawn facing
+   the fire, so the same turn works on both sides.) */
+.leans {
+  animation-name: lean;
+  animation-duration: calc(5.2s + var(--n, 0) * 0.4s);
+  animation-delay: calc(var(--n, 0) * -1.7s);
+}
+@keyframes lean {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(1.8deg); }
+}
+
+/* Now and then the first one at the fire lifts a cup, then puts it down. */
+.sips {
+  transform-box: fill-box;
+  transform-origin: 0% 0%;
+  animation: sip 11s ease-in-out -4s infinite;
+}
+@keyframes sip {
+  0%, 52%, 100% { transform: none; }
+  62%, 78% { transform: rotate(-62deg); }
+  88% { transform: none; }
+}
+
+/* A picture that is not showing stands still. Pausing (not removing) keeps
+   everyone where they were while it fades, so nothing jumps. */
+.painting:not(.is-on) :is(.alive, .waves, .leans, .sips) { animation-play-state: paused; }
 
 /* The water slides to its new level when the plan changes. */
 .jug-water { transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.3, 1); }

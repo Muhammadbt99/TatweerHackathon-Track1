@@ -12,13 +12,15 @@ const arm = (d, colour, width = 7) => svg('path', { d, fill: 'none', stroke: col
 // The side away from the sun is a little darker.
 const shade = (d) => p(d, '#2a1508', { 'fill-opacity': 0.14 });
 
-// A man in a white kandura and ghutra.
+// A man in a white kandura and ghutra. The raised arm (wave) is its own
+// group, so it can wave from the shoulder now and then (scene.css).
 function man({ robe = '#fffaf0', scarf = '#fffdf7', skin = SKIN[0], wave = false }) {
   return [
-    wave ? arm('M10-64Q22-70 25-86', robe) : arm('M11-64Q19-50 16-36', robe),
+    wave
+      ? svg('g', { class: 'waves' }, arm('M10-64Q22-70 25-86', robe), svg('circle', { cx: 25.5, cy: -90, r: 3.4, fill: skin }))
+      : [arm('M11-64Q19-50 16-36', robe), svg('circle', { cx: 16, cy: -33, r: 3.4, fill: skin })],
     arm('M-11-64Q-19-50-16-36', robe),
     svg('circle', { cx: -16, cy: -33, r: 3.4, fill: skin }),
-    svg('circle', { cx: wave ? 25.5 : 16, cy: wave ? -90 : -33, r: 3.4, fill: skin }),
     p('M-15-1C-16-30-15-52-12-66Q-9-74 0-74Q9-74 12-66C15-52 16-30 15-1Q0 3-15-1Z', robe),
     shade('M-15-1C-16-30-15-52-12-66Q-9-74-3-74C-7-50-6-20-3 1Q-10 1-15-1Z'),
     head(-82, 9, skin),
@@ -66,15 +68,16 @@ function girl({ dress = '#ea1870', skin = SKIN[1] }) {
 }
 
 // The order people arrive in. After eight, it starts again.
+// child: children bob a little instead of swaying like the grown-ups.
 const CAST = [
-  () => man({ wave: true }),
-  () => woman({}),
-  () => girl({}),
-  () => boy({}),
-  () => woman({ robe: '#05568a', scarf: '#0b6ba6', trim: '#93d5f8', skin: SKIN[0] }),
-  () => man({ robe: '#f3e2c4', scarf: '#fff6e8', skin: SKIN[2] }),
-  () => boy({ shirt: '#f0894a', shorts: '#8f3611', skin: SKIN[1] }),
-  () => girl({ dress: '#0a81cb', skin: SKIN[0] }),
+  { draw: () => man({ wave: true }) },
+  { draw: () => woman({}) },
+  { draw: () => girl({}), child: true },
+  { draw: () => boy({}), child: true },
+  { draw: () => woman({ robe: '#05568a', scarf: '#0b6ba6', trim: '#93d5f8', skin: SKIN[0] }) },
+  { draw: () => man({ robe: '#f3e2c4', scarf: '#fff6e8', skin: SKIN[2] }) },
+  { draw: () => boy({ shirt: '#f0894a', shorts: '#8f3611', skin: SKIN[1] }), child: true },
+  { draw: () => girl({ dress: '#0a81cb', skin: SKIN[0] }), child: true },
 ];
 
 // Where `count` people stand: up to ten in a row, then a row behind.
@@ -98,11 +101,26 @@ export function familySpots(count) {
   return spots;
 }
 
-// One standing person, with the long shadow of a low sun.
+// The classes that make the people move (scene.css). Each is on a group of
+// its own: a CSS transform would replace a group's transform attribute, and
+// one group can only run one animation.
+//   arrives: a new person walks in (only while it also has .pops)
+//   alive:   a slow sway, as if breathing; is-child: a little bob instead
+//   waves:   the raised arm waves now and then
+//   leans:   at night, leaning in to the fire; sips: lifting a cup
+export const MOTION = ['arrives', 'alive', 'is-child', 'waves', 'leans', 'sips'];
+
+// --n staggers the motion, so nobody moves in step with anybody else.
+const stagger = (index) => ({ '--n': String(index % 9) });
+
+// One standing person, with the long shadow of a low sun. They walk in
+// together with their shadow; the shadow stays still while they sway.
 export function person(index, { x, y, scale }) {
+  const { draw, child } = CAST[index % CAST.length];
   return svg('g', { transform: `translate(${Math.round(x)} ${Math.round(y)}) scale(${scale})` },
-    svg('path', { d: 'M-12 0C-40 4-74 10-104 17C-84 18-34 12 12 2Z', fill: '#6b2a0c', 'fill-opacity': 0.3 }),
-    svg('g', { class: 'pops' }, CAST[index % CAST.length]()));
+    svg('g', { class: 'pops arrives' },
+      svg('path', { d: 'M-12 0C-40 4-74 10-104 17C-84 18-34 12 12 2Z', fill: '#6b2a0c', 'fill-opacity': 0.3 }),
+      svg('g', { class: ['alive', child && 'is-child'], style: stagger(index) }, draw())));
 }
 
 // People sitting round the fire at night. They face the fire and its light
@@ -113,15 +131,24 @@ export function seated(index, { x, y, side, scale = 1 }) {
   const isChild = index === 2 || index === 3;
   const scarf = [1, 4].includes(index % 6) ? robe : index % 6 === 0 || index % 6 === 5 ? '#f3ead9' : HAIR;
   const size = scale * (isChild ? 0.78 : 1);
+  const skin = SKIN[index % 3];
+  const forearm = svg('path', { d: 'M4-34Q14-24 24-20', fill: 'none', stroke: robe, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  // The first one at the fire holds a small cup and lifts it now and then.
+  // The arm turns at the shoulder (4, -34): the top-start corner of the group.
+  const holdsCup = index === 0;
   return svg('g', { transform: `translate(${x} ${y}) scale(${size * side} ${size})` },
     svg('ellipse', { cx: -2, cy: 2, rx: 34, ry: 6, fill: '#05080f', 'fill-opacity': 0.4 }),
-    p('M-22 2C-26-18-18-44-4-48C10-48 14-32 18-18C28-16 36-8 36 2Q8 6-22 2Z', robe),
-    p('M-22 2C-26-18-18-44-4-48C-8-30-8-10-2 4Q-14 4-22 2Z', '#0b1220', { 'fill-opacity': 0.38 }),
-    svg('path', { d: 'M4-34Q14-24 24-20', fill: 'none', stroke: robe, 'stroke-width': 7, 'stroke-linecap': 'round' }),
-    head(-57, 9, SKIN[index % 3]),
-    p('M-11-52Q-13-68 0-68Q8-68 9-60Q3-62-1-56Q-4-48-6-46Q-12-46-11-52Z', scarf),
-    // Firelight on the side that faces the fire.
-    svg('path', { d: 'M-1-48C9-47 13-32 18-18C28-16 36-8 36 1', fill: 'none', stroke: '#ffb45e', 'stroke-width': 2.6, 'stroke-opacity': 0.85, 'stroke-linecap': 'round' }));
+    svg('g', { class: 'leans', style: stagger(index) },
+      p('M-22 2C-26-18-18-44-4-48C10-48 14-32 18-18C28-16 36-8 36 2Q8 6-22 2Z', robe),
+      p('M-22 2C-26-18-18-44-4-48C-8-30-8-10-2 4Q-14 4-22 2Z', '#0b1220', { 'fill-opacity': 0.38 }),
+      holdsCup ? svg('g', { class: 'sips' },
+        forearm,
+        p('M21-27H30L28.5-19H22.5Z', '#f3ead9'),
+        svg('circle', { cx: 24, cy: -21, r: 3, fill: skin })) : forearm,
+      head(-57, 9, skin),
+      p('M-11-52Q-13-68 0-68Q8-68 9-60Q3-62-1-56Q-4-48-6-46Q-12-46-11-52Z', scarf),
+      // Firelight on the side that faces the fire.
+      svg('path', { d: 'M-1-48C9-47 13-32 18-18C28-16 36-8 36 1', fill: 'none', stroke: '#ffb45e', 'stroke-width': 2.6, 'stroke-opacity': 0.85, 'stroke-linecap': 'round' })));
 }
 
 // Seats around the fire, nearest first.
