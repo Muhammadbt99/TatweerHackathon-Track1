@@ -2,6 +2,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
-    "precache": "node tools/precache.mjs"
+    "precache": "node tools/precache.mjs",
+    "board": "node tools/board-data.mjs"
   }
 }

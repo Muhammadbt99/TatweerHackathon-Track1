@@ -15,7 +15,8 @@ function homeTab(trip) {
 }
 
 // extraIds: screens added by features. openIds: feature screens that work
-// before consent (nothing is saved on them, e.g. a demo-day screen).
+// before consent (nothing personal is saved on them, e.g. a demo-day screen
+// or the Team results board).
 export function pickScreen(link, { consent, trip, extraIds = [], openIds = [] }) {
   const wanted = OLD_LINKS[link] ?? HIDDEN[link] ?? link;
   if (wanted === 'sources') return wanted; // judges can read the sources first
