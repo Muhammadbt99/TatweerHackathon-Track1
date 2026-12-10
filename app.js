@@ -1,11 +1,12 @@
 // app.js: starts Refill Camp.
 //
 // Where things are:
-//   src/plan.js, src/trip.js, src/store.js, src/constants.js   the maths and the saving
-//   src/strings.js + src/lang/                                  the words
-//   src/ui/                                                     the frame, the router and shared pieces
-//   src/screens/                                                one file per screen
-//   src/features/                                               extra features (see registry.js)
+//   src/plan.js, trip.js, litter.js, store.js, constants.js   the maths and the saving
+//   src/strings.js + src/lang/                                 the words
+//   src/scene/                                                 the desert behind the app
+//   src/ui/                                                    the frame and shared pieces
+//   src/screens/                                               one file per screen
+//   src/features/                                              extra features (see registry.js)
 //
 // Safety rule: text is always put on the page as text, never as HTML
 // (see src/ui/dom.js), so nothing a user types can turn into code.
@@ -18,7 +19,8 @@ import { createRouter } from './src/ui/router.js';
 import { createShell } from './src/ui/shell.js';
 import { loadFeatures, addFeatureStyles } from './src/ui/features.js';
 import { byId } from './src/ui/dom.js';
-import { CORE_SCREENS } from './src/screens/index.js';
+import { createScene } from './src/scene/scene.js';
+import { SCREENS } from './src/screens/index.js';
 import { FEATURES } from './src/features/registry.js';
 
 const params = new URLSearchParams(location.search);
@@ -27,6 +29,9 @@ const params = new URLSearchParams(location.search);
 // saved, sent or deleted (see src/store.js and src/ui/storage.js).
 const isDemo = params.get('demo') === '1';
 const keys = createKeyStore({ demo: isDemo });
+
+// Version 1's weather and badge features are gone: tidy up what they saved.
+for (const old of ['feature.weather', 'feature.challenge']) keys.remove(old);
 
 // Language first, so every word (even the example data) is in the right one.
 // ?lang=ar in the address wins, then the saved choice, then English. A link's
@@ -53,7 +58,8 @@ const ctx = {
   store,
   keys,
   isDemo,
-  features: loadFeatures(FEATURES, { coreScreenIds: CORE_SCREENS.map((s) => s.id) }),
+  scene: createScene(),
+  features: loadFeatures(FEATURES),
   get state() { return store.state; },
   hasConsent() {
     const c = store.state.consent;
@@ -66,15 +72,16 @@ const ctx = {
     if (!ok) showAlert('common.saveFailed');
     return ok;
   },
-  go: (id, message) => router.go(id, message),
-  switchLanguage: (code) => switchLanguage(code),
-  featureStorage: (featureId) => keys.forFeature(featureId),
+  go: (id) => router.go(id),
+  refresh: () => router.refresh(),
+  toast: (text) => shell.toast(text),
+  openSaved: () => shell.openSaved(),
   showAlert,
 };
 for (const problem of ctx.features.problems) console.warn(`Feature problem: ${problem}`);
 
-// The language switch (in the menu and on the welcome screen): remember the
-// choice, turn the page, and draw everything again in the new words.
+// The language switch: remember the choice, turn the page, and draw
+// everything again in the new words.
 function switchLanguage(code) {
   keys.set('lang', code);
   applyLanguage(code);
@@ -89,13 +96,7 @@ function switchLanguage(code) {
 }
 
 const shell = createShell({ ctx, root: byId('app'), onLanguage: switchLanguage });
-
-const router = createRouter({
-  ctx,
-  mount: () => shell.mount,
-  onShow: (id, flash) => shell.update(id, flash),
-});
-for (const screen of [...CORE_SCREENS, ...ctx.features.screens]) router.add(screen);
+const router = createRouter({ ctx, screens: SCREENS, mount: () => shell.mount, onShow: (id) => shell.update(id) });
 
 // Wait for the features' CSS, so nothing flashes unstyled, then start.
 await addFeatureStyles(ctx.features.styles);

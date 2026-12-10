@@ -1,12 +1,10 @@
-// The seven core screens, in the order of a trip. Each one lives in its own
-// file in this folder. Features add more screens through the registry.
+// Every screen of the app. Plan, Camp and Result are the three tabs.
 
-import welcome from './welcome.js';
+import start from './start.js';
 import plan from './plan.js';
-import before from './before.js';
-import trip from './trip.js';
-import after from './after.js';
-import results from './results.js';
+import camp from './camp.js';
+import result from './result.js';
+import count from './count.js';
 import sources from './sources.js';
 
-export const CORE_SCREENS = [welcome, plan, before, trip, after, results, sources];
+export const SCREENS = [start, plan, camp, result, count, sources];

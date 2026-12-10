@@ -4,13 +4,8 @@
 
 export default {
   // --- the box on the Results screen ---
-  'share-card.title': 'Share your result as a picture',
-  'share-card.intro': 'Make a picture of your result for a WhatsApp status or an Instagram post. It has no names on it.',
-  'share-card.showCode': 'Show our trip code',
-  'share-card.showCodeHint': 'Leave this off unless you want people to see your trip code.',
+  'share-card.title': 'Your picture',
   'share-card.make': 'Make a picture to share',
-  'share-card.making': 'Drawing your picture...',
-  'share-card.ready': 'Your picture is ready. Share it, save it or copy it.',
   'share-card.share': 'Share picture',
   'share-card.save': 'Save picture',
   'share-card.copy': 'Copy picture',
@@ -20,7 +15,6 @@ export default {
   'share-card.copyFailed': 'This phone would not copy the picture. Use "Save picture" instead.',
   'share-card.drawFailed': 'Sorry, this phone could not draw the picture.',
   'share-card.previewAlt': 'Your picture. It says: {text}',
-  'share-card.demoNote': 'Example mode: the picture says EXAMPLE in big letters, because this is not a real trip.',
   'share-card.shareTitle': 'Our Refill Camp result',
 
   // --- the words drawn ON the picture ---
@@ -50,7 +44,6 @@ export default {
   'share-card.days.one': '{n} day',
   'share-card.days.other': '{n} days',
   'share-card.size': 'Trip: {people}, {days}',
-  'share-card.code': 'Trip code: {code}',
   'share-card.footer': 'Refill Camp, a TechNebula project for Tatweer Hackathon',
   'share-card.watermark': 'EXAMPLE',
 };

@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-1.3.0';
+const CACHE_VERSION = 'refillcamp-2.0.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -28,13 +28,6 @@ const APP_FILES = [
   './index.html',
   './manifest.webmanifest',
   './src/constants.js',
-  './src/features/challenge/badges.js',
-  './src/features/challenge/challenge.css',
-  './src/features/challenge/day-log.js',
-  './src/features/challenge/index.js',
-  './src/features/challenge/medals.js',
-  './src/features/challenge/strings.ar.js',
-  './src/features/challenge/strings.en.js',
   './src/features/registry.js',
   './src/features/share-card/draw.js',
   './src/features/share-card/index.js',
@@ -43,49 +36,47 @@ const APP_FILES = [
   './src/features/share-card/share.js',
   './src/features/share-card/strings.ar.js',
   './src/features/share-card/strings.en.js',
-  './src/features/weather/forecast.js',
-  './src/features/weather/index.js',
-  './src/features/weather/strings.ar.js',
-  './src/features/weather/strings.en.js',
-  './src/features/weather/weather.css',
   './src/lang/ar.js',
   './src/lang/en.js',
+  './src/litter.js',
   './src/plan.js',
-  './src/screens/after.css',
-  './src/screens/after.js',
-  './src/screens/before.css',
-  './src/screens/before.js',
+  './src/scene/camp.js',
+  './src/scene/land.js',
+  './src/scene/people.js',
+  './src/scene/scene.css',
+  './src/scene/scene.js',
+  './src/scene/tap-art.js',
+  './src/screens/before-sheet.js',
+  './src/screens/camp.js',
+  './src/screens/count.js',
+  './src/screens/finish-sheet.js',
   './src/screens/index.js',
-  './src/screens/plan-jugs.js',
-  './src/screens/plan.css',
   './src/screens/plan.js',
-  './src/screens/results-pile.js',
-  './src/screens/results.css',
-  './src/screens/results.js',
-  './src/screens/sources.css',
+  './src/screens/result.js',
+  './src/screens/screens.css',
   './src/screens/sources.js',
-  './src/screens/trip-art.js',
-  './src/screens/trip.css',
-  './src/screens/trip.js',
-  './src/screens/welcome.css',
-  './src/screens/welcome.js',
+  './src/screens/start.js',
   './src/store.js',
   './src/strings.js',
   './src/trip.js',
-  './src/ui/art.css',
   './src/ui/art.js',
   './src/ui/base.css',
-  './src/ui/components.css',
   './src/ui/components.js',
   './src/ui/dom.js',
   './src/ui/features.js',
   './src/ui/forms.js',
   './src/ui/icons.js',
   './src/ui/language.js',
+  './src/ui/litter-art.js',
+  './src/ui/parts.css',
   './src/ui/router.js',
-  './src/ui/shell.css',
+  './src/ui/routes.js',
+  './src/ui/rubbish-bar.js',
+  './src/ui/send.js',
+  './src/ui/sheet.js',
   './src/ui/shell.js',
   './src/ui/storage.js',
+  './src/ui/tally.js',
 ];
 // --- end of APP_FILES ---
 
@@ -165,7 +156,7 @@ async function networkFirst(request, fromNetwork) {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   // Only our own files. Anything from another website (WhatsApp, the
-  // sources, or a weather service a feature asks) goes straight to the
+  // sources) goes straight to the
   // network, untouched: we never save other websites' answers.
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   const fromNetwork = fetchAndSave(request);

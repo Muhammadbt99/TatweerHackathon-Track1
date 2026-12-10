@@ -11,7 +11,6 @@ import en from '../src/lang/en.js';
 import ar from '../src/lang/ar.js';
 import { CONSTANTS } from '../src/constants.js';
 import { FEATURES } from '../src/features/registry.js';
-import example from '../src/features/example/index.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -26,7 +25,7 @@ function walk(folder) {
 
 // All words the app can know: core English plus every feature's English.
 const allEnglish = { ...en };
-for (const feature of [...FEATURES, example]) Object.assign(allEnglish, feature.strings?.en ?? {});
+for (const feature of FEATURES) Object.assign(allEnglish, feature.strings?.en ?? {});
 
 test('every t("...") key used in the JavaScript exists', () => {
   const files = ['app.js', ...walk('src/').filter((path) => path.endsWith('.js') && !path.startsWith('src/lang/'))];
@@ -37,7 +36,7 @@ test('every t("...") key used in the JavaScript exists', () => {
       count += 1;
     }
   }
-  assert.ok(count > 150, 'expected many t() calls');
+  assert.ok(count > 120, 'expected many t() calls');
 });
 
 test('every constant has a label, value, cite and note string', () => {
@@ -51,7 +50,7 @@ test('every constant has a label, value, cite and note string', () => {
 
 test('every sureness choice and every step has words', () => {
   for (const value of ['counted', 'good-guess', 'rough-guess']) assert.ok(`sureness.${value}` in en);
-  for (const step of ['welcome', 'plan', 'before', 'trip', 'after', 'results']) assert.ok(`step.${step}` in en);
+  for (const tab of ['plan', 'camp', 'result']) assert.ok(`tab.${tab}` in en);
 });
 
 test('no string is empty', () => {
@@ -67,9 +66,9 @@ test('t() fills in placeholders and shows unknown keys as the key', () => {
 });
 
 test('plural() picks "1 day" or "2 days"', () => {
-  assert.equal(plural('results.days', 1, { n: 1 }), '1 day');
-  assert.equal(plural('results.days', 2, { n: 2 }), '2 days');
-  assert.equal(plural('results.people', 1, { n: 1 }), '1 person');
+  assert.equal(plural('result.days', 1, { n: 1 }), '1 day');
+  assert.equal(plural('result.days', 2, { n: 2 }), '2 days');
+  assert.equal(plural('result.people', 1, { n: 1 }), '1 person');
 });
 
 test('number, money and date formatting never shows NaN', () => {

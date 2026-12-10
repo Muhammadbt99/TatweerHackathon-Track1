@@ -27,22 +27,12 @@ test('keys are saved under "refillcamp."', () => {
   assert.equal(keys.get('missing', 'en'), 'en');
 });
 
-test('each feature gets its own box', () => {
-  const storage = fakeStorage();
-  const box = createKeyStore({ storage }).forFeature('challenge');
-  box.set({ badges: 2 });
-  assert.equal(storage.data.get('refillcamp.feature.challenge'), '{"badges":2}');
-  assert.deepEqual(box.get(), { badges: 2 });
-  box.remove();
-  assert.equal(box.get('none'), 'none');
-});
-
 test('demo mode never touches the phone\'s storage', () => {
   const storage = fakeStorage({ 'refillcamp.lang': '"en"' });
   const keys = createKeyStore({ demo: true, storage });
   keys.set('lang', 'ar');
   assert.equal(keys.get('lang'), 'ar'); // kept in memory for this visit
-  keys.forFeature('example').set(5);
+  keys.set('spots', []);
   assert.equal(keys.clearAll(), false);
   assert.deepEqual(storage.calls, []);
   assert.equal(storage.data.get('refillcamp.lang'), '"en"');

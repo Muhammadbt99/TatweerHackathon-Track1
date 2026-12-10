@@ -18,7 +18,7 @@
        It opens every screen in Arabic with the example data (?demo=1, so
        nothing real is saved or sent) and looks for English letters on the
        page that should be Arabic. Allowed: the name Refill Camp, trip codes
-       like RC-4F7K, {placeholders}, and anything inside an element marked
+       like RC-4F7K and LC-4F7K, {placeholders}, and anything inside an element marked
        lang="en" (the source documents' own English titles, and the button
        that says "English"). -->
   <h1>Arabic check</h1>
@@ -27,7 +27,7 @@
   <iframe id="app" title="Refill Camp in Arabic"></iframe>
 
   <script type="module">
-    const CORE = ['welcome', 'plan', 'before', 'trip', 'after', 'results', 'sources'];
+    const SCREENS = ['plan', 'camp', 'result', 'count', 'sources'];
     const WORD_JOINER = String.fromCharCode(0x2060);
     const frame = document.getElementById('app');
     const list = document.getElementById('results');
@@ -39,7 +39,7 @@
       await new Promise((r) => frame.addEventListener('load', r, { once: true }));
       for (let i = 0; i < 100 && frame.contentDocument.documentElement.dataset.ready !== '1'; i += 1) await sleep(50);
       await frame.contentDocument.fonts.ready;
-      await sleep(screen === 'results' ? 1500 : 400);
+      await sleep(400);
       return frame.contentDocument;
     }
 
@@ -49,7 +49,7 @@
         .split(WORD_JOINER).join('')
         .replace(/\{\w+\}/g, '')
         .replace(/Refill\s+Camp/g, '')
-        .replace(/RC-[A-Z0-9]{4}/g, '');
+        .replace(/(RC|LC)-[A-Z0-9]{4}/g, '');
       return /[A-Za-z]/.test(rest);
     }
 
@@ -95,18 +95,18 @@
     }
 
     let failed = 0;
-    // Feature screens are in the app's menu, so the list grows by itself.
-    const first = await open('welcome');
-    const screens = [...new Set([...CORE, ...[...first.querySelectorAll('[data-nav]')].map((a) => a.dataset.nav)])];
-    for (const screen of screens) {
-      const doc = screen === 'welcome' ? first : await open(screen);
+    for (const screen of SCREENS) {
+      const doc = await open(screen);
+      for (const fold of doc.querySelectorAll('details')) fold.open = true;
+      doc.getElementById('menu-button').click(); // the menu is checked too
+      await sleep(300);
       const found = problemsOn(doc);
       if (found.length) failed += 1;
       report(screen, found);
     }
     document.getElementById('summary').textContent = failed
-      ? `${failed} of ${screens.length} screens have English text that should be Arabic.`
-      : `All ${screens.length} screens are in Arabic.`;
+      ? `${failed} of ${SCREENS.length} screens have English text that should be Arabic.`
+      : `All ${SCREENS.length} screens are in Arabic.`;
     document.body.dataset.done = failed ? 'fail' : 'pass';
   </script>
 </body>

@@ -9,7 +9,7 @@
 // - More bottles than last time: say so, kindly.
 // - No last trip to compare with: show this trip's numbers only.
 // - No "%" at all when the change can't be worked out (changePct is null).
-// - No names. The trip code only when the family ticks "Show our trip code".
+// - No names, and no trip code.
 
 import { CONSTANTS } from '../../constants.js';
 import { languageInfo } from '../../strings.js';
@@ -78,14 +78,12 @@ export function cardKind(results) {
 // The lines for one picture, top to bottom. Each line is { role, text };
 // the role tells draw.js which size and colour to use:
 //   brand, eyebrow, big (the huge number), bigWords, detail, badge,
-//   size, code, link, footer, watermark
+//   size, link, footer, watermark
 //
 // options:
-//   code      the trip code (shown only if showCode is true)
-//   showCode  true when the family ticked "Show our trip code"
 //   shareUrl  the link line (SHARE_URL by default; hidden when empty)
 //   demo      true in example mode: adds a big EXAMPLE watermark
-export function cardLines(results, lang = 'en', { code = null, showCode = false, shareUrl = SHARE_URL, demo = false } = {}) {
+export function cardLines(results, lang = 'en', { shareUrl = SHARE_URL, demo = false } = {}) {
   const r = results ?? {};
   const kind = cardKind(r);
   if (kind === 'none') return [];
@@ -150,9 +148,6 @@ export function cardLines(results, lang = 'en', { code = null, showCode = false,
       days: sayCount(lang, 'share-card.days', r.nowDays, { n: num(lang, r.nowDays) }),
     }));
   }
-  // Only the code: never a name, phone or place. Trimmed and kept short.
-  const cleanCode = typeof code === 'string' ? code.trim().slice(0, 16) : '';
-  if (showCode === true && cleanCode) add('code', say(lang, 'share-card.code', { code: cleanCode }));
   const link = typeof shareUrl === 'string' ? shareUrl.trim().replace(/^https?:\/\//, '') : '';
   if (link) add('link', link);
   add('footer', say(lang, 'share-card.footer'));

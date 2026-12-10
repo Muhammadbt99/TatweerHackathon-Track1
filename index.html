@@ -1,14 +1,12 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-time="morning" data-view="start">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Refill Camp</title>
   <meta name="description" content="Plan camping water in big refillable jugs instead of small plastic bottles.">
-  <!-- The app follows the phone's light or dark setting. -->
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fde8c6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2a1d26" media="(prefers-color-scheme: dark)">
+  <!-- The scene changes this colour to match the sky. -->
+  <meta name="theme-color" content="#fff3d9">
   <!-- Relative links only, so the app works from any folder (for example GitHub Pages). -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -17,23 +15,15 @@
   <link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <!-- Shared look first, then one file per screen. Features add their own CSS. -->
   <link rel="stylesheet" href="src/ui/base.css">
-  <link rel="stylesheet" href="src/ui/components.css">
-  <link rel="stylesheet" href="src/ui/art.css">
-  <link rel="stylesheet" href="src/ui/shell.css">
-  <link rel="stylesheet" href="src/screens/welcome.css">
-  <link rel="stylesheet" href="src/screens/plan.css">
-  <link rel="stylesheet" href="src/screens/before.css">
-  <link rel="stylesheet" href="src/screens/trip.css">
-  <link rel="stylesheet" href="src/screens/after.css">
-  <link rel="stylesheet" href="src/screens/results.css">
-  <link rel="stylesheet" href="src/screens/sources.css">
+  <link rel="stylesheet" href="src/ui/parts.css">
+  <link rel="stylesheet" href="src/scene/scene.css">
+  <link rel="stylesheet" href="src/screens/screens.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <!-- Everything inside #app is drawn by app.js from src/ui and src/screens.
-       All visible words come from src/lang/ (so Arabic can be added). -->
+       All visible words come from src/lang/ (English and Arabic). -->
   <p id="app-alert" class="app-alert" role="alert" hidden></p>
   <div id="app"></div>
   <noscript><p class="noscript">Refill Camp needs JavaScript turned on.</p></noscript>

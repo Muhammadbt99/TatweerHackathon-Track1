@@ -35,15 +35,15 @@ export function otherLanguage(current = getLanguage(), offered = availableLangua
 // A button that says the OTHER language's name in its own writing
 // ("العربية" on the English page, "English" on the Arabic one), so people
 // who can't read the current language can still find it.
-export function languageToggle({ onPick, className = '' }) {
+export function languageToggle({ onPick }) {
   const code = otherLanguage();
   if (!code) return null;
   const info = languageInfo(code);
   return h('button', {
     type: 'button',
-    class: ['btn', 'btn-secondary', 'lang-toggle', className],
+    class: 'start-language',
+    id: 'start-language',
     lang: info.lang, // screen readers read the name in the right voice
-    'data-lang': code,
     on: { click: () => onPick(code) },
-  }, icon('globe'), h('span', { class: 'btn-label' }, info.name));
+  }, icon('globe'), h('span', {}, info.name));
 }

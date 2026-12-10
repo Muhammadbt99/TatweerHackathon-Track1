@@ -190,13 +190,13 @@ export function tripResults(trip) {
 
 // One honest sentence about the 50% claim, for every possible case.
 function claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }) {
-  if (!hasNow) return t('results.sentenceNoNow');
-  if (!hasBefore) return t('results.sentenceNoBefore');
-  if (baseBottles === 0) return t('results.sentenceZeroBefore');
-  if (claimHeld) return t('results.sentenceHeld', { n: Math.abs(changePct) });
-  if (changePct < 0) return t('results.sentenceFewer', { n: Math.abs(changePct) });
-  if (changePct === 0) return t('results.sentenceSame');
-  return t('results.sentenceMore', { n: changePct });
+  if (!hasNow) return t('result.sentenceNoNow');
+  if (!hasBefore) return t('result.sentenceNoBefore');
+  if (baseBottles === 0) return t('result.sentenceZeroBefore');
+  if (claimHeld) return t('result.sentenceHeld', { n: Math.abs(changePct) });
+  if (changePct < 0) return t('result.sentenceFewer', { n: Math.abs(changePct) });
+  if (changePct === 0) return t('result.sentenceSame');
+  return t('result.sentenceMore', { n: changePct });
 }
 
 // --- share text (WhatsApp) -------------------------------------------------
@@ -260,31 +260,35 @@ export function toShareText(trip, results) {
     t('share.useAgain', { answer: answerText(end.useAgain) }),
     // Extra info, not part of the claim (the results never use these).
     t('share.campRegion', { answer: region ? t(`region.${region}`) : t('common.notEntered') }),
-    t('share.otherDrinks', {
-      before: formatNumber(countOrNull(baseline.otherDrinks), 0),
-      now: formatNumber(countOrNull(end.otherDrinksInRubbish), 0),
-    }),
   ];
   // The team may type a spreadsheet row from this message by hand, so say
   // what was planned when it differs from what really happened.
   if (r.nowPeople !== (plan.people ?? null) || r.nowDays !== (plan.days ?? null)) {
     lines.splice(2, 0, t('share.planned', { people: plan.people ?? '?', days: plan.days ?? '?' }));
   }
+  const rubbish = [
+    ['juiceSoda', end.otherDrinksInRubbish], ['bags', end.litter?.bags], ['foodPacks', end.litter?.foodPacks],
+    ['charcoalWood', end.litter?.charcoalWood], ['other', end.litter?.other],
+  ].filter(([, n]) => countOrNull(n) !== null);
+  if (rubbish.length > 0) {
+    lines.push(t('share.litter', { list: rubbish.map(([kind, n]) => `${t(`litter.${kind}`)} ${formatNumber(n, 0)}`).join(t('common.comma')) }));
+  }
   lines.push(t('share.version', { v: APP_VERSION }));
-  const annoying = cleanText(end.annoying);
-  const other = cleanText(end.other);
-  if (annoying) lines.push(t('share.annoying', { text: annoying }));
-  if (other) lines.push(t('share.other', { text: other }));
+  // Version 1 had two comment boxes; version 2 has one.
+  for (const comment of [cleanText(end.annoying), cleanText(end.other)]) {
+    if (comment) lines.push(t('share.comment', { text: comment }));
+  }
   return lines.join('\n');
 }
 
 // --- CSV row (matches evidence/results-template.csv) -----------------------
 
 // people and days = the PLAN; actual_people and actual_days = what really
-// happened (typed on the After screen). The results use the actual ones.
+// happened (typed when the trip is finished). The results use the actual ones.
 // app_version = the app version that made the row.
-// The last three are extra info, NOT part of the 50% claim. They come after
-// app_version, so rows pasted before they existed keep their order.
+// Everything after app_version is extra info, NOT part of the 50% claim. New
+// columns always go at the end, so rows pasted before they existed still fit.
+// (Version 2 no longer asks baseline_other_drinks: the cell is blank.)
 export const CSV_COLUMNS = [
   'trip_code', 'group', 'test_date', 'people', 'days',
   'actual_people', 'actual_days', 'weather',
@@ -295,6 +299,7 @@ export const CSV_COLUMNS = [
   'now_per_person_day', 'change_pct', 'bottles_avoided', 'claim_held',
   'use_again', 'app_version',
   'camp_region', 'baseline_other_drinks', 'other_drinks_in_rubbish',
+  'litter_bags', 'litter_food_packs', 'litter_charcoal_wood', 'litter_other',
 ];
 
 export const CSV_HEADER = CSV_COLUMNS.join(',');
@@ -365,6 +370,10 @@ export function toCsvRow(trip, results) {
     camp_region: campRegionOrNull(baseline.campRegion),
     baseline_other_drinks: countOrNull(baseline.otherDrinks),
     other_drinks_in_rubbish: countOrNull(end.otherDrinksInRubbish),
+    litter_bags: countOrNull(end.litter?.bags),
+    litter_food_packs: countOrNull(end.litter?.foodPacks),
+    litter_charcoal_wood: countOrNull(end.litter?.charcoalWood),
+    litter_other: countOrNull(end.litter?.other),
   };
   return CSV_COLUMNS.map((column) => csvCell(values[column])).join(',');
 }

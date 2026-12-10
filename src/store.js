@@ -98,8 +98,9 @@ export function makeDemoState() {
     refilledDuringTrip: false,
     refillPlace: '',
     useAgain: 'yes',
-    annoying: t('demo.annoying'),
-    other: t('demo.other'),
+    annoying: '',
+    other: t('demo.comment'),
+    litter: { bags: 6, foodPacks: 10, charcoalWood: 3, other: 2 },
     finishedAt: '2026-12-13T14:00:00.000Z',
   };
   return {

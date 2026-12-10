@@ -1,14 +1,17 @@
-// Checks on the numbers behind the two pictures: the jugs on the Plan
-// screen and the bottle pile on the Results screen. The pictures must
-// never show something the numbers don't say.
+// Checks on the numbers behind the scene: the jugs and the family on the
+// Plan tab, and the bottles on the Result tab. The pictures must never show
+// something the numbers don't say.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { jugScale, jugLevels } from '../src/screens/plan-jugs.js';
-import { pileCounts, oldHabitBottles } from '../src/screens/results-pile.js';
-import { tripSizeText } from '../src/screens/results.js';
+import { jugScale, jugLevels, jugSpots, bottleCounts, bottleSpots } from '../src/scene/camp.js';
+import { familySpots } from '../src/scene/people.js';
+import { oldHabitBottles, headline, resultFacts, tripSizeText } from '../src/screens/result.js';
 import { planWater } from '../src/plan.js';
 import { tripResults } from '../src/trip.js';
 import { makeDemoState } from '../src/store.js';
+
+// The part of the 2000-wide scene that a narrow phone (360 x 800) shows.
+const PHONE = { left: 685, right: 1315 };
 
 // --- jugs ---------------------------------------------------------------------------
 
@@ -22,71 +25,104 @@ test('up to 40 jugs are drawn one by one; more are grouped', () => {
   assert.ok(Math.ceil(biggest.jugs / jugScale(biggest.jugs)) <= 40);
 });
 
-test('the jugs fill one after another, with the reserve on top', () => {
-  const levels = jugLevels({ usedLitres: 37.8, reserveLitres: 3.78, jugLitres: 18.9, pictures: 3 });
-  assert.deepEqual(levels.map((l) => l.used), [1, 1, 0]);
-  assert.deepEqual(levels.map((l) => Math.round(l.reserve * 100) / 100), [0, 0, 0.2]);
-});
-
 test('the jug picture always holds exactly the planned litres', () => {
   for (const people of [1, 2, 4, 7, 12, 30]) {
     for (const days of [1, 2, 3, 7, 14]) {
       for (const weather of ['normal', 'hot']) {
         const r = planWater({ people, days, weather, cooking: true, washing: true, extraLitresPerPersonDay: 0 });
-        const scale = jugScale(r.jugs);
-        const pictures = Math.ceil(r.jugs / scale);
-        const levels = jugLevels({ usedLitres: r.subtotalLitres, reserveLitres: r.reserveLitres, jugLitres: r.jugLitres, pictures, scale });
-        const drawn = levels.reduce((sum, l) => sum + (l.used + l.reserve) * r.jugLitres * scale, 0);
+        const levels = jugLevels(r);
+        const drawn = levels.reduce((sum, level) => sum + level * r.jugLitres * jugScale(r.jugs), 0);
         assert.ok(Math.abs(drawn - r.totalLitres) < 0.01, `${people} people, ${days} days: drew ${drawn}, planned ${r.totalLitres}`);
-        for (const l of levels) {
-          assert.ok(l.used >= 0 && l.reserve >= 0 && l.used + l.reserve <= 1 + 1e-9, 'a jug can never be over-full');
-        }
-        // No jug picture is completely empty (we never draw a jug nobody needs).
-        assert.ok(levels.at(-1).used + levels.at(-1).reserve > 0);
+        for (const level of levels) assert.ok(level >= 0 && level <= 1, 'a jug can never be over-full');
+        assert.ok(levels.at(-1) > 0, 'no empty jug is ever drawn');
       }
     }
   }
 });
 
-// --- bottle pile ------------------------------------------------------------------
-
-test('fewer bottles: the old pile shrinks to the new one', () => {
-  assert.deepEqual(pileCounts({ expected: 20, now: 8 }), { scale: 1, kept: 8, avoided: 12, extra: 0, compare: true });
-  assert.deepEqual(pileCounts({ expected: 10, now: 0 }), { scale: 1, kept: 0, avoided: 10, extra: 0, compare: true });
+test('every jug and every person fits on a phone screen', () => {
+  for (let n = 1; n <= 40; n += 1) {
+    const spots = jugSpots(n);
+    assert.equal(spots.length, n);
+    for (const s of spots) assert.ok(s.x >= PHONE.left && s.x + s.width <= PHONE.right, `${n} jugs: one is at ${s.x}`);
+  }
+  for (let n = 1; n <= 30; n += 1) {
+    const spots = familySpots(n);
+    assert.equal(spots.length, n);
+    for (const s of spots) assert.ok(s.x >= PHONE.left && s.x <= PHONE.right, `${n} people: one is at ${s.x}`);
+  }
 });
 
-test('more bottles than before: the extra ones are added, not hidden', () => {
-  assert.deepEqual(pileCounts({ expected: 8, now: 12 }), { scale: 1, kept: 8, avoided: 0, extra: 4, compare: true });
+// --- bottles on the sand ------------------------------------------------------------------
+
+test('fewer bottles: the avoided ones are shown as outlines', () => {
+  assert.deepEqual(bottleCounts({ expected: 20, now: 8 }), { scale: 1, kept: 8, avoided: 12 });
+  assert.deepEqual(bottleCounts({ expected: 10, now: 0 }), { scale: 1, kept: 0, avoided: 10 });
 });
 
-test('missing numbers: show what we know, or nothing', () => {
-  assert.deepEqual(pileCounts({ expected: null, now: 5 }), { scale: 1, kept: 5, avoided: 0, extra: 0, compare: false });
-  assert.equal(pileCounts({ expected: null, now: null }), null);
+test('more bottles than before: all of them lie on the sand', () => {
+  assert.deepEqual(bottleCounts({ expected: 8, now: 12 }), { scale: 1, kept: 12, avoided: 0 });
 });
 
-test('big piles are grouped, and one real bottle never disappears by rounding', () => {
-  const big = pileCounts({ expected: 600, now: 30 });
-  assert.equal(big.scale, 10);
-  assert.equal(big.kept + big.avoided, 60);
-  assert.equal(big.kept, 3);
-  assert.equal(pileCounts({ expected: 600, now: 1 }).kept, 1);
+test('unknown numbers never make up a comparison', () => {
+  assert.deepEqual(bottleCounts({ expected: null, now: 5 }), { scale: 1, kept: 5, avoided: 0 });
+  assert.deepEqual(bottleCounts({ expected: null, now: null }), { scale: 1, kept: 0, avoided: 0 });
+  assert.deepEqual(bottleCounts({ expected: NaN, now: 3 }), { scale: 1, kept: 3, avoided: 0 });
 });
 
-test('the old-habit pile is last trip\'s rate times THIS trip\'s people and days', () => {
-  const state = makeDemoState();
-  const r = tripResults(state.trip);
-  const b = state.trip.baseline;
-  const rate = b.bottles / (b.people * b.days);
-  assert.equal(oldHabitBottles(r), Math.round(rate * r.nowPeople * r.nowDays));
-  assert.equal(oldHabitBottles({ bottlesAvoided: null, bottlesCounted: 3 }), null);
+test('huge numbers are grouped, and a real bottle never rounds away', () => {
+  const big = bottleCounts({ expected: 5000, now: 1 });
+  assert.ok(big.kept + big.avoided <= 60);
+  assert.equal(big.kept, 1);
 });
 
-// --- trip size line -----------------------------------------------------------------
+test('every bottle has its own place on a phone screen', () => {
+  for (let n = 0; n <= 60; n += 1) {
+    const spots = bottleSpots(n);
+    assert.equal(spots.length, n);
+    for (const s of spots) assert.ok(s.x >= PHONE.left - 15 && s.x <= PHONE.right + 15, `${n} bottles: one is at ${s.x}`);
+  }
+});
 
-test('results say which people and days were used, with the plan if different', () => {
-  const trip = { plan: { people: 4, days: 2 } };
-  assert.equal(tripSizeText(trip, { nowPeople: 4, nowDays: 1 }), 'This trip: 4 people, 1 day (planned 2)');
-  assert.equal(tripSizeText(trip, { nowPeople: 4, nowDays: 2 }), 'This trip: 4 people, 2 days');
-  assert.equal(tripSizeText(trip, { nowPeople: 1, nowDays: 2 }), 'This trip: 1 person (planned 4), 2 days');
-  assert.equal(tripSizeText(trip, { nowPeople: null, nowDays: 2 }), null);
+// --- the words of the result ------------------------------------------------------------
+
+test('the example trip: 77% fewer, 28 bottles kept out, 8 still thrown away', () => {
+  const { trip } = makeDemoState();
+  const r = tripResults(trip);
+  assert.equal(oldHabitBottles(r), 36);
+  assert.equal(headline(r).number, `${Math.abs(r.changePct)}%`);
+  assert.match(headline(r).words, /fewer/);
+  assert.deepEqual(resultFacts(r).map((f) => f.number), ['28', 'AED 19']);
+  assert.equal(tripSizeText(r, trip.plan), '4 people, 2 days');
+});
+
+test('more bottles than last time is said plainly, and no money is "saved"', () => {
+  const { trip } = makeDemoState();
+  const r = tripResults({ ...trip, end: { ...trip.end, bottlesInRubbish: 45 } });
+  assert.equal(headline(r).number, '25%');
+  assert.match(headline(r).words, /more/);
+  assert.equal(resultFacts(r).length, 1);
+  assert.match(resultFacts(r)[0].words, /more bottles/);
+});
+
+test('without a last trip there is a count but never a percentage', () => {
+  const { trip } = makeDemoState();
+  for (const baseline of [null, { people: null, days: null, bottles: null, sureness: 'forgot', campRegion: null, otherDrinks: null }]) {
+    const r = tripResults({ ...trip, baseline });
+    assert.equal(headline(r).number, '8');
+    assert.doesNotMatch(headline(r).words, /%|fewer|more/);
+    assert.deepEqual(resultFacts(r), []);
+  }
+});
+
+test('nothing counted: no headline at all', () => {
+  const { trip } = makeDemoState();
+  const r = tripResults({ ...trip, counters: { bottlesOpened: null, jugFills: null }, end: { ...trip.end, bottlesInRubbish: null } });
+  assert.equal(headline(r), null);
+});
+
+test('a trip that went differently says what was planned', () => {
+  const { trip } = makeDemoState();
+  const r = tripResults({ ...trip, end: { ...trip.end, actualPeople: 5 } });
+  assert.equal(tripSizeText(r, trip.plan), '5 people (planned 4), 2 days');
 });
