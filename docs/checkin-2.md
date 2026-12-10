@@ -36,12 +36,12 @@ BUILT AND WORKING: Refill Camp 1.3.0
 ALSO READY: our test kits
 - Step-by-step plans for the gatherings and the app test, plus consent forms. The litter count plan is being written. Our pass and fail rules were written before any test.
 
-IN PROGRESS: version 2.0 (not finished)
-We are making the app simpler, with three tabs:
+NEW: version 2.0 (built, still being checked)
+We made the app simpler, with three tabs:
 - Plan: how many jugs to bring.
 - Camp: tap to count jug refills and small bottles.
 - Result: count your rubbish by type (water bottles, juice and soda, bags, food packs, charcoal and wood, other), then see if it worked.
-It also gets a "count rubbish at a spot" tool for our litter count. It will stay offline, with no network calls at all. We removed the weather and badges because they were extra.
+It also has a "count rubbish at a spot" tool for our litter count. It still works offline and sends nothing unless the user presses Send. Its 167 automated tests pass, but we have not tried it on a real phone yet. We removed the weather and badges because they were extra.
 
 WHAT WE CHANGED, AND WHY
 - The problem. We started with water bottles only. Our research showed that rubbish left at camps is the problem people report, so bottles are now the part we try to prevent, and we will count every type of rubbish.
@@ -52,7 +52,7 @@ NOT DONE YET
 We have no test results. Testing starts on 11 Dec.
 
 NEXT
-Finish 2.0, then run the litter count, two gatherings and at least 5 app tests by 14 Dec. If 2.0 is not ready in time, we test with 1.3.0.
+Check 2.0 on real phones, then run the litter count, two gatherings and at least 5 app tests by 14 Dec. If 2.0 has a problem, we test with 1.3.0.
 
 ---
 
