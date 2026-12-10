@@ -56,7 +56,20 @@ Link: <https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-ho
 - The **50%** line in our testable claim.
 - The **"over 30 °C"** label on the hot-day option. WHO's 4.5 L figure (section 4) is not tied to an exact temperature, so the 30 °C line is ours.
 - Using the 10% spill reserve from WHO's emergency sample calculation for a family camping trip.
-- The **AED 60–80** for one kit is our estimate. Only the jugs are priced (2 × AED 15). The pump and cups are not priced yet.
+- The kit total in section 1.5 is our estimate, built from the prices there.
+
+### 1.5 Kit prices (seen on 10 Dec 2026; not used in the app)
+
+| Item | Price | Shop | Status |
+|---|---|---|---|
+| 2 empty 18.9 L jugs | 2 × AED 15.00 = AED 30 | Amazon.ae (section 1.2) | Seen 8 Dec |
+| Manual hand pump for 2–6 gallon jugs (Rahalife) | AED 27.68 (10% off AED 30.75) | Carrefour UAE: <https://www.carrefouruae.com/mafuae/en/utensils-gadgets/rahalife-water-bottles-pump-manual-hand-pressure-drinking-water-pump-with-an-extra-tube-and-fits-most-2-6-gallon-water-coolers-and-jars/p/6294018705246> | Checked on the page, 10 Dec |
+| 4–5 stainless steel cups | about AED 50–90 | Shop listings (Amazon.ae, Carrefour UAE) | **Not confirmed.** One set we opened was out of stock |
+| Carry handle for a 5-gallon jug | about AED 10–35 | Shop listings | **Not confirmed** |
+| **Kit total** | **about AED 110–185** | Team calculation: 30 + 27.68 + 50 = 107.68 (cheapest cups, no handle); 30 + 27.68 + 90 + 35 = 182.68 (dearest) | Replaces our earlier guess of AED 60–80, which had no pump or cups in it |
+
+- We chose a **manual** pump: no battery to charge, and nothing electronic to fail in the heat.
+- Steel cups, not plastic ones. Single-use plastic cups are banned in the UAE from 1 January 2026 (section 2), and steel cups survive being dropped on sand.
 
 ---
 
@@ -79,11 +92,44 @@ Link: <https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-ho
 
 **We found no published count of what rubbish at any Gulf desert camp is made of.**
 
+### 2.1 What the rubbish harms: camels
+
+| What it says | Source | Careful with |
+|---|---|---|
+| Plastic that builds up in camels' stomachs includes "parts of plastic bottles and caps", with plastic bags, hay-bale ropes and "other plastic utensils". | Wernery, Wernery, Wernery, Lusher, Eriksen and Nixon, "Fatalities in dromedary camels across the Arabian Peninsula caused by plastic waste", *Journal of Camel Practice and Research* 28(1), 53–58, April 2021. DOI 10.5958/2277-8934.2021.00008.4. PDF: <https://www.camelsandcamelids.com/uploads/journal-manuscript/PG%20053-058%20Fatalities%20in%20dromedary.pdf> (page 54). Read by the team, 10 Dec 2026. | The plastic masses the authors tested were mostly bags and rope ("predominantly polyethylene and polypropylene"). Bottles are **among** the items, not the main one. |
+| "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste." | Same paper. | It names campers as one source, together with hunters and falconers. |
+| Over 300 deaths from plastic among more than 30,000 camels examined by the Central Veterinary Research Laboratory in Dubai since 2008: about 1%. | Same paper; also Eriksen, Lusher, Nixon and Wernery (2021), *Journal of Arid Environments* 185, 104374: <https://doi.org/10.1016/j.jaridenv.2020.104374> | 1% **of camels examined at the laboratory**, not of every camel in the UAE. |
+
+We dropped the camel argument on 9 Dec because the paper we had read talked about bags and rope. This second paper names bottles and caps, so it is back, with its limits.
+
+### 2.2 The law
+
+| What it says | Source | Careful with |
+|---|---|---|
+| From 1 January 2026, the UAE bans the import, manufacture and trade of single-use "Beverage cups and lids", cutlery, plates, straws and stirrers, Styrofoam food containers, and single-use bags. Ministerial Decision No. 380 of 2022, second phase. | Gulf News, read 10 Dec 2026: <https://gulfnews.com/living-in-uae/ask-us/uae-single-use-plastic-ban-explained-what-changes-from-2026-1.500382836> | **Water bottles are not on the list.** That is the gap a refill kit fills. Disposable cups are on it, so our cups must be reusable. |
+| Dubai Municipality allows a company to refill a 5-gallon water jug only 33 times. | What's On, 24 Aug 2016: <https://whatson.ae/2016/08/dubai-municipality-water-bottles-dubai/> | **Reported**, from 2016, and for Dubai. We found no Abu Dhabi rule. It is one reason we leave refilling and checking the jugs to the water company. |
+
+### 2.3 Do refill points cut bottles? What others found
+
+| What it says | Source | What it means for us |
+|---|---|---|
+| After a water refill station opened on the Brisbane River, plastic water bottles on land went from 775 to 592 (about 24% fewer). But "the model interaction term was not statistically significant". | Willis and others (2019), *Sustainability* 11(19), 5232: <https://www.mdpi.com/2071-1050/11/19/5232> | Refill points **may** help, but this study could not prove it. One station is not a lent kit, and a river is not a camp. |
+| Dubai Can's 53 refill stations dispensed more than 15 million litres, described as cutting "over 30 million 500 ml single-use plastic water bottles". | Dubai Government Media Office, 24 Feb 2025: <https://www.mediaoffice.ae/en/news/2025/february/24-02/dubai-can-cuts-single-use-plastic-water-bottle-usage> | 15 million litres ÷ 0.5 L = 30 million. It is water dispensed, not a counted drop in bottles. **This is why we count bottles at two gatherings instead of dividing litres by 0.5.** |
+| At seven Lithuanian festivals, reusable cups with a refundable deposit were lost and damaged less than cups with no deposit. | Šuškevičė and Kruopienė (2021), "Improvement of Packaging Circularity through the Application of Reusable Beverage Cup Reuse Models at Outdoor Festivals and Events", *Sustainability* 13(1), 247: <https://www.mdpi.com/2071-1050/13/1/247> | A deposit helps kits come back (section 5). |
+
+### 2.4 Who could run kits after us (programmes that exist; we have no agreement with any of them)
+
+| Programme | What it already does | Source (read 10 Dec 2026) |
+|---|---|---|
+| Liwa International Festival app | Visitors "select and book camping spots" in the festival's first official app. A booking could offer a kit. | Khaleej Times: <https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app> |
+| Tadweer Group at Tal Mureeb | A Sustainability Zone for families, and walkthroughs "visiting camps" to explain waste disposal. | Tadweer: <https://www.tadweer.ae/media/tadweer-group-champions-behavioural-change-to-unlock-the-value-of-waste-at-liwa-international-festival---tel-mureeb> |
+| EAD Murshed Youth Rangers | Volunteering for Abu Dhabi school students "aged between 14-17". Students could look after a school's kits. | Environment Agency – Abu Dhabi: <https://www.ead.gov.ae/en/Media-Centre/News/Four-Unique-Community-Volunteering-Opportunities> |
+
 ---
 
 ## 3. The hackathon brief
 
-These quotes come from the Tatweer Hackathon Edition 2 brief, Track 1 (Environment): [BRIEF LINK]
+These quotes come from the Tatweer Hackathon Edition 2 brief, Track 1 (Environment): <https://tatweerhackathon.com/hackathon> (read 10 Dec 2026)
 
 - Track title: "Protecting Al Dhafra's water and nature."
 - One of the listed ideas: "Help visitors and residents keep beaches and campsites clean."
@@ -91,6 +137,8 @@ These quotes come from the Tatweer Hackathon Edition 2 brief, Track 1 (Environme
 - The rule for all tracks: "Pick one place, one group of people and one problem, build the smallest thing that genuinely helps them, and prove that it works."
 - On AI: "All AI tools are encouraged".
 - The track sponsor is Ma Hawa, which presents the Ma Hawa Environment Award.
+
+The Terms (<https://tatweerhackathon.com/terms>, read 10 Dec 2026) say: "All code must be written during the hackathon." and "Commit history may be reviewed." Our first commit is from 8 Dec 2026, inside the build phase (1–19 Dec).
 
 Edition 2's judging criteria are not published yet. We follow last edition's: <https://github.com/TatweerHackathon/Tatweer-Hackathon>. The quote "A simple project that is honest, tested, and well argued beats an ambitious one built on hype" is in the model submission guide (a PDF) there.
 
@@ -144,6 +192,24 @@ For 1 person on a 1-day trip, the 3 L of drinking water is 6 small bottles (6 ×
 | 1.5 L bottle | 1.69 ÷ 1.5 | about AED 1.13 |
 | 18.9 L jug refill | 11.55 ÷ 18.9 | about AED 0.61 |
 
+**When does a kit pay for itself? (family of 5, 2 days, drinking water only)**
+
+| Question | Maths | Answer |
+|---|---|---|
+| Money saved per trip | 59.40 − 23.10 | AED 36.30 |
+| Trips before a family that **bought** the kit is ahead | 107.68 ÷ 36.30 = 3.0; 182.68 ÷ 36.30 = 5.0 | **about 3 to 5 trips** |
+| Kit cost per bottle avoided, if one kit is lent for 10 such trips | 182.68 ÷ (10 × 60) | **about AED 0.30**, at the dearest kit price |
+| The same for 20 trips | 182.68 ÷ (20 × 60) | about AED 0.15 |
+
+- A family that **borrows** the kit saves from the first trip: it pays only for refills.
+- The 10 and 20 trips are "what ifs", not measurements. We do not know yet how many trips a kit lasts.
+- **Plastic break-even.** We have not done a life-cycle study (washing water, making the steel cups, driving to refill), so we do not claim the kit is better for the climate. We only count bottles.
+
+**Kits that don't come back (team choice)**
+
+- We lend to people we know first, and ask for a refundable deposit of AED 50, about the price of the cups. The festival-cup study in section 2.3 found deposits cut losses.
+- We report every kit as "X of N came back", including lost and broken kits.
+
 **Scale "what if" (an estimate, not a result)**
 
 If 1,000 camping families each made one trip like the worked example, they would use about 1,000 × 60 = **60,000 fewer small bottles**. We picked 1,000 because it is fewer than the 1,715 winter camps visited in 2021–22.
@@ -154,7 +220,8 @@ If 1,000 camping families each made one trip like the worked example, they would
 
 - **"Bottles are the main rubbish at desert camps."** Nobody has counted, so we don't know.
 - **"Our bottles would have ended up in the desert."** We count what people throw away, not litter.
-- **Camels.** We dropped this argument: the research is about plastic bags and rope, not bottles.
+- **"Bottles kill camels."** The camel paper (section 2.1) lists bottle parts and caps among many items, and bags and rope are most of it. We say bottles are part of the plastic that harms camels, never the main cause.
+- **"Refill points are proven to cut litter."** The study we found was not statistically significant (section 2.3).
 - **No festival-wide totals.** About 700,000 people visited last season, but nobody has published how many camped.
 - **No kilograms from our bottle counts.** We found no sourced weight for one bottle.
 - **No partners.** We have no agreement with Ma Hawa, the municipality, the festival or any shop.

@@ -1,5 +1,7 @@
 # Refill Camp
 
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml)
+
 **Bring the big jug. Leave no bottles.**
 
 A kit and a simple phone app that help families camp in the desert with less single-use plastic.
@@ -10,16 +12,21 @@ A kit and a simple phone app that help families camp in the desert with less sin
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
 | School | GEMS Westminster School Sharjah |
 | Status | Version 2.0.1 works, with 168 automated tests passing. Testing with real people starts on 11 December 2026. |
-| Try the app | [Run it on your computer](#8-run-it-check-it-and-tools) in one minute. A public link and a 2-minute video are coming. |
+| Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
+| Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
 <img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
 
 **In 30 seconds**
 
-- **Problem:** people leave rubbish at desert camps in Al Dhafra.
-- **Idea:** lend families big refillable water jugs, so they bring fewer small plastic bottles.
-- **App:** it works out how many jugs to bring, counts the bottles, and shows the difference.
-- **Proof:** we will compare two real gatherings, one without jugs and one with them. We publish the result, good or bad.
+| | |
+|---|---|
+| **What we protect** | Al Dhafra's desert camping areas, and the camels and wildlife that live on them. |
+| **What threatens it** | Rubbish left at camps. Peer-reviewed research found "parts of plastic bottles and caps" in the plastic that kills camels, and names campers as a source ([section 1](#1-the-challenge-and-the-problem)). |
+| **What we do** | Lend families a kit (two big refillable water jugs, a pump and steel cups), so fewer small plastic bottles are brought to camp at all. A free phone app sizes the order and counts the bottles. |
+| **Evidence it reduces the harm** | Two real gatherings, one without jugs and one with them, with pass rules [written before the first test](#4-impact-and-testable-claim). We publish the result, good or bad. **No results yet: testing starts 11 Dec.** |
+
+**Others pick rubbish up after the trip. We stop some of it arriving.** Water bottles are also the big single-use item the UAE's 2026 plastic ban leaves out.
 
 ## What it looks like
 
@@ -31,7 +38,7 @@ A kit and a simple phone app that help families camp in the desert with less sin
 
 *The numbers in these pictures are example data, not a real trip.*
 
-**Contents:** [1. Problem](#1-the-challenge-and-the-problem) · [2. Who it is for](#2-who-it-is-for) · [3. Solution](#3-the-solution) · [4. Claim](#4-impact-and-testable-claim) · [5. Feasibility](#5-feasibility) · [6. Scalability](#6-scalability) · [7. Evidence](#7-evidence) · [8. Run it](#8-run-it-check-it-and-tools)
+**Contents:** [1. Problem](#1-the-challenge-and-the-problem) · [2. Who it is for](#2-who-it-is-for) · [3. Solution](#3-the-solution) · [4. Claim](#4-impact-and-testable-claim) · [5. Feasibility](#5-feasibility) · [6. Scalability](#6-scalability) · [7. Evidence](#7-evidence) · [8. Run it](#8-run-it-check-it-and-tools) · [Verify it yourself](#verify-it-yourself)
 
 ---
 
@@ -54,6 +61,18 @@ A kit and a simple phone app that help families camp in the desert with less sin
 
 Those are coastal, and they count all plastic drink bottles, not only water.
 
+**What the rubbish harms.** A 2021 study by the Central Veterinary Research Laboratory in Dubai and others found over 300 camels killed by plastic among more than 30,000 examined since 2008: about 1%. The plastic that builds up in their stomachs includes "parts of plastic bottles and caps", although bags and rope are most of it. The paper also says "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste." ([Wernery and others, 2021](docs/sources.md#21-what-the-rubbish-harms-camels)). So bottles are part of the harm, not the main cause, and we say so.
+
+**What the law leaves out.** From 1 January 2026, the UAE bans single-use cups, cutlery, plates, straws, foam food boxes and bags. **Water bottles are not on the list** ([Gulf News](docs/sources.md#22-the-law)). A reusable kit covers that gap, and its cups must be reusable too.
+
+**What already exists, and where we fit.**
+
+| Who | What they do | When |
+|---|---|---|
+| Al Dhafra Municipality, Tadweer | Clean-camp campaigns and camp walkthroughs | After the rubbish is made |
+| Clean-up and reporting apps | Find, report and pick up rubbish | After the rubbish is made |
+| **Refill Camp** | **Fewer bottles bought and carried in** | **Before the trip** |
+
 ---
 
 ## 2. Who it is for
@@ -70,7 +89,7 @@ We are a Sharjah school team, not from Al Dhafra. We ask every tester where they
 
 ## 3. The solution
 
-**The Refill Camp kit:** two refillable 18.9 L water jugs, a pump and reusable cups. We lend it to a family or a gathering, and it comes back for the next one.
+**The Refill Camp kit:** two refillable 18.9 L water jugs, a manual pump, steel cups and a carry handle. We lend it to a family or a gathering, and it comes back for the next one. The jugs are ordinary water-company exchange jugs, so the water company refills and checks them; we lend and clean the pump, cups and handle.
 
 **The app:** three tabs.
 
@@ -108,6 +127,8 @@ The team approved this claim and its pass rules on 10 December 2026, before the 
 
 **It could easily be wrong.** Guests may ignore the jugs, or bring their own bottles. If so, we will report it here.
 
+**Why we count bottles instead of quoting others.** Published evidence that refill points cut bottles is weak. One study of a river refill station saw 24% fewer bottles on land, but the authors found the effect "not statistically significant". Dubai Can's "30 million bottles" is 15 million litres of water divided by half a litre, not a count ([sources](docs/sources.md#23-do-refill-points-cut-bottles-what-others-found)). So we count real bottles at real gatherings.
+
 **What one family could save** (our calculation): drinking water for 5 people for 2 days is 60 small bottles for AED 59.40, or 2 jug refills for AED 23.10.
 
 **It has worked once near here.** A 13-person rally team at the 2019 Abu Dhabi Desert Challenge bought reusable 20-litre bottles, a pump and a used cooler for AED 220, and [reports saving](https://www.vendettaracinguae.com/post/green-is-the-new-vendetta-red) "more than 5kg of plastic waste" in six days. That is their own report, not a measured study.
@@ -118,19 +139,31 @@ The team approved this claim and its pass rules on 10 December 2026, before the 
 
 | | Cost |
 |---|---|
-| **One kit** | About AED 60–80 (our estimate). Two jugs are AED 30. The pump and cups are still to be priced. |
+| **One kit** | About **AED 110–185**: two jugs AED 30, a manual pump AED 27.68, 4–5 steel cups about AED 50–90, a carry handle about AED 10–35. The pump price was checked on the shop page; the cups and handle are shop listings still to confirm. ([prices](docs/sources.md#15-kit-prices-seen-on-10-dec-2026-not-used-in-the-app)) |
 | **Water** | AED 11.55 a refill, about AED 0.61 a litre. Small bottles are about AED 1.98 a litre. |
-| **The app** | Nothing for families. It is a set of plain files, so any web server can run it. |
+| **The app** | Nothing for families. It is a set of plain files, so any web server can run it. GitHub Pages hosts it for free. |
 
-Prices seen on 8 December 2026.
+Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out the pump and cups; we corrected it.
 
-**Who runs it:** we keep the kits, wash the cups and jugs, and lend them out. A school, camp or municipality could do the same.
+**Does it pay for itself?** (family of 5, 2 days, drinking water only; [our maths](docs/sources.md#5-team-calculations))
+
+- A family that **borrows** a kit saves about AED 36 from the first trip, because it pays only for refills.
+- A family that **buys** a kit is ahead after about **3 to 5 trips**.
+- If one kit is lent for 10 such trips, it costs about **AED 0.30 per bottle avoided** (dearest kit). For 20 trips, about AED 0.15. These are "what ifs": we don't know yet how many trips a kit lasts.
+- We have **not** done a life-cycle study, so we don't claim the kit is better for the climate. We only count bottles.
+
+**Who runs it:** we keep the kits and lend them out. A school, camp or municipality could do the same.
+
+**Keeping it clean.** The water company refills and checks the jugs, as it already does for homes (Dubai allows a company to refill a jug 33 times, [reported](docs/sources.md#22-the-law)). Between families we wash the pump tube and cups with soap, rinse, sanitise, dry them and bag them with the date. Jugs stay in the shade and out of parked cars, and are finished within the trip.
+
+**Kits that don't come back.** We lend to people we know first, and plan a refundable AED 50 deposit, about the price of the cups. A study of reusable cups at festivals found a deposit cuts losses. We will report "X of N kits came back", including lost or broken ones.
 
 **Problems we know about**
 
 - **Jugs are heavy:** about 19 kg full. An adult lifts them, and the pump means nobody has to tip them.
 - **Very small trips don't save money.** One person for one day pays less for 6 small bottles (AED 5.94) than for one refill (AED 11.55). The app shows this honestly.
-- **Kits can get lost or broken.** We start with one or two, lent to people we know.
+- **Kits can get lost or broken.** We start with one or two, lent to people we know, with a deposit.
+- **Hot water in plastic jugs.** Heat speeds up chemicals leaving plastic, so the jugs stay in the shade and the water is drunk within the trip.
 - **The Arabic is a draft.** A fluent speaker still has to check it.
 - **The app keeps its data in one browser.** Families must always open it the same way.
 
@@ -141,8 +174,19 @@ Prices seen on 8 December 2026.
 ## 6. Scalability
 
 - **More families:** each phone does its own maths and keeps its own data, so more users cost almost nothing.
-- **More kits:** ten kits would cost about AED 600–800 (our estimate), and each one is used again and again.
+- **More kits:** ten kits would cost about AED 1,100–1,850 (our estimate), and each one is used again and again.
 - **More places:** the same kit and app fit beach camping, school trips, sports days and majlis gatherings. Only the prices need changing.
+
+**Who could run kits after us.** These programmes already exist and reach campers. We have **no agreement** with any of them ([sources](docs/sources.md#24-who-could-run-kits-after-us-programmes-that-exist-we-have-no-agreement-with-any-of-them)).
+
+| Route | Why it fits |
+|---|---|
+| Liwa International Festival app | Visitors already book camping spots in it, so a booking could offer a kit. |
+| Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste. |
+| EAD Murshed Youth Rangers (ages 14–17) | Students could look after their school's kits, as we do. |
+| School camping trips | A school can keep 2–3 kits and lend them, like library books. |
+
+**Ma Hawa, the track sponsor, makes drinking water from air**, with machines rated at up to 30 litres a day for a home and up to 6,000 litres a day for the largest ([Ma Hawa](https://www.mahawa.ae/en/sustainability)). A kit library could one day refill from one. This is an idea, not a plan we have agreed with anyone.
 
 **A "what if", not a result:** if 1,000 families made one trip like our example, that would be about 60,000 fewer small bottles. We chose 1,000 because it is fewer than the 1,715 camps visited in one winter.
 
@@ -181,12 +225,30 @@ Prices seen on 8 December 2026.
 - **Our own counting.** We take photos of the counted bottles so others can check.
 - **Bottles used, not litter.** We count what people throw away. We can't prove any of it would have ended up in the sand.
 
+### What is real, and what is not yet
+
+| Real now | Not yet |
+|---|---|
+| The app, working offline in English and Arabic, with 168 automated tests | Any test with real people (from 11 Dec) |
+| The claim and pass rules, fixed before testing (git tag `prereg-2026-12-10`) | Any bottle count, survey answer or kit return rate |
+| Sourced numbers for water needs, prices and the camel research | A count of what rubbish at a desert camp is made of (nobody has published one) |
+| A kit price list, with the pump price checked | Cup and handle prices confirmed; a kit actually bought and lent |
+| Outreach emails written | Any of them sent, or any reply |
+| Programmes that could run kits (section 6) | Any agreement or partner |
+
 ### Hard questions
 
 - **"How do you know bottles are the problem?"** We don't, yet. Rubbish left at camps is the reported problem. Bottles are the part we try to prevent, and the app counts every kind of rubbish so we can find out.
 - **"Don't clean-up campaigns solve this?"** They pick rubbish up afterwards. We try to stop some of it being brought.
 - **"Why not just recycle?"** A recycled bottle still has to be carried home first. A jug never becomes rubbish on the trip.
 - **"What if the jugs run out?"** The plan is a minimum with 10% extra. The app says to bring it all with you, and bottles are never banned.
+- **"Two gatherings is tiny. Why believe it?"** On its own, you shouldn't: we call one pair "early evidence". The rules were fixed before the test, so we can't move the goalposts, and we publish the counts and photos.
+- **"How many kits come back?"** We don't know yet. We lend to people we know, ask a deposit, and will report "X of N came back".
+- **"How many trips before a kit is worth it?"** A family that borrows saves from the first trip. A family that buys is ahead after about 3 to 5 trips ([maths](docs/sources.md#5-team-calculations)).
+- **"Is the water safe?"** It comes from the water company in its own sealed jugs. We clean the pump and cups between families, and keep jugs out of the sun.
+- **"Who pays after the hackathon?"** At first, we do: one kit costs about AED 110–185. After that, a school, camp or festival can keep a few kits, and the deposit covers losses.
+- **"Why an app? Families won't use it in the desert."** The kit works without it. The app works offline and only does two jobs: how many jugs to bring, and counting bottles so we can tell if it worked.
+- **"Is it lasting change or a novelty?"** We don't know yet. A family that asks to borrow the kit again would be the first sign, and we will count those.
 - **"Why so simple?"** The organisers' [own guide](https://github.com/TatweerHackathon/Tatweer-Hackathon) says: "A simple project that is honest, tested, and well argued beats an ambitious one built on hype." We even tested automatic bottle counting: 4 free AI tools, and the best got 2 of 8 real photos right. We dropped it.
 
 ---
@@ -201,7 +263,22 @@ python tools/serve.py . 8080
 
 Then open <http://localhost:8080/?demo=1>.
 
-**Run the tests** (needs Node.js, nothing to install): `npm test`
+**Run the tests** (needs Node.js, nothing to install): `npm test`. GitHub also runs them on every push (the badge at the top).
+
+### Verify it yourself
+
+| Claim | How to check it |
+|---|---|
+| 5 people, 2 days: 30 L of drinking water, 60 small bottles or 2 jug refills | [docs/sources.md, section 5](docs/sources.md#5-team-calculations); `tests/plan.test.js`, "small bottles and money use drinking water only" (the same maths for 4 people) |
+| The plan is 3 L drinking + 3 L cooking + 2 L washing per person per day, plus 10% | `tests/plan.test.js`, "normal day…" and "the reserve is 10% by default…"; WHO source in [docs/sources.md](docs/sources.md#11-how-much-water-a-person-needs) |
+| Hot days use 4.5 L of drinking water | `tests/plan.test.js`, "hot day uses the WHO 2003 figure…" |
+| Only water bottles decide the claim; other rubbish never does | `tests/litter.test.js`, "only small water bottles change the 50% result…" |
+| Exactly 50% fewer counts as held; less than 50% never does | `tests/trip.test.js`, "exactly 50% fewer…" and "claimHeld is false when the cut is less than 50%" |
+| The app never says the goal was reached unless it was | `tests/share-card.test.js`, "English never mentions the goal as reached unless it was" |
+| It works offline and loads nothing from other websites | `tests/app-files.test.js`, "every file the app loads is saved for offline use" and "no file loads anything from another website…". Or open the app once, turn on airplane mode, and reload. |
+| The claim was fixed before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md), commit `8e387c1` of 10 Dec 2026, 08:25 UAE |
+| Camel research names bottles and caps | [docs/sources.md, section 2.1](docs/sources.md#21-what-the-rubbish-harms-camels), with the PDF link and page |
+| Every number in the app has a source | The app's Sources screen; `tests/sources.test.js` and `tests/plan.test.js`, "every source used by the plan exists…" |
 
 | To check | Look at |
 |---|---|
