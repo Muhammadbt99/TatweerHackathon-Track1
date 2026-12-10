@@ -97,6 +97,8 @@ Each feature keeps its Arabic in `src/features/<id>/strings.ar.js`, using the sa
 | Count rubbish at a spot | عدّ القمامة في مكان عام | Menu |
 | bags / food packs / charcoal and wood / other | أكياس / أغلفة طعام / فحم وحطب / غير ذلك | Count rubbish |
 | Example data (the strip at the top) | بيانات مثال | `?demo=1` |
+| Check a water order / group trip | التحقق من طلب الماء / رحلة جماعية | Check an order |
+| Enough water / Too little / More than needed | الماء كافٍ / الماء غير كافٍ / أكثر من الحاجة | Check an order |
 | refill point / refill map (next) | نقطة تعبئة / خريطة نقاط التعبئة | Not built yet |
 
 Names that stay in Latin letters inside Arabic text: Refill Camp, TechNebula, trip codes like RC-4F7K and spot counts like LC-4F7K.
