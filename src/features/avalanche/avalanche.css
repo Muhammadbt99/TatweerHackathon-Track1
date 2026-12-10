@@ -1,0 +1,75 @@
+/* Bottle Avalanche (#avalanche). On a phone: the title, then the picture,
+   then the controls. On a computer or projector: the picture fills the
+   whole space beside the controls. The canvas is drawn by stage.js. */
+
+.screen-avalanche .sky { block-size: auto; padding-block-end: 1rem; }
+
+.avalanche-stage {
+  position: relative;
+  flex: none;
+  block-size: min(68svh, 40rem);
+  min-block-size: 20rem;
+  margin: 0 0.75rem 1rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: linear-gradient(#cdebf7, #fff3d9 58%, #ffe2ab);
+  box-shadow: 0 0.5rem 2rem var(--shade);
+}
+.avalanche-canvas { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; }
+
+/* The words over the picture. */
+.avalanche-callout {
+  position: absolute; inset-block-start: 0.75rem; inset-inline: 0.75rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  text-align: center; pointer-events: none;
+}
+.avalanche-count, .avalanche-final, .avalanche-notes {
+  max-inline-size: 100%;
+  text-wrap: balance;
+  border-radius: 1.25rem;
+  background: rgb(255 253 248 / 0.94);
+  box-shadow: 0 0.3rem 1rem var(--shade);
+}
+.avalanche-count {
+  padding: 0.3rem 1.1rem;
+  font: 700 clamp(1.75rem, 7vw, 2.5rem)/1.15 var(--head);
+  color: var(--plastic-ink);
+  font-variant-numeric: tabular-nums;
+}
+.avalanche-count.is-water { color: var(--water-ink); }
+.avalanche-count.is-intro { padding: 0.6rem 1rem; font: 500 1.125rem/1.4 var(--text); color: var(--ink); }
+.avalanche-final { padding: 0.45rem 1rem; font: 600 1.125rem/1.35 var(--text); color: var(--ink); }
+.avalanche-final.is-waiting { visibility: hidden; }
+.avalanche-notes { padding: 0.25rem 0.85rem; font-size: 1rem; color: var(--muted); }
+.avalanche-final:empty, .avalanche-notes:empty { display: none; }
+
+/* The panel. */
+.avalanche-status { font: 600 1.2rem/1.4 var(--text); color: var(--water-ink); }
+.avalanche-status:empty { display: none; }
+.avalanche-real { padding: 0.9rem 1rem; border-radius: 1.25rem; background: var(--water-soft); }
+.avalanche-real h2 { font-size: 1.25rem; margin-block-end: 0.25rem; }
+.avalanche-real p { font-weight: 600; color: var(--water-ink); }
+
+/* Where the QR code will go (see index.js). Hidden while empty. */
+.avalanche-qr { display: grid; place-items: center; }
+.avalanche-qr:empty { display: none; }
+
+/* --- a computer or a projector: the picture fills the space beside the panel --- */
+@media (min-width: 60rem) {
+  .avalanche-stage {
+    position: fixed; inset-block: var(--strip) 0; inset-inline: 0 var(--panel); z-index: 0;
+    block-size: auto; min-block-size: 0; margin: 0; border-radius: 0; box-shadow: none;
+  }
+  .screen-avalanche .sky {
+    z-index: 1; inset-inline-end: auto; max-inline-size: calc(100vw - var(--panel) - 5rem);
+    padding: 1rem 1.5rem; border-radius: 1.5rem; background: rgb(255 246 231 / 0.9);
+  }
+  .screen-avalanche .sky h1 { font-size: 3rem; }
+  .avalanche-callout { inset-block-start: max(16.5rem, 28%); inset-inline: 2.5rem; }
+  .avalanche-count { font-size: clamp(2.75rem, 5.5vw, 4.75rem); padding-inline: 1.75rem; border-radius: 2rem; }
+  .avalanche-count.is-intro { font-size: 1.5rem; }
+  .avalanche-final { font-size: clamp(1.25rem, 2.2vw, 1.9rem); max-inline-size: 44rem; }
+  .avalanche-notes { font-size: 1.125rem; }
+  /* The app's name sits over the picture here, so give it a background. */
+  [data-view="avalanche"] .top .brand { padding-block: 0.35rem; padding-inline: 0.35rem 0.9rem; border-radius: 99px; background: rgb(255 246 231 / 0.9); }
+}

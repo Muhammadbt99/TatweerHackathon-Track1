@@ -5,5 +5,6 @@
 // "npm run precache" and "npm test".
 
 import shareCard from './share-card/index.js';
+import avalanche from './avalanche/index.js';
 
-export const FEATURES = [shareCard];
+export const FEATURES = [shareCard, avalanche];
