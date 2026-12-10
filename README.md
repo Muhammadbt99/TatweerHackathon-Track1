@@ -239,6 +239,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 ### Hard questions
 
 - **"How do you know bottles are the problem?"** We don't, yet. Rubbish left at camps is the reported problem. Bottles are the part we try to prevent, and the app counts every kind of rubbish so we can find out.
+- **"Why only water? Why not plates, cups and bags too?"** From 1 January 2026 the UAE bans single-use cups, cutlery, plates, straws, foam food boxes and bags. Water bottles are the big item it leaves out ([section 1](#1-the-challenge-and-the-problem)). We also test one thing properly instead of five things weakly, and our claim was fixed before testing. The kit's cups are reusable steel, and the app still counts cans, bags and everything else, so if another item turns out big, it becomes our next claim, written down before we test it.
 - **"Don't clean-up campaigns solve this?"** They pick rubbish up afterwards. We try to stop some of it being brought.
 - **"Why not just recycle?"** A recycled bottle still has to be carried home first. A jug never becomes rubbish on the trip.
 - **"What if the jugs run out?"** The plan is a minimum with 10% extra. The app says to bring it all with you, and bottles are never banned.
