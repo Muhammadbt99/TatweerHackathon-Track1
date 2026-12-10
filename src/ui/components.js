@@ -7,6 +7,22 @@ import { icon } from './icons.js';
 import { t } from '../strings.js';
 import { toAsciiDigits } from './forms.js';
 
+// The three steps of a trip: plan, count, result. With current = null it is
+// the full list (first screen); with current = 'plan' etc. it is a short
+// strip showing where you are, so nobody mistakes the app for a calculator.
+export const TRIP_STEPS = ['plan', 'count', 'result'];
+export function tripSteps(current = null) {
+  const at = TRIP_STEPS.indexOf(current);
+  const words = (step) => t(current ? `steps.short.${step}` : `steps.${step}`);
+  return h('ol', { class: ['trip-steps', current ? 'is-strip' : 'is-list'], 'aria-label': t('steps.label') },
+    TRIP_STEPS.map((step, i) => h('li', {
+      class: [i < at && 'is-done', i === at && 'is-here'],
+      'aria-current': i === at ? 'step' : undefined,
+    },
+    h('span', { class: 'step-number' }, i < at ? icon('check') : String(i + 1)),
+    h('span', { class: 'step-words' }, words(step)))));
+}
+
 // A button. kind = 'primary' (the main action), 'soft', 'quiet' or 'danger'.
 export function button({ label, kind = 'primary', iconName = null, iconEnd = null, type = 'button', id, onClick, disabled = false, className = '' }) {
   return h('button', {

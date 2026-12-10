@@ -1,9 +1,9 @@
-// The first screen: the whole scene, one sentence, and the two ticks that
-// give consent. Shown until both are ticked.
+// The first screen: the whole scene, the three steps of a trip, and the two
+// ticks that give consent. Shown until both are ticked.
 
 import { t } from '../strings.js';
 import { h } from '../ui/dom.js';
-import { button, tickBox } from '../ui/components.js';
+import { button, tickBox, tripSteps } from '../ui/components.js';
 import { setMessage } from '../ui/forms.js';
 import { planWater } from '../plan.js';
 
@@ -42,7 +42,7 @@ export default {
     return [
       h('div', { class: 'sky' },
         h('h1', {}, t('start.title')),
-        h('p', { class: 'lede' }, t('start.lede'))),
+        tripSteps()),
       h('div', { class: 'panel' }, form),
     ];
   },

@@ -42,12 +42,14 @@ Six people use app version 2.0 on their own phones, for a pretend trip, without 
 
 ## 3. The five tasks
 
+After task 1, ask: **"What does this app do?"** Write their answer in their words. (Added after the first round, where nobody mentioned counting bottles.)
+
 Read the story first: **"Imagine your family is going camping in the desert. You will use Refill Camp for the trip."**
 
 | # | Read this out | Done means |
 |---|---|---|
 | 1 | "Open the link and get started. Plan water for 5 people, for 2 days, in hot weather. How many big jugs should you bring?" | They tick the two boxes, press **Start**, and say **6 big jugs**. (The Plan tab shows 104.5 litres, instead of 90 small bottles.) |
-| 2 | "Start the trip. On your last camping trip you were 4 people for 2 days. You threw away 40 small water bottles, and you counted them." | They press **Start trip**, fill in "Your last camping trip" (4, 2, 40, "We counted", any camping place) and reach the **Camp** tab. |
+| 2 | "Start the trip. On your last camping trip you were 4 people for 2 days. You threw away 40 small water bottles, and you counted them." | They press **Start trip**, fill in "Your last camping trip" (4, 2, 40, "We counted", any camping place) and reach the **Count** tab. |
 | 3 | "At camp, someone opens 3 small bottles, and you fill up from the jug 5 times. Then you tap one bottle too many by mistake. Fix it." | "Opened a small bottle" shows **3** and "Filled from a jug" shows **5**. |
 | 4 | "The trip is over. You threw away 12 small water bottles, 6 juice or soda cans and 4 bags. Five people came for 2 days. You used 4 big jugs and did not refill any." | They press **Trip finished**, count 12, 6 and 4, press **Next**, fill in "Who came?" and press **See the result**. |
 | 5 | "Read your result. What does it mean, in your own words?" | They say, in any words, that it was **fewer bottles than last trip** (the app says 76% fewer) **and** the 50% goal was reached. |
@@ -122,7 +124,7 @@ One row per person, on the same day. Put text with a comma in double quotes, or 
 | Column | What to write |
 |---|---|
 | `tester_id`, `date` | `U-01`; `YYYY-MM-DD` |
-| `app_version` | From the Menu, for example `2.0.1` |
+| `app_version` | From the Menu, for example `2.1.0` |
 | `phone`, `language` | `android` or `iphone`; `en` or `ar` |
 | `age_group`, `consent` | `under-18` or `18-plus`; `spoken-yes` or `parent-ok`. No consent, no test. |
 | `relation_to_team` | `team-family`, `friend`, `classmate`, `teacher` or `other` |
@@ -171,4 +173,4 @@ One row per person, on the same day. Put text with a comma in double quotes, or 
 - People tested, and where they usually camp:
 - Middle ease score (1 to 5), and who would use it:
 - What confused more than one person:
-- What we fixed because of this test, with the date:
+- What we fixed because of this test, with the date: **10 Dec 2026, version 2.1.0:** none of the 5 first testers noticed the bottle counting; they saw a water calculator. So the first screen now shows the three steps (plan, count your bottles, see what you saved), the Plan screen shows where you are in them, the middle tab is called **Count** instead of Camp, and the Plan button says "Start the trip: count your bottles". The counting and the 50% rule did not change. Next testers are asked "What does this app do?" after task 1, to see if it worked.

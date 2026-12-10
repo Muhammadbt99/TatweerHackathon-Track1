@@ -9,7 +9,7 @@ import { newTripCode, createTrip } from '../trip.js';
 import { jugScale } from '../scene/camp.js';
 import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-import { button, stepper, choices, tickBox, fold } from '../ui/components.js';
+import { button, stepper, choices, tickBox, fold, tripSteps } from '../ui/components.js';
 import { readWholeNumber, setFieldError, radioValue, focusFirstError } from '../ui/forms.js';
 import { askSure } from '../ui/sheet.js';
 import { askLastTrip } from './before-sheet.js';
@@ -84,7 +84,9 @@ export default {
     const minimum = h('p', { class: 'minimum' });
     const workingBody = h('div');
 
+    const ongoing = trip && !trip.end;
     const form = h('form', { id: 'form-plan', class: 'stack', novalidate: true },
+      tripSteps('plan'),
       h('div', { class: 'pair' }, people.root, days.root),
       choices({
         name: 'weather', legend: t('plan.weather'), hideLegend: true, value: saved.weather,
@@ -94,7 +96,8 @@ export default {
         ],
       }),
       under,
-      button({ id: 'plan-start', type: 'submit', iconEnd: 'arrow', label: t(!trip ? 'plan.start' : trip.end ? 'plan.startNew' : 'plan.update') }),
+      button({ id: 'plan-start', type: 'submit', iconEnd: 'arrow', label: t(ongoing ? 'plan.update' : 'plan.go') }),
+      !ongoing && h('p', { class: 'count-hint' }, t('plan.countHint')),
       minimum,
       h('div', { class: 'folds' },
         fold({

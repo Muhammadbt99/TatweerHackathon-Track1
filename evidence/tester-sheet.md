@@ -21,12 +21,12 @@ Open [APP LINK] in **Chrome** (Android) or **Safari** (iPhone). Not inside Whats
 
 1. Read the first screen, tick both boxes and press **Start**. A parent or guardian must agree.
 2. **Plan** tab: set **People**, **Days** and the weather ("Normal" or "Hot, over 30 °C"). The app shows how many big jugs to bring.
-3. Press **Start trip**. Fill in **Your last camping trip**: people, days and the small water bottles you threw away. A guess is fine: just say how sure you are. If you can't remember, press **I don't remember**.
+3. Press **Start the trip: count your bottles**. Fill in **Your last camping trip**: people, days and the small water bottles you threw away. A guess is fine: just say how sure you are. If you can't remember, press **I don't remember**.
 4. **Bring all the water you need.** The plan is a minimum. Never carry or drink less water to save bottles.
 
 ### 3. At camp
 
-On the **Camp** tab, tap **Filled from a jug** or **Opened a small bottle** each time. If you tap by mistake, press the small undo arrow.
+On the **Count** tab, tap **Filled from a jug** or **Opened a small bottle** each time. If you tap by mistake, press the small undo arrow.
 
 Keep your rubbish in bags until you have counted it.
 

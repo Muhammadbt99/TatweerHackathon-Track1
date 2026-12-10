@@ -15,6 +15,31 @@
 .fact strong { display: block; font: 700 1.4rem/1.2 var(--text); color: var(--water-ink); white-space: nowrap; }
 .fact.is-plastic strong { color: var(--plastic-ink); }
 .minimum { text-align: center; color: var(--muted); }
+.count-hint { text-align: center; font-weight: 600; color: var(--water-ink); margin-block-start: -0.25rem; }
+
+/* The three steps of a trip (plan, count, result). */
+.trip-steps { list-style: none; margin: 0; padding: 0; display: flex; }
+.trip-steps li { display: flex; align-items: center; gap: 0.6rem; }
+.step-number {
+  flex: none; display: grid; place-items: center;
+  inline-size: 2rem; block-size: 2rem; border-radius: 50%;
+  font-weight: 700; background: var(--action); color: var(--on-action);
+}
+.step-number .icon { inline-size: 1.1rem; block-size: 1.1rem; stroke-width: 3.2; }
+/* First screen: a big list on the sky. */
+.trip-steps.is-list { flex-direction: column; align-items: flex-start; gap: 0.45rem; margin-block-start: 1rem; font-size: 1.0625rem; font-weight: 600; }
+.trip-steps.is-list li { padding: 0.25rem 0.85rem 0.25rem 0.25rem; border-radius: 99px; background: rgb(255 253 248 / 0.78); }
+[dir="rtl"] .trip-steps.is-list li { padding: 0.25rem 0.25rem 0.25rem 0.85rem; }
+/* Plan screen: a small strip, with arrows between steps. */
+.trip-steps.is-strip { justify-content: space-between; gap: 0.25rem; font-size: 0.875rem; color: var(--muted); }
+.trip-steps.is-strip li { gap: 0.35rem; white-space: nowrap; }
+.trip-steps.is-strip li + li::before { content: "→"; color: var(--line); margin-inline-end: 0.25rem; }
+[dir="rtl"] .trip-steps.is-strip li + li::before { content: "←"; }
+.trip-steps.is-strip .step-number { inline-size: 1.6rem; block-size: 1.6rem; font-size: 0.85rem; background: var(--field); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
+.trip-steps.is-strip .is-done .step-number,
+.trip-steps.is-strip .is-here .step-number { background: var(--action); color: var(--on-action); box-shadow: none; }
+.trip-steps.is-strip .is-here { color: var(--water-ink); }
+
 .sums { display: flex; flex-direction: column; gap: 0.5rem; }
 .sums li { display: flex; justify-content: space-between; gap: 1rem; }
 .sums b { white-space: nowrap; }
