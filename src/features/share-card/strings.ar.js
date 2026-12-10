@@ -12,13 +12,8 @@
 
 export default {
   // --- the box on the Results screen ---
-  'share-card.title': 'شاركوا نتيجتكم في صورة',
-  'share-card.intro': 'اصنعوا صورة لنتيجتكم لحالة واتساب أو منشور على إنستغرام. لا تحتوي الصورة على أي أسماء.',
-  'share-card.showCode': 'إظهار رمز رحلتنا',
-  'share-card.showCodeHint': 'اتركوا هذا الخيار دون علامة إلا إذا أردتم أن يرى الآخرون رمز رحلتكم.',
+  'share-card.title': 'صورتكم',
   'share-card.make': 'إنشاء صورة للمشاركة',
-  'share-card.making': 'جارٍ رسم الصورة...',
-  'share-card.ready': 'صورتكم جاهزة. يمكنكم مشاركتها أو حفظها أو نسخها.',
   'share-card.share': 'مشاركة الصورة',
   'share-card.save': 'حفظ الصورة',
   'share-card.copy': 'نسخ الصورة',
@@ -28,7 +23,6 @@ export default {
   'share-card.copyFailed': 'لم يسمح هذا الهاتف بنسخ الصورة. استخدموا «حفظ الصورة» بدلًا من ذلك.',
   'share-card.drawFailed': 'عذرًا، تعذّر على هذا الهاتف رسم الصورة.',
   'share-card.previewAlt': 'صورتكم. مكتوب فيها: {text}',
-  'share-card.demoNote': 'وضع المثال: تظهر على الصورة كلمة «مثال» بخط كبير، لأنها ليست رحلة حقيقية.',
   'share-card.shareTitle': 'نتيجتنا مع Refill Camp',
 
   // --- the words drawn ON the picture ---

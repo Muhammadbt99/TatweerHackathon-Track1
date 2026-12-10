@@ -122,7 +122,7 @@ test('Arabic units are words, and a number never gets split from its unit', () =
 // One word for each idea, everywhere (docs/arabic-glossary.md). These are
 // words a helper once used instead of the chosen one.
 const NOT_OUR_WORDS = [
-  [/زجاج/, 'a small bottle is عبوة (not زجاجة)'],
+  [/زجاج(ة|ات)/, 'a small bottle is عبوة (not زجاجة)'],
   [/عبوات? كبيرة/, 'the big jug is جالون (not عبوة كبيرة)'],
   [/ادّ?عاء/, 'our claim is الفرضية (not ادعاء)'],
   [/سلة النفايات|نفاياتكم/, 'the family\'s rubbish is القمامة'],

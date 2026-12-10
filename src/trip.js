@@ -271,7 +271,7 @@ export function toShareText(trip, results) {
     ['charcoalWood', end.litter?.charcoalWood], ['other', end.litter?.other],
   ].filter(([, n]) => countOrNull(n) !== null);
   if (rubbish.length > 0) {
-    lines.push(t('share.litter', { list: rubbish.map(([kind, n]) => `${t(`litter.${kind}`)} ${formatNumber(n, 0)}`).join(', ') }));
+    lines.push(t('share.litter', { list: rubbish.map(([kind, n]) => `${t(`litter.${kind}`)} ${formatNumber(n, 0)}`).join(t('common.comma')) }));
   }
   lines.push(t('share.version', { v: APP_VERSION }));
   // Version 1 had two comment boxes; version 2 has one.

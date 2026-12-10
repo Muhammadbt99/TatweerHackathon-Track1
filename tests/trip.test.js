@@ -68,7 +68,7 @@ test('results use the rubbish count when it is there', () => {
   assert.equal(r.bottlesAvoided, 28); // 36 expected - 8 real
   assert.equal(r.claimHeld, true);
   assert.equal(r.aedSavedEstimate, 19.16); // 28 x (0.99 - 11.55 x 0.5 / 18.9)
-  assert.match(r.sentence, /goal was at least 50%/);
+  assert.match(r.sentence, /Goal reached/);
 });
 
 test('results fall back to the counter when the rubbish count is missing', () => {
@@ -104,7 +104,7 @@ test('claimHeld is false when the cut is less than 50%', () => {
   const r = tripResults(trip);
   assert.equal(r.claimHeld, false);
   assert.equal(r.changePct, -44);
-  assert.match(r.sentence, /goal is 50%/);
+  assert.match(r.sentence, /goal is at least 50%/);
   assert.match(r.sentence, /44% fewer/);
 });
 
@@ -124,7 +124,7 @@ test('claimHeld is false, with an honest sentence, when bottles went up or staye
   assert.equal(rSame.claimHeld, false);
   assert.equal(rSame.changePct, 0);
   assert.equal(rSame.bottlesAvoided, 0);
-  assert.match(rSame.sentence, /The same as last trip/);
+  assert.match(rSame.sentence, /The same per person per day/);
 });
 
 test('exactly 50% fewer counts as the claim holding, even with awkward fractions', () => {
@@ -232,7 +232,7 @@ test('a family that planned 2 days but stayed 1 does not falsely pass the claim'
   assert.equal(r.nowPerPersonDay, 3);
   assert.equal(r.changePct, -33);
   assert.equal(r.claimHeld, false);
-  assert.match(r.sentence, /goal is 50%/);
+  assert.match(r.sentence, /goal is at least 50%/);
 
   // The same trip with the old maths (no actual days) would have passed.
   delete trip.end.actualDays;
