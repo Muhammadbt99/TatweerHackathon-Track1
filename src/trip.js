@@ -180,6 +180,11 @@ export function tripResults(trip) {
     sentence: claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }),
     countSource,
     bottlesCounted: bottlesNow,
+    // The last trip as the family typed it, so the screen can show the raw
+    // numbers behind the percentage ("40 bottles -> 9 bottles").
+    beforeBottles: hasBefore ? baseBottles : null,
+    beforePeople: hasBefore ? basePeople : null,
+    beforeDays: hasBefore ? baseDays : null,
     // Which people and days the "now" numbers used, so the screen can say
     // "1 day (planned 2)". usedActual is true when either came from the After screen.
     nowPeople,

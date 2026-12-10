@@ -47,6 +47,33 @@ export function resultFacts(r) {
   return list;
 }
 
+// The raw numbers behind the %: last trip's bottles and this trip's, each
+// with its group size. null unless both are known.
+export function compareSides(r) {
+  if (r.beforeBottles === null || r.bottlesCounted === null || r.nowPeople === null || r.nowDays === null) return null;
+  return {
+    before: { bottles: r.beforeBottles, people: r.beforePeople, days: r.beforeDays },
+    now: { bottles: r.bottlesCounted, people: r.nowPeople, days: r.nowDays },
+    sameSize: r.beforePeople === r.nowPeople && r.beforeDays === r.nowDays,
+  };
+}
+
+function compareBox(r) {
+  const sides = compareSides(r);
+  if (!sides) return null;
+  const side = (label, s, className) => h('div', { class: ['compare-side', className] },
+    h('span', { class: 'compare-label' }, label),
+    h('span', { class: 'compare-count' }, h('strong', {}, formatNumber(s.bottles, 0)), ' ', plural('result.bottleUnit', s.bottles)),
+    h('span', { class: 'compare-size' }, [plural('result.people', s.people), plural('result.days', s.days)].join(t('common.comma'))));
+  return h('section', { class: 'compare', 'aria-label': t('result.compareTitle') },
+    h('h2', {}, t('result.compareTitle')),
+    h('div', { class: 'compare-row' },
+      side(t('result.lastTrip'), sides.before, 'is-before'),
+      icon('arrow'),
+      side(t('result.thisTrip'), sides.now, 'is-now')),
+    !sides.sameSize && h('p', { class: 'hint' }, t('result.compareFair')));
+}
+
 // "4 people (planned 5), 2 days"
 export function tripSizeText(r, plan) {
   const part = (key, n, planned) => {
@@ -102,6 +129,7 @@ export default {
           : t('result.title'))),
       h('div', { class: 'panel stack' },
         h('p', { class: ['goal', r.claimHeld && 'is-held'] }, icon(r.claimHeld ? 'check' : 'chart'), h('span', {}, r.sentence)),
+        compareBox(r),
         facts(resultFacts(r)),
         litterParts(tripLitter(trip.end)).length > 0 && h('section', { class: 'made-of' }, h('h2', {}, t('result.madeOf')), rubbishBar(tripLitter(trip.end))),
         h('div', { class: 'stack actions' },

@@ -119,6 +119,21 @@
 .goal { display: flex; align-items: center; gap: 0.75rem; font-size: 1.0625rem; line-height: 1.35; }
 .goal .icon { inline-size: 2.75rem; block-size: 2.75rem; padding: 0.6rem; border-radius: 50%; background: var(--rule); }
 .goal.is-held .icon { background: #05588e; color: #fff; stroke-width: 3; }
+
+/* Last trip -> this trip: the raw numbers behind the %. */
+.compare h2 { font-size: 1rem; margin-block-end: 0.5rem; }
+.compare-row { display: flex; align-items: center; gap: 0.5rem; }
+.compare-row > .icon { flex: none; color: var(--muted); }
+.compare-side { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.8rem; border-radius: 1rem; }
+.compare-side.is-before { background: var(--plastic-soft); }
+.compare-side.is-now { background: var(--water-soft); }
+.compare-label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.compare-count { font-weight: 600; }
+.compare-count strong { font-size: 2rem; line-height: 1.1; }
+.is-before .compare-count { color: var(--plastic-ink); }
+.is-now .compare-count { color: var(--water-ink); }
+.compare-size { font-size: 0.875rem; color: var(--muted); }
+.compare .hint { margin-block-start: 0.4rem; font-size: 0.875rem; color: var(--muted); }
 .made-of h2 { font-size: 1.25rem; margin-block-end: 0.6rem; }
 .bar { display: flex; gap: 3px; block-size: 1.75rem; border-radius: 99px; overflow: hidden; }
 .bar span { min-inline-size: 6px; }

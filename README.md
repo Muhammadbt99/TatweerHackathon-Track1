@@ -11,7 +11,7 @@ A kit and a simple phone app that help families camp in the desert with less sin
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.1.1 works, with 172 automated tests passing. Testing with real people starts on 11 December 2026. |
+| Status | Version 2.2.0 works, with 177 automated tests passing. Testing with real people starts on 11 December 2026. |
 | Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
@@ -97,7 +97,7 @@ We are a Sharjah school team, not from Al Dhafra. We ask every tester where they
 |---|---|
 | **Plan** | Set people, days and normal or hot weather. It shows how many big jugs to bring, how many small bottles that replaces, and the money difference. |
 | **Camp** | Two big buttons: "Filled from a jug" and "Opened a small bottle". |
-| **Result** | Count the rubbish by tapping pictures (water bottles, juice and soda, bags, food packs, charcoal and wood, other). Then see if there were fewer bottles than last trip, and whether the goal was reached. |
+| **Result** | Count the rubbish by tapping pictures (water bottles, juice and soda, bags, food packs, charcoal and wood, other). Then see last trip's bottles next to this trip's (for example 36 → 8), whether there were fewer per person per day, and whether the goal was reached. |
 
 It works offline, in English and Arabic, with no account. It saves only numbers and short answers on the phone, and makes no requests to other websites. Nothing is sent unless the family presses Send.
 
@@ -167,7 +167,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 - **The Arabic is a draft.** A fluent speaker still has to check it.
 - **The app keeps its data in one browser.** Families must always open it the same way.
 
-**Where we are:** version 2.1.1 is built, with 172 automated tests passing. From now until 19 December we only fix problems that testers find; no new features.
+**Where we are:** version 2.2.0 is built, with 177 automated tests passing. From now until 19 December we only fix problems that testers find; no new features.
 
 ---
 
@@ -231,7 +231,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 
 | Real now | Not yet |
 |---|---|
-| The app, working offline in English and Arabic, with 172 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
+| The app, working offline in English and Arabic, with 177 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
 | The claim and pass rules, fixed before testing (git tag `prereg-2026-12-10`) | Any bottle count, survey answer or kit return rate |
 | Sourced numbers for water needs, prices and the camel research | A count of what rubbish at a desert camp is made of (nobody has published one) |
 | A kit price list, with the pump price checked | Cup and handle prices confirmed; a kit actually bought and lent |

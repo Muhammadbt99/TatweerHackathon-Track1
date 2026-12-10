@@ -124,7 +124,7 @@ One row per person, on the same day. Put text with a comma in double quotes, or 
 | Column | What to write |
 |---|---|
 | `tester_id`, `date` | `U-01`; `YYYY-MM-DD` |
-| `app_version` | From the Menu, for example `2.1.1` |
+| `app_version` | From the Menu, for example `2.2.0` |
 | `phone`, `language` | `android` or `iphone`; `en` or `ar` |
 | `age_group`, `consent` | `under-18` or `18-plus`; `spoken-yes` or `parent-ok`. No consent, no test. |
 | `relation_to_team` | `team-family`, `friend`, `classmate`, `teacher` or `other` |
