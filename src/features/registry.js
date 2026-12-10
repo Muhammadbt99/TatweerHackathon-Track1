@@ -7,5 +7,6 @@
 import shareCard from './share-card/index.js';
 import order from './order/index.js';
 import board from './board/index.js';
+import avalanche from './avalanche/index.js';
 
-export const FEATURES = [shareCard, order, board];
+export const FEATURES = [shareCard, order, board, avalanche];
