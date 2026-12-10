@@ -1,0 +1,75 @@
+/* Team results (#board). Logical sides only (inline-start/end), so the
+   page and the bars turn round by themselves in Arabic. */
+
+.board { display: flex; flex-direction: column; gap: 1.5rem; }
+.board h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1.5rem; }
+.board h2 .icon { color: var(--plastic-ink); }
+.board h3 { font: 600 1.0625rem/1.3 var(--text); margin-block-end: 0.4rem; }
+.board .hint { margin-block-start: 0.25rem; }
+.board-section { display: flex; flex-direction: column; gap: 0.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--rule); }
+
+.board-tag { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--plastic-soft); color: var(--plastic-ink); font: 700 0.85rem/1.5 var(--text); }
+.board-example-note { padding: 0.75rem 1rem; border-radius: 1rem; background: var(--plastic-soft); color: var(--plastic-ink); font-weight: 500; }
+
+.board-empty { padding: 1rem; border-radius: 1.25rem; background: var(--water-soft); color: var(--water-ink); }
+.board-empty-title { font: 700 1.2rem/1.35 var(--head); margin-block-end: 0.5rem; }
+.board-empty ul { margin-block-start: 0.35rem; padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.board-empty-line { font-weight: 600; color: var(--muted); }
+
+/* --- the numbers ------------------------------------------------------------- */
+.board-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+.board-stat { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: 1.25rem; background: var(--tile); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.board-stat-label { font-weight: 500; line-height: 1.3; }
+.board-stat-value { font: 700 1.9rem/1.15 var(--head); color: var(--water-ink); }
+
+/* --- the bars: zero in the middle, fewer bottles toward inline-start --------- */
+.board-chart { margin: 0.5rem 0 0; }
+.board-axis { min-block-size: 0; font-size: 0.85rem; line-height: 1.2; color: var(--muted); }
+.board-axis-words { display: flex; justify-content: space-between; gap: 0.5rem; }
+.board-axis-words span:last-child { text-align: end; }
+.board-bars { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.board-bar-row { display: grid; grid-template-columns: 6rem 1fr 6rem; align-items: center; gap: 0.5rem; min-block-size: 2.25rem; }
+.board-bar-code { display: flex; flex-direction: column; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.board-bar-code small { font-weight: 400; color: var(--muted); }
+.board-bar-value { font-weight: 600; line-height: 1.2; }
+.board-track { position: relative; block-size: 1.4rem; border-radius: 99px; background: var(--field); box-shadow: inset 0 0 0 1px var(--rule); }
+/* the zero line */
+.board-track::before { content: ""; position: absolute; inset-block: -0.2rem; inset-inline-start: 50%; inline-size: 2px; background: var(--line); }
+/* the 50% goal: halfway from zero to -100% */
+.board-goal-line { position: absolute; inset-block: -0.2rem; inset-inline-start: 25%; inline-size: 0; border-inline-start: 2px dashed var(--ink); }
+.board-bar { position: absolute; inset-block: 0.2rem; min-inline-size: 2px; border-radius: 99px; }
+.board-bar.is-fewer { inset-inline-end: 50%; background: var(--water); }
+.board-bar.is-fewer.is-held { background: var(--water-ink); }
+.board-bar.is-more { inset-inline-start: 50%; background: var(--plastic); }
+.board-bar.is-cut { border-start-end-radius: 0; border-end-end-radius: 0; }
+.is-comparison .board-bar { background: repeating-linear-gradient(45deg, var(--line) 0 4px, transparent 4px 7px); }
+.board-goal-key { display: flex; align-items: center; gap: 0.5rem; }
+.board-goal-swatch { display: inline-block; inline-size: 0; block-size: 1rem; border-inline-start: 2px dashed var(--ink); }
+
+/* --- the gathering table ------------------------------------------------------ */
+.board-claim { margin: 0; padding: 0.75rem 1rem; border-inline-start: 4px solid var(--water); background: var(--tile); border-radius: 0.5rem; }
+.board-pair { padding-block: 0.5rem; }
+.board-table-wrap { overflow-x: auto; }
+.board-table { inline-size: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.board-table th, .board-table td { padding: 0.45rem 0.5rem; text-align: start; border-block-end: 1px solid var(--rule); vertical-align: top; }
+.board-table thead th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+.board-table tbody th { font-weight: 500; }
+.board-table td { font-weight: 600; }
+.board-verdict { padding: 0.9rem 1rem; border-radius: 1.25rem; background: var(--tile); box-shadow: inset 0 0 0 1.5px var(--line); }
+.board-verdict-words { font: 700 1.25rem/1.35 var(--head); color: var(--water-ink); }
+
+/* --- the app test ---------------------------------------------------------------- */
+.board-tasks { list-style: none; margin: 0; padding: 0; }
+.board-tasks li { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding-block: 0.5rem; border-block-end: 1px solid var(--rule); }
+.board-tasks b { text-align: end; }
+.board-tasks small { grid-column: 1 / -1; color: var(--muted); }
+
+/* --- pasted rows and rows not counted --------------------------------------------- */
+#board-paste textarea { font: 0.85rem/1.4 ui-monospace, monospace; }
+.board-status:empty { display: none; }
+.board-status { font-weight: 600; color: var(--water-ink); }
+.board-skipped ul { margin: 0; padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; overflow-wrap: anywhere; }
+
+@media (max-width: 30rem) {
+  .board-bar-row { grid-template-columns: 4.5rem 1fr 5rem; }
+}

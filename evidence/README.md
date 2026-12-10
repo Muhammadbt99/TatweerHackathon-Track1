@@ -21,6 +21,10 @@ Also here: [consent.md](consent.md) (what people agree to), [tester-sheet.md](te
 - **Say who the testers are.** If one is a team member's family, we write it down.
 - **Photos:** jugs and counted bottles only, with no faces or number plates. Upload a screenshot of the photo, so it carries no location. Put it in `evidence/photos/`.
 
+## The Team results page
+
+The app's **Team results** page (Menu, or the link ending `#board`) adds up these CSV files. It only sees them after you run `npm run board` (this copies the needed columns into `src/features/board/data.js`), then `npm test`, then commit both. Family rows can also be pasted on one phone for a quick look, but only rows in `results.csv` are the record.
+
 ## Check the evidence before each deadline
 
 - **Milestone 3 (Tue 15 Dec, 23:59):** app test rows in, with at least 2 real people.
