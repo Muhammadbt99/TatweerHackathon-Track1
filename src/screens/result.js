@@ -34,7 +34,7 @@ export function headline(r) {
   return null;
 }
 
-// Bottles kept out of the desert, and money. Only what we really know.
+// Fewer (or more) small bottles than last trip's habit, and money. Only what we really know.
 export function resultFacts(r) {
   const list = [];
   if (r.bottlesAvoided !== null) {

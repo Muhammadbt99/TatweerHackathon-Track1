@@ -86,7 +86,7 @@ test('every bottle has its own place on a phone screen', () => {
 
 // --- the words of the result ------------------------------------------------------------
 
-test('the example trip: 77% fewer, 28 bottles kept out, 8 still thrown away', () => {
+test('the example trip: 77% fewer, 28 fewer bottles, 8 still thrown away', () => {
   const { trip } = makeDemoState();
   const r = tripResults(trip);
   assert.equal(oldHabitBottles(r), 36);

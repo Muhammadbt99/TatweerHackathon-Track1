@@ -4,8 +4,8 @@
 //
 // Honesty rules (the tests check each one):
 // - "Goal reached" only when the claim really held (claimHeld === true).
-// - Fewer bottles but under the goal: celebrate the bottles kept out of
-//   the desert, and say the next goal. Never say the claim held.
+// - Fewer bottles but under the goal: celebrate using fewer bottles than
+//   last trip's habit, and say the next goal. Never say the claim held.
 // - More bottles than last time: say so, kindly.
 // - No last trip to compare with: show this trip's numbers only.
 // - No "%" at all when the change can't be worked out (changePct is null).
@@ -108,7 +108,7 @@ export function cardLines(results, lang = 'en', { shareUrl = SHARE_URL, demo = f
     add('big', say(lang, 'share-card.pct', { n: num(lang, change) }));
     add('bigWords', say(lang, 'share-card.fewerWords'));
     add('detail', say(lang, 'share-card.vsLast'));
-    // "0 bottles kept out" would sound like nothing happened, so it is left out.
+    // "0 fewer bottles" would sound like nothing happened, so it is left out.
     if (avoided >= 1) add('detail', sayCount(lang, 'share-card.kept', avoided, { n: num(lang, avoided) }));
     add('badge', say(lang, 'share-card.goalReached', { pct: goal }));
   } else if (kind === 'fewer') {
@@ -134,7 +134,7 @@ export function cardLines(results, lang = 'en', { shareUrl = SHARE_URL, demo = f
     bottlesBig();
     add('detail', say(lang, counted === 0 ? 'share-card.zeroAgain' : 'share-card.zeroBeforeMore'));
   } else {
-    // 'this-trip': no comparison, so no % and no "kept out" number.
+    // 'this-trip': no comparison, so no % and no "fewer bottles" number.
     bottlesBig();
     if (counted > 0 && typeof r.nowPerPersonDay === 'number' && Number.isFinite(r.nowPerPersonDay)) {
       add('detail', say(lang, 'share-card.perPersonDay', { n: num(lang, r.nowPerPersonDay, 2) }));

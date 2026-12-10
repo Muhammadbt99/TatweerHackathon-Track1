@@ -76,7 +76,7 @@ test('the fixtures really are the cases they are named after', () => {
   });
 });
 
-test('claim held: the big % fewer, bottles kept out, and "Goal reached"', () => {
+test('claim held: the big % fewer, bottles avoided, and "Goal reached"', () => {
   const lines = cardLines(CASES.held, 'en');
   assert.deepEqual(roles(lines), ['brand', 'eyebrow', 'big', 'bigWords', 'detail', 'detail', 'badge', 'size', 'footer']);
   assert.deepEqual(texts(lines), [
@@ -85,25 +85,25 @@ test('claim held: the big % fewer, bottles kept out, and "Goal reached"', () => 
     '77%',
     'fewer plastic water bottles',
     'per person per day, compared with our last camping trip',
-    '28 bottles kept out of the desert',
+    '28 fewer bottles than our old habit',
     'Goal reached: at least 50% fewer',
     'Trip: 4 people, 2 days',
     'Refill Camp, a TechNebula project for Tatweer Hackathon',
   ]);
 });
 
-test('claim held but 0 bottles avoided after rounding: no "0 bottles kept out" line', () => {
+test('claim held but 0 bottles avoided after rounding: no "0 fewer bottles" line', () => {
   const lines = cardLines(CASES.heldNoneAvoided, 'en');
   assert.match(all(lines), /100%/);
   assert.match(all(lines), /Goal reached/);
-  assert.doesNotMatch(all(lines), /kept out/);
+  assert.doesNotMatch(all(lines), /old habit/);
 });
 
-test('fewer but under 50%: celebrates the bottles kept out, never says the claim held', () => {
+test('fewer but under 50%: celebrates the bottles avoided, never says the claim held', () => {
   const lines = cardLines(CASES.fewer, 'en');
   assert.deepEqual(texts(lines).slice(2), [
     '12',
-    'bottles kept out of the desert',
+    'fewer bottles than our old habit',
     '33% fewer plastic water bottles per person per day than our last camping trip.',
     'Next trip, we\'re aiming for 50% fewer.',
     'Trip: 4 people, 2 days',
@@ -117,7 +117,7 @@ test('fewer, but 0 bottles avoided after rounding: shows the % instead of "0 bot
   const lines = cardLines(CASES.fewerNoneAvoided, 'en');
   assert.equal(texts(lines)[2], '16%');
   assert.equal(texts(lines)[3], 'fewer plastic water bottles');
-  assert.doesNotMatch(all(lines), /kept out|held|reached/i);
+  assert.doesNotMatch(all(lines), /old habit|held|reached/i);
   assert.match(all(lines), /aiming for 50% fewer/);
 });
 
@@ -125,12 +125,12 @@ test('the same as last time (also when the change is -0): "about the same", neve
   for (const r of [CASES.same, CASES.minusZero]) {
     const lines = cardLines(r, 'en');
     assert.match(all(lines), /About the same per person per day/);
-    assert.doesNotMatch(all(lines), /-0|held|reached|kept out/i);
+    assert.doesNotMatch(all(lines), /-0|held|reached|old habit/i);
   }
   assert.equal(texts(cardLines(CASES.same, 'en'))[2], '8');
 });
 
-test('more bottles than last time: honest and kind, no "kept out", no goal badge', () => {
+test('more bottles than last time: honest and kind, no "fewer bottles" number, no goal badge', () => {
   const lines = cardLines(CASES.more, 'en');
   assert.deepEqual(texts(lines).slice(2, 6), [
     '12',
@@ -139,7 +139,7 @@ test('more bottles than last time: honest and kind, no "kept out", no goal badge
     'Counting them was the first step. Next trip: more refills, fewer bottles.',
   ]);
   assert.ok(!roles(lines).includes('badge'));
-  assert.doesNotMatch(all(lines), /kept out|held|reached|fewer plastic/i);
+  assert.doesNotMatch(all(lines), /old habit|held|reached|fewer plastic/i);
 });
 
 test('no last trip: this trip\'s numbers only, and no % anywhere', () => {
@@ -150,7 +150,7 @@ test('no last trip: this trip\'s numbers only, and no % anywhere', () => {
     'That\'s 0.63 per person per day.',
     'We planned our water in big refill jugs and counted our bottles.',
   ]);
-  assert.doesNotMatch(all(lines), /%|last camping trip|kept out|held|reached/i);
+  assert.doesNotMatch(all(lines), /%|last camping trip|old habit|held|reached/i);
 });
 
 test('one bottle, one person, one day: singular words', () => {
@@ -170,7 +170,7 @@ test('last trip had 0 bottles: no % (it can\'t be worked out), honest words both
   const some = cardLines(CASES.zeroBeforeSome, 'en');
   assert.equal(texts(some)[2], '3');
   assert.match(all(some), /Our last camping trip had none/);
-  for (const r of [CASES.zeroBeforeZero, CASES.zeroBeforeSome]) assert.doesNotMatch(all(cardLines(r, 'en')), /%|kept out|held|reached/i);
+  for (const r of [CASES.zeroBeforeZero, CASES.zeroBeforeSome]) assert.doesNotMatch(all(cardLines(r, 'en')), /%|old habit|held|reached/i);
 });
 
 test('no bottle count at all: no picture, and the widget shows nothing', () => {
@@ -255,7 +255,7 @@ test('Arabic card: the held story in Arabic, with Arabic plurals', () => {
   const lines = cardLines(CASES.held, 'ar');
   assert.equal(lines[2].text, '77%');
   assert.equal(lines[3].text, 'عبوات ماء بلاستيكية أقل');
-  assert.ok(texts(lines).includes('28 عبوة أبعدناها عن الصحراء'), '11-99 uses the "many" form');
+  assert.ok(texts(lines).includes('28 عبوة أقل من عادتنا السابقة'), '11-99 uses the "many" form');
   assert.ok(texts(lines).includes('حققنا الهدف: أقل بنسبة 50% على الأقل'));
   assert.ok(texts(lines).includes('الرحلة: 4 أشخاص، يومان'), '3-10 people uses "few"; 2 days is "يومان"');
   assert.ok(texts(cardLines(CASES.noBaselineOne, 'ar')).includes('الرحلة: شخص واحد، يوم واحد'));

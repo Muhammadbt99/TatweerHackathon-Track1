@@ -155,7 +155,7 @@ export default {
   'result.more': 'more small water bottles than last trip',
   'result.bottles.one': 'small water bottle this trip',
   'result.bottles.other': 'small water bottles this trip',
-  'result.avoided': 'bottles kept out of the desert',
+  'result.avoided': 'fewer small bottles than your old habit',
   'result.saved': 'saved (estimate)',
   'result.extra': 'more bottles than your old habit',
   'result.madeOf': 'What your rubbish was made of',

@@ -184,7 +184,7 @@ export default {
   'result.bottles.few': 'عبوات ماء صغيرة في هذه الرحلة',
   'result.bottles.many': 'عبوة ماء صغيرة في هذه الرحلة',
   'result.bottles.other': 'عبوة ماء صغيرة في هذه الرحلة',
-  'result.avoided': 'عبوات أبعدتموها عن الصحراء',
+  'result.avoided': 'عبوات صغيرة أقل من عادتكم السابقة',
   'result.saved': 'توفير (تقدير)',
   'result.extra': 'عبوات أكثر من عادتكم السابقة',
   'result.madeOf': 'ممّ تتكوّن قمامتكم؟',

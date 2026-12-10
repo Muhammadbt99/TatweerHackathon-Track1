@@ -49,7 +49,7 @@ export function createShell({ ctx, root, onLanguage }) {
         return [
           languageButtons((code) => close(`lang:${code}`)),
           h('div', { class: 'menu-list' },
-            row('count', 'count', t('count.title')),
+            // No row for the hidden "count rubbish at a spot" screen: see src/ui/routes.js.
             row('sources', 'book', t('nav.sources')),
             row('saved', 'lock', t('start.whatSaved')),
             row('delete', 'trash', t('delete.button'), 'is-danger')),
@@ -59,7 +59,7 @@ export function createShell({ ctx, root, onLanguage }) {
         ];
       },
     });
-    if (choice === 'count' || choice === 'sources') ctx.go(choice);
+    if (choice === 'sources') ctx.go(choice);
     else if (choice === 'saved') openSaved();
     else if (choice === 'delete') deleteAll();
     else if (choice?.startsWith('lang:')) onLanguage(choice.slice(5));

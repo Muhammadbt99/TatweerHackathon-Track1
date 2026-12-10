@@ -26,6 +26,11 @@ test('with no link, the most useful tab opens', () => {
   assert.equal(open('start', finished), 'result', 'the first screen is not shown again');
 });
 
+test('the hidden "count rubbish at a spot" link opens the plan', () => {
+  assert.equal(open('count'), 'plan');
+  assert.equal(open('count', finished), 'plan');
+});
+
 test('without consent every link opens the first screen, except the sources', () => {
   for (const link of ['', 'plan', 'camp', 'result', 'count', 'trip', 'results', 'nonsense']) {
     assert.equal(pickScreen(link, { consent: false, trip: null }), 'start', link);

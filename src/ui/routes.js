@@ -5,6 +5,9 @@ export const SCREEN_IDS = ['start', 'plan', 'camp', 'result', 'count', 'sources'
 // Links from version 1 (in messages and printed sheets) still work.
 const OLD_LINKS = { welcome: 'plan', before: 'plan', challenge: 'plan', trip: 'camp', after: 'result', results: 'result' };
 
+// "Count rubbish at a spot" is hidden: on 10 Dec 2026 the team dropped that test (nobody could get to a camp). Its code and tests are kept.
+const HIDDEN = { count: 'plan' };
+
 // Opened with no link (or an unknown one): the most useful tab.
 function homeTab(trip) {
   if (!trip) return 'plan';
@@ -12,7 +15,7 @@ function homeTab(trip) {
 }
 
 export function pickScreen(link, { consent, trip }) {
-  const wanted = OLD_LINKS[link] ?? link;
+  const wanted = OLD_LINKS[link] ?? HIDDEN[link] ?? link;
   if (wanted === 'sources') return wanted; // judges can read the sources first
   if (!consent) return 'start';
   if (wanted === 'start' || !SCREEN_IDS.includes(wanted)) return homeTab(trip);
