@@ -41,7 +41,7 @@ We made the app simpler, with three tabs:
 - Plan: how many jugs to bring.
 - Camp: tap to count jug refills and small bottles.
 - Result: count your rubbish by type (water bottles, juice and soda, bags, food packs, charcoal and wood, other), then see if it worked.
-It still works offline and sends nothing unless the user presses Send. Its 167 automated tests pass, but we have not tried it on a real phone yet. We removed the weather and badges because they were extra.
+It still works offline and sends nothing unless the user presses Send. Its 168 automated tests pass, but we have not tried it on a real phone yet. We removed the weather and badges because they were extra.
 
 WHAT WE CHANGED, AND WHY
 - The problem. We started with water bottles only. Our research showed that rubbish left at camps is the problem people report, so bottles are now the part we try to prevent, and the app counts every type of rubbish.
