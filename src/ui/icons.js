@@ -37,6 +37,8 @@ const PATHS = {
   save: ['M12 3.5v11', 'M7.5 10.5 12 15l4.5-4.5', 'M5 19.5h14'],
   picture: ['M3.5 4.5h17v15h-17z', circle(15.8, 9.5, 1.8), 'M3.5 16c3-2.6 6-3.4 9-2s5.5 1 8-.8'],
   chart: ['M4 4v16h16', 'M8 16v-5', 'M12 16V8', 'M16 16v-3'],
+  qr: ['M3.5 3.5h7v7h-7z', 'M13.5 3.5h7v7h-7z', 'M3.5 13.5h7v7h-7z', 'M7 7h.01', 'M17 7h.01', 'M7 17h.01', 'M14 14h2.5v2.5', 'M20 14v.01', 'M14 20h.01', 'M17.5 17.5H20V20'],
+  print: ['M7 9V3.5h10V9', 'M7 17.5H4.5V9h15v8.5H17', 'M7 14h10v6.5H7z'],
 };
 
 // Icon names that point "forward": they flip in right-to-left languages.

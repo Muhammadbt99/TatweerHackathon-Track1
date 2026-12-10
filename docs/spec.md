@@ -68,7 +68,7 @@ This file says what the app should do. If the code and this page disagree, fix o
 
 ## Extra features
 
-They plug in through `src/features/registry.js`. One is switched on: the **share picture** (`src/features/share-card/`). A broken feature is skipped and can't stop the app.
+They plug in through `src/features/registry.js`. Two are switched on: the **share picture** (`src/features/share-card/`) and the **kit library** (`src/features/kits/`, `#kits` in the menu): which kits are lent, which came back ("X of N", never a %), deposits held, and a QR sticker per kit whose link (`?kit=K-03#kits`) opens that kit. QR codes are made by `src/ui/qr.js` (no library). A broken feature is skipped and can't stop the app.
 
 Dropped because they were extra: live weather, badges and automatic bottle counting from photos (the best of 4 free AI tools got 2 of 8 real photos right).
 

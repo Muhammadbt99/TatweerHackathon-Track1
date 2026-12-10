@@ -1,0 +1,71 @@
+/* The kit library (#kits). Uses the app's colours from src/ui/base.css. */
+
+.kits-heading { font-size: 1.25rem; margin-block-start: 0.5rem; }
+:lang(ar) .kits-heading { font-family: var(--text); }
+
+/* --- the list of kits ------------------------------------------------------ */
+.kit-list { display: flex; flex-direction: column; }
+.kit-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  inline-size: 100%; min-block-size: 3.75rem; padding-block: 0.4rem;
+  text-align: start; border-block-end: 1px solid var(--rule);
+}
+.kit-icon { color: var(--water-ink); }
+.kit-code { font: 700 1.25rem/1.2 var(--head); min-inline-size: 3.25rem; }
+.kit-go { margin-inline-start: auto; color: var(--muted); }
+
+/* A status is a word and an icon; the colour only helps. */
+.kit-status {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.25rem 0.75rem; border-radius: 99px;
+  font-weight: 600; line-height: 1.25;
+  background: var(--water-soft); color: var(--water-ink);
+}
+.kit-status .icon { inline-size: 1.1em; block-size: 1.1em; stroke-width: 2.6; }
+.kit-status.is-out { background: var(--field); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.kit-status.is-broken, .kit-status.is-lost { background: var(--plastic-soft); color: var(--plastic-ink); }
+
+.kits-privacy { display: flex; gap: 0.5rem; align-items: flex-start; }
+.kits-privacy .icon { margin-block-start: 0.1rem; }
+
+/* --- one kit (the sheet) ----------------------------------------------------- */
+.kit-input {
+  inline-size: 100%; min-block-size: 3.5rem; padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--line); border-radius: 99px; background: var(--field);
+  font-size: 1.25rem; font-weight: 600;
+}
+.kit-input[aria-invalid="true"] { border-color: var(--plastic-ink); }
+.kit-hint { margin-block-start: 0.5rem; }
+.kit-sheet .choice-face { min-block-size: 3.5rem; }
+.kit-history h3 { font-size: 1.125rem; margin-block-end: 0.4rem; }
+:lang(ar) .kit-history h3 { font-family: var(--text); }
+.kit-history ul { display: flex; flex-direction: column; gap: 0.3rem; color: var(--muted); }
+
+/* The big code: always black on white (scanners need that), even at night. */
+.kit-qr { display: grid; place-items: center; }
+.kit-qr .qr { inline-size: min(100%, 18rem); block-size: auto; border-radius: 0.75rem; box-shadow: 0 0.25rem 1rem var(--shade); }
+.kit-qr-code { text-align: center; font: 700 2.25rem/1 var(--head); }
+.kit-link { text-align: center; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* --- printing the stickers ------------------------------------------------------
+   src/features/kits/stickers.js adds a .kit-print box to the page and the
+   is-printing-kits class to <html>, then prints. Only that box is printed. */
+.kit-print { display: none; }
+
+@media print {
+  .is-printing-kits, .is-printing-kits body { background: #fff; overflow: visible; }
+  .is-printing-kits body > :not(.kit-print) { display: none !important; }
+  .is-printing-kits .kit-print {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm;
+    color: #000; font-family: var(--text);
+  }
+  .kit-print-demo { grid-column: 1 / -1; font-weight: 700; text-align: center; }
+  .kit-sticker {
+    margin: 0; padding: 4mm; border: 0.3mm dashed #777; border-radius: 3mm;
+    display: flex; flex-direction: column; align-items: center; gap: 2mm; text-align: center;
+    break-inside: avoid;
+  }
+  .kit-sticker .qr { inline-size: 42mm; block-size: 42mm; }
+  .kit-sticker figcaption { display: flex; flex-direction: column; gap: 1mm; font-size: 10pt; line-height: 1.3; }
+  .kit-sticker strong { font: 700 20pt/1 var(--head); }
+}
