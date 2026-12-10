@@ -93,7 +93,7 @@ a { color: var(--water-ink); }
 .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .icon { inline-size: 1.4em; block-size: 1.4em; flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-[dir="rtl"] .icon-flip { transform: scaleX(-1); }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
 
 .stack { display: flex; flex-direction: column; gap: 1rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }

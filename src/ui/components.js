@@ -16,8 +16,8 @@ export function button({ label, kind = 'primary', iconName = null, iconEnd = nul
   }, iconName && icon(iconName), h('span', { class: 'btn-label' }, label), iconEnd && icon(iconEnd));
 }
 
-// Holding a - or + button keeps counting, faster than tapping.
-function repeatWhileHeld(btn, action) {
+// Tapping does the action once; holding keeps doing it, faster than tapping.
+export function repeatWhileHeld(btn, action) {
   let wait;
   let repeat;
   const stop = () => { clearTimeout(wait); clearInterval(repeat); };
@@ -26,7 +26,8 @@ function repeatWhileHeld(btn, action) {
     stop();
     wait = setTimeout(() => { repeat = setInterval(action, 90); }, 450);
   });
-  for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'contextmenu']) btn.addEventListener(type, stop);
+  for (const type of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(type, stop);
+  btn.addEventListener('contextmenu', (event) => event.preventDefault()); // no pop-up menu on a long press
 }
 
 // A number box with big − and + buttons. Typing works too (and Arabic digits

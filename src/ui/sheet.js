@@ -48,7 +48,11 @@ export function openSheet({ title, render, className = '' }) {
     window.addEventListener('popstate', end);
     dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); }); // Escape
     dialog.addEventListener('close', () => { if (!finished) close(); });
-    dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); }); // outside
+    dialog.addEventListener('click', (event) => { // a tap outside the sheet
+      const box = dialog.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (event.target === dialog && !inside) close();
+    });
     history.pushState({ sheet: true }, '');
     document.body.append(dialog);
     dialog.showModal();

@@ -44,6 +44,14 @@
 .tap-undo:focus-visible { outline-color: #fff3e0; outline-offset: -4px; border-radius: 50%; }
 .tap-undo:disabled { visibility: hidden; }
 
+/* Short phones: a smaller camp, so everything still fits without scrolling. */
+@media (max-height: 43rem) and (max-width: 59.99rem) {
+  .screen-camp .sky { block-size: 43vh; }
+  .tap-art { min-block-size: 0; }
+  .tap-art svg { block-size: 10vh; }
+  .tap-number { font-size: 2.4rem; }
+}
+
 /* Tapping the jug: it tips, the water pours, drops splash. */
 .tips { transform-box: fill-box; transform-origin: 60% 70%; }
 .stream { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
@@ -66,6 +74,7 @@
 
 /* --- counting rubbish: six picture tiles ------------------------------------------- */
 .tally { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.tile, .tap { user-select: none; -webkit-user-select: none; }
 .tile { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; padding: 0.75rem; border-radius: 1.5rem; background: var(--tile); box-shadow: 0 0.2rem 0.7rem var(--shade); }
 .tile-add { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border-radius: inherit; }
 .tile-add:focus-visible { border-radius: 1.5rem; }
@@ -73,6 +82,7 @@
 .litter-art { inline-size: 3rem; block-size: 3rem; }
 .tile-count { position: relative; justify-self: center; inline-size: 3.6rem; min-block-size: 3rem; border: 0; background: none; text-align: center; font: 700 2.25rem/1 var(--head); color: var(--ink); padding: 0; border-radius: 0.75rem; }
 .tile.is-empty .tile-count { pointer-events: none; }
+@media (pointer: coarse) { .tile-count { pointer-events: none; } }
 .tile-name { pointer-events: none; position: relative; grid-column: 1 / -1; min-block-size: 3rem; display: flex; align-items: center; padding-inline: 0.25rem 2.75rem; font-weight: 500; line-height: 1.2; }
 .tile-minus { position: absolute; inset-block-end: 0.5rem; inset-inline-end: 0.5rem; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; background: var(--water-soft); color: var(--water-ink); }
 .tile:has(.tile-add:active) { transform: scale(0.97); }
@@ -80,7 +90,7 @@
 @keyframes hop { 40% { transform: translateY(-8px) rotate(-6deg); } }
 
 /* --- result --------------------------------------------------------------------------- */
-.screen-result .answer-words { font: 600 1.2rem/1.25 var(--text); max-inline-size: 10.5rem; }
+.screen-result .answer-words { font: 600 1.2rem/1.25 var(--text); word-spacing: normal; max-inline-size: 10.5rem; }
 .goal { display: flex; align-items: center; gap: 0.75rem; font-size: 1.0625rem; line-height: 1.35; }
 .goal .icon { inline-size: 2.75rem; block-size: 2.75rem; padding: 0.6rem; border-radius: 50%; background: var(--rule); }
 .goal.is-held .icon { background: #05588e; color: #fff; stroke-width: 3; }

@@ -62,13 +62,13 @@ export function createScene() {
   // --- morning: the jugs and the family --------------------------------------------
   let jugs = [];
   function setPlan(plan, result) {
-    const people = plan?.people ?? 0;
-    const spots = familySpots(people);
+    const spots = familySpots(plan?.people ?? 0);
     const old = family.children.length;
     if (spots.length !== old) {
-      family.replaceChildren(...spots.map((spot, i) => person(i, spot)));
+      const people = spots.map((spot, i) => person(i, spot));
       // Only new people pop up.
-      [...family.children].forEach((node, i) => { if (i < old) node.querySelector('.pops').classList.remove('pops'); });
+      for (const node of people.slice(0, old)) node.querySelector('.pops').classList.remove('pops');
+      family.replaceChildren(...people.reverse()); // the back rows are drawn first
     }
 
     const levels = result ? jugLevels(result) : [0];
