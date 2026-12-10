@@ -8,9 +8,20 @@ A kit and a simple phone app that help families camp in the desert with less sin
 |---|---|
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
-| School | GEMS Westminster School Sharjah · Supervisor: [SUPERVISOR] |
-| Try the app | [APP LINK] · add `?demo=1` to see every screen with example data |
-| Video (2 minutes) | [VIDEO LINK] |
+| School | GEMS Westminster School Sharjah |
+| Status | Version 2.0.1 works, with 168 automated tests passing. Testing with real people starts on 11 December 2026. |
+| Try the app | [Run it on your computer](#8-run-it-check-it-and-tools) in one minute. A public link and a 2-minute video are coming. |
+
+<img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
+
+**In 30 seconds**
+
+- **Problem:** people leave rubbish at desert camps in Al Dhafra.
+- **Idea:** lend families big refillable water jugs, so they bring fewer small plastic bottles.
+- **App:** it works out how many jugs to bring, counts the bottles, and shows the difference.
+- **Proof:** we will compare two real gatherings, one without jugs and one with them. We publish the result, good or bad.
+
+## What it looks like
 
 <p>
 <img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: 4 big jugs instead of 48 small bottles">
@@ -31,7 +42,7 @@ A kit and a simple phone app that help families camp in the desert with less sin
 **The problem is rubbish left at desert camps in Al Dhafra.**
 
 - Al Dhafra Municipality ran clean-camp campaigns at the Liwa festival in [December 2023](https://www.aletihad.ae/news/الإمارات/4453739/حملات-توعية-لأصحاب-المخيمات-في--مهرجان-ليوا) and [December 2025](https://www.aletihad.ae/news/الرياضي/4632144/-نظافة-مخيمك-أمانة--في-مهرجان-ليوا). The 2023 one asked campers to make sure of «عدم ترك المخلفات بعد الانتهاء من التخييم»: not leaving waste after camping.
-- A Liwa camp owner [told CNN in 2022](https://www.cnn.com/travel/article/abu-dhabi-liwa-nights-glamping) that he hired 60 people for two weeks to clear "piles of trash" left by earlier campers.
+- A Liwa camp owner [told CNN in 2022](https://www.cnn.com/travel/article/abu-dhabi-liwa-nights-glamping) that they hired 60 people for two weeks to clear "piles of trash" left by earlier campers.
 - We read 25 news and official reports about Al Dhafra from 2022 to 2026. Rubbish left at camps came up in 9, farm and livestock waste in 8, and beach litter in 6. (This is our own hand count.)
 
 **We work on one part of it: small plastic water bottles.** It is a part a family can prevent, because it can be replaced before the trip even starts.
@@ -185,10 +196,10 @@ Prices seen on 8 December 2026.
 **Run it** (needs Python), in this folder:
 
 ```
-python -m http.server 8080
+python tools/serve.py . 8080
 ```
 
-Then open <http://localhost:8080/?demo=1>. If the page stays blank, reload it: this small test server sometimes drops a request.
+Then open <http://localhost:8080/?demo=1>.
 
 **Run the tests** (needs Node.js, nothing to install): `npm test`
 
