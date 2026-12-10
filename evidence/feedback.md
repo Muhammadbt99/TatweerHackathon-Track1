@@ -33,9 +33,6 @@ Copy this block once for each family.
 - **Would you use Refill Camp again?** (yes / maybe / no):
 - **Anything to tell us?** (their comment)
   > (copy exactly)
-- **Anything else?**
-  > (copy exactly)
-- **Did you refill a jug anywhere during the trip? Where?** (place name only):
 - **Team notes** (our own words, clearly separate from theirs):
 
 ---

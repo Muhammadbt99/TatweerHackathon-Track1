@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| To | [MA HAWA EMAIL]. Take it from their official website's contact page. `data/refill-points.json` lists wg@baynunah.ae for Ma Hawa: confirm it there first. |
+| To | [MA HAWA EMAIL]. Take it from their official website's contact page. |
 | Cc | [SUPERVISOR] |
 | From | [TEAM EMAIL] |
 
@@ -22,17 +22,11 @@ Dear Ma Hawa team,
 
 We are Muhammad and Abdullah, the TechNebula team from GEMS Westminster School Sharjah. We are taking part in Track 1 (Environment) of the Tatweer Hackathon Edition 2, which Ma Hawa sponsors.
 
-We are building **Refill Camp**, a free phone web app for families who camp in the desert. It helps them:
+We want fewer pieces of rubbish left at desert camps in Al Dhafra. Our project, **Refill Camp**, is a kit we lend to camping families: two big refillable 18.9 L water jugs, a pump and cups. A simple phone app works out how many jugs a family needs, and measures whether they used less single-use plastic. You can see it here: [APP LINK]
 
-- plan how much water to bring in big refillable 18.9 L jugs instead of many small plastic bottles;
-- count the bottles they use during the trip;
-- compare the trip with their last trip.
+Your sustainability page says Ma Hawa does not publish plastic-saving figures until they are measured. We follow the same rule. We have not measured any results yet. We will only publish numbers that we count ourselves.
 
-You can try it here: [LIVE LINK]. Add `?demo=1` to the end of the link to see example data.
-
-Your sustainability page says Ma Hawa does not publish plastic-saving figures until they are measured. We follow the same rule. We have not measured any savings yet, and we will only publish bottle numbers that we count with real families.
-
-**Our one question:** would you be willing to reply with a line or two of feedback on the idea? We would only quote your reply in our project if you tell us we may.
+**Our one question:** would you reply with a line or two of feedback on the idea? We would only quote you in our project if you tell us we may.
 
 Thank you for your time.
 
@@ -48,7 +42,7 @@ Supervisor: [SUPERVISOR]
 
 <div dir="rtl" lang="ar">
 
-**الموضوع:** سؤال من فريق مدرسي عن تطبيق Refill Camp (هاكاثون تطوير، المسار الأول)
+**الموضوع:** سؤال من فريق مدرسي عن مشروع Refill Camp (هاكاثون تطوير، المسار الأول)
 
 فريق Ma Hawa المحترم،
 
@@ -56,15 +50,9 @@ Supervisor: [SUPERVISOR]
 
 نحن محمد وعبدالله، فريق TechNebula من GEMS Westminster School Sharjah. نشارك في المسار الأول (البيئة) من هاكاثون تطوير، النسخة الثانية، الذي ترعاه Ma Hawa.
 
-نعمل على تطبيق **Refill Camp**، وهو تطبيق ويب مجاني على الهاتف للعائلات التي تخيّم في الصحراء. يساعدها على:
+نريد أن تقلّ القمامة المتروكة في مخيمات الصحراء في منطقة الظفرة. مشروعنا **Refill Camp** مجموعة نعيرها للعائلات المخيّمة: جالونا ماء كبيران قابلان لإعادة التعبئة سعة 18.9 لتر، ومضخة وأكواب. ومعها تطبيق بسيط على الهاتف يحسب عدد الجالونات التي تحتاجها العائلة، ويقيس هل قلّ البلاستيك المستخدم مرة واحدة. يمكنكم رؤيته هنا: [APP LINK]
 
-- التخطيط لكمية الماء التي تحملها في جالونات كبيرة قابلة لإعادة التعبئة سعة 18.9 لتر بدلًا من عبوات بلاستيكية صغيرة كثيرة؛
-- عدّ العبوات التي تستخدمها أثناء الرحلة؛
-- مقارنة الرحلة برحلتها السابقة.
-
-يمكنكم تجربته هنا: [LIVE LINK]. أضيفوا `?demo=1` إلى آخر الرابط لرؤية بيانات تجريبية.
-
-تذكر صفحة الاستدامة لديكم أن Ma Hawa لا تنشر أرقام التوفير في البلاستيك قبل قياسها. ونحن نتبع القاعدة نفسها: لم نقِس أي توفير حتى الآن، ولن ننشر إلا أعداد العبوات التي نعدّها مع عائلات حقيقية.
+تذكر صفحة الاستدامة لديكم أن Ma Hawa لا تنشر أرقام التوفير في البلاستيك قبل قياسها. ونحن نتبع القاعدة نفسها. لم نقِس أي نتائج حتى الآن، ولن ننشر إلا الأرقام التي نعدّها بأنفسنا.
 
 **سؤالنا الوحيد:** هل تتكرّمون بالرد علينا بسطر أو سطرين من ملاحظاتكم على الفكرة؟ لن ننقل ردّكم في مشروعنا إلا إذا سمحتم لنا بذلك.
 
