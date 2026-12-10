@@ -68,7 +68,6 @@ export default {
   'share-card.days.many': '{n} يومًا',
   'share-card.days.other': '{n} يوم',
   'share-card.size': 'الرحلة: {people}، {days}',
-  'share-card.code': 'رمز الرحلة: {code}',
   'share-card.footer': 'Refill Camp، مشروع لفريق TechNebula في هاكاثون تطوير',
   'share-card.watermark': 'مثال',
 };

@@ -14,6 +14,7 @@ import { cardLines, cardKind, cardAltText, SHARE_URL } from '../src/features/sha
 import {
   layoutCard, wrapWords, balancedWrap, toneFor, fontFor, COLOURS, BOX, CARD_WIDTH, CARD_HEIGHT,
 } from '../src/features/share-card/draw.js';
+import { TIMES } from '../src/scene/land.js';
 import { canShareFile, sharePicture, canCopyPicture, copyPicture } from '../src/features/share-card/share.js';
 
 const root = new URL('../', import.meta.url);
@@ -180,21 +181,7 @@ test('no bottle count at all: no picture, and the widget shows nothing', () => {
   assert.equal(shareCard.resultsWidgets[0].render({ results: r, isDemo: false }), null);
 });
 
-// --- options: trip code, link, example mode ------------------------------------------
-
-test('the trip code is only on the picture when the family ticks the box', () => {
-  for (const lang of ['en', 'ar']) {
-    assert.doesNotMatch(all(cardLines(CASES.held, lang, { code: 'RC-TEST' })), /RC-TEST/);
-    assert.doesNotMatch(all(cardLines(CASES.held, lang, { code: 'RC-TEST', showCode: false })), /RC-TEST/);
-    assert.doesNotMatch(all(cardLines(CASES.held, lang, { code: 'RC-TEST', showCode: 'yes' })), /RC-TEST/, 'only true counts');
-    const shown = cardLines(CASES.held, lang, { code: 'RC-TEST', showCode: true });
-    assert.equal(shown.filter((line) => line.role === 'code').length, 1);
-    assert.match(shown.find((line) => line.role === 'code').text, /RC-TEST/);
-  }
-  assert.ok(texts(cardLines(CASES.held, 'en', { code: 'RC-TEST', showCode: true })).includes('Trip code: RC-TEST'));
-  // Ticked, but no code: no empty "Trip code:" line.
-  assert.ok(!roles(cardLines(CASES.held, 'en', { code: '  ', showCode: true })).includes('code'));
-});
+// --- options: link, example mode -------------------------------------------------
 
 test('the link line comes from SHARE_URL, and is hidden while it is empty', () => {
   assert.equal(SHARE_URL, '', 'no public address yet');
@@ -218,7 +205,6 @@ test('example mode adds a big EXAMPLE stamp; real trips never get one', () => {
 
 const OPTION_SETS = [
   {},
-  { code: 'RC-TEST', showCode: true },
   { shareUrl: 'https://technebula.github.io/refill-camp/' },
   { demo: true },
 ];
@@ -243,8 +229,8 @@ test('every case, both languages: honest, complete and private', () => {
         assert.equal(roles(lines).includes('badge'), r.claimHeld === true, label);
         // Private words typed on the After screen never get on the picture.
         assert.doesNotMatch(text, /Fatima|050|Liwa|tent/i, label);
-        // The code only when ticked; the stamp only in example mode.
-        assert.equal(/RC-TEST/.test(text), options.showCode === true, label);
+        // Never the trip code; the stamp only in example mode.
+        assert.doesNotMatch(text, /RC-TEST/, label);
         assert.equal(roles(lines).includes('watermark'), options.demo === true, label);
         assert.equal(roles(lines).includes('link'), Boolean(options.shareUrl), label);
         // Arabic: Arabic words, with 0-9 digits (not ٠-٩).
@@ -348,7 +334,7 @@ test('every case fits on the picture, in English (left) and Arabic (right)', () 
   for (const [name, r] of Object.entries(CASES)) {
     for (const lang of ['en', 'ar']) {
       const dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const lines = cardLines(r, lang, { code: 'RC-TEST', showCode: true, shareUrl: 'https://technebula.github.io/refill-camp/', demo: true });
+      const lines = cardLines(r, lang, { shareUrl: 'https://technebula.github.io/refill-camp/', demo: true });
       const plan = layoutCard(lines, measure, { dir, tone: toneFor(cardKind(r)) });
       const label = `${name} / ${lang}`;
       assert.ok(plan.fits, `${label} does not fit (scale ${plan.scale})`);
@@ -400,9 +386,23 @@ test('the big number is blue for fewer bottles, pink for more, brown otherwise',
   assert.match(fontFor('detail'), /^400 \d+px "Readex Pro"/);
 });
 
-test('the picture only uses the app\'s own colours (from base.css)', () => {
-  const base = read('src/ui/base.css').toLowerCase();
-  for (const [name, hex] of Object.entries(COLOURS)) assert.ok(base.includes(hex), `${name} ${hex} is not a base.css colour`);
+// WCAG contrast between two colours: 4.5 or more is easy to read.
+function contrast(a, b) {
+  const light = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+test('every word on the picture is easy to read on the sunrise behind it', () => {
+  // The words sit on the sky, from the top down to where the dunes begin.
+  const sky = TIMES.sunrise.sky.filter(([offset]) => offset < 0.7).map(([, colour]) => colour);
+  for (const name of ['ink', 'muted', 'duneInk', 'waterInk', 'plasticInk']) {
+    for (const behind of sky) assert.ok(contrast(COLOURS[name], behind) >= 4.5, `${name} on ${behind}`);
+  }
+  assert.ok(contrast(COLOURS.onAction, COLOURS.action) >= 4.5);
+  assert.ok(contrast(COLOURS.onDune, COLOURS.frontDune) >= 4.5);
   assert.equal(CARD_WIDTH, 1080);
   assert.equal(CARD_HEIGHT, 1350);
 });

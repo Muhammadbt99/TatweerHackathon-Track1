@@ -9,39 +9,30 @@
 //
 // Nothing here touches the page when the file is imported (Node loads it).
 
-import { JUG } from '../../ui/art.js';
+import { svg } from '../../ui/dom.js';
+import { jug, jugDefs } from '../../ui/art.js';
+import { LAND, TIMES } from '../../scene/land.js';
+import { painting } from '../../scene/scene.js';
+import { person, familySpots } from '../../scene/people.js';
 import { languageInfo } from '../../strings.js';
 
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 export const FILE_NAME = 'refill-camp-result.png';
 
-// The app's own colours, copied from the daytime values in src/ui/base.css
-// (the names match). A canvas can't use CSS variables directly, and the
-// picture should look the same whoever opens it, so it always uses the
-// daytime look. A test checks every value here is really in base.css.
+// The colours of the words (the same as the app's, see src/ui/base.css).
+// A test checks they are easy to read on the sunrise sky and the front dune.
 export const COLOURS = {
-  sky: '#fde8c6',
-  skyLow: '#f6c27e',
-  glow: '#ffd98f',
-  sun: '#fff7e2',
-  far1: '#f1ba80',
-  far2: '#e5975a',
-  dune: '#c4501d',
-  duneDeep: '#8f3611',
-  duneLight: '#f0894a',
-  duneInk: '#9a3a12',
-  onDune: '#fff4e6',
   ink: '#2a1508',
-  muted: '#69431f',
-  water: '#0a81cb',
-  waterDeep: '#05588e',
-  waterLight: '#93d5f8',
+  muted: '#573415',
+  duneInk: '#8a2f0c',
   waterInk: '#05568a',
-  action: '#05588e',
-  onAction: '#ffffff',
   plastic: '#ea1870',
   plasticInk: '#a80b4e',
+  action: '#05588e',
+  onAction: '#ffffff',
+  onDune: '#fff4e6',
+  frontDune: '#7a2d12', // the dark sand under the credit line
 };
 
 const DISPLAY = '"Reem Kufi", "Readex Pro", sans-serif';
@@ -57,7 +48,6 @@ const STYLES = {
   detail: { family: TEXT, weight: 400, size: 42, lh: 1.36, colour: 'ink', after: 14 },
   badge: { family: TEXT, weight: 700, size: 42, lh: 1.3, colour: 'onAction', before: 10, after: 18 },
   size: { family: TEXT, weight: 500, size: 40, lh: 1.35, colour: 'muted', before: 10, after: 4 },
-  code: { family: TEXT, weight: 500, size: 40, lh: 1.35, colour: 'muted', after: 4 },
   link: { family: TEXT, weight: 600, size: 32, lh: 1.3, colour: 'onDune', after: 2 },
   footer: { family: TEXT, weight: 400, size: 32, lh: 1.3, colour: 'onDune', after: 0 },
   watermark: { family: DISPLAY, weight: 700, size: 360, lh: 1, colour: 'plastic' },
@@ -73,7 +63,7 @@ export function toneFor(kind) {
 }
 
 // Where things go. Text flows down from FLOW_TOP and must end above
-// FLOW_END, so it never runs into the jugs and dunes. The credit line and
+// FLOW_END, so it never runs into the camp. The credit line and
 // link sit on the dark front dune, between BAND_TOP and BAND_BOTTOM.
 export const BOX = {
   pad: 88,
@@ -83,7 +73,7 @@ export const BOX = {
   bandBottom: 1312,
 };
 const TEXT_WIDTH = CARD_WIDTH - 2 * BOX.pad;
-const FLOW_ROLES = new Set(['brand', 'eyebrow', 'big', 'bigWords', 'detail', 'badge', 'size', 'code']);
+const FLOW_ROLES = new Set(['brand', 'eyebrow', 'big', 'bigWords', 'detail', 'badge', 'size']);
 const BAND_ROLES = new Set(['link', 'footer']);
 const BADGE = { padX: 30, padY: 16, tick: 44, gap: 14 };
 const MIN_SCALE = 0.6;
@@ -221,122 +211,63 @@ export function layoutCard(lines, measure, { dir = 'ltr', tone = 'good' } = {}) 
 
 // --- painting (browser only) -------------------------------------------------
 
-// The dunes are drawn for left-to-right. On an Arabic card the whole scene
-// is mirrored, so the jugs stay on the far ("end") side of the text.
-function paintScene(ctx, rtl) {
+// The app's own sunrise scene (src/scene/), with the family and their jugs,
+// as a picture the canvas can draw. null if this phone can't do that.
+async function loadScene() {
+  const jugs = [1075, 1150, 1225].map((x) => jug('cardjug', { x, y: 646 - 148, scale: 0.74 }).group);
+  const scene = painting('sunrise',
+    svg('defs', {}, jugDefs('cardjug')),
+    familySpots(4).map((spot, i) => person(i, { ...spot, x: spot.x + 70 })),
+    svg('path', { d: 'M1300 640q-150 18-330 22q120-22 300-34z', fill: '#6b2a0c', 'fill-opacity': 0.28 }),
+    jugs);
+  scene.setAttribute('width', LAND.width);
+  scene.setAttribute('height', LAND.height);
+  const picture = new Image();
+  picture.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(scene))}`;
+  try {
+    await picture.decode();
+    return picture;
+  } catch {
+    return null;
+  }
+}
+
+// How the scene sits on the card: its horizon (330 down in the scene) is
+// 905 down the card, and the middle of the camp is in the middle.
+const FRAME = { scale: 0.88, horizon: 330, at: 905 };
+
+function paintScene(ctx, picture, rtl) {
   const W = CARD_WIDTH;
   const H = CARD_HEIGHT;
+  const { sky, ground } = TIMES.sunrise;
+  ctx.fillStyle = sky[0][1];
+  ctx.fillRect(0, 0, W, H);
   ctx.save();
-  if (rtl) {
+  if (rtl) { // mirrored, like the app's own scene in Arabic
     ctx.translate(W, 0);
     ctx.scale(-1, 1);
   }
-
-  // Golden-hour sky.
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, COLOURS.sky);
-  sky.addColorStop(0.5, COLOURS.sky);
-  sky.addColorStop(0.82, COLOURS.skyLow);
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
-
-  // Low sun with a soft glow, half behind the far dunes.
-  const glow = ctx.createRadialGradient(330, 1020, 0, 330, 1020, 320);
-  glow.addColorStop(0, `${COLOURS.glow}f2`);
-  glow.addColorStop(1, `${COLOURS.glow}00`);
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 640, W, 720);
-  ctx.fillStyle = COLOURS.sun;
-  ctx.beginPath();
-  ctx.arc(330, 1020, 62, 0, Math.PI * 2);
-  ctx.fill();
-
-  const shape = (fill, draw) => {
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    draw();
-    ctx.fill();
-  };
-  const line = (stroke, width, alpha, draw) => {
-    ctx.save();
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.globalAlpha = alpha;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    draw();
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  // Far dunes, paler with distance.
-  shape(COLOURS.far1, () => {
-    ctx.moveTo(0, 1010);
-    ctx.bezierCurveTo(180, 975, 380, 1000, 560, 992);
-    ctx.bezierCurveTo(740, 984, 880, 955, W, 978);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-  });
-  const far2Top = () => {
-    ctx.moveTo(0, 1060);
-    ctx.bezierCurveTo(150, 1030, 330, 1026, 470, 1044);
-    ctx.bezierCurveTo(610, 1060, 820, 1030, W, 1050);
-  };
-  shape(COLOURS.far2, () => {
-    far2Top();
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-  });
-  line(COLOURS.sun, 3, 0.35, far2Top);
-
-  // The camp dune: sunlit face, shadowed slip face and a bright crest.
-  const crest = () => {
-    ctx.moveTo(470, 1092);
-    ctx.bezierCurveTo(640, 1098, 820, 1080, W, 1098);
-  };
-  shape(COLOURS.dune, () => {
-    ctx.moveTo(0, 1128);
-    ctx.bezierCurveTo(160, 1104, 330, 1090, 470, 1092);
-    ctx.bezierCurveTo(640, 1098, 820, 1080, W, 1098);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-  });
-  ctx.save();
-  ctx.globalAlpha = 0.6;
-  shape(COLOURS.duneDeep, () => {
-    ctx.moveTo(0, 1128);
-    ctx.bezierCurveTo(160, 1104, 330, 1090, 470, 1092);
-    ctx.bezierCurveTo(420, 1120, 360, 1170, 330, H);
-    ctx.lineTo(0, H);
-  });
-  ctx.restore();
-  line(COLOURS.duneLight, 4, 1, crest);
-  for (const [x, y, w] of [[560, 1130, 46], [650, 1122, 56], [600, 1150, 40], [720, 1144, 34]]) {
-    line(COLOURS.duneDeep, 3, 0.4, () => {
-      ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(x + w / 2, y - 7, x + w, y);
-    });
+  if (picture) {
+    const { scale, horizon, at } = FRAME;
+    ctx.drawImage(picture, W / 2 - LAND.middle * scale, at - horizon * scale, LAND.width * scale, LAND.height * scale);
+  } else {
+    ctx.fillStyle = ground[1][1]; // a plain dune is better than no picture
+    ctx.fillRect(0, FRAME.at, W, H);
   }
-
-  // Two refill jugs on the dune, each with its shadow. JUG is the same
-  // drawing the app uses (src/ui/art.js), so the picture matches the app.
-  paintJugShadow(ctx, 900, 1136, 92);
-  paintJug(ctx, { x: 905, y: 960, scale: 0.88 });
-  paintJug(ctx, { x: 790, y: 910, scale: 1.12 });
-
-  // Front dune in shadow: the band where the credit line sits.
-  const frontTop = () => {
-    ctx.moveTo(0, 1182);
-    ctx.bezierCurveTo(200, 1164, 420, 1170, 600, 1186);
-    ctx.bezierCurveTo(780, 1200, 930, 1176, W, 1170);
-  };
-  shape(COLOURS.duneDeep, () => {
-    frontTop();
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-  });
-  line(COLOURS.dune, 4, 1, frontTop);
   ctx.restore();
+
+  // The front dune: dark sand, so the credit line is easy to read.
+  const dune = ctx.createLinearGradient(0, 1150, 0, 1240);
+  dune.addColorStop(0, '#9a3f1b');
+  dune.addColorStop(1, COLOURS.frontDune);
+  ctx.fillStyle = dune;
+  ctx.beginPath();
+  ctx.moveTo(0, 1190);
+  ctx.bezierCurveTo(200, 1164, 420, 1166, 600, 1184);
+  ctx.bezierCurveTo(780, 1200, 930, 1180, W, 1166);
+  ctx.lineTo(W, H);
+  ctx.lineTo(0, H);
+  ctx.fill();
 }
 
 // A rectangle with round corners. (ctx.roundRect does this too, but older
@@ -348,52 +279,6 @@ function roundedRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r);
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
-}
-
-function paintJugShadow(ctx, cx, cy, rx) {
-  ctx.save();
-  ctx.globalAlpha = 0.5;
-  ctx.fillStyle = COLOURS.duneDeep;
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, rx, 9, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-// The 18.9 L jug from art.js (a 100 x 200 drawing), at x, y and a size.
-function paintJug(ctx, { x, y, scale }) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  const body = new Path2D(JUG.body);
-  // Plastic catches light on the right and darkens on the left.
-  const fill = ctx.createLinearGradient(0, 0, 100, 0);
-  fill.addColorStop(0, COLOURS.waterDeep);
-  fill.addColorStop(0.55, COLOURS.water);
-  fill.addColorStop(1, COLOURS.waterLight);
-  ctx.fillStyle = fill;
-  ctx.fill(body);
-  const stroke = (d, colour, width, alpha) => {
-    ctx.save();
-    ctx.strokeStyle = colour;
-    ctx.lineWidth = width;
-    ctx.globalAlpha = alpha;
-    ctx.lineCap = 'round';
-    ctx.stroke(new Path2D(d));
-    ctx.restore();
-  };
-  stroke(JUG.ribs, COLOURS.waterDeep, 2.5, 0.28);
-  stroke(JUG.ribsLight, '#ffffff', 2, 0.25);
-  stroke(JUG.shine, '#ffffff', 6, 0.55);
-  stroke(JUG.body, COLOURS.waterDeep, 3, 0.9);
-  // The cap.
-  ctx.fillStyle = COLOURS.waterDeep;
-  ctx.beginPath();
-  roundedRect(ctx, 35, 2, 30, 16, 3);
-  roundedRect(ctx, 32, 14, 36, 6, 2);
-  ctx.fill();
-  stroke('M40 6v8', '#ffffff', 3, 0.5);
-  ctx.restore();
 }
 
 // A rounded pill with a tick, for "Goal reached".
@@ -448,8 +333,8 @@ function paintWatermark(ctx, op) {
 }
 
 // Draws the whole picture from a layout. Returns nothing.
-export function paintCard(ctx, plan, dir = 'ltr') {
-  paintScene(ctx, dir === 'rtl');
+export function paintCard(ctx, plan, picture, dir = 'ltr') {
+  paintScene(ctx, picture, dir === 'rtl');
   for (const op of plan.ops) {
     if (op.kind === 'badge') paintBadge(ctx, op);
     if (op.kind === 'text') paintText(ctx, op);
@@ -503,7 +388,7 @@ export async function makeCardPicture(lines, { lang = 'en', kind = 'held' } = {}
     return ctx.measureText(text).width;
   };
   const plan = layoutCard(lines, measure, { dir, tone: toneFor(kind) });
-  paintCard(ctx, plan, dir);
+  paintCard(ctx, plan, await loadScene(), dir);
   const blob = await canvasToBlob(canvas);
   return { canvas, blob, fontsReady };
 }

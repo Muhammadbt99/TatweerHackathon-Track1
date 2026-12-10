@@ -133,7 +133,7 @@ export default {
 
   // Camp
   'trip.code': 'رمز الرحلة',
-  'camp.title': 'اضغطوا في كل مرة',
+  'camp.title': 'اضغطوا كل مرة',
   'camp.jug': 'تعبئة من الجالون',
   'camp.bottle': 'فتح عبوة صغيرة',
   'camp.add': 'إضافة واحدة: {label}',

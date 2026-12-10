@@ -77,8 +77,10 @@ body { margin: 0; min-block-size: 100vh; min-block-size: 100svh; overflow-x: hid
 h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 ul { list-style: none; }
 h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.15; text-wrap: balance; }
-/* Reem Kufi's English spaces are very narrow. */
-:lang(en) h1, :lang(en) h2, :lang(en) h3, :lang(en) .brand, :lang(en) .answer-words b { word-spacing: 0.12em; }
+/* Reem Kufi's spaces are very narrow. */
+h1, h2, h3, .brand, .answer-words b { word-spacing: 0.14em; }
+/* Small Arabic words are easier to read in the text font. */
+:lang(ar) .made-of h2, :lang(ar) .folds > h2 { font-family: var(--text); }
 h1:focus, h2:focus { outline: none; } /* focused only to guide screen readers */
 button, input, textarea { font: inherit; color: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }

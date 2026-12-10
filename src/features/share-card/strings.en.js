@@ -44,7 +44,6 @@ export default {
   'share-card.days.one': '{n} day',
   'share-card.days.other': '{n} days',
   'share-card.size': 'Trip: {people}, {days}',
-  'share-card.code': 'Trip code: {code}',
   'share-card.footer': 'Refill Camp, a TechNebula project for Tatweer Hackathon',
   'share-card.watermark': 'EXAMPLE',
 };
