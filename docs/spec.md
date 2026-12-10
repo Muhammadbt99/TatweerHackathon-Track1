@@ -1,4 +1,4 @@
-# Refill Camp: build spec (version 2.2.0)
+# Refill Camp: build spec (version 2.2.1)
 
 This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: until 19 Dec 2026 we only fix problems.**
 

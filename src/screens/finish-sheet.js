@@ -10,11 +10,23 @@ import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError
 import { createTally } from '../ui/tally.js';
 import { openSheet } from '../ui/sheet.js';
 
+// The tiles tapped so far, saved as they change, so closing the sheet by
+// mistake loses nothing. Kept with the trip code, so a new trip never starts
+// with an old trip's taps. Removed once the trip is finished.
+export const FINISH_DRAFT = 'finishDraft';
+
+// Where the tiles start: this trip's unfinished taps, else the counts it was
+// finished with (when changing them later), else empty.
+export function startingCounts(trip, draft) {
+  if (draft && draft.code === trip?.code && draft.counts && typeof draft.counts === 'object') return draft.counts;
+  return tripLitter(trip?.end);
+}
+
 const NOT_COUNTED = { waterBottles: null, juiceSoda: null, bags: null, foodPacks: null, charcoalWood: null, other: null };
 
 // Page 1. `next` gets the six counts (null = not counted).
-function countPage(values, next) {
-  const tally = createTally({ values });
+function countPage(values, next, onChange) {
+  const tally = createTally({ values, onChange });
   const foot = h('div', { class: 'sheet-foot' });
 
   // "No water bottles" must be a real answer, never a skipped tile: a
@@ -88,10 +100,11 @@ function aboutPage(trip, finish) {
 // Opens the sheet, saves the finished trip, and goes to the Result tab.
 export async function finishTrip(ctx) {
   const trip = ctx.state.trip;
+  const saveDraft = (counts) => ctx.keys.set(FINISH_DRAFT, { code: trip.code, counts });
   const end = await openSheet({
     title: t('finish.countTitle'),
     className: 'is-tall',
-    render: (close, show) => countPage(tripLitter(trip.end), (counts) => {
+    render: (close, show) => countPage(startingCounts(trip, ctx.keys.get(FINISH_DRAFT)), (counts) => {
       show(t('finish.aboutTitle'), aboutPage(trip, (answers) => close({
         refillPlace: trip.end?.refillPlace ?? '', // asked in version 1; kept if it is there
         annoying: trip.end?.annoying ?? '',
@@ -101,9 +114,10 @@ export async function finishTrip(ctx) {
         litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other },
         finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
       })));
-    }),
+    }, saveDraft),
   });
   if (!end) return;
+  ctx.keys.remove(FINISH_DRAFT);
   trip.end = end;
   ctx.save();
   ctx.go('result');
