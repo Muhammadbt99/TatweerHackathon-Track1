@@ -184,7 +184,8 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 | Liwa International Festival app | Visitors already book camping spots in it, so a booking could offer a kit. |
 | Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste. |
 | EAD Murshed Youth Rangers (ages 14–17) | Students could look after their school's kits, as we do. |
-| School camping trips | A school can keep 2–3 kits and lend them, like library books. |
+| School camping trips | A school can keep 2–3 kits and lend them, like library books. A teacher who tested the app said it would have stopped their over-packing. |
+| Shops that sell water | A shop owner who tested the app wants to use it at the counter, to sell the right amount and warn customers who have too little. A shop that sells refills could also lend kits. |
 
 **Ma Hawa, the track sponsor, makes drinking water from air**, with machines rated at up to 30 litres a day for a home and up to 6,000 litres a day for the largest ([Ma Hawa](https://www.mahawa.ae/en/sustainability)). A kit library could one day refill from one. This is an idea, not a plan we have agreed with anyone.
 
@@ -214,7 +215,8 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 | Normal | | | | – | – |
 | With the kit | | | | | |
 
-- App test: people tested, and tasks done without help:
+- **App test, first round (5 people):** a shop owner who sells water, a school teacher, and 3 others tried the app. All five found it easy, and praised how it looks. The shop owner wants to use it when selling water; the teacher said it would have stopped their school over-packing on its last desert trip. One asked: "Can't I just ask Google or another AI?" **Nobody mentioned counting bottles**, so the part that tests our claim isn't coming across yet. These are our notes, not timed tasks ([details](evidence/usability-test.md#6-results)).
+- App test, timed tasks: people tested, and tasks done without help:
 - Survey: families who answered, and what they said:
 - What we changed because of the tests:
 
@@ -229,7 +231,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 
 | Real now | Not yet |
 |---|---|
-| The app, working offline in English and Arabic, with 168 automated tests | Any test with real people (from 11 Dec) |
+| The app, working offline in English and Arabic, with 168 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
 | The claim and pass rules, fixed before testing (git tag `prereg-2026-12-10`) | Any bottle count, survey answer or kit return rate |
 | Sourced numbers for water needs, prices and the camel research | A count of what rubbish at a desert camp is made of (nobody has published one) |
 | A kit price list, with the pump price checked | Cup and handle prices confirmed; a kit actually bought and lent |
@@ -248,6 +250,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 - **"How many trips before a kit is worth it?"** A family that borrows saves from the first trip. A family that buys is ahead after about 3 to 5 trips ([maths](docs/sources.md#5-team-calculations)).
 - **"Is the water safe?"** It comes from the water company in its own sealed jugs. We clean the pump and cups between families, and keep jugs out of the sun.
 - **"Who pays after the hackathon?"** At first, we do: one kit costs about AED 110–185. After that, a school, camp or festival can keep a few kits, and the deposit covers losses.
+- **"Can't I just ask Google or an AI how much water to take?"** A tester asked this, and for the water sum alone, yes, roughly. But there is often no signal in the desert, and the app works offline. Its numbers have sources, and it turns litres into jugs and prices. The main job isn't the sum, though: it is **counting the bottles at camp** and comparing with the last trip, which a chatbot can't do for you. That's how we find out if the kit worked. Our testers didn't notice that part, so we need to make it clearer.
 - **"Why an app? Families won't use it in the desert."** The kit works without it. The app works offline and only does two jobs: how many jugs to bring, and counting bottles so we can tell if it worked.
 - **"Is it lasting change or a novelty?"** We don't know yet. A family that asks to borrow the kit again would be the first sign, and we will count those.
 - **"Why so simple?"** The organisers' [own guide](https://github.com/TatweerHackathon/Tatweer-Hackathon) says: "A simple project that is honest, tested, and well argued beats an ambitious one built on hype." We even tested automatic bottle counting: 4 free AI tools, and the best got 2 of 8 real photos right. We dropped it.

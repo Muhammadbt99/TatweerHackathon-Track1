@@ -1,6 +1,6 @@
 # App test: can people use Refill Camp?
 
-**Status: planned. No results yet.** Results go in [usability-results.csv](usability-results.csv).
+**Status: first round done (5 people, informal feedback, [section 6](#6-results)). Timed tasks still to run.** Timed results go in [usability-results.csv](usability-results.csv).
 
 Six people use app version 2.0 on their own phones, for a pretend trip, without help. This is our test for Milestone 3, "tested with at least 2 real people" (Tue 15 Dec 2026, 23:59 UAE). The trips are pretend, so this says **nothing** about our bottle claim.
 
@@ -136,6 +136,27 @@ One row per person, on the same day. Put text with a comma in double quotes, or 
 **Our target (our own choice):** a task is easy enough if at least 5 of 6 people do it alone. Anything below that is a problem we fix, and we say so.
 
 ## 6. Results
+
+### First round: 5 people tried the app (written down 10 Dec 2026)
+
+**What this is, and what it isn't.** Five people used the app and told us what they thought. We did **not** run the timed tasks in section 3 with them or fill in observer sheets, so `usability-results.csv` stays empty for them. These are the team's notes of what each person said, **not their exact words**.
+
+| Person | Who | What they said (team's notes) |
+|---|---|---|
+| U-01 | A shop owner who sells water | A wonderful app. It lets him easily sell water to customers, and tell them if they have packed too little. |
+| U-02 | A school teacher | Great. It lets a school buy the right amount of water for a desert trip. It would have helped on their last trip, where they packed far too much and carried the extra weight. |
+| U-03, U-04, U-05 | Not recorded | Really easy to use and nice looking. They can open it quickly to work out the water. They praised the design. |
+| One of the five (not recorded which) | | "Can't I just ask Google or another AI? What's the point of this app if I only calculate the amount of water to take?" |
+
+**What we learned**
+
+- **Nobody mentioned counting bottles.** People saw a water calculator, which is the part we care about least. The bottle count, which tests our claim, did not come across. One person said, fairly, that a calculator on its own is something Google or a chatbot can do. Our answer is in the README's Hard questions, but the app needs to make the counting part obvious, not only the README.
+- **Two people we hadn't planned for found a use.** A shop owner wants to use it at the counter when selling water; a teacher wants it for school trips. Both are routes to more kits (README, section 6). Neither is an agreement.
+- **Over-packing.** The teacher's group carried far too much water last time. More water bought means more bottles, so sizing the order is part of the bottle problem, not separate from it.
+
+**Not recorded, so we can't report it:** the date of each session, phone and language, age group and consent for U-03 to U-05, where each person camps, and task times. From now on we use the observer sheet in section 4 for every tester.
+
+### Timed task results
 
 **To be filled after the sessions.**
 
