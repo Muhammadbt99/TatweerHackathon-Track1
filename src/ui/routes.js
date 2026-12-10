@@ -1,0 +1,20 @@
+// Which screen a "#link" opens. Pure, so the tests can check every case.
+
+export const SCREEN_IDS = ['start', 'plan', 'camp', 'result', 'count', 'sources'];
+
+// Links from version 1 (in messages and printed sheets) still work.
+const OLD_LINKS = { welcome: 'plan', before: 'plan', challenge: 'plan', trip: 'camp', after: 'result', results: 'result' };
+
+// Opened with no link (or an unknown one): the most useful tab.
+function homeTab(trip) {
+  if (!trip) return 'plan';
+  return trip.end ? 'result' : 'camp';
+}
+
+export function pickScreen(link, { consent, trip }) {
+  const wanted = OLD_LINKS[link] ?? link;
+  if (wanted === 'sources') return wanted; // judges can read the sources first
+  if (!consent) return 'start';
+  if (wanted === 'start' || !SCREEN_IDS.includes(wanted)) return homeTab(trip);
+  return wanted;
+}

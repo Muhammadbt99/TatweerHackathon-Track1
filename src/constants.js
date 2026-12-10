@@ -13,7 +13,7 @@
 
 // App version. Bump this AND CACHE_VERSION in sw.js on every release,
 // so phones always pick up the newest files.
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '2.0.0';
 
 const WHO_TN9 = {
   source: 'WHO Technical Note 9: How much water is needed in emergencies (prepared for WHO by WEDC)',
@@ -142,4 +142,5 @@ export const LIMITS = {
   extraLitres: { min: 0, max: 20 },
   bottles: { min: 0, max: 5000 },
   jugs: { min: 0, max: 200 },
+  minutes: { min: 1, max: 480 },
 };

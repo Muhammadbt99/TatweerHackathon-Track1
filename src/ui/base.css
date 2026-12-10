@@ -1,227 +1,106 @@
 /* Refill Camp: colours, fonts and basic page rules.
 
-   The look: Liwa desert camping at golden hour (and at night in dark mode).
-   Sand and dune orange are the ground; clear water blue is the jugs and
-   every main button; hot plastic pink is the small bottles and waste.
+   The look is a camping trip in Liwa, and it changes with the trip:
+   golden morning (Plan), starry night (Camp), sunrise (Result).
+   src/scene/scene.js sets data-time on <html>; the colours follow it.
 
    Rules we keep:
-   - Readable in bright sun: body text is at least 16 px, and every colour
-     pair for text passes WCAG AA (most pass AAA). Numbers are in the notes.
-   - Information is never shown by colour alone: there is always a word,
-     an icon, a pattern or an outline too.
-   - "inline-start/end" instead of left/right, so Arabic (right-to-left)
-     flips by itself.
-   - Every colour is a named variable below. Features use these names too,
-     so light and dark mode work everywhere. */
+   - Readable in bright sun: text is at least 16 px, and every text colour
+     passes WCAG AA (numbers in the notes).
+   - Colour is never the only sign: there is always a word or a picture too.
+   - "inline-start/end" instead of left/right, so Arabic flips by itself. */
 
 :root {
-  color-scheme: light dark;
-
-  /* Sky, sand and cards */
-  --sky: #fde8c6;
-  --sky-low: #f6c27e;        /* golden glow near the horizon */
-  --ground: #f8e5c3;         /* page background */
-  --ground-2: #f0cd97;       /* deeper sand */
-  --card: #fff6e7;
-  --field: #fffdf8;          /* inside of input boxes */
-  --ink: #2a1508;            /* text: 16:1 on card */
-  --muted: #69431f;          /* hints: 8:1 on card, 7:1 on sand */
-  --rule: #d7ac74;           /* thin lines (decoration only) */
-  --line: #8a5a2b;           /* box borders: 5.5:1 on card */
-
-  /* Dunes */
-  --dune: #c4501d;           /* flat dune fields; white text 4.6:1 */
-  --dune-deep: #8f3611;      /* shadowed dune; cream text 7.1:1 */
-  --dune-light: #f0894a;     /* sunlit crests */
-  --dune-ink: #9a3a12;       /* dune-coloured text: 6.6:1 on card */
-  --on-dune: #fff4e6;         /* text on dune-deep: 7.1:1 */
-  --on-dune-field: #ffffff;   /* text on the bright dune field: 4.7:1 */
-  --far-1: #f1ba80;
-  --far-2: #e5975a;
-  --camel: #c27a4e;
-  --sun: #fff7e2;
-  --glow: #ffd98f;
-  --star: transparent;       /* stars only show at night */
-  --tent-lit: #fff6e8;
-  --tent-shade: #e9cfa9;
-  --tent-door: #3a1c0c;
-
-  /* Water (jugs, main buttons, good news) */
-  --water: #0a81cb;          /* drawings */
-  --water-deep: #05588e;
-  --water-light: #93d5f8;
-  --water-ink: #05568a;      /* water-coloured text: 7.2:1 on card */
-  --water-soft: #e3f2fb;     /* chosen boxes */
-  --action: #05588e;         /* main buttons: white text 7.5:1 */
-  --on-action: #ffffff;
-
-  /* Plastic (small bottles, waste, problems) */
-  --plastic: #ea1870;        /* drawings */
-  --plastic-ink: #a80b4e;    /* plastic-coloured text: 6.9:1 on card */
+  color-scheme: light;
+  --card: #fff6e7;          /* the panel */
+  --field: #fffdf8;         /* number boxes */
+  --ink: #2a1508;           /* text: 16:1 on card */
+  --muted: #69431f;         /* hints: 8:1 on card */
+  --rule: #eddcbc;          /* thin lines, decoration only */
+  --line: #8a5a2b;          /* box edges: 5.5:1 on card */
+  --water: #0a81cb;         /* drawings */
+  --water-ink: #05568a;     /* water-blue text: 7:1 on card */
+  --water-soft: #dff0fb;
+  --plastic: #ea1870;       /* drawings */
+  --plastic-ink: #a80b4e;   /* pink text: 7:1 on card */
   --plastic-soft: #fde4ee;
-  --danger: #a80b4e;
-  --on-danger: #ffffff;
-  --bottle: #f4fbfe;
-  --bottle-line: #7ba3b8;
-  --warn-soft: #fbe2b4;
+  --action: #05588e;        /* main buttons: white text 7.5:1 */
+  --action-2: #0a71b3;
+  --on-action: #ffffff;
+  --on-sky: #2a1508;        /* words on the sky */
+  --giant: #05588e;
+  --tile: #fffdf8;
+  --shade: rgb(90 40 8 / 0.16);
 
-  --shadow: 0 1px 0 rgb(42 21 8 / 0.06), 0 10px 24px -14px rgb(42 21 8 / 0.35);
-  --radius: 16px;
-  --radius-small: 12px;
-  --tap: 56px;               /* thumb size, above the 48 px minimum */
-  --page: 72rem;             /* widest content */
-  --column: 44rem;           /* comfortable reading width */
-
-  --font-text: 'Readex Pro', 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans Arabic', sans-serif;
-  --font-display: 'Reem Kufi', 'Readex Pro', 'Trebuchet MS', system-ui, sans-serif;
+  --panel: 27rem;           /* the controls' width on a computer */
+  --strip: 0rem;            /* height of the "Example data" strip */
+  --round: 1.75rem;
+  --head: 'Reem Kufi', 'Readex Pro', system-ui, sans-serif;
+  --text: 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
 }
 
-/* Night at camp: the same names, dark colours. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sky: #2a1d26;
-    --sky-low: #5a3329;
-    --ground: #3a2720;
-    --ground-2: #45302a;
-    --card: #2d1f1a;
-    --field: #241813;
-    --ink: #f8e9d6;
-    --muted: #dcc3a6;
-    --rule: #674a3b;
-    --line: #b39074;
-    --dune: #8c3c1c;
-    --dune-deep: #682b15;
-    --dune-light: #b8582c;
-    --dune-ink: #f6a173;
-    --on-dune: #fff4e6;
-    --on-dune-field: #fff4e6;
-    --far-1: #5d3c37;
-    --far-2: #70402f;
-    --camel: #4a2c27;
-    --sun: #f3ebdc;
-    --glow: #6e4b4a;
-    --star: #fff4e0;
-    --tent-lit: #ead8bf;
-    --tent-shade: #b89f80;
-    --tent-door: #1d0e06;
-    --water: #4fb3f3;
-    --water-deep: #2179b8;
-    --water-light: #bde6fb;
-    --water-ink: #95d4f9;
-    --water-soft: #12304a;
-    --action: #4fb3f3;
-    --on-action: #0b2233;
-    --plastic: #ff5f9f;
-    --plastic-ink: #ff98c1;
-    --plastic-soft: #3d1825;
-    --danger: #ff98c1;
-    --on-danger: #1a0a10;
-    --bottle: #deeff8;
-    --bottle-line: #8aaec2;
-    --warn-soft: #4a3020;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 12px 28px -16px rgb(0 0 0 / 0.7);
-  }
+:root[data-time="night"] {
+  color-scheme: dark;
+  --card: #142238;
+  --field: #0d182a;
+  --ink: #f8e9d6;           /* 14:1 on card */
+  --muted: #d3c2ae;         /* 9:1 on card */
+  --rule: #2b3b55;
+  --line: #8b9cb8;
+  --water: #4fb3f3;
+  --water-ink: #a9dcfb;
+  --water-soft: #24405a;
+  --plastic: #ff5f9f;
+  --plastic-ink: #ff98c1;
+  --plastic-soft: #47203a;
+  --action: #ffb95f;        /* firelight: dark text 9:1 */
+  --action-2: #ffcb84;
+  --on-action: #2a1508;
+  --on-sky: #fff3e0;
+  --giant: #fff3e0;
+  --tile: #1d2d47;
+  --shade: rgb(0 0 0 / 0.4);
 }
+:root[data-time="sunrise"] { --card: #fff8ee; }
 
-* { box-sizing: border-box; }
-
-/* Elements with the hidden attribute must stay hidden, even buttons. */
-[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  background: var(--ground);
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--ground);
+  font: 400 100%/1.5 var(--text);
   color: var(--ink);
-  font-family: var(--font-text);
-  font-size: 1.0625rem;  /* 17 px: easy to read outdoors */
-  line-height: 1.55;
-  overflow-x: clip;
+  background: #b8481a;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
+:root[data-time="night"] { background: #151a26; }
+body { margin: 0; min-block-size: 100vh; min-block-size: 100svh; overflow-x: hidden; }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+/* Reem Kufi's English spaces are very narrow. */
+:lang(en) h1, :lang(en) h2, :lang(en) h3, :lang(en) .brand, :lang(en) .answer-words b { word-spacing: 0.12em; }
+h1:focus, h2:focus { outline: none; } /* focused only to guide screen readers */
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--water-ink); }
+[hidden] { display: none !important; }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  margin: 0;
-}
+:focus-visible { outline: 3px solid var(--water-ink); outline-offset: 3px; border-radius: 0.5rem; }
+.sky :focus-visible, .top :focus-visible { outline-color: var(--on-sky); }
 
-h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); }
-h2 { font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem); }
-h3 { font-size: 1.2rem; }
-p { margin: 0 0 0.75rem; }
-h1:focus { outline: none; }
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-a { color: var(--water-ink); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.icon { inline-size: 1.4em; block-size: 1.4em; flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .icon-flip { transform: scaleX(-1); }
 
-/* A clear focus ring for keyboard users, on every control. */
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
+.hint { color: var(--muted); }
 
-.visually-hidden {
-  position: absolute !important;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+.app-alert { position: fixed; inset: 0 0 auto; z-index: 30; padding: 0.75rem 1rem; background: #a80b4e; color: #fff; }
+.noscript { padding: 2rem; }
 
-.lede { font-size: 1.125rem; max-width: 60ch; }
-.hint { color: var(--muted); font-size: 1rem; }
-/* A link at the end of a hint still gets a 48 px tall tap area, so it is easy
-   to hit outdoors. inline-flex keeps it inside the sentence. */
-.hint a { display: inline-flex; align-items: center; min-height: 48px; }
-.strong { font-weight: 700; }
-.kicker { margin: 0; color: var(--muted); font-weight: 600; font-size: 1rem; }
-
-/* Icons are drawn with lines in the current text colour. */
-.icon {
-  inline-size: 1.4em;
-  block-size: 1.4em;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Arrows point the other way in right-to-left languages. */
-[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
-:lang(ar) .flip-ar { transform: scaleX(-1); }
-
-/* Arabic letters join up, so no extra or squeezed letter spacing. */
-:lang(ar) h1,
-:lang(ar) h2,
-:lang(ar) h3 { letter-spacing: 0; }
-
-.noscript {
-  margin: 1rem;
-  padding: 1rem;
-  background: var(--card);
-  border: 2px solid var(--plastic-ink);
-  border-radius: var(--radius);
-  font-weight: 700;
-}
-
-/* Less motion when the phone asks for it. */
+/* Motion is decoration only. Turned off when the phone asks for less. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    scroll-behavior: auto !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

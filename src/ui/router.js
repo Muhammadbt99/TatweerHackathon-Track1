@@ -1,83 +1,50 @@
 // Moving between screens with the part of the address after "#":
-// #welcome, #plan, #before, #trip, #after, #results, #sources, plus any
-// screen a feature adds (for example #challenge).
+// #plan, #camp, #result, #count and #sources.
 //
-// A screen is an object: { id, titleKey, render(ctx), ... } and can say:
-//   public: true      open it even before the consent boxes are ticked
-//   needsTrip: true   no trip yet? go to #plan instead
-//   redirect(ctx)     return another screen's id to send people there
-//                     (Results does this when the trip isn't finished)
+// A screen is an object: { id, time, titleKey, render(ctx), scene(ctx) }
+//   time   'morning', 'night' or 'sunrise': which scene is behind it
+//   scene  (optional) puts the right things in the scene
 
 import { t } from '../strings.js';
 import { h } from './dom.js';
+import { pickScreen } from './routes.js';
 
-export function createRouter({ ctx, mount, onShow }) {
-  const screens = new Map();
-  let flashText = null;
+export function createRouter({ ctx, mount, screens, onShow }) {
   let currentId = null;
 
-  function add(screen) {
-    screens.set(screen.id, screen);
-  }
-
-  // Opened with no #screen (or an unknown one): pick the most useful one.
-  function homeScreen() {
-    const trip = ctx.state.trip;
-    if (!trip) return 'plan';
-    if (trip.end) return 'results';
-    if (!trip.baseline) return 'before';
-    return 'trip';
-  }
-
-  // Some screens only make sense after earlier steps, so we send people to
-  // the step they still need.
-  function pickScreen(wanted) {
-    const screen = screens.get(wanted);
-    if (screen?.public) return wanted;
-    if (!ctx.hasConsent()) return 'welcome';
-    if (!screen) return homeScreen();
-    if (screen.needsTrip && !ctx.state.trip) return 'plan';
-    const elsewhere = screen.redirect?.(ctx);
-    return elsewhere && elsewhere !== wanted ? pickScreen(elsewhere) : wanted;
-  }
-
   function show(id, moveFocus) {
-    const screen = screens.get(id);
-    const section = h('section', { id: `screen-${id}`, class: ['screen', `screen-${id}`] });
+    const screen = screens.find((s) => s.id === id);
+    const section = h('section', { class: ['screen', `screen-${id}`] });
     try {
       section.append(...[screen.render(ctx)].flat(Infinity).filter(Boolean));
+      ctx.scene.show(screen.time, id);
+      screen.scene?.(ctx);
     } catch (err) {
       // A broken screen should say so, not leave a blank page.
       console.error(`Screen "${id}" failed`, err);
-      section.append(h('h1', { tabindex: '-1' }, t(screen.titleKey)), h('p', { class: 'form-error' }, t('app.error')));
+      section.append(h('div', { class: 'panel' }, h('h1', {}, t('app.name')), h('p', { class: 'form-error' }, t('app.error'))));
     }
-    // The heading gets focus on every new screen, for screen readers.
     const heading = section.querySelector('h1');
-    if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading?.setAttribute('tabindex', '-1');
     mount().replaceChildren(section);
     currentId = id;
     document.title = t('common.title', { screen: t(screen.titleKey) });
-    onShow(id, flashText);
-    flashText = null;
+    onShow(id);
     if (moveFocus) {
       window.scrollTo(0, 0);
-      heading?.focus({ preventScroll: true });
+      heading?.focus({ preventScroll: true }); // so screen readers start here
     }
   }
 
   function route({ moveFocus = true } = {}) {
     const wanted = location.hash.replace('#', '');
-    const id = pickScreen(wanted);
-    if (id !== wanted) {
-      // Fix the address bar without adding an extra Back step.
-      history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
-    }
+    const id = pickScreen(wanted, { consent: ctx.hasConsent(), trip: ctx.state.trip });
+    // Fix the address bar without adding an extra Back step.
+    if (id !== wanted) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
     show(id, moveFocus);
   }
 
-  // Go to a screen, optionally with a short message to show there.
-  function go(id, message = null) {
-    flashText = message;
+  function go(id) {
     if (location.hash === `#${id}`) route();
     else location.hash = `#${id}`;
   }
@@ -87,13 +54,5 @@ export function createRouter({ ctx, mount, onShow }) {
     route({ moveFocus: false });
   }
 
-  return {
-    add,
-    go,
-    start,
-    // Draw the current screen again (for example after the language changed).
-    refresh: () => show(currentId ?? pickScreen(location.hash.replace('#', '')), false),
-    get current() { return currentId; },
-    get screens() { return [...screens.values()]; },
-  };
+  return { go, start, refresh: () => show(currentId, false), get current() { return currentId; } };
 }

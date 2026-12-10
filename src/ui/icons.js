@@ -39,11 +39,18 @@ const PATHS = {
   globe: [circle(12, 12, 9), 'M3 12h18', 'M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'],
   trash: ['M4 7h16', 'M9.5 7V4.5h5V7', 'M6.5 7l1 13.5h9l1-13.5'],
   count: ['M4 5h16v14H4z', 'M8 9v6', 'M11 9v6', 'M14 9v6', 'M17 8.5 7 15.5'],
+  dots: ['M5.5 12h.01', 'M12 12h.01', 'M18.5 12h.01'],
+  undo: ['M8 5 3.5 9.5 8 14', 'M4 9.5h10a5.5 5.5 0 0 1 0 11h-4'],
+  coin: [circle(12, 12, 9), 'M12 7v10', 'M14.8 9.3c-.6-.9-1.6-1.2-2.8-1.2-3.5 0-3.5 3.7 0 3.9s3.5 3.9 0 3.9c-1.3 0-2.3-.4-2.9-1.4'],
+  sunrise: ['M2.5 18.5h19', 'M6.5 18.5a5.5 5.5 0 0 1 11 0', 'M12 3.5v5', 'M9.8 5.7 12 3.5l2.2 2.2', 'M4.5 10.5l1.6 1.6', 'M19.5 10.5l-1.6 1.6'],
+  down: ['M6 9.5l6 6 6-6'],
+  save: ['M12 3.5v11', 'M7.5 10.5 12 15l4.5-4.5', 'M5 19.5h14'],
+  picture: ['M3.5 4.5h17v15h-17z', circle(15.8, 9.5, 1.8), 'M3.5 16c3-2.6 6-3.4 9-2s5.5 1 8-.8'],
   chart: ['M4 4v16h16', 'M8 16v-5', 'M12 16V8', 'M16 16v-3'],
 };
 
 // Icon names that point "forward": they flip in right-to-left languages.
-const FLIPS = new Set(['arrow', 'back']);
+const FLIPS = new Set(['arrow', 'back', 'undo']);
 // The Arabic question mark is a mirror image (؟), so this one turns too,
 // but only in Arabic (see base.css).
 const FLIPS_IN_ARABIC = new Set(['question']);
