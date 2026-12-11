@@ -439,7 +439,7 @@ export default {
       url: 'https://www.meteoswiss.admin.ch/dam/jcr:c1064242-4a6e-4df2-8d21-96e68d1def7a/Beaufort_Tabelle_en.pdf',
       where: 'Table, row 7 "Near Gale": 28-33 kt, 13.9-17.1 m/s, "50-61" km/h, on land "Whole trees in motion, difficult to walk against the wind." Row 4 "Moderate Breeze" (20-28 km/h) already "Rises dust and loose paper". The table gives the average wind; using its 50 km/h for the day\'s strongest gust (Open-Meteo wind_gusts_10m_max) is our choice. We found no published wind or dust warning line from the UAE National Center of Meteorology',
       checked: WIND_CHECKED,
-      basis: 'source',
+      basis: 'team choice',
     },
     {
       value: FORECAST_DAYS,

@@ -371,7 +371,7 @@ test('the wind line has a source row: the Beaufort scale, "Near Gale" from 50 km
   const row = weather.sources.find((r) => r.labelKey === 'weather.src.windLine.label');
   assert.ok(row);
   assert.equal(row.value, WIND_LINE_KMH);
-  assert.equal(row.basis, 'source');
+  assert.equal(row.basis, 'team choice'); // the number is Beaufort's; using it for gusts is our choice
   assert.match(row.url, /^https:\/\/www\.meteoswiss\.admin\.ch\//);
   assert.match(row.where, /Near Gale/);
   assert.match(row.where, /"50-61" km\/h/);
