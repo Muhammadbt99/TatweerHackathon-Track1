@@ -1,0 +1,54 @@
+/* "What we protect" (#nature) and its small card on the Camp tab.
+   Uses the app's colours from src/ui/base.css. The place ("Desert", "Sea",
+   "Camp spots") is always written, so colour is never the only sign. */
+
+/* --- the cards on the screen ---------------------------------------------- */
+.nature-cards { display: flex; flex-direction: column; gap: 1rem; }
+.nature-card {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  padding: 1rem 1rem 0.25rem; border-radius: 1.25rem;
+  background: var(--field); box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+.nature-card.is-camp { background: var(--plastic-soft); box-shadow: none; }
+.nature-head { display: flex; align-items: center; gap: 0.75rem; }
+.nature-head h2 { font: 700 1.35rem/1.2 var(--head); }
+.nature-place { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.is-sea .nature-place { color: var(--water-ink); }
+.is-camp .nature-place { color: var(--plastic-ink); }
+
+/* The drawings: strokes in the text colour, like the icons. */
+.nature-drawing, .nature-card-drawing {
+  flex: none; fill: none; stroke: currentcolor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.nature-drawing { inline-size: 3.5rem; block-size: 3.5rem; color: var(--ink); }
+.is-sea .nature-drawing { color: var(--water-ink); }
+.is-camp .nature-drawing { color: var(--plastic-ink); }
+
+.nature-harm { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 500; }
+.nature-harm .icon { margin-block-start: 0.1em; color: var(--plastic-ink); }
+.nature-from li { display: flex; flex-direction: column; }
+.nature-from .link { min-block-size: 2.5rem; }
+
+/* --- what a family can do -------------------------------------------------- */
+.nature-do {
+  margin-block: 1.25rem 1rem; padding: 0.75rem 1rem; border-radius: 1rem;
+  background: var(--water-soft); color: var(--water-ink);
+}
+.nature-do h2 { display: flex; align-items: center; gap: 0.5rem; font: 700 1.15rem/1.3 var(--head); margin-block-end: 0.25rem; }
+.nature-do p { font-weight: 500; }
+
+/* --- the small card on the Camp tab: on the night sky, like "Before you
+   drive home" ------------------------------------------------------------- */
+.nature-card-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  inline-size: 100%; min-block-size: 3.75rem; padding: 0.6rem 1rem;
+  border-radius: 1.25rem; text-decoration: none;
+  background: rgb(12 24 42 / 0.72); color: #fff3e0;
+  box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.45);
+}
+.nature-card-link:focus-visible { outline: 3px solid #fff3e0; outline-offset: 3px; }
+.nature-card-drawing { inline-size: 2.5rem; block-size: 2.5rem; }
+.nature-card-words { display: flex; flex-direction: column; line-height: 1.3; }
+.nature-card-words span { font-size: 0.95rem; }
+.nature-go { margin-inline-start: auto; }
