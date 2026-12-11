@@ -270,6 +270,7 @@ export default {
   'sources.group.prices': 'Prices',
   'sources.group.claim': 'Our claim',
   'sources.group.other': 'More numbers',
+  'sources.group.features': 'Numbers from extra features',
   'about.text': 'Made by two high-school students for the Tatweer Hackathon (Edition 2, Track 1: Environment). No accounts, no tracking, no ads. Works offline after the first visit.',
   'about.version': 'Version {v}',
   'delete.button': 'Delete all my data',

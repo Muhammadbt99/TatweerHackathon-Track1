@@ -34,17 +34,29 @@ function valueText(key, c) {
 // can find them. <bdi> keeps their quotes and brackets in order in Arabic.
 const original = (text) => h('bdi', { lang: 'en', dir: 'ltr' }, text);
 
-function sourceItem(key) {
-  const c = CONSTANTS[key];
+// One source. `row` has the same fields as a figure in constants.js.
+function sourceItem({ label, value, note, row }) {
   return h('li', { class: 'source' },
-    h('h3', {}, t(`const.${key}.label`)),
-    h('p', { class: 'source-value' }, valueText(key, c)),
-    h('p', {}, t(`const.${key}.note`)),
-    c.url && h('a', { class: 'link', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, original(c.source)),
+    h('h3', {}, label),
+    h('p', { class: 'source-value' }, value),
+    note && h('p', {}, note),
+    row.url && h('a', { class: 'link', href: row.url, target: '_blank', rel: 'noopener noreferrer' }, original(row.source)),
     h('p', { class: 'hint' },
-      c.where && [original(c.where), h('br')],
-      `${t(`sources.basis.${c.basis}`)} · ${t('sources.checked', { date: formatDate(c.checked) })}`));
+      row.where && [original(row.where), h('br')],
+      `${t(`sources.basis.${row.basis}`)} · ${t('sources.checked', { date: formatDate(row.checked) })}`));
 }
+
+const constantItem = (key) => sourceItem({
+  label: t(`const.${key}.label`), value: valueText(key, CONSTANTS[key]), note: t(`const.${key}.note`), row: CONSTANTS[key],
+});
+
+// A row added by an extra feature (its `sources` list).
+const featureItem = (row) => sourceItem({
+  label: t(row.labelKey),
+  value: t(row.valueKey, { v: typeof row.value === 'number' ? formatNumber(row.value, 2) : '' }),
+  note: row.noteKey ? t(row.noteKey) : null,
+  row,
+});
 
 export default {
   id: 'sources',
@@ -56,13 +68,17 @@ export default {
     ctx.scene.setPlan(plan, planWater(plan));
   },
 
-  render() {
+  render(ctx) {
+    const featureRows = ctx.features?.sources ?? [];
     return [
       h('div', { class: 'sky' }, h('h1', {}, t('nav.sources')), h('p', { class: 'lede' }, t('sources.lede'))),
       h('div', { class: 'panel' },
         groupedConstantKeys().map((g) => h('section', { class: 'source-group' },
           h('h2', {}, t(`sources.group.${g.id}`)),
-          h('ul', {}, g.keys.map(sourceItem)))),
+          h('ul', {}, g.keys.map(constantItem)))),
+        featureRows.length > 0 && h('section', { class: 'source-group' },
+          h('h2', {}, t('sources.group.features')),
+          h('ul', {}, featureRows.map(featureItem))),
         h('p', { class: 'hint' }, t('about.text'))),
     ];
   },

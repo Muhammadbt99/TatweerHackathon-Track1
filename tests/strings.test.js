@@ -24,8 +24,12 @@ function walk(folder) {
 }
 
 // All words the app can know: core English plus every feature's English.
+// A feature folder that is not in the registry yet still has its own words.
 const allEnglish = { ...en };
 for (const feature of FEATURES) Object.assign(allEnglish, feature.strings?.en ?? {});
+for (const path of walk('src/features/').filter((p) => p.endsWith('/strings.en.js'))) {
+  Object.assign(allEnglish, (await import(new URL(path, root))).default);
+}
 
 test('every t("...") key used in the JavaScript exists', () => {
   const files = ['app.js', ...walk('src/').filter((path) => path.endsWith('.js') && !path.startsWith('src/lang/'))];
