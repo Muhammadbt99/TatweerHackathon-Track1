@@ -13,6 +13,7 @@ A kit and a simple phone app that help families camp in the desert with less sin
 | School | GEMS Westminster School Sharjah |
 | Status | Version 2.5.0 works, with 462 automated tests passing. Testing with real people starts on 11 December 2026. |
 | Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
+| Self-running demo | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/demo/>** plays the app by itself with example data, for a stall or a projector. |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
 <img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
@@ -266,7 +267,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 python tools/serve.py . 8080
 ```
 
-Then open <http://localhost:8080/?demo=1>.
+Then open <http://localhost:8080/?demo=1>. The self-running demo for a stall or a projector is at <http://localhost:8080/demo/> (online: <https://muhammadbt99.github.io/TatweerHackathon-Track1/demo/>).
 
 **Run the tests** (needs Node.js, nothing to install): `npm test`. GitHub also runs them on every push (the badge at the top).
 

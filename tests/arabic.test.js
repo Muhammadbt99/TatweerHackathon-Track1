@@ -14,6 +14,7 @@ import { t, plural, setLanguage, getLanguage, formatNumber, formatMoney, formatD
 import { startLanguage, applyLanguage, otherLanguage } from '../src/ui/language.js';
 import { createKeyStore } from '../src/ui/storage.js';
 import { resultFacts } from '../src/screens/result.js';
+import { NOT_OUR_WORDS, LOOSE_UNIT } from './arabic-words.js';
 
 // Runs `fn` with the app in one language, then goes back to English.
 function inLanguage(code, fn) {
@@ -117,21 +118,10 @@ test('Arabic units are words, and a number never gets split from its unit', () =
   const tables = [['src/lang/ar.js', ar], ...FEATURES.map((f) => [`feature ${f.id}`, f.strings?.ar ?? {}])];
   for (const [where, table] of tables) {
     for (const [key, text] of Object.entries(table)) {
-      assert.doesNotMatch(text, /(\d|\})[ \t](لتر|لترات|درهم|مل|درجة|كم|°م)(?=[\s.,،)]|$)/, `${where} ${key}: use \\u00A0 between the number and its unit`);
+      assert.doesNotMatch(text, LOOSE_UNIT, `${where} ${key}: use \\u00A0 between the number and its unit`);
     }
   }
 });
-
-// One word for each idea, everywhere (docs/arabic-glossary.md). These are
-// words a helper once used instead of the chosen one.
-const NOT_OUR_WORDS = [
-  [/زجاج(ة|ات)/, 'a small bottle is عبوة (not زجاجة)'],
-  [/عبوات? كبيرة/, 'the big jug is جالون (not عبوة كبيرة)'],
-  [/ادّ?عاء/, 'our claim is الفرضية (not ادعاء)'],
-  [/سلة النفايات|نفاياتكم/, 'the family\'s rubbish is القمامة'],
-  [/(^|\s)اعدّوا/, 'count is عُدّوا (اعدّوا means "get ready")'],
-  [/"/, 'quotes in Arabic are « »'],
-];
 
 test('the Arabic uses the glossary\'s words everywhere (core and every feature)', () => {
   const tables = [['src/lang/ar.js', ar], ...FEATURES.map((f) => [`feature ${f.id}`, f.strings?.ar ?? {}])];

@@ -17,8 +17,11 @@ function walk(folder) {
   });
 }
 
-const APP_JS = ['app.js', ...walk('src/').filter((path) => path.endsWith('.js'))];
-const APP_CSS = walk('src/').filter((path) => path.endsWith('.css')).concat(['fonts/fonts.css']);
+// The app's code, and the self-running demo page's (demo/): the same rules for both.
+const APP_JS = ['app.js', ...walk('src/'), ...walk('demo/')].filter((path) => path.endsWith('.js'));
+const APP_CSS = [...walk('src/'), ...walk('demo/')].filter((path) => path.endsWith('.css')).concat(['fonts/fonts.css']);
+// The pages a browser opens: the app, and the demo that plays it.
+const PAGES = ['index.html', 'demo/index.html'];
 
 // The list in sw.js.
 function serviceWorkerFiles() {
@@ -28,6 +31,14 @@ function serviceWorkerFiles() {
 }
 
 // --- the offline list -------------------------------------------------------------
+
+test('the list holds only files, never a folder (the website copies each one)', () => {
+  for (const path of serviceWorkerFiles()) {
+    if (path === './') continue;
+    assert.ok(!path.endsWith('/'), `a folder in the list: ${path}`);
+  }
+  assert.ok(serviceWorkerFiles().includes('./demo/index.html'), 'the demo page must be published too');
+});
 
 test('every file the service worker saves exists', () => {
   for (const path of serviceWorkerFiles()) {
@@ -44,8 +55,9 @@ test('the offline list in sw.js is up to date (if not: npm run precache)', async
   assert.equal(withAppFiles(sw, expected), sw);
 });
 
-// Follows every import, stylesheet, font and feature file from index.html,
-// the way the browser does, and checks each one is saved for offline use.
+// Follows every import, stylesheet, font and feature file from each page,
+// the way the browser does, and checks each one is saved for offline use
+// (that list is also what the website publishes).
 test('every file the app loads is saved for offline use', () => {
   const saved = new Set(serviceWorkerFiles());
   const seen = new Set();
@@ -58,7 +70,9 @@ test('every file the app loads is saved for offline use', () => {
       queue.push(path);
     }
   };
-  for (const m of read('index.html').matchAll(/(?:href|src)="([^"]+)"/g)) add('index.html', m[1]);
+  for (const page of PAGES) {
+    for (const m of read(page).matchAll(/(?:href|src)="([^"]+)"/g)) add(page, m[1]);
+  }
   while (queue.length > 0) {
     const path = queue.shift();
     assert.ok(existsSync(new URL(path, root)), `the app loads a missing file: ${path}`);
@@ -137,9 +151,10 @@ test('the service worker answers the app\'s own files (network first, saved copy
 // --- links and safety -------------------------------------------------------------------
 
 test('pages use relative links only (works from a GitHub Pages sub-path)', () => {
-  const html = read('index.html');
-  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    assert.doesNotMatch(m[1], /^(\/|https?:)/, `absolute link in index.html: ${m[1]}`);
+  for (const page of PAGES) {
+    for (const m of read(page).matchAll(/(?:href|src)="([^"]+)"/g)) {
+      assert.doesNotMatch(m[1], /^(\/|https?:)/, `absolute link in ${page}: ${m[1]}`);
+    }
   }
   for (const file of APP_CSS) {
     for (const m of read(file).matchAll(/url\(\s*['"]?([^'")]+)/g)) {
@@ -155,8 +170,10 @@ test('pages use relative links only (works from a GitHub Pages sub-path)', () =>
 });
 
 test('no file loads anything from another website (no CDN, no font website, no trackers)', () => {
-  const html = withoutComments(read('index.html'));
-  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic|cdn\.|unpkg|jsdelivr|googletagmanager|analytics/i);
+  for (const page of PAGES) {
+    const html = withoutComments(read(page));
+    assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic|cdn\.|unpkg|jsdelivr|googletagmanager|analytics/i, page);
+  }
   for (const file of APP_CSS) assert.doesNotMatch(read(file), /@import\s+url\(\s*['"]?https?:/i, file);
   for (const file of APP_JS) {
     const code = withoutComments(read(file));

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refill Camp: how it works</title>
+  <meta name="description" content="Refill Camp plays by itself with example data: plan the water, count at camp, see the result.">
+  <meta name="theme-color" content="#fde3b5">
+  <!-- Relative links only, so the page works from any folder (for example GitHub Pages). -->
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="preload" href="../fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <!-- The self-running demo for a stall or a projector. The real app plays
+       inside the phone (the iframe, always with ?demo=1: example data that
+       is never saved or sent). demo.js moves it from scene to scene and
+       writes the words (demo/captions.js) next to it. -->
+  <main class="stage">
+    <div class="device-cell" id="device-cell">
+      <div class="device-box" id="device-box">
+        <div class="device" id="device">
+          <iframe id="app-frame" class="app-frame" title="Refill Camp, playing by itself with example data" tabindex="-1"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <section class="story" aria-labelledby="scene-title">
+      <header class="brand">
+        <img class="brand-icon" src="../icons/icon.svg" alt="" width="56" height="56">
+        <p class="brand-words"><span class="brand-name" lang="en" dir="ltr">Refill Camp</span> <span id="heading" class="brand-sub">How it works, step by step</span></p>
+        <button type="button" id="demo-lang" class="ctl ctl-quiet ctl-lang"></button>
+      </header>
+
+      <div class="progress">
+        <p class="step"><span id="step">Step 1 of 10</span> <span id="paused" class="paused" hidden>Paused</span></p>
+        <ol id="ticks" class="ticks" aria-label="Steps of the demo"></ol>
+      </div>
+
+      <div id="story-body" class="story-body">
+        <h1 id="scene-title" class="scene-title">Plan the water</h1>
+        <p id="scene-text" class="scene-text"></p>
+      </div>
+
+      <div class="bottom">
+        <div class="controls">
+          <button type="button" id="demo-back" class="ctl ctl-soft ctl-back"></button>
+          <button type="button" id="demo-pause" class="ctl ctl-main"></button>
+          <button type="button" id="demo-next" class="ctl ctl-soft ctl-next"></button>
+        </div>
+        <aside class="try" aria-labelledby="try-title">
+          <div id="qr" class="try-qr"></div>
+          <p class="try-words"><strong id="try-title">Try it on your phone</strong> <span id="address" class="address" dir="ltr" lang="en"><span id="address-host" dir="ltr"></span><span id="address-path" dir="ltr"></span></span></p>
+        </aside>
+      </div>
+
+      <p id="example" class="note">The app here shows example data. Nothing is saved or sent.</p>
+    </section>
+  </main>
+  <noscript><p class="noscript">This demo needs JavaScript turned on.</p></noscript>
+</body>
+</html>

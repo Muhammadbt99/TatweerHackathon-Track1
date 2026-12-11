@@ -17,6 +17,11 @@ const CACHE_VERSION = 'refillcamp-2.5.0';
 const APP_FILES = [
   './',
   './app.js',
+  './demo/captions.js',
+  './demo/demo.css',
+  './demo/demo.js',
+  './demo/index.html',
+  './demo/scenes.js',
   './fonts/fonts.css',
   './fonts/readex-pro-arabic.woff2',
   './fonts/readex-pro-latin.woff2',

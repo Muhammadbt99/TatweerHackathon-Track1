@@ -11,7 +11,10 @@
 // Which files are saved:
 //   index.html, app.js, manifest.webmanifest, everything in icons/,
 //   the fonts (.woff2 and fonts.css), and every .js and .css file in src/,
-//   but in src/features/ only the folders of features in the registry.
+//   but in src/features/ only the folders of features in the registry,
+//   and the self-running demo page (every .html, .js and .css in demo/).
+// Only files, never a folder: the website workflow copies this list
+// (.github/workflows/pages.yml), so a file left out is not published.
 // Never saved: licences and notes (.txt, .md), and anything inside a
 // folder called "no-precache".
 
@@ -52,6 +55,7 @@ export function appFiles(root, featureIds) {
     if (feature && !featureIds.includes(feature[1])) continue; // not in the registry
     files.push(path);
   }
+  files.push(...walk(root, 'demo').filter((path) => /\.(html|js|css)$/.test(path)));
   return ['./', ...files.filter((path) => !isSkipped(path)).sort().map((path) => `./${path}`)];
 }
 
