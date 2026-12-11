@@ -13,6 +13,7 @@ import { button, stepper, choices, tickBox, fold, tripSteps } from '../ui/compon
 import { readWholeNumber, setFieldError, radioValue, focusFirstError } from '../ui/forms.js';
 import { askSure } from '../ui/sheet.js';
 import { askLastTrip } from './before-sheet.js';
+import { renderWidgets } from '../ui/features.js';
 
 // What a new family sees first; they change it to their own numbers.
 const FIRST_PLAN = { people: 4, days: 2, weather: 'normal', cooking: true, washing: true, extraLitresPerPersonDay: 0 };
@@ -95,6 +96,8 @@ export default {
           { value: 'hot', label: t('plan.weatherHot'), iconName: 'hot' },
         ],
       }),
+      // Extra features (for example the forecast) can add something here.
+      renderWidgets(ctx.features?.planWidgets ?? [], { ...ctx, trip, planForm: { read: readPlan, setWeather } }),
       under,
       button({ id: 'plan-start', type: 'submit', iconEnd: 'arrow', label: t(ongoing ? 'plan.update' : 'plan.go') }),
       !ongoing && h('p', { class: 'count-hint' }, t('plan.countHint')),
@@ -132,6 +135,14 @@ export default {
         washing: form.querySelector('#p-washing').checked,
         extraLitresPerPersonDay: read[2].value,
       };
+    }
+
+    // Lets a feature pick the weather for the family (they can still change it).
+    function setWeather(value) {
+      const radio = form.querySelector(`input[name="weather"][value="${value === 'hot' ? 'hot' : 'normal'}"]`);
+      if (!radio) return;
+      radio.checked = true;
+      update();
     }
 
     // Runs every time something changes.
