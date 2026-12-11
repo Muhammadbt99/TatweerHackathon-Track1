@@ -9,5 +9,6 @@ import order from './order/index.js';
 import board from './board/index.js';
 import avalanche from './avalanche/index.js';
 import kits from './kits/index.js';
+import history from './history/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history];
