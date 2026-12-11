@@ -14,6 +14,10 @@
 // again. With no signal, a date too far ahead or missing days, the choice
 // is left as it is.
 //
+// If any trip day's strongest gust is forecast at 50 km/h or more, the box
+// also shows a wind warning (tie down the tent, keep the jugs low). That is
+// advice only: it never changes litres, jugs or Normal / Hot.
+//
 // The box never saves the plan: the plan's own button does that as usual.
 // The forecast is kept on this phone ("refillcamp.forecast"), so it still
 // shows with no signal at camp, with the time it was checked. Example mode
@@ -28,14 +32,16 @@ import { icon } from '../../ui/icons.js';
 import { button } from '../../ui/components.js';
 import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
-  TOWNS, HOT_LINE_C, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
-  tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isSavedForecast, isFresh, isSavedPick,
+  TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
+  tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
+  isSavedForecast, isFresh, hasWind, isSavedPick,
 } from './forecast.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 
 const ID = 'weather';
 const CHECKED = '2026-12-08';
+const WIND_CHECKED = '2026-12-12';
 
 // The credit's names stay exactly as they are, in every language.
 const OPEN_METEO = 'Open-Meteo.com';
@@ -60,6 +66,7 @@ const watchedForms = new WeakSet(); // plan forms we already listen to
 // --- small helpers for words and dates ------------------------------------------
 
 const degrees = (maxC) => t('weather.degrees', { n: formatNumber(roundC(maxC), 0) });
+const kmh = (gustKmh) => t('weather.kmh', { n: formatNumber(roundKmh(gustKmh), 0) });
 
 // "2026-12-11" as "Fri" and "11 Dec", in the chosen language.
 function dayPart(day, options) {
@@ -68,6 +75,12 @@ function dayPart(day, options) {
 }
 const weekday = (day) => dayPart(day, { weekday: 'short' });
 const dayMonth = (day) => dayPart(day, { day: 'numeric', month: 'short' });
+
+// "Sat 13 Dec and Sun 14 Dec", joined the way the chosen language joins a list.
+function dayList(days) {
+  const names = days.map((day) => `${weekday(day.date)} ${dayMonth(day.date)}`);
+  return new Intl.ListFormat(languageInfo().locale, { type: 'conjunction' }).format(names);
+}
 
 function datesText(from, to) {
   return from === to ? formatDate(from) : t('weather.dates', { from: formatDate(from), to: formatDate(to) });
@@ -126,16 +139,30 @@ function sunArt(kind) {
     svg('circle', { class: 'weather-disc', cx: 20, cy: 20, r }));
 }
 
-// One day in the strip: day name, date, sun, highest temperature.
+// Three gusting lines, for a day with strong wind. (The words say it too.)
+function windArt() {
+  const path = (d) => svg('path', { d });
+  return svg('svg', { class: 'weather-wind', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' },
+    path('M3 8h11a3 3 0 1 0-3-3'),
+    path('M3 12h16a3 3 0 1 1-3 3'),
+    path('M3 16h7'));
+}
+
+// One day in the strip: day name, date, sun, highest temperature, and a
+// wind tag with the gust on a day at or over the wind line.
 function dayTile(day) {
   const known = day.maxC !== null;
   const hot = isHot(day.maxC);
-  return h('li', { class: ['weather-day', hot && 'is-hot', !known && 'is-unknown'] },
+  const windy = isWindy(day.gustKmh);
+  return h('li', { class: ['weather-day', hot && 'is-hot', !known && 'is-unknown', windy && 'is-windy'] },
     h('span', { class: 'weather-dayname' }, weekday(day.date)),
     h('span', { class: 'weather-date' }, dayMonth(day.date)),
     sunArt(known ? (hot ? 'hot' : 'sun') : 'unknown'),
     h('span', { class: 'weather-temp' }, known ? degrees(day.maxC) : t('weather.notYet')),
-    hot && h('span', { class: 'weather-tag' }, t('weather.hotTag')));
+    hot && h('span', { class: 'weather-tag' }, t('weather.hotTag')),
+    windy && h('span', { class: 'weather-wind-tag' },
+      h('span', { class: 'weather-wind-word' }, windArt(), t('weather.windTag')),
+      h('span', { class: 'weather-wind-speed' }, kmh(day.gustKmh))));
 }
 
 // Wraps "Open-Meteo.com" in the text in a <bdi> that never breaks, so an
@@ -183,11 +210,14 @@ function forecastView(shown) {
   const days = shown.days;
   const choice = chooseWeather(days);
   const known = days.filter((day) => day.maxC !== null);
+  const wind = windWarning(days);
   return h('div', { class: 'weather-result' },
     h('h3', { class: 'weather-result-title' }, t('weather.forecastFor', { town: t(`weather.town.${shown.town}`) })),
     h('p', { class: 'hint weather-checked' }, checkedText(shown.fetchedAt)),
     h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
     choice && h('p', { class: 'weather-why' }, whySentence(shown, choice)),
+    wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
+      h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }))),
     known.length < days.length && known.length > 0
       && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('weather.partial', { date: formatDate(known[known.length - 1].date) }))),
     credit());
@@ -336,7 +366,8 @@ function render(ctx) {
     if (!box.isConnected || lastCtx !== ctx) return;
     watchForm(box.closest('form'));
     apply();
-    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved))) fetchAll();
+    // A young forecast saved by version 2.4.1 has no wind in it: fetch again.
+    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved))) fetchAll();
   }, 0);
   return box;
 }
@@ -400,13 +431,24 @@ export default {
       basis: 'team choice',
     },
     {
+      value: WIND_LINE_KMH,
+      labelKey: 'weather.src.windLine.label',
+      valueKey: 'weather.src.windLine.value',
+      noteKey: 'weather.src.windLine.note',
+      source: 'MeteoSwiss (Federal Office of Meteorology and Climatology): Table of medium wind speeds according to Beaufort Wind Scale (November 2023)',
+      url: 'https://www.meteoswiss.admin.ch/dam/jcr:c1064242-4a6e-4df2-8d21-96e68d1def7a/Beaufort_Tabelle_en.pdf',
+      where: 'Table, row 7 "Near Gale": 28-33 kt, 13.9-17.1 m/s, "50-61" km/h, on land "Whole trees in motion, difficult to walk against the wind." Row 4 "Moderate Breeze" (20-28 km/h) already "Rises dust and loose paper". The table gives the average wind; using its 50 km/h for the day\'s strongest gust (Open-Meteo wind_gusts_10m_max) is our choice. We found no published wind or dust warning line from the UAE National Center of Meteorology',
+      checked: WIND_CHECKED,
+      basis: 'source',
+    },
+    {
       value: FORECAST_DAYS,
       labelKey: 'weather.src.openMeteo.label',
       valueKey: 'weather.src.openMeteo.value',
       noteKey: 'weather.src.openMeteo.note',
       source: 'Open-Meteo: Weather Forecast API (documentation, terms and licence)',
       url: 'https://open-meteo.com/en/docs',
-      where: 'Docs, "forecast_days": "Up to 16 days of forecast are possible". Terms (open-meteo.com/en/terms): free for non-commercial use, under 10,000 calls a day. Licence (open-meteo.com/en/licence): CC BY 4.0, credit "Weather data by Open-Meteo.com" with a link',
+      where: 'Docs, "forecast_days": "Up to 16 days of forecast are possible". Terms (open-meteo.com/en/terms): free for non-commercial use, under 10,000 calls a day. Licence (open-meteo.com/en/licence): CC BY 4.0, credit "Weather data by Open-Meteo.com" with a link. Daily variables (checked 2026-12-12): "wind_gusts_10m_max", "km/h", "Maximum wind speed and gusts on a day"',
       checked: CHECKED,
       basis: 'source',
     },

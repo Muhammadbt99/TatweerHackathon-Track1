@@ -114,3 +114,21 @@
 
 /* "Open-Meteo.com" inside a sentence stays on one line too. */
 .weather-name { white-space: nowrap; }
+
+/* A day with strong wind: a dashed outline, three gusting lines AND the
+   words "Gusts 53 km/h" (the warning sentence says it in full). */
+.weather-day.is-windy { border-style: dashed; border-color: var(--muted); }
+.weather-day.is-hot.is-windy { border-color: var(--plastic-ink); }
+.weather-wind-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: 0.2rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.weather-wind-word { display: inline-flex; align-items: center; gap: 0.2rem; }
+.weather-wind-speed { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.weather-wind { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
+.weather-wind path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

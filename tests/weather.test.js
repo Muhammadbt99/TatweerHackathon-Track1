@@ -1,8 +1,11 @@
 // Checks on the weather feature: the address it asks, how it reads the
 // answer, the hot/normal choice, what happens with no signal, where it saves,
 // and that its words follow the Arabic rules (docs/arabic-glossary.md).
-// The sample answer in tests/fixtures/ was saved from one real call to
-// Open-Meteo on 8 Dec 2026 (Liwa, the exact address forecastUrl makes).
+// Two real answers from Open-Meteo are saved in tests/fixtures/:
+//   open-meteo-liwa-2026-12-08.json        Liwa only, temperatures only: the
+//                                          address version 2.4.1 asked (no wind)
+//   open-meteo-all-towns-2026-12-12.json   all 6 towns, temperatures and wind
+//                                          gusts: exactly forecastUrl() today
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,14 +14,17 @@ import en from '../src/features/weather/strings.en.js';
 import ar from '../src/features/weather/strings.ar.js';
 import { featureProblems } from '../src/ui/features.js';
 import coreEn from '../src/lang/en.js';
+import { STRINGS, addStrings, setLanguage, t } from '../src/strings.js';
 import {
   API_URL, HOT_LINE_C, FORECAST_DAYS, SAVED_KEY, TOWNS, townById, dubaiToday, addDays, tripDates, dateProblem,
   forecastUrl, parseForecast, parseForecasts, tripForecast, chooseWeather, isHot, isSavedForecast, isFresh, isSavedPick,
-  getForecasts, townForRegion, PICK_KEY, FRESH_HOURS,
+  getForecasts, townForRegion, PICK_KEY, FRESH_HOURS, WIND_LINE_KMH, isWindy, windWarning, hasWind,
 } from '../src/features/weather/forecast.js';
 
 const fixtureUrl = new URL('./fixtures/open-meteo-liwa-2026-12-08.json', import.meta.url);
 const fixture = () => JSON.parse(readFileSync(fixtureUrl, 'utf8'));
+const allTownsUrl = new URL('./fixtures/open-meteo-all-towns-2026-12-12.json', import.meta.url);
+const allTowns = () => JSON.parse(readFileSync(allTownsUrl, 'utf8'));
 const liwa = townById('liwa');
 
 // --- the feature ------------------------------------------------------------------
@@ -98,12 +104,13 @@ test('the forecast address sends only the town\'s map point, no personal data', 
   assert.deepEqual(Object.fromEntries(url.searchParams), {
     latitude: '23.13',
     longitude: '53.8',
-    daily: 'temperature_2m_max',
+    daily: 'temperature_2m_max,wind_gusts_10m_max',
     timezone: 'Asia/Dubai',
     forecast_days: String(FORECAST_DAYS),
   });
-  // The sample answer was saved from exactly this address.
-  assert.equal(forecastUrl(liwa), 'https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.8&daily=temperature_2m_max&timezone=Asia%2FDubai&forecast_days=16');
+  assert.equal(forecastUrl(liwa), 'https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.8&daily=temperature_2m_max%2Cwind_gusts_10m_max&timezone=Asia%2FDubai&forecast_days=16');
+  // The all-towns sample answer was saved from exactly this address.
+  assert.equal(forecastUrl(), 'https://api.open-meteo.com/v1/forecast?latitude=23.13%2C23.65%2C24.11%2C24.1%2C24.08%2C23.65&longitude=53.8%2C53.65%2C52.73%2C53.49%2C51.76%2C53.7&daily=temperature_2m_max%2Cwind_gusts_10m_max&timezone=Asia%2FDubai&forecast_days=16');
 });
 
 test('every town has a fixed map point in Al Dhafra (2 decimals), words and a source row', () => {
@@ -163,9 +170,40 @@ test('we only ask for dates the forecast can reach', () => {
 test('reads the saved real answer: 16 days of highest temperatures', () => {
   const days = parseForecast(fixture());
   assert.equal(days.length, 16);
-  assert.deepEqual(days[0], { date: '2026-12-08', maxC: 32 });
-  assert.deepEqual(days[15], { date: '2026-12-23', maxC: 28.2 });
+  assert.deepEqual(days[0], { date: '2026-12-08', maxC: 32, gustKmh: null });
+  assert.deepEqual(days[15], { date: '2026-12-23', maxC: 28.2, gustKmh: null });
   assert.ok(days.every((day) => typeof day.maxC === 'number'));
+  assert.ok(days.every((day) => day.gustKmh === null), 'this older answer has no wind: unknown, not 0');
+});
+
+test('reads the real all-towns answer: temperatures and the strongest gust of each day', () => {
+  const byTown = parseForecasts(allTowns());
+  assert.deepEqual(Object.keys(byTown), TOWNS.map((town) => town.id));
+  assert.deepEqual(byTown.liwa[0], { date: '2026-12-12', maxC: 23.8, gustKmh: 41.4 });
+  assert.deepEqual(byTown.mirfa[8], { date: '2026-12-20', maxC: 20.8, gustKmh: 53.3 });
+  // The last day had no numbers at all in this answer: kept as unknown.
+  assert.deepEqual(byTown.sila[15], { date: '2026-12-27', maxC: null, gustKmh: null });
+  for (const answer of allTowns()) assert.equal(answer.daily_units.wind_gusts_10m_max, 'km/h');
+});
+
+test('a problem with the wind never throws away the temperatures', () => {
+  const [one] = allTowns();
+  const noGusts = structuredClone(one);
+  delete noGusts.daily.wind_gusts_10m_max;
+  const knots = structuredClone(one);
+  knots.daily_units.wind_gusts_10m_max = 'kn';
+  const short = structuredClone(one);
+  short.daily.wind_gusts_10m_max.pop();
+  const odd = structuredClone(one);
+  odd.daily.wind_gusts_10m_max[2] = 'windy';
+  for (const answer of [noGusts, knots, short]) {
+    const days = parseForecast(answer);
+    assert.equal(days.length, 16);
+    assert.equal(days[0].maxC, 23.8);
+    assert.ok(days.every((day) => day.gustKmh === null));
+  }
+  assert.equal(parseForecast(odd)[2].gustKmh, null);
+  assert.equal(parseForecast(odd)[0].gustKmh, 41.4);
 });
 
 test('an answer that looks wrong is refused, and a missing number is kept as "no forecast"', () => {
@@ -191,13 +229,13 @@ test('a trip with a day over 30 °C is hot; otherwise normal', () => {
   // 11-13 Dec: 23.1, 23.8, 25.2 °C
   const cool = chooseWeather(tripForecast(days, tripDates('2026-12-11', 3)));
   assert.equal(cool.weather, 'normal');
-  assert.deepEqual(cool.day, { date: '2026-12-13', maxC: 25.2 }, 'the hottest day is named');
+  assert.deepEqual(cool.day, { date: '2026-12-13', maxC: 25.2, gustKmh: null }, 'the hottest day is named');
   // 9-11 Dec: 31.3 °C on the first day
   const warm = chooseWeather(tripForecast(days, tripDates('2026-12-09', 3)));
   assert.equal(warm.weather, 'hot');
-  assert.deepEqual(warm.day, { date: '2026-12-09', maxC: 31.3 }, 'the hottest day is named');
+  assert.deepEqual(warm.day, { date: '2026-12-09', maxC: 31.3, gustKmh: null }, 'the hottest day is named');
   // 8-9 Dec: 32 then 31.3 °C, so "up to 32 °C"
-  assert.deepEqual(chooseWeather(tripForecast(days, tripDates('2026-12-08', 2))).day, { date: '2026-12-08', maxC: 32 });
+  assert.deepEqual(chooseWeather(tripForecast(days, tripDates('2026-12-08', 2))).day, { date: '2026-12-08', maxC: 32, gustKmh: null });
 });
 
 test('we round to whole degrees first, so the decision matches the number shown', () => {
@@ -229,8 +267,117 @@ test('days past the end of the forecast have no number, and are not guessed', ()
   const trip = tripForecast(days, tripDates('2026-12-22', 4));
   assert.deepEqual(trip.map((d) => d.maxC), [25.7, 28.2, null, null]);
   assert.equal(chooseWeather(trip).weather, null, 'cool so far, but two days unknown: leave the choice alone');
-  assert.deepEqual(chooseWeather(trip).day, { date: '2026-12-23', maxC: 28.2 });
+  assert.deepEqual(chooseWeather(trip).day, { date: '2026-12-23', maxC: 28.2, gustKmh: null });
+  assert.deepEqual(trip.map((d) => d.gustKmh), [null, null, null, null]);
   assert.equal(chooseWeather(tripForecast(days, tripDates('2027-01-05', 2))), null, 'nothing known: no choice');
+});
+
+// --- the wind warning (advice only) ---------------------------------------------------
+
+test('the wind line is 50 km/h, at or above, on the whole number shown', () => {
+  assert.equal(WIND_LINE_KMH, 50);
+  assert.equal(isWindy(50), true, 'at the line warns');
+  assert.equal(isWindy(49.5), true, 'shown as 50 km/h, so it warns');
+  assert.equal(isWindy(49.4), false, 'shown as 49 km/h');
+  assert.equal(isWindy(62), true);
+  assert.equal(isWindy(null), false, 'unknown wind never warns');
+  assert.equal(isWindy(undefined), false);
+});
+
+test('the warning names every windy trip day and the strongest gust', () => {
+  const day = (date, gustKmh, maxC = 25) => ({ date, maxC, gustKmh });
+  assert.equal(windWarning([day('2026-12-12', 41.4), day('2026-12-13', 33.8)]), null);
+  assert.equal(windWarning([day('2026-12-12', null), day('2026-12-13', null)]), null);
+  assert.equal(windWarning([]), null);
+  const two = windWarning([day('2026-12-19', 42.1), day('2026-12-20', 53.3), day('2026-12-21', 50.8)]);
+  assert.deepEqual(two.days.map((d) => d.date), ['2026-12-20', '2026-12-21']);
+  assert.deepEqual(two.strongest, day('2026-12-20', 53.3));
+  // The real answer: Al Mirfa, on the coast, 19-21 Dec.
+  const mirfa = parseForecasts(allTowns()).mirfa;
+  const wind = windWarning(tripForecast(mirfa, tripDates('2026-12-19', 3)));
+  assert.deepEqual(wind.days.map((d) => d.date), ['2026-12-20', '2026-12-21']);
+  assert.equal(wind.strongest.gustKmh, 53.3);
+  // Liwa the same days: no gust reaches 50 km/h, so no warning.
+  assert.equal(windWarning(tripForecast(parseForecasts(allTowns()).liwa, tripDates('2026-12-19', 3))), null);
+});
+
+test('the wind warning is advice only: Normal / Hot is the same with or without wind', () => {
+  const calm = [{ date: '2026-12-20', maxC: 24, gustKmh: 10 }, { date: '2026-12-21', maxC: 33, gustKmh: 12 }];
+  const stormy = calm.map((d) => ({ ...d, gustKmh: 90 }));
+  assert.equal(chooseWeather(stormy).weather, chooseWeather(calm).weather);
+  assert.equal(chooseWeather(stormy).day.maxC, chooseWeather(calm).day.maxC);
+  const cool = [{ date: '2026-12-20', maxC: 24, gustKmh: 70 }];
+  assert.equal(chooseWeather(cool).weather, 'normal', 'strong wind does not make a trip "hot"');
+  // The box only ever sets the weather from chooseWeather, never from the wind.
+  const code = withoutComments(read('../src/features/weather/index.js'));
+  assert.deepEqual([...code.matchAll(/setWeather\(([^)]*)\)/g)].map((m) => m[1]), ['now.choice.weather']);
+});
+
+test('a forecast saved by version 2.4.1 (no wind) is still shown, with no warning, and fetched again', () => {
+  const old = { fetchedAt: '2026-12-11T10:00:00.000Z', towns: { liwa: [{ date: '2026-12-12', maxC: 23.8 }, { date: '2026-12-13', maxC: 25.5 }] } };
+  assert.equal(isSavedForecast(old), true, 'still good to show with no signal');
+  assert.equal(hasWind(old), false, 'the Plan tab asks again, even if it is young');
+  const trip = tripForecast(old.towns.liwa, tripDates('2026-12-12', 2));
+  assert.deepEqual(trip, [{ date: '2026-12-12', maxC: 23.8, gustKmh: null }, { date: '2026-12-13', maxC: 25.5, gustKmh: null }]);
+  assert.equal(windWarning(trip), null);
+  assert.equal(chooseWeather(trip).weather, 'normal', 'the temperatures still work');
+  // A new forecast has the wind (even when Open-Meteo had no number for a day).
+  const now = { fetchedAt: '2026-12-12T10:00:00.000Z', towns: parseForecasts(allTowns()) };
+  assert.equal(isSavedForecast(now), true);
+  assert.equal(hasWind(JSON.parse(JSON.stringify(now))), true, 'null gusts survive saving');
+  assert.equal(isSavedForecast({ ...now, towns: { liwa: [{ date: '2026-12-12', maxC: 23.8, gustKmh: 'strong' }] } }), false);
+  // Only the Plan tab's fetch check uses hasWind.
+  assert.match(withoutComments(read('../src/features/weather/index.js')), /isFresh\(saved\) && hasWind\(saved\)/);
+});
+
+// Loads the weather words for one test, and removes them after.
+function inLanguage(code, fn) {
+  const added = Object.entries(weather.strings).map(([lang, table]) => {
+    const missing = Object.fromEntries(Object.entries(table).filter(([key]) => !(key in STRINGS[lang])));
+    addStrings(lang, missing);
+    return [lang, Object.keys(missing)];
+  });
+  try {
+    setLanguage(code);
+    return fn();
+  } finally {
+    setLanguage('en');
+    for (const [lang, keys] of added) for (const key of keys) delete STRINGS[lang][key];
+  }
+}
+
+test('the wind warning has words in English and Arabic', () => {
+  const vars = { days: 'X', speed: 'Y' };
+  inLanguage('en', () => {
+    assert.equal(t('weather.kmh', { n: 55 }), '55 km/h');
+    assert.equal(t('weather.windTag'), 'Gusts');
+    assert.equal(
+      t('weather.windWarning', { days: 'Sat 13 Dec', speed: '55 km/h' }),
+      'Strong wind forecast on Sat 13 Dec (gusts up to 55 km/h): tie down the tent, keep the jugs low and covered, and watch for blowing sand.',
+    );
+    assert.doesNotMatch(t('weather.windWarning', vars), /sandstorm|dust storm/i, 'the forecast has no dust: say wind, not "sandstorm"');
+  });
+  inLanguage('ar', () => {
+    assert.equal(t('weather.kmh', { n: 55 }), '55\u00A0كم/س', 'a no-break space joins the number and its unit');
+    assert.match(t('weather.windWarning', vars), /رياح قوية/);
+    assert.match(t('weather.windWarning', vars), /الجالونات/, 'the jug is جالون (glossary)');
+    assert.doesNotMatch(t('weather.windWarning', vars), /عاصفة رملية/, 'not a "sandstorm"');
+    assert.equal(t('weather.windTag'), 'هبّات');
+  });
+  assert.equal(ar['weather.src.windLine.value'], 'هبّات بسرعة {v}\u00A0كم/س أو أكثر');
+});
+
+test('the wind line has a source row: the Beaufort scale, "Near Gale" from 50 km/h', () => {
+  const row = weather.sources.find((r) => r.labelKey === 'weather.src.windLine.label');
+  assert.ok(row);
+  assert.equal(row.value, WIND_LINE_KMH);
+  assert.equal(row.basis, 'source');
+  assert.match(row.url, /^https:\/\/www\.meteoswiss\.admin\.ch\//);
+  assert.match(row.where, /Near Gale/);
+  assert.match(row.where, /"50-61" km\/h/);
+  assert.match(row.where, /our choice/, 'using it for gusts is said to be ours');
+  assert.equal(row.checked, '2026-12-12');
+  assert.match(en['weather.src.windLine.note'], /advice only/);
 });
 
 test('only a good saved forecast is shown again', () => {
@@ -278,6 +425,7 @@ test('one request asks for every town, in order, and the answer is read town by 
   assert.equal(url.searchParams.get('latitude'), TOWNS.map((town) => String(town.lat)).join(','));
   assert.equal(url.searchParams.get('longitude'), TOWNS.map((town) => String(town.lon)).join(','));
   assert.deepEqual([...url.searchParams.keys()].sort(), ['daily', 'forecast_days', 'latitude', 'longitude', 'timezone']);
+  assert.deepEqual(url.searchParams.get('daily').split(','), ['temperature_2m_max', 'wind_gusts_10m_max'], 'only these two numbers each day');
   const one = fixture();
   const byTown = parseForecasts(TOWNS.map(() => one));
   assert.deepEqual(Object.keys(byTown), TOWNS.map((town) => town.id));
