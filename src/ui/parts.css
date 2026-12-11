@@ -79,6 +79,10 @@
 .sky { block-size: 47vh; padding: 4.5rem 1.25rem 0; color: var(--on-sky); flex: none; }
 .sky h1 { font-size: clamp(2rem, 5vh, 2.6rem); text-shadow: 0 0.1rem 1.25rem rgb(255 246 226 / 0.55); }
 [data-time="night"] .sky h1 { text-shadow: 0 0.15rem 1.25rem rgb(5 10 25 / 0.6); }
+/* The sentence under a heading can cross the tent and people, so it gets a
+   tighter, stronger glow of the sky's own colour to stay readable. */
+.sky .lede { text-shadow: 0 0 0.35rem rgb(255 246 226 / 0.9), 0 0 1rem rgb(255 246 226 / 0.7); }
+[data-time="night"] .sky .lede { text-shadow: 0 0 0.35rem rgb(5 10 25 / 0.9), 0 0 1rem rgb(5 10 25 / 0.7); }
 .lede { margin-block-start: 0.5rem; font-size: 1.125rem; font-weight: 500; max-inline-size: 26rem; }
 .panel {
   flex: 1;
