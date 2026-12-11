@@ -14,6 +14,14 @@ export const API_URL = 'https://api.open-meteo.com/v1/forecast';
 // Team choice: the same line as the plan's "Hot, over 30 °C" option.
 export const HOT_LINE_C = 30;
 
+// A day whose strongest gust is forecast at or above this many km/h gets a
+// wind warning. 50 km/h is where force 7, "Near Gale", starts on the
+// Beaufort scale (MeteoSwiss table, on the Sources screen): "Whole trees in
+// motion, difficult to walk against the wind." The table is for the average
+// wind; we use the same number for the day's strongest gust (our choice).
+// The warning is advice only: it never changes litres, jugs or Normal / Hot.
+export const WIND_LINE_KMH = 50;
+
 // Where the last forecast is kept on this phone ("refillcamp.forecast").
 // Not "feature.weather": app.js deletes that old name on every start.
 export const SAVED_KEY = 'forecast';
@@ -83,20 +91,34 @@ export function dateProblem(start, today) {
 }
 
 // The address we ask. Only the towns' map points and what we want back:
-// the highest temperature of each day, in UAE time, for the next 16 days.
+// the highest temperature and the strongest wind gust of each day, in UAE
+// time, for the next 16 days.
 // Takes one town or a list (Open-Meteo answers a list in the same order).
 export function forecastUrl(towns = TOWNS) {
   const list = Array.isArray(towns) ? towns : [towns];
   const url = new URL(API_URL);
   url.searchParams.set('latitude', list.map((town) => String(town.lat)).join(','));
   url.searchParams.set('longitude', list.map((town) => String(town.lon)).join(','));
-  url.searchParams.set('daily', 'temperature_2m_max');
+  url.searchParams.set('daily', 'temperature_2m_max,wind_gusts_10m_max');
   url.searchParams.set('timezone', 'Asia/Dubai');
   url.searchParams.set('forecast_days', String(FORECAST_DAYS));
   return url.href;
 }
 
-// Reads Open-Meteo's answer. Returns [{ date, maxC }] (maxC is null when
+const asNumber = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+
+// The strongest gust of each day in km/h, or all null when the answer has
+// none we can trust (missing, wrong length, or not in km/h). A problem with
+// the wind never throws away the temperatures.
+function readGusts(json, length) {
+  const gusts = json.daily?.wind_gusts_10m_max;
+  if (!Array.isArray(gusts) || gusts.length !== length || json.daily_units?.wind_gusts_10m_max !== 'km/h') {
+    return Array(length).fill(null);
+  }
+  return gusts.map(asNumber);
+}
+
+// Reads Open-Meteo's answer. Returns [{ date, maxC, gustKmh }] (null when
 // Open-Meteo has no number for that day), or null if the answer looks wrong.
 export function parseForecast(json) {
   const daily = json?.daily;
@@ -104,11 +126,11 @@ export function parseForecast(json) {
   const temps = daily?.temperature_2m_max;
   if (!Array.isArray(dates) || !Array.isArray(temps) || dates.length !== temps.length || dates.length === 0) return null;
   if (json.daily_units?.temperature_2m_max !== '°C') return null;
+  const gusts = readGusts(json, dates.length);
   const days = [];
   for (let i = 0; i < dates.length; i += 1) {
     if (!isDay(dates[i])) return null;
-    const t = temps[i];
-    days.push({ date: dates[i], maxC: typeof t === 'number' && Number.isFinite(t) ? t : null });
+    days.push({ date: dates[i], maxC: asNumber(temps[i]), gustKmh: gusts[i] });
   }
   return days;
 }
@@ -128,10 +150,14 @@ export function parseForecasts(json, towns = TOWNS) {
 }
 
 // The trip's own days, picked out of the 16-day forecast. A day the forecast
-// does not reach yet gets maxC: null.
+// does not reach yet gets maxC: null and gustKmh: null. So does the wind of
+// a forecast saved by version 2.4.1, which had no gusts.
 export function tripForecast(forecastDays, dates) {
-  const byDate = new Map(forecastDays.map((day) => [day.date, day.maxC]));
-  return dates.map((date) => ({ date, maxC: byDate.get(date) ?? null }));
+  const byDate = new Map(forecastDays.map((day) => [day.date, day]));
+  return dates.map((date) => {
+    const day = byDate.get(date);
+    return { date, maxC: day?.maxC ?? null, gustKmh: day?.gustKmh ?? null };
+  });
 }
 
 // We show whole degrees (like a weather app), and we compare the same whole
@@ -139,6 +165,22 @@ export function tripForecast(forecastDays, dates) {
 // "Hot, over 30 °C" means 31 °C or more on screen.
 export const roundC = (maxC) => Math.round(maxC);
 export const isHot = (maxC, line = HOT_LINE_C) => maxC !== null && roundC(maxC) > line;
+
+// Wind: whole km/h on screen, and the same whole number against the line,
+// so "gusts up to 50 km/h" always comes with a warning.
+export const roundKmh = (gustKmh) => Math.round(gustKmh);
+export const isWindy = (gustKmh, line = WIND_LINE_KMH) => typeof gustKmh === 'number' && roundKmh(gustKmh) >= line;
+
+// The wind warning: the trip days whose strongest gust is at or above the
+// line, and the strongest of them (for "gusts up to 55 km/h"). Returns null
+// when no known day reaches it (unknown days never warn). Advice only: it
+// has nothing to do with chooseWeather.
+export function windWarning(days, line = WIND_LINE_KMH) {
+  const windy = days.filter((day) => isWindy(day.gustKmh, line));
+  if (windy.length === 0) return null;
+  const strongest = windy.reduce((x, y) => (y.gustKmh > x.gustKmh ? y : x));
+  return { days: windy, strongest };
+}
 
 // Hot or normal? Any one day over the line makes the trip "hot".
 // "normal" only when we know EVERY trip day: with days missing we can't
@@ -153,11 +195,14 @@ export function chooseWeather(days, line = HOT_LINE_C) {
   return { weather: known.length === days.length ? 'normal' : null, day: hottest };
 }
 
+const numberOrNull = (x) => x === null || typeof x === 'number';
 const isDays = (days) => Array.isArray(days) && days.length > 0
-  && days.every((day) => isDay(day?.date) && (day.maxC === null || typeof day.maxC === 'number'));
+  && days.every((day) => isDay(day?.date) && numberOrNull(day.maxC) && (day.gustKmh === undefined || numberOrNull(day.gustKmh)));
 
 // Is this a forecast we saved earlier (and not broken data)?
-// Saved shape: { fetchedAt, towns: { [town id]: [{ date, maxC }] } }.
+// Saved shape: { fetchedAt, towns: { [town id]: [{ date, maxC, gustKmh }] } }.
+// Version 2.4.1 saved the same shape with no gustKmh: it is still shown (its
+// wind is unknown, so no warning), and hasWind() says to fetch again.
 // (Version 2.4.0 saved one town's trip days; that shape is refused, so the
 // app simply fetches again.)
 export function isSavedForecast(saved) {
@@ -166,6 +211,14 @@ export function isSavedForecast(saved) {
   if (!towns || typeof towns !== 'object' || Array.isArray(towns)) return false;
   const ids = Object.keys(towns);
   return ids.length > 0 && ids.every((id) => townById(id) !== null && isDays(towns[id]));
+}
+
+// Was it saved with the wind in it? Every day read by this version has a
+// gustKmh (a number, or null when Open-Meteo had none); version 2.4.1's
+// days have no gustKmh at all. Without it, the Plan tab fetches again even
+// if the forecast is young, so the wind warning can show.
+export function hasWind(saved) {
+  return Object.values(saved.towns).every((days) => days.every((day) => 'gustKmh' in day));
 }
 
 // Is it young enough to use without asking again?
