@@ -1,0 +1,47 @@
+/* Refill station counter (#station): big, calm numbers, readable from across a stall. */
+
+.station-board {
+  display: flex; flex-direction: column; gap: 1.25rem;
+  margin: 0 0.75rem 1rem; padding: 1.25rem;
+  border-radius: 1.5rem; background: #fffdf8; box-shadow: 0 0.5rem 2rem var(--shade);
+  text-align: center;
+}
+.station-board:fullscreen { margin: 0; border-radius: 0; justify-content: safe center; overflow: auto; }
+
+.station-numbers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.station-number { display: flex; flex-direction: column; gap: 0.25rem; }
+.station-value {
+  font-size: clamp(3.5rem, 14vw, 9rem); font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.station-label { font-size: clamp(1.1rem, 2.6vw, 1.75rem); text-wrap: balance; }
+.station-number.is-bump .station-value { animation: station-bump 0.25s ease-out; }
+.station-cups .station-value { font-size: clamp(2.5rem, 8vw, 5rem); }
+
+.station-buttons { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.station-buttons .btn { min-block-size: 4.5rem; font-size: 1.4rem; }
+.station-small { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+
+.station-qr { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+
+@keyframes station-bump { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .station-number.is-bump .station-value { animation: none; }
+}
+
+/* --- a computer or a projector: the numbers fill the space beside the panel --- */
+@media (min-width: 60rem) {
+  .screen-station .sky {
+    z-index: 1; inset-inline-end: auto; max-inline-size: calc(100vw - var(--panel) - 5rem);
+    padding: 1rem 1.5rem; border-radius: 1.5rem; background: rgb(255 246 231 / 0.9);
+  }
+  .screen-station .sky h1 { font-size: 3rem; }
+  .station-board {
+    position: fixed; inset-block: var(--strip) 0; inset-inline: 0 var(--panel); z-index: 0;
+    margin: 0; padding: 19rem 2rem 2rem; border-radius: 0; box-shadow: none; overflow-y: auto; justify-content: safe center;
+  }
+  .station-value { font-size: clamp(3.5rem, min(7vw, 14vh), 8rem); }
+  .station-board:fullscreen { position: static; padding: 2rem; }
+  .station-board:fullscreen .station-value { font-size: clamp(4rem, min(10vw, 22vh), 11rem); }
+  [data-view="station"] .top .brand { padding-block: 0.35rem; padding-inline: 0.35rem 0.9rem; border-radius: 99px; background: rgb(255 246 231 / 0.9); }
+}
