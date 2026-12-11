@@ -12,5 +12,6 @@ import kits from './kits/index.js';
 import history from './history/index.js';
 import leave from './leave/index.js';
 import night from './night/index.js';
+import pack from './pack/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, night];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, night, pack];
