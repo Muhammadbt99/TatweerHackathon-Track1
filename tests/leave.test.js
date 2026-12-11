@@ -6,13 +6,25 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import leave, { countText } from '../src/features/leave/index.js';
 import { SAVED_KEY, ITEMS, SOURCES, readTicks, withTick, loadTicks, saveTick, allDone } from '../src/features/leave/leave.js';
-import { featureProblems, loadFeatures } from '../src/ui/features.js';
+import { featureProblems } from '../src/ui/features.js';
 import { createKeyStore } from '../src/ui/storage.js';
-import { setLanguage } from '../src/strings.js';
+import { STRINGS, addStrings, setLanguage } from '../src/strings.js';
 
-// The feature's words, in case it is not in the registry yet.
-loadFeatures([leave]);
-
+// Runs `fn` with the feature's words loaded. Only the words added here are
+// taken away again, so the registry checks still see each word added once.
+function withWords(fn) {
+  const added = Object.entries(leave.strings).map(([lang, table]) => {
+    const missing = Object.fromEntries(Object.entries(table).filter(([key]) => !(key in STRINGS[lang])));
+    addStrings(lang, missing);
+    return [lang, Object.keys(missing)];
+  });
+  try {
+    return fn();
+  } finally {
+    setLanguage('en');
+    for (const [lang, keys] of added) for (const key of keys) delete STRINGS[lang][key];
+  }
+}
 // A pretend phone storage, to check what really gets written.
 function fakeStorage() {
   const memory = new Map();
@@ -136,7 +148,7 @@ test('example mode never writes to the phone', () => {
   assert.equal(storage.memory.size, 0);
 });
 
-test('the card says "3 of 7 done", then thanks the family when all are ticked', () => {
+test('the card says "3 of 7 done", then thanks the family when all are ticked', () => withWords(() => {
   const total = ITEMS.length;
   setLanguage('en');
   assert.equal(countText([]), `0 of ${total} done`);
@@ -150,7 +162,7 @@ test('the card says "3 of 7 done", then thanks the family when all are ticked', 
   } finally {
     setLanguage('en');
   }
-});
+}));
 
 test('the feature never touches the trip', () => {
   const code = readFileSync(new URL('index.js', folder), 'utf8') + readFileSync(new URL('leave.js', folder), 'utf8');
