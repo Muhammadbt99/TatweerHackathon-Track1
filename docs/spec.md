@@ -1,6 +1,6 @@
-# Refill Camp: build spec (version 2.3.0)
+# Refill Camp: build spec (version 2.4.0)
 
-This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 10 Dec features below, until 19 Dec 2026 we only fix problems.**
+This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 11 Dec features below (version 2.4.0), until 19 Dec 2026 we only fix problems.**
 
 ## What we are building, and why
 
@@ -68,7 +68,7 @@ This file says what the app should do. If the code and this page disagree, fix o
 
 ## Extra features
 
-They plug in through `src/features/registry.js`. A feature can add a box to the Result tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Five are switched on:
+They plug in through `src/features/registry.js`. A feature can add a box to the Result, Plan or Camp tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Ten are switched on:
 
 | Feature | Where | What it does | Open before consent? |
 |---|---|---|---|
@@ -77,10 +77,15 @@ They plug in through `src/features/registry.js`. A feature can add a box to the 
 | Team results | `#board`, menu | Adds up the CSV files in `evidence/` (`npm run board`) and pasted rows: trips that reached 50% ("X of N", no % under 5), the gathering test by its pass rules, app-test tasks | Yes (only numbers; pasted rows stay on that phone) |
 | Bottle Avalanche | `#avalanche`, menu | Pick people, days and weather: the small bottles fall and fill the screen, then the big jugs that hold the same drinking water replace them. A QR code opens it on the audience's phones. Saves nothing. | Yes |
 | Kit library | `#kits`, menu | Which kits are lent, which came back ("X of N", never a %), deposits held, and a QR sticker per kit whose link (`?kit=K-03#kits`) opens that kit | No (it saves lends) |
+| Trip history | `#history`, menu; Result tab after 2 trips | Every trip on this phone: small bottles per person per day as bars, the change and the 50% goal. All numbers from `tripResults()`. Saves nothing. | No |
+| Packing list | `#pack`, menu; Camp and Plan tabs | Jugs, pump, one cup each, handle, rubbish bags, shade for the jugs. Numbers from the plan. Ticks saved per trip; printable. | No |
+| Before you drive home | Camp tab (a sheet) | 7 leave-no-trace ticks with a reason each, from EAD, the UAE Public Prosecution, UAE doctors and Leave No Trace (sources listed in the sheet). Ticks saved per trip. Doesn't change the trip. | No |
+| Night counting | Camp tab (a switch) | Dark, dim screen with very big tap buttons, and the screen stays on where the phone allows it. Same tap code; only the look changes. | No |
+| Weather forecast | Plan tab (under Normal / Hot) | On "Check the forecast", asks Open-Meteo.com for the forecast at a fixed town point (Liwa, Madinat Zayed, Ruwais, Al Dhafra; never the phone's location). If a trip day is over 30 °C it picks Hot, otherwise Normal, and says why; the family can change it. The only request to another website. | No |
 
 QR codes are made by `src/ui/qr.js` (no library) and always hold the public address (`src/ui/address.js`), so a sticker printed from a laptop still works on any phone. All numbers about water come from `planWater()`; no feature has maths of its own for how much to bring.
 
-Dropped because they were extra: live weather, badges and automatic bottle counting from photos (the best of 4 free AI tools got 2 of 8 real photos right).
+Live weather was dropped on 10 Dec as extra and brought back on 11 Dec, with the forecast now picking Normal or Hot. Still dropped: badges and automatic bottle counting from photos (the best of 4 free AI tools got 2 of 8 real photos right).
 
 ## Dates
 

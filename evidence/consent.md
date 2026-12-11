@@ -74,6 +74,8 @@ These are already in the messages in [survey.md](survey.md).
 
 **What is recorded.** Only numbers and short answers: people, days, normal or hot weather, jugs, bottles and other rubbish, where you usually camp (one of four broad choices, never an exact place), and a comment if you want to write one. The app saves no names, phone numbers, emails, photos or locations. The numbers stay on your phone unless you press Send. Like any website, the computer that runs our link can see your phone's internet address when you open it; we don't put it in our results. If you send by WhatsApp, we see your number as in any message; we never write it in our results.
 
+**The weather button (optional).** On the Plan tab you can check the forecast. Only when you press "Check the forecast", the app asks Open-Meteo.com, a free weather service, for the forecast at the town you pick from a list (Liwa / Tal Moreeb, Madinat Zayed, Ruwais, or somewhere else in Al Dhafra). It sends only that town's fixed map point: never your phone's location, and nothing about your family. Like any website, Open-Meteo can see your phone's internet address when it answers. The forecast is kept on your phone.
+
 **Where the results go.** We show the numbers to the hackathon judges, and may publish them on GitHub, a public website for code. Your family appears only as a trip code, like `RC-4F7K`. We may quote your comment, also only under the trip code.
 
 **Photos** are optional: no faces, no people, no car number plates. We remove location data.
@@ -103,6 +105,8 @@ These are already in the messages in [survey.md](survey.md).
 - **عائلة المقارنة:** خيّموا كما تفعلون عادةً، دون التطبيق، واملؤوا ورقة قصيرة قبل الرحلة وبعدها.
 
 **ما الذي يُسجَّل.** أرقام وإجابات قصيرة فقط: عدد الأشخاص والأيام، والطقس عادي أو حار، والجالونات، والعبوات وباقي القمامة، والمكان الذي تخيّمون فيه عادةً (أحد أربعة خيارات عامة، وليس مكانًا محددًا أبدًا)، وتعليق إذا أردتم كتابته. لا يحفظ التطبيق أسماء أو أرقام هواتف أو بريدًا إلكترونيًا أو صورًا أو مواقع. تبقى الأرقام على هاتفكم إلا إذا ضغطتم زر الإرسال. وكما في أي موقع إلكتروني، يمكن للجهاز الذي يشغّل رابطنا أن يرى عنوان الإنترنت الخاص بهاتفكم عند فتحه، لكننا لا نضعه في نتائجنا. وإذا أرسلتم عبر واتساب فسنرى رقمكم كما في أي رسالة، ولن نكتبه أبدًا في نتائجنا.
+
+**زر الطقس (اختياري).** يمكنكم في شاشة الخطة الاطّلاع على توقعات الطقس. لا يسأل التطبيق موقع Open-Meteo.com، وهو خدمة طقس مجانية، عن توقعات المدينة التي تختارونها من قائمة (ليوا / تل مرعب، أو مدينة زايد، أو الرويس، أو مكان آخر في الظفرة) إلا عندما تضغطون زر «اطّلعوا على التوقعات». ولا يرسل إلا نقطة تلك المدينة الثابتة على الخريطة، ولا يرسل أبدًا موقع هاتفكم أو أي شيء عن عائلتكم. وكما في أي موقع إلكتروني، يمكن لموقع Open-Meteo أن يرى عنوان الإنترنت الخاص بهاتفكم عندما يرد. تُحفظ التوقعات على هاتفكم.
 
 **أين تُنشر النتائج.** نعرض الأرقام على حكّام الهاكاثون، وقد ننشرها على GitHub، وهو موقع عام لنشر البرمجيات. لن تظهر عائلتكم إلا برمز الرحلة، مثل `RC-4F7K`. وقد ننقل تعليقكم كما هو، تحت رمز الرحلة فقط أيضًا.
 
