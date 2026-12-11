@@ -71,12 +71,15 @@ function checkedText(fetchedAt) {
   return t('weather.checkedOn', { date: formatDate(dubaiToday(when)), time });
 }
 
+// The newest forecast: one that could not be saved (phone full) wins over
+// an older saved one, so the words match what was just set.
 function savedForecast(ctx) {
+  if (view.unsaved) return view.unsaved;
   const saved = ctx.keys.get(SAVED_KEY, null);
-  return isSavedForecast(saved) ? saved : view.unsaved;
+  return isSavedForecast(saved) ? saved : null;
 }
 
-// Enter in a box inside the plan's form would send the plan. Not here.
+// Enter in the date box would send the plan's form. Not here.
 function noEnter(event) {
   if (event.key === 'Enter') event.preventDefault();
 }
@@ -172,7 +175,6 @@ function render(ctx) {
     id: 'weather-town',
     'aria-describedby': 'weather-town-hint',
     on: {
-      keydown: noEnter,
       change: (event) => {
         view.town = event.target.value;
         townHint.textContent = t(`weather.townHint.${view.town}`);
