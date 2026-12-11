@@ -60,7 +60,8 @@ const EMAIL = /\S+@\S+/g;
 // The note as it goes into the message: one line, no phone numbers or
 // emails, at most NOTE_MAX letters. Empty text gives ''.
 export function cleanNote(text) {
-  const one = String(text ?? '').replace(EMAIL, '…').replace(PHONE, '…').replace(/\s+/g, ' ').trim();
+  // Spaces first, so a number split over two lines is still found.
+  const one = String(text ?? '').replace(/\s+/g, ' ').replace(EMAIL, '…').replace(PHONE, '…').trim();
   return [...one].slice(0, NOTE_MAX).join('').trim();
 }
 

@@ -43,7 +43,7 @@ export default {
   'report.checked': 'Checked {date}',
 
   // --- the list on this phone ---
-  'report.past': 'Messages made on this phone',
+  'report.past': 'Spots you wrote up',
   'report.pastHint': 'We can\'t tell if a message was really sent: you press send yourself.',
   'report.clear': 'Clear this list',
   'report.clearSure': 'Clear the list of messages on this phone? The messages you sent stay in your chats.',

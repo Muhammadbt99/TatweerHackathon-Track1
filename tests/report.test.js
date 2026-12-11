@@ -177,6 +177,7 @@ test('the landmark: one line, at most NOTE_MAX letters, no phone numbers or emai
   assert.equal(cleanNote('call 050 123 4567 or +971501234567'), 'call … or …');
   assert.equal(cleanNote('اتصلوا ٠٥٠١٢٣٤٥٦٧'), 'اتصلوا …');
   assert.equal(cleanNote('mail me@example.com'), 'mail …');
+  assert.equal(cleanNote('call 050  123\n4567 please'), 'call … please', 'a number over two lines is still found');
   assert.equal(cleanNote('km 45, gate 3, 23.1323, 53.7966'), 'km 45, gate 3, 23.1323, 53.7966');
   await inLanguage('en', () => {
     const text = buildMessage({ ...SPOT, note: `${'x'.repeat(NOTE_MAX + 50)} 0501234567` });
