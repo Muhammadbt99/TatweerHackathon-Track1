@@ -27,7 +27,7 @@ export default {
   'nature.oryx.harm': 'In a fenced reserve in Saudi Arabia, 7 of 30 oryx died within one year from eating plastic litter.',
 
   'nature.plants.title': 'Ghaf trees and wild plants',
-  'nature.plants.why': 'The ghaf, the UAE\'s national tree, stays green in the harsh desert and helps animals and plants survive. Wild plants feed farm animals and give animals shade from the sun.',
+  'nature.plants.why': 'The ghaf, the UAE\'s national tree, stays green in the harsh desert and helps animals and plants survive. Wild plants feed farm animals and give animals shade, and Al Dhafra\'s Yaw Al Dibsa reserve is a last refuge for its native plants.',
   'nature.plants.harm': 'The Environment Agency says rubbish left behind damages the soil and the wildlife.',
 
   'nature.turtle.title': 'Sea turtles',

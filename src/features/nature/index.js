@@ -38,19 +38,38 @@ function pageLinks(card) {
   });
 }
 
+// Each card's words, written out key by key so every t('nature.…') call
+// is literal and checked by tests/strings.test.js. The facts are in the
+// same order as card.facts in cards.js (tests/nature.test.js checks that).
+export const CARD_WORDS = {
+  camel: () => ({ title: t('nature.camel.title'), facts: [t('nature.camel.why'), t('nature.camel.harm')] }),
+  oryx: () => ({ title: t('nature.oryx.title'), facts: [t('nature.oryx.why'), t('nature.oryx.harm')] }),
+  plants: () => ({ title: t('nature.plants.title'), facts: [t('nature.plants.why'), t('nature.plants.harm')] }),
+  turtle: () => ({ title: t('nature.turtle.title'), facts: [t('nature.turtle.why'), t('nature.turtle.harm')] }),
+  dugong: () => ({ title: t('nature.dugong.title'), facts: [t('nature.dugong.why'), t('nature.dugong.harm')] }),
+  threat: () => ({ title: t('nature.threat.title'), facts: [t('nature.threat.camp'), t('nature.threat.campers'), t('nature.threat.winter')] }),
+};
+
+export const PLACE_WORDS = {
+  desert: () => t('nature.place.desert'),
+  sea: () => t('nature.place.sea'),
+  camp: () => t('nature.place.camp'),
+};
+
 function cardItem(card) {
-  const [first, ...rest] = card.facts;
+  const words = CARD_WORDS[card.id]();
+  const [first, ...rest] = words.facts;
   const isThreat = card.place === 'camp';
   return h('li', { class: ['nature-card', `is-${card.place}`], id: `nature-${card.id}` },
     h('div', { class: 'nature-head' },
       drawing(card.drawing),
       h('div', {},
-        h('p', { class: 'nature-place' }, t(`nature.place.${card.place}`)),
-        h('h2', {}, t(`nature.${card.id}.title`)))),
-    h('p', {}, t(first)),
+        h('p', { class: 'nature-place' }, PLACE_WORDS[card.place]()),
+        h('h2', {}, words.title))),
+    h('p', {}, first),
     rest.map((fact) => (isThreat
-      ? h('p', {}, t(fact))
-      : h('p', { class: 'nature-harm' }, icon('warn'), h('span', {}, t(fact))))),
+      ? h('p', {}, fact)
+      : h('p', { class: 'nature-harm' }, icon('warn'), h('span', {}, fact)))),
     pageLinks(card));
 }
 

@@ -6,7 +6,9 @@
 //   bottle), جالون (jug), المصادر (Sources), الظفرة، ليوا.
 // - Names: المها العربي (Arabian oryx), الأطوم (dugong, "sea cow" is
 //   بقرة البحر), الغاف, سلاحف منقار الصقر (hawksbill), مروح (Marawah),
-//   الياسات (Al Yasat), الربع الخالي (Empty Quarter), هيئة البيئة – أبوظبي.
+//   الياسات (Al Yasat), الربع الخالي (Empty Quarter), هيئة البيئة – أبوظبي,
+//   محمية يو الدبسا (Yaw Al Dibsa). Place names are spelled as on the
+//   Arabic page of EAD's Sheikh Zayed Protected Areas Network.
 // - The camp in the threat card is called "Liwa Nights" in English. Arabic
 //   has no Latin letters in the app, so it says "a camp owner in the Liwa
 //   desert" instead of the camp's English name.
@@ -37,7 +39,7 @@ export default {
   'nature.oryx.harm': 'في محمية مسيّجة في السعودية، نفق 7 من 30 رأسًا من المها خلال عام واحد لأنها أكلت قمامة بلاستيكية.',
 
   'nature.plants.title': 'أشجار الغاف والنباتات البرية',
-  'nature.plants.why': 'الغاف شجرة الإمارات الوطنية، تبقى خضراء في الصحراء القاسية وتساعد الحيوانات والنباتات على البقاء. والنباتات البرية طعام للمواشي، وظلّ تحتمي به الحيوانات من الشمس.',
+  'nature.plants.why': 'الغاف شجرة الإمارات الوطنية، تبقى خضراء في الصحراء القاسية وتساعد الحيوانات والنباتات على البقاء. والنباتات البرية طعام للمواشي وظلّ للحيوانات، ومحمية يو الدبسا في الظفرة آخر ملجأ لنباتاتها المحلية.',
   'nature.plants.harm': 'تقول هيئة البيئة – أبوظبي إن القمامة المتروكة تضرّ التربة والحياة البرية.',
 
   'nature.turtle.title': 'السلاحف البحرية',

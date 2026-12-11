@@ -7,7 +7,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STRINGS, addStrings, setLanguage } from '../src/strings.js';
 import { featureProblems } from '../src/ui/features.js';
-import nature from '../src/features/nature/index.js';
+import nature, { CARD_WORDS, PLACE_WORDS } from '../src/features/nature/index.js';
 import en from '../src/features/nature/strings.en.js';
 import ar from '../src/features/nature/strings.ar.js';
 import { CARDS, SOURCES, FACT_KEYS, cardPages } from '../src/features/nature/cards.js';
@@ -66,8 +66,10 @@ function withFakePage(fn) {
   try {
     return fn();
   } finally {
-    globalThis.document = before.document;
-    globalThis.Node = before.Node;
+    for (const [name, value] of Object.entries(before)) {
+      if (value === undefined) delete globalThis[name];
+      else globalThis[name] = value;
+    }
   }
 }
 
@@ -150,6 +152,18 @@ describe('the words', () => {
       assert.ok(key.startsWith('nature.'), key);
       assert.deepEqual(holes(ar[key]), holes(text), key);
     }
+  });
+
+  test('the words written out in index.js are each card\'s own title and facts, in order', () => {
+    inLanguage('en', () => {
+      assert.deepEqual(Object.keys(CARD_WORDS), CARDS.map((c) => c.id));
+      for (const card of CARDS) {
+        const words = CARD_WORDS[card.id]();
+        assert.equal(words.title, en[`nature.${card.id}.title`], card.id);
+        assert.deepEqual(words.facts, card.facts.map((key) => en[key]), card.id);
+        assert.equal(PLACE_WORDS[card.place](), en[`nature.place.${card.place}`], card.id);
+      }
+    });
   });
 
   test('every word the cards use exists', () => {

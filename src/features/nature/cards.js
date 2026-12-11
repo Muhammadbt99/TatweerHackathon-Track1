@@ -111,39 +111,41 @@ export const SOURCES = [
   row('camel', 'nature.camel.why', 'camels',
     'Page 54: "In the UAE alone, populations of camels have been estimated at over 390,000 (FAO, 2019). Camels are browsing animals with up to 37% of their time in a 24-hour period spent grazing."'),
   row('camel', 'nature.camel.harm', 'camels',
-    'Page 54: "In the Central Veterinary Research Laboratory (CVRL) in Dubai, UAE, over 30,000 camels have been observed since 2008, with 300 cases of mortality due to ingesting anthropogenic waste, primarily plastic bags and ropes". Same page: "Plastic bags, parts of plastic bottles and caps, plastic ropes used to hold hay bales together, and other plastic utensils accumulate". The camels studied were found near Dubai, not only in Al Dhafra'),
+    'Page 54: "In the Central Veterinary Research Laboratory (CVRL) in Dubai, UAE, over 30,000 camels have been observed since 2008, with 300 cases of mortality due to ingesting anthropogenic waste, primarily plastic bags and ropes". Same page: "Plastic bags, parts of plastic bottles and caps, plastic ropes used to hold hay bales together, and other plastic utensils accumulate". The lab is in Dubai, and the camels in this study were found near Dubai, not in Al Dhafra'),
 
   // --- Arabian oryx ---
   row('oryx', 'nature.oryx.why', 'oryx',
-    'Sections "Key threats" and "Abu Dhabi\'s efforts": "the extinction of the species in the wild"; "After the Arabian Oryx was declared extinct in the 1970s"; "The UAE is now home to the largest population of Arabian Oryx in the world, with more than 6900 individuals"'),
+    'For the part about the 1970s and the 6,900 oryx. Sections "Key threats" and "Abu Dhabi\'s efforts": "the extinction of the species in the wild"; "After the Arabian Oryx was declared extinct in the 1970s"; "The UAE is now home to the largest population of Arabian Oryx in the world, with more than 6900 individuals"'),
   row('oryx', 'nature.oryx.why', 'protectedAreas',
-    'Terrestrial protected areas, "Qasr Al Sarab Protected Area": "one of the areas in which the Arabian oryx roams free In the Empty Quarter desert"'),
+    'For the part about the Empty Quarter. Section "Terrestrial Protected Areas", "Qasr Al Sarab Protected Area": "one of the areas in which the Arabian oryx roams free In the Empty Quarter desert"'),
   row('oryx', 'nature.oryx.harm', 'camels',
     'Page 56 (the paper citing Anajariyya and others, 2008): "In a study of Arabian oryx in the fenced Mahazat as-Sayd Protected Area in Saudi Arabia ... Thirty oryx were captured and contained in the fenced protected area. Within one year, seven died of plastic waste ingestion". This was in Saudi Arabia, not in the UAE'),
 
   // --- ghaf trees and wild plants ---
   row('plants', 'nature.plants.why', 'ghaf',
-    'Section "Description": "The Ghaf is a drought-tolerant tree, which can remain green even in harsh desert environments.It is essential for the survival of animal and plant species alike. The Ghaf is the national tree of the UAE"'),
+    'For the part about the ghaf. Section "Description": "The Ghaf is a drought-tolerant tree, which can remain green even in harsh desert environments.It is essential for the survival of animal and plant species alike. The Ghaf is the national tree of the UAE"'),
   row('plants', 'nature.plants.why', 'camping',
-    'Second paragraph: wild plants "serve as key food sources for livestock and places of refuge for animals to escape the heat of the sun"'),
+    'For the part about wild plants. Second paragraph: wild plants "serve as key food sources for livestock and places of refuge for animals to escape the heat of the sun"'),
+  row('plants', 'nature.plants.why', 'protectedAreas',
+    'For the part about Yaw Al Dibsa. Section "Terrestrial Protected Areas": "Yaw Al Dibsa Protected Area: This area is known for being the best representation and last refuge for native flora in the Al Dhafra region."'),
   row('plants', 'nature.plants.harm', 'camping',
     'Last paragraphs: leaving waste behind "causes a variety of negative effects", including "the damage that waste causes to the soil and wildlife"'),
 
   // --- sea turtles ---
   row('turtle', 'nature.turtle.why', 'greenTurtle',
-    'Section "Abu Dhabi\'s efforts": "This turtle is known to forage in UAE waters they occur at particularly high densities in our Marawah Marine Biosphere Reserve where they are protected."'),
+    'For the part about green turtles. Section "Abu Dhabi\'s efforts": "This turtle is known to forage in UAE waters they occur at particularly high densities in our Marawah Marine Biosphere Reserve where they are protected."'),
   row('turtle', 'nature.turtle.why', 'hawksbill',
-    'Section "IUCN status": "Critically Endangered". Section "Fun facts": "Hawksbill Turtles are the only sea turtles that lay their eggs in the UAE."'),
+    'For the part about hawksbill turtles. Section "IUCN status": "Critically Endangered". Section "Fun facts": "Hawksbill Turtles are the only sea turtles that lay their eggs in the UAE."'),
   row('turtle', 'nature.turtle.harm', 'turtlePlastic',
-    'Abstract: "We collected stranded sea turtles from different sites along the Abu Dhabi shoreline" and "All the live turtles (n = 55) passed plastics with their feces, and 85 % of the necropsied turtles (n = 47) had plastics in their gastrointestinal tracks." The turtles were young (juvenile); the paper does not name bottles'),
+    'For the numbers (55, 85%, 47). Abstract: "We collected stranded sea turtles from different sites along the Abu Dhabi shoreline" and "All the live turtles (n = 55) passed plastics with their feces, and 85 % of the necropsied turtles (n = 47) had plastics in their gastrointestinal tracks." The turtles were young (juvenile); the paper does not name bottles'),
   row('turtle', 'nature.turtle.harm', 'greenTurtle',
-    'Section "Key threats": "Coastal development, entanglement in abandoned fishing nets, marine debris, pollution and over-exploitation for meat, eggs and shells."'),
+    'That rubbish in the sea is a threat to green turtles. Section "Key threats": "Coastal development, entanglement in abandoned fishing nets, marine debris, pollution and over-exploitation for meat, eggs and shells."'),
 
   // --- dugongs ---
   row('dugong', 'nature.dugong.why', 'dugong',
-    'Sections "Where they\'re found today", "Abu Dhabi\'s efforts" and "Fun facts": "Australia has the largest population of Dugongs, followed by Abu Dhabi."; "We protect population of around 3000 Dugongs, mostly in the waters of Marawah Marine Biosphere Reserve (MMBR) and Al Yasat Marine Protected Area."; "they feed almost exclusively on sea grass"'),
+    'For the part about seagrass, the 3,000 dugongs, Australia and Marawah. Sections "Where they\'re found today", "Abu Dhabi\'s efforts" and "Fun facts": "Australia has the largest population of Dugongs, followed by Abu Dhabi."; "We protect population of around 3000 Dugongs, mostly in the waters of Marawah Marine Biosphere Reserve (MMBR) and Al Yasat Marine Protected Area."; "they feed almost exclusively on sea grass"'),
   row('dugong', 'nature.dugong.why', 'marineAreas',
-    'Section "Which marine protected areas can visitors explore in Abu Dhabi?": "Al Yasat Protected Area: Located in Al Dhafra"'),
+    'For the part about Al Yasat in Al Dhafra. Section "Which marine protected areas can visitors explore in Abu Dhabi?": "Al Yasat Protected Area: Located in Al Dhafra"'),
   row('dugong', 'nature.dugong.harm', 'dugong',
     'Section "Key threats": "Entrapment in abandoned fishing nets, habitat loss, marine pollution and boat collisions."'),
 
@@ -153,9 +155,9 @@ export const SOURCES = [
   row('threat', 'nature.threat.campers', 'camels',
     'Page 56: "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste."'),
   row('threat', 'nature.threat.winter', 'desertTrips',
-    'Quote from the EAD: "Desert adventures are one of the top activities during the winter months, however, we also see an increase in harm to the desert environment during this time"'),
+    'For the part about winter. Quote from the EAD: "Desert adventures are one of the top activities during the winter months, however, we also see an increase in harm to the desert environment during this time"'),
   row('threat', 'nature.threat.winter', 'camping',
-    '"Improper disposal of plastic bags also poses a significant threat, as these substances are fatal to wildlife if consumed."'),
+    'For the part about plastic bags. Last paragraphs: "Improper disposal of plastic bags also poses a significant threat, as these substances are fatal to wildlife if consumed."'),
 ];
 
 // Every fact key on the cards, in order.
