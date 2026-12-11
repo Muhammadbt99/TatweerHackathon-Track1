@@ -9,6 +9,7 @@ import { icon } from '../ui/icons.js';
 import { button } from '../ui/components.js';
 import { jugPour, bottlePop } from '../scene/tap-art.js';
 import { finishTrip } from './finish-sheet.js';
+import { renderWidgets } from '../ui/features.js';
 
 const COUNTERS = [
   { key: 'jugFills', id: 'jug', labelKey: 'camp.jug', art: jugPour },
@@ -83,7 +84,9 @@ export default {
         h('div', { class: 'taps' }, cards),
         trip.end
           ? button({ id: 'camp-result', label: t('camp.seeResult'), kind: 'soft', iconEnd: 'arrow', onClick: () => ctx.go('result') })
-          : button({ id: 'camp-finish', label: t('camp.finish'), kind: 'soft', iconEnd: 'arrow', onClick: () => finishTrip(ctx) })),
+          : button({ id: 'camp-finish', label: t('camp.finish'), kind: 'soft', iconEnd: 'arrow', onClick: () => finishTrip(ctx) }),
+        // Extra features (for example night counting) can add something here.
+        renderWidgets(ctx.features?.campWidgets ?? [], { ...ctx, trip })),
     ];
   },
 };

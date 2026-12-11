@@ -4,6 +4,12 @@
 //   strings        { en: {...}, ar: {...} }  its own words, keys "<id>.something"
 //   styles         [url]                     its own CSS file(s)
 //   resultsWidgets [{ id, render(ctx) }]     something on the Result tab
+//   planWidgets    [{ id, render(ctx) }]     something on the Plan tab, under the weather
+//                                            choice. ctx.planForm has read() (the plan now,
+//                                            or null) and setWeather('normal' | 'hot'). Call
+//                                            them later (on a tap), not inside render.
+//   campWidgets    [{ id, render(ctx) }]     something on the Camp tab, under the taps
+//                                            (only when there is a trip; ctx.trip is it)
 //   screens        [screen]                  whole screens of its own, opened by
 //                                            "#<screen id>" (same shape as src/screens/*.js;
 //                                            ids must start with the feature id). A screen
@@ -19,6 +25,9 @@ import { h } from './dom.js';
 
 const isList = (x) => x === undefined || Array.isArray(x);
 
+// The places on the core screens where a feature can add a widget.
+export const WIDGET_SLOTS = ['resultsWidgets', 'planWidgets', 'campWidgets'];
+
 // Checks one feature. Returns a list of problems in plain words (empty = fine).
 export function featureProblems(feature) {
   if (!feature || typeof feature !== 'object') return ['the feature is not an object'];
@@ -31,7 +40,7 @@ export function featureProblems(feature) {
     }
   }
   if (!isList(feature.styles)) problems.push('styles must be a list of addresses');
-  if (!isList(feature.resultsWidgets)) problems.push('resultsWidgets must be a list');
+  for (const slot of WIDGET_SLOTS) if (!isList(feature[slot])) problems.push(`${slot} must be a list`);
   if (!isList(feature.screens)) problems.push('screens must be a list');
   if (!isList(feature.menuItems)) problems.push('menuItems must be a list');
   for (const screen of feature.screens ?? []) {
@@ -45,8 +54,10 @@ export function featureProblems(feature) {
     if (!screenIds.includes(item?.screen)) problems.push(`menu item must open one of this feature's screens (got "${item?.screen}")`);
     if (typeof item?.labelKey !== 'string') problems.push('each menu item needs a labelKey');
   }
-  for (const widget of feature.resultsWidgets ?? []) {
-    if (typeof widget?.id !== 'string' || typeof widget?.render !== 'function') problems.push('each widget needs an id and a render(ctx) function');
+  for (const slot of WIDGET_SLOTS) {
+    for (const widget of feature[slot] ?? []) {
+      if (typeof widget?.id !== 'string' || typeof widget?.render !== 'function') problems.push('each widget needs an id and a render(ctx) function');
+    }
   }
   return problems;
 }
@@ -54,7 +65,7 @@ export function featureProblems(feature) {
 // Collects every feature's additions into one object the screens can use.
 // Problems are returned (and shown in the console) instead of crashing.
 export function loadFeatures(features) {
-  const loaded = { ids: [], resultsWidgets: [], styles: [], screens: [], menuItems: [], problems: [] };
+  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], campWidgets: [], styles: [], screens: [], menuItems: [], problems: [] };
   for (const feature of features) {
     const problems = featureProblems(feature);
     if (problems.length > 0) {
@@ -65,7 +76,7 @@ export function loadFeatures(features) {
     for (const [lang, table] of Object.entries(feature.strings ?? {})) {
       for (const key of addStrings(lang, table)) loaded.problems.push(`${feature.id}: string "${key}" already exists`);
     }
-    loaded.resultsWidgets.push(...(feature.resultsWidgets ?? []));
+    for (const slot of WIDGET_SLOTS) loaded[slot].push(...(feature[slot] ?? []));
     loaded.screens.push(...(feature.screens ?? []));
     loaded.menuItems.push(...(feature.menuItems ?? []));
     loaded.styles.push(...(feature.styles ?? []));

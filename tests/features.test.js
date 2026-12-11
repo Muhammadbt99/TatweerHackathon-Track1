@@ -76,3 +76,13 @@ test('feature screens must be named after the feature and complete', () => {
   assert.ok(bad([{ id: 'demo-y-a', time: 'night', render: () => [] }]).length > 0);
   assert.ok(bad([], [{ screen: 'somewhere-else', labelKey: 'x' }]).length > 0);
 });
+
+test('plan and camp widgets are checked and collected like result widgets', () => {
+  const widget = { id: 'w', render: () => 'w' };
+  const loaded = loadFeatures([{ id: 'slots', planWidgets: [widget], campWidgets: [widget] }]);
+  assert.deepEqual(loaded.problems, []);
+  assert.deepEqual(loaded.planWidgets, [widget]);
+  assert.deepEqual(loaded.campWidgets, [widget]);
+  assert.ok(featureProblems({ id: 'bad', planWidgets: [{ id: 'x' }] }).length > 0);
+  assert.ok(featureProblems({ id: 'bad', campWidgets: 'x' }).length > 0);
+});
