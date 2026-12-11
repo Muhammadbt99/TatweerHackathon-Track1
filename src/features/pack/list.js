@@ -1,0 +1,102 @@
+// The packing list's rules: which things to pack for this trip, and which
+// ones are ticked. Pure functions: no screen and no storage, so they can be
+// tested.
+//
+// Rule: every number on the list comes from the trip's plan. Nothing is
+// invented. A thing with no sourced number (the pump, rubbish bags) has no
+// number on the list at all.
+//
+// The list is never saved. It is worked out from trip.plan and
+// trip.planResult each time, so if the plan changes (more jugs), the jug
+// line shows the new number and its tick stays. Only the ticks are saved,
+// under "refillcamp.pack", by trip code: { 'RC-4F7K': ['jugs', 'pump'] }.
+// The trip itself is never changed.
+
+import { CONSTANTS } from '../../constants.js';
+import { t, formatNumber } from '../../strings.js';
+
+export const SAVED_KEY = 'pack';
+
+// This feature's words: say('count') is t('pack.count').
+export const say = (key, vars) => t(`pack.${key}`, vars);
+
+const isCount = (x) => Number.isInteger(x) && x > 0;
+const isLitres = (x) => typeof x === 'number' && Number.isFinite(x) && x > 0;
+
+// The things to pack, or null when there is no trip with a plan yet.
+// Each thing: { id, key, hintKey?, vars }. The id is what gets ticked, so it
+// must never change.
+export function packList(trip) {
+  const plan = trip?.plan;
+  const result = trip?.planResult;
+  if (!isCount(result?.jugs) || !isLitres(result?.jugLitres) || !isLitres(result?.totalLitres) || !isCount(plan?.people)) return null;
+  return [
+    // planWater's big jugs, and the litres each one holds (constants.js jugLitres).
+    { id: 'jugs', key: 'pack.item.jugs', hintKey: 'pack.hint.jugs', vars: { n: result.jugs, litres: result.jugLitres, total: result.totalLitres } },
+    // In the Refill Camp kit (README, "The Refill Camp kit").
+    { id: 'pump', key: 'pack.item.pump', hintKey: 'pack.hint.pump', vars: {} },
+    // The number is plan.people. "One cup for each person" is a team choice,
+    // not a sourced figure.
+    { id: 'cups', key: 'pack.item.cups', hintKey: 'pack.hint.cups', vars: { n: plan.people } },
+    // In the Refill Camp kit (README, "The Refill Camp kit").
+    { id: 'handle', key: 'pack.item.handle', vars: {} },
+    // No number on purpose: how many bags a family needs is not known.
+    { id: 'bags', key: 'pack.item.bags', vars: {} },
+    // README, "Keeping it clean": jugs stay in the shade and out of parked cars.
+    { id: 'shade', key: 'pack.item.shade', vars: {} },
+  ];
+}
+
+// The reminder under the list: small bottles are not banned, and the plan is
+// a minimum plus the spill reserve (constants.js reserve, WHO TN9: 10%).
+export function reminderWords() {
+  return say('reminder', { pct: formatNumber(Math.round(CONSTANTS.reserve.value * 100), 0) });
+}
+
+// The words for one thing: { label, hint }. Numbers are written for the
+// language that is on now.
+export function itemWords(item) {
+  const vars = {
+    n: formatNumber(item.vars.n, 0),
+    litres: formatNumber(item.vars.litres),
+    total: formatNumber(item.vars.total),
+  };
+  return { label: t(item.key, vars), hint: item.hintKey ? t(item.hintKey, vars) : null };
+}
+
+// --- the ticks --------------------------------------------------------------------------
+
+// Saved data from an older version or a broken write becomes {} (nothing ticked).
+export function normalize(saved) {
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+  const clean = {};
+  for (const [code, ids] of Object.entries(saved)) {
+    if (Array.isArray(ids)) clean[code] = [...new Set(ids.filter((id) => typeof id === 'string'))];
+  }
+  return clean;
+}
+
+// The ticked ids of one trip. A new trip code has none.
+export function ticksFor(saved, code) {
+  return normalize(saved)[code] ?? [];
+}
+
+// A copy of the saved ticks with one thing ticked (on = true) or unticked.
+// The other trips' ticks stay as they are.
+export function withTick(saved, code, id, on) {
+  const all = normalize(saved);
+  const rest = (all[code] ?? []).filter((x) => x !== id);
+  return { ...all, [code]: on ? [...rest, id] : rest };
+}
+
+// How many things on the list are ticked. Old ids that are no longer on the
+// list are not counted.
+export function packedCount(list, ticks) {
+  return list.filter((item) => ticks.includes(item.id)).length;
+}
+
+const countVars = (list, ticks) => ({ packed: formatNumber(packedCount(list, ticks), 0), total: formatNumber(list.length, 0) });
+
+// "4 of 6 packed" (the screen) and "Packing list: 4 of 6 packed" (the Camp tab).
+export const countWords = (list, ticks) => say('count', countVars(list, ticks));
+export const campWords = (list, ticks) => say('campLink', countVars(list, ticks));
