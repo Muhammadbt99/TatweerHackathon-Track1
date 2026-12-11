@@ -1,0 +1,36 @@
+/* The trip history (#history). Uses the app's colours from src/ui/base.css. */
+
+.history-heading, .history-chart h2 { font-size: 1.25rem; margin-block-start: 0.5rem; }
+:lang(ar) .history-heading, :lang(ar) .history-chart h2 { font-family: var(--text); }
+
+/* --- the picture: one bar per trip ------------------------------------------ */
+.history-chart ul { display: flex; flex-direction: column; gap: 0.6rem; margin-block: 0.75rem 0.5rem; }
+.history-bar { display: grid; grid-template-columns: minmax(6rem, 9rem) 1fr auto; align-items: center; gap: 0.75rem; }
+.history-bar-label { display: flex; flex-direction: column; font-weight: 600; line-height: 1.2; }
+.history-bar-day { font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.history-bar-track { block-size: 1.25rem; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.history-bar-fill { display: block; block-size: 100%; inline-size: var(--w, 0%); border-radius: 99px; background: var(--water); }
+.history-bar.is-before .history-bar-fill { background: var(--plastic); }
+.history-bar-value { font: 700 1.125rem/1 var(--head); min-inline-size: 2.5rem; text-align: end; }
+
+/* --- the list of trips --------------------------------------------------------- */
+.history-list { display: flex; flex-direction: column; }
+.history-trip { padding-block: 0.75rem; border-block-end: 1px solid var(--rule); }
+.history-trip h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 1.125rem; }
+:lang(ar) .history-trip h3 { font-family: var(--text); }
+.history-trip-day { font-weight: 400; color: var(--muted); }
+.history-status {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.2rem 0.75rem; border-radius: 99px;
+  font-size: 0.95rem; font-weight: 600;
+  background: var(--field); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.history-status .icon { inline-size: 1.1em; block-size: 1.1em; }
+.history-trip dl { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; margin-block: 0.5rem; }
+.history-trip dt { color: var(--muted); }
+.history-trip dd { font-weight: 600; text-align: end; }
+.history-trip .goal { font-size: 1rem; }
+.history-trip .goal .icon { inline-size: 2.25rem; block-size: 2.25rem; padding: 0.45rem; }
+
+.history-privacy, .history-widget p { display: flex; gap: 0.5rem; align-items: flex-start; }
+.history-privacy .icon, .history-widget p .icon { margin-block-start: 0.1rem; flex: none; }
