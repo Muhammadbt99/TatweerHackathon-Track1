@@ -1,0 +1,99 @@
+/* Night counting: the Camp tab, dark and dim amber, with much bigger taps.
+   Only applies while <html> has the class "night-count" (only on the Camp
+   tab; see index.js). It styles the taps that are already there.
+
+   The colours are the --night-* values below. tests/night.test.js reads
+   them from this file and checks that each text colour passes WCAG AA
+   (4.5:1) on its background, and focus rings 3:1. No new motion: the
+   switch's knob jumps, it does not slide. */
+
+/* --- the switch (on or off, any time) ----------------------------------------- */
+.night { display: flex; flex-direction: column; gap: 0.4rem; }
+.night-toggle { justify-content: space-between; }
+.night-switch {
+  position: relative; flex: none; inline-size: 3.25rem; block-size: 1.9rem; border-radius: 99px;
+  box-shadow: inset 0 0 0 2px currentcolor;
+}
+.night-knob {
+  position: absolute; inset-block-start: 0.3rem; inset-inline-start: 0.3rem;
+  inline-size: 1.3rem; block-size: 1.3rem; border-radius: 50%; background: currentcolor; opacity: 0.55;
+}
+.night-toggle[aria-pressed="true"] .night-knob { inset-inline-start: auto; inset-inline-end: 0.3rem; opacity: 1; }
+.night-status { text-align: center; font-weight: 500; color: var(--on-sky); }
+
+/* --- night counting is on ------------------------------------------------------- */
+:root.night-count {
+  --night-bg: #0d0604;          /* the page */
+  --night-panel: #1c0c06;       /* tabs, sheets, toast */
+  --night-soft: #2a1209;        /* soft buttons, the switch */
+  --night-text: #e9a46c;        /* words */
+  --night-dim: #c4875a;         /* hints, tab names */
+  --night-edge: #8a4a22;        /* edges, decoration only */
+  --night-focus: #ffd3a8;       /* focus rings */
+  --night-action: #c25d26;      /* main buttons */
+  --night-on-action: #120804;
+  --night-tap-jug: #3a1a0a;     /* the jug tap (top, bottom) */
+  --night-tap-jug-end: #200d05;
+  --night-tap-bottle: #3d100c;  /* the bottle tap (top, bottom) */
+  --night-tap-bottle-end: #220605;
+  --night-tap-text: #ffbf8a;    /* words and numbers on the taps */
+}
+/* The app's own colours follow. ([data-time] so this wins over base.css's
+   night colours, whatever order the files load in.) */
+:root.night-count[data-time] {
+  --card: var(--night-panel);
+  --field: var(--night-bg);
+  --ink: var(--night-text);
+  --muted: var(--night-dim);
+  --rule: #3a1d10;
+  --line: var(--night-edge);
+  --water: #b86a3a;
+  --water-ink: var(--night-text);
+  --water-soft: var(--night-soft);
+  --plastic: #b8442e;
+  --plastic-ink: var(--night-text);
+  --plastic-soft: var(--night-soft);
+  --action: var(--night-action);
+  --action-2: var(--night-action);
+  --on-action: var(--night-on-action);
+  --on-sky: var(--night-text);
+  --giant: var(--night-text);
+  --tile: var(--night-panel);
+  --shade: rgb(0 0 0 / 0.5);
+  background: var(--night-bg);
+}
+
+/* Less glare: the starry sky and the fire are only a faint picture. */
+:root.night-count .scene { opacity: 0.15; }
+:root.night-count :focus-visible { outline-color: var(--night-focus); }
+:root.night-count .round-button { background: var(--night-soft); color: var(--night-text); }
+:root.night-count .tab[aria-current] { color: var(--night-text); }
+:root.night-count .tab[aria-current] .tab-icon { background: var(--night-soft); }
+:root.night-count .toast,
+:root.night-count .demo-label { background: var(--night-panel); color: var(--night-text); }
+:root.night-count .is-open .btn-soft { background: var(--night-soft); color: var(--night-text); box-shadow: inset 0 0 0 1.5px var(--night-edge); }
+:root.night-count .btn-primary { box-shadow: none; }
+
+/* A small title, so the taps get the room. */
+:root.night-count .screen-camp .sky { block-size: auto; min-block-size: 0; padding-block: 4.25rem 0.25rem; }
+:root.night-count .screen-camp .sky h1 { font-size: 1.5rem; }
+:root.night-count .screen-camp .panel { justify-content: flex-start; padding-block-start: 0.5rem; }
+
+/* The two taps fill most of the screen. */
+:root.night-count .taps { flex: 1; block-size: auto; max-block-size: none; min-block-size: 50vh; }
+:root.night-count .tap-button { color: var(--night-tap-text); box-shadow: inset 0 0 0 2px var(--night-edge); }
+:root.night-count .tap-jug .tap-button { background: linear-gradient(var(--night-tap-jug), var(--night-tap-jug-end)); }
+:root.night-count .tap-bottle .tap-button { background: linear-gradient(var(--night-tap-bottle), var(--night-tap-bottle-end)); }
+:root.night-count .tap-button:focus-visible,
+:root.night-count .tap-undo:focus-visible { outline-color: var(--night-focus); }
+:root.night-count .tap-plus { background: rgb(255 191 138 / 0.12); }
+:root.night-count .tap-undo { color: var(--night-tap-text); }
+:root.night-count .tap-art { opacity: 0.45; } /* the bright pictures, dimmed */
+:root.night-count .tap-art svg { block-size: min(16vh, 10rem); }
+:root.night-count .tap-number { font-size: clamp(3.5rem, 11vh, 6.5rem); }
+:root.night-count .tap-name { font-size: 1.25rem; }
+
+@media (min-width: 60rem) {
+  :root.night-count .screen-camp .panel { justify-content: center; }
+  :root.night-count .taps { flex: none; block-size: 52vh; min-block-size: 20rem; }
+}
