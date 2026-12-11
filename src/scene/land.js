@@ -141,19 +141,21 @@ function sun(prefix, s, rays) {
 
 // Thin bands of cloud that catch the light.
 function clouds(colour, opacity) {
-  return svg('g', { fill: colour, 'fill-opacity': opacity },
+  return svg('g', { class: 'drifts', fill: colour, 'fill-opacity': opacity },
     ['M560 236q120-14 260 0q-130 10-260 0z', 'M1120 196q150-16 330 0q-160 12-330 0z', 'M300 158q110-12 250 0q-120 10-250 0z',
       'M1450 262q120-12 270 0q-140 10-270 0z', 'M880 284q80-8 190 0q-90 7-190 0z'].map((d) => svg('path', { d })));
 }
 
-// A date palm: a bent trunk and drooping leaves.
-function palm(colours, x, y, size, flip = 1) {
+// A date palm: a bent trunk and drooping leaves. The leaves sway a little
+// in the wind (.sways in scene.css), each palm at its own pace (--n).
+function palm(colours, x, y, size, flip = 1, n = 0) {
   const leaf = 'M0 0C18-26 56-34 92 6C62-12 28-10 0 0Z';
   const turns = [-62, -34, -8, 20, 44];
   const crown = (side) => turns.map((deg, i) => svg('path', { d: leaf, fill: i % 2 ? colours.leafDark : colours.leaf, transform: `scale(${side} 1) rotate(${deg})` }));
   return svg('g', { transform: `translate(${x} ${y}) scale(${size * flip} ${size})` },
     svg('path', { d: 'M-7 0C-4-50 2-100 16-150L24-148C14-96 8-50 9 0Z', fill: colours.trunk }),
-    svg('g', { transform: 'translate(20 -150)' }, crown(1), crown(-1), svg('path', { d: leaf, fill: colours.leaf, transform: 'rotate(-96)' })));
+    svg('g', { transform: 'translate(20 -150)' },
+      svg('g', { class: 'sways', style: { '--n': String(n) } }, crown(1), crown(-1), svg('path', { d: leaf, fill: colours.leaf, transform: 'rotate(-96)' }))));
 }
 
 // A ghaf, the UAE's national tree: thin trunks under a wide soft crown.
@@ -190,7 +192,7 @@ export function land(time) {
     PEAKS.filter((p) => p.tone === 'mid').map((p) => peak(id, p, c.crest)),
     svg('path', { fill: `url(#${id}-ground)`, d: `${start(GROUND)}${curve(GROUND)}V1500H-20Z` }),
     svg('path', { fill: 'none', stroke: c.crest, 'stroke-width': 3, 'stroke-opacity': 0.5, d: `${start(GROUND)}${curve(GROUND)}` }),
-    palm(c, 1294, 460, 0.84), palm(c, 1340, 466, 0.62, -1), palm(c, 290, 462, 1), palm(c, 226, 470, 0.72, -1),
+    palm(c, 1294, 460, 0.84, 1, 0), palm(c, 1340, 466, 0.62, -1, 1), palm(c, 290, 462, 1, 1, 2), palm(c, 226, 470, 0.72, -1, 3),
     ghaf(c, 1560, 478, 1.15), ghaf(c, 560, 452, 0.8),
     svg('path', { fill: `url(#${id}-front)`, d: `${start(FRONT.left)}${curve(FRONT.left)}${curve(FRONT.right)}V1500H-20Z` }),
     svg('path', { fill: `url(#${id}-front-shade)`, 'fill-opacity': 0.85, d: `${start(FRONT.left)}${curve(FRONT.left)}${curve(FRONT.spine)}V1500H-20Z` }),

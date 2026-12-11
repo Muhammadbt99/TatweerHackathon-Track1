@@ -1,8 +1,9 @@
 /* The scene behind the app: three drawings of the camp, cross-fading.
    Only transform and opacity change, so it stays smooth on a cheap phone.
-   The fire flickers a few times, then rests. Only the people keep moving,
-   very slowly and only by a pixel or two, and only on the picture that is
-   showing. Reduced motion stops all of it (base.css). */
+   The fire flickers a few times, then rests. What keeps moving is very slow
+   and small, and only on the picture that is showing: the people, the palm
+   leaves in the wind, the thin clouds, and a few stars at night. Reduced
+   motion stops all of it (base.css). */
 
 .scene {
   position: fixed;
@@ -33,13 +34,19 @@
 .rises { transform: translateY(90px); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .is-on .rises { transform: none; }
 
-/* New people and jugs pop out of the sand. */
+/* New jugs pop out of the sand, then settle: a little squash as they land,
+   a little stretch back, then still. */
 .pops {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(max(0, var(--i, 0)) * 50ms) both;
+  animation: pop 0.7s ease-out calc(max(0, var(--i, 0)) * 60ms) both;
 }
-@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1.05, 0.93); opacity: 1; }
+  70% { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
 
 /* A new person walks in a few steps, with their shadow, instead of popping
    up. (Jugs keep the pop.) setPlan() takes .pops off the people who were
@@ -110,9 +117,29 @@
   88% { transform: none; }
 }
 
+/* The palm leaves sway in the wind, turning where they meet the trunk.
+   (transform-box: view-box with origin 0 0 is that point.) */
+.sways {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: sway calc(6s + var(--n, 0) * 0.9s) ease-in-out calc(var(--n, 0) * -2.3s) infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.8deg); }
+}
+
+/* The thin clouds drift a little way and back, very slowly. */
+.drifts { animation: drift 48s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(46px); } }
+
+/* At night a few of the stars twinkle. */
+.stars-2 { animation: twinkle 3.8s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: 0.4; } }
+
 /* A picture that is not showing stands still. Pausing (not removing) keeps
    everyone where they were while it fades, so nothing jumps. */
-.painting:not(.is-on) :is(.alive, .waves, .leans, .sips) { animation-play-state: paused; }
+.painting:not(.is-on) :is(.alive, .waves, .leans, .sips, .sways, .drifts, .stars-2) { animation-play-state: paused; }
 
 /* The water slides to its new level when the plan changes. */
 .jug-water { transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.3, 1); }

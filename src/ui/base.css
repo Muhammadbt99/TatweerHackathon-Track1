@@ -37,7 +37,18 @@
   --round: 1.75rem;
   --head: 'Reem Kufi', 'Readex Pro', system-ui, sans-serif;
   --text: 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+  /* Motion: calm and short. Things arrive with --settle (fast, then soft),
+     presses answer with --press, and a few happy moments use --spring. */
+  --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --press: 0.14s cubic-bezier(0.3, 0.7, 0.4, 1);
+  --dir: 1;                 /* -1 in Arabic: things slide from the other side */
+  /* Depth: a soft lift, warm like the sand. */
+  --lift-1: 0 1px 2px rgb(90 40 8 / 0.08), 0 0.25rem 0.75rem var(--shade);
+  --lift-2: 0 1px 3px rgb(90 40 8 / 0.1), 0 0.6rem 1.6rem var(--shade);
 }
+[dir="rtl"] { --dir: -1; }
 
 :root[data-time="night"] {
   color-scheme: dark;
@@ -102,7 +113,11 @@ a { color: var(--water-ink); }
 .app-alert { position: fixed; inset: 0 0 auto; z-index: 30; padding: 0.75rem 1rem; background: #a80b4e; color: #fff; }
 .noscript { padding: 2rem; }
 
-/* Motion is decoration only. Turned off when the phone asks for less. */
+/* Motion is decoration only. Turned off when the phone asks for less.
+   Every animation only plays FROM a start look TO the normal look, so with
+   no animation everything simply shows as it is. Numbers are never animated. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* The little celebration around the result is not shown at all. */
+  .giant::before, .giant::after { display: none; }
 }
