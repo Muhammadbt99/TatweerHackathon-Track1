@@ -114,6 +114,13 @@ function dayTile(day) {
     hot && h('span', { class: 'weather-tag' }, t('weather.hotTag')));
 }
 
+// Wraps "Open-Meteo.com" in the text in a <bdi> that never breaks, so an
+// Arabic line can't split it at the dash.
+function keepWhole(text) {
+  const parts = text.split('Open-Meteo.com');
+  return parts.flatMap((part, i) => (i === 0 ? [part] : [h('bdi', { lang: 'en', dir: 'ltr', class: 'weather-name' }, 'Open-Meteo.com'), part]));
+}
+
 // The open licence asks for a credit and a link next to the data,
 // and to say what we changed.
 function credit() {
@@ -228,7 +235,7 @@ function render(ctx) {
     on: { input: (event) => event.stopPropagation(), change: (event) => event.stopPropagation() },
   },
   h('h2', { id: 'weather-title', class: 'weather-title' }, icon('sun'), h('span', {}, t('weather.title'))),
-  h('p', { class: 'hint' }, t('weather.intro')),
+  h('p', { class: 'hint' }, keepWhole(t('weather.intro'))),
   h('div', { class: 'field' },
     h('label', { for: 'weather-town', class: 'field-label' }, t('weather.where')),
     townSelect,

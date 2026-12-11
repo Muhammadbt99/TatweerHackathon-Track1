@@ -111,3 +111,6 @@
 .weather-credit a { color: var(--water-ink); display: inline-flex; align-items: center; min-block-size: 3rem; }
 /* Keep "Open-Meteo.com" and "CC BY 4.0" whole, so a line break can't jumble them in Arabic. */
 .weather-credit bdi { white-space: nowrap; }
+
+/* "Open-Meteo.com" inside a sentence stays on one line too. */
+.weather-name { white-space: nowrap; }
