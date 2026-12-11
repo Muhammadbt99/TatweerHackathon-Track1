@@ -16,6 +16,9 @@
 //                                            with open: true works before consent (for
 //                                            judges and a demo-day audience).
 //   menuItems      [{ screen, iconName, labelKey }]  a row in the menu that opens one
+//   sources        [{ labelKey, valueKey, noteKey, value, source, url, where, checked, basis }]
+//                                            extra rows on the Sources screen (same fields
+//                                            as a figure in src/constants.js)
 //
 // A broken feature must never break the core app, so a feature with a wrong
 // shape is skipped and every render is wrapped in try/catch.
@@ -54,6 +57,16 @@ export function featureProblems(feature) {
     if (!screenIds.includes(item?.screen)) problems.push(`menu item must open one of this feature's screens (got "${item?.screen}")`);
     if (typeof item?.labelKey !== 'string') problems.push('each menu item needs a labelKey');
   }
+  if (!isList(feature.sources)) problems.push('sources must be a list');
+  for (const row of feature.sources ?? []) {
+    for (const key of ['labelKey', 'valueKey']) {
+      if (typeof row?.[key] !== 'string' || !row[key].startsWith(`${feature.id}.`)) problems.push(`source row: ${key} must start with "${feature.id}."`);
+    }
+    if (typeof row?.source !== 'string' || !row.source) problems.push('source row: needs a source name');
+    if (row?.url && !/^https:\/\//.test(row.url)) problems.push('source row: url must start with https://');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(row?.checked ?? '')) problems.push('source row: checked must be a date like 2026-12-08');
+    if (!['source', 'team choice'].includes(row?.basis)) problems.push('source row: basis must be "source" or "team choice"');
+  }
   for (const slot of WIDGET_SLOTS) {
     for (const widget of feature[slot] ?? []) {
       if (typeof widget?.id !== 'string' || typeof widget?.render !== 'function') problems.push('each widget needs an id and a render(ctx) function');
@@ -65,7 +78,7 @@ export function featureProblems(feature) {
 // Collects every feature's additions into one object the screens can use.
 // Problems are returned (and shown in the console) instead of crashing.
 export function loadFeatures(features) {
-  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], campWidgets: [], styles: [], screens: [], menuItems: [], problems: [] };
+  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], campWidgets: [], styles: [], screens: [], menuItems: [], sources: [], problems: [] };
   for (const feature of features) {
     const problems = featureProblems(feature);
     if (problems.length > 0) {
@@ -80,6 +93,7 @@ export function loadFeatures(features) {
     loaded.screens.push(...(feature.screens ?? []));
     loaded.menuItems.push(...(feature.menuItems ?? []));
     loaded.styles.push(...(feature.styles ?? []));
+    loaded.sources.push(...(feature.sources ?? []));
   }
   return loaded;
 }

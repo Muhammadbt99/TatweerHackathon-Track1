@@ -314,6 +314,7 @@ export default {
   'sources.group.prices': 'الأسعار',
   'sources.group.claim': 'فرضيتنا',
   'sources.group.other': 'أرقام أخرى',
+  'sources.group.features': 'أرقام من الميزات الإضافية',
   'about.text': 'صنعه طالبان من المرحلة الثانوية لهاكاثون تطوير (النسخة الثانية، المسار الأول: البيئة). لا حسابات ولا تتبّع ولا إعلانات. يعمل دون إنترنت بعد الزيارة الأولى.',
   'about.version': 'الإصدار {v}',
   'delete.button': 'احذف كل بياناتي',
