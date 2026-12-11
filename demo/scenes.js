@@ -121,8 +121,10 @@ export const SCENES = [
   {
     id: 'avalanche',
     hash: 'avalanche',
-    seconds: 9,
-    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 1200 }, { do: 'tap', target: '#av-show', times: 1 }],
+    // The show itself takes about 7 seconds (src/features/avalanche/motion.js),
+    // then people need a moment to see the jugs that replace the pile.
+    seconds: 12,
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 800 }, { do: 'tap', target: '#av-show', times: 1 }],
   },
   {
     id: 'board',
