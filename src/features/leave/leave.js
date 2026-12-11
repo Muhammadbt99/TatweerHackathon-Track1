@@ -22,14 +22,14 @@ export const SOURCES = [
   {
     id: 'ead-2022',
     title: 'Protect the desert during trips and safaris, Environment Agency Abu Dhabi urges',
-    site: 'Gulf News, 30 Jan 2022',
+    site: 'Gulf News, updated 30 Jan 2022',
     url: 'https://gulfnews.com/amp/uae/environment/protect-the-desert-during-trips-and-safaris-environment-agency-abu-dhabi-urges-1.85273798',
     checked: '2026-12-11',
   },
   {
     id: 'prosecution-2024',
     title: 'UAE: Camping in the desert? Follow these 7 rules to protect the environment',
-    site: 'Gulf News, 4 Jan 2024 (UAE Public Prosecution advice)',
+    site: 'Gulf News, updated 4 Jan 2024 (UAE Public Prosecution advice)',
     url: 'https://gulfnews.com/living-in-uae/ask-us/uae-camping-in-the-desert-follow-these-7-rules-to-protect-the-environment-1.1704381378768',
     checked: '2026-12-11',
   },
@@ -64,12 +64,13 @@ export const ITEMS = [
   // (doctors 2026), so we do NOT say "cover it with sand".
   { id: 'fire', sources: ['lnt', 'ead-2023', 'doctors-2026'] },
   // Nothing buried: all waste goes with you (Public Prosecution), and coals
-  // under sand burned children (doctors 2026).
+  // under sand burned children (doctors 2026). Team choice: no page we read
+  // says "don't bury" in those words; this item is our reading of the two.
   { id: 'buried', sources: ['prosecution-2024', 'doctors-2026'] },
   // Drive out on existing tracks, not over plants or reptile burrows (EAD).
   { id: 'tracks', sources: ['ead-2022', 'ead-2023'] },
   // Look over the camp spot once more for rubbish and spilled food (Leave No Trace).
-  // Walking it once, slowly, is our own way of doing that check.
+  // Team choice: walking it once, slowly, is our own way of doing that check.
   { id: 'walk', sources: ['lnt'] },
   // Team choice: the jugs go home to be refilled for the next trip. This is
   // the app's own idea (refill instead of small bottles), not from a source.
