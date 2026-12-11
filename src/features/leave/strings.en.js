@@ -1,0 +1,34 @@
+// The "Before you drive home" check's English words. Every key starts
+// with "leave.". strings.ar.js has the same keys. Where each item comes
+// from is in leave.js (ITEMS and SOURCES).
+
+export default {
+  // --- the card on the Camp tab ---
+  'leave.title': 'Before you drive home',
+  'leave.count': '{done} of {total} done',
+  'leave.cardDone': 'All done. Thank you.',
+
+  // --- the sheet ---
+  'leave.intro': 'Tick each one before you leave the camp spot.',
+  'leave.done': 'All done. The camp spot is as clean as you found it. Thank you for caring for the desert.',
+  'leave.saveFailed': 'This tick could not be saved on this phone.',
+  'leave.sources': 'Where these come from',
+  'leave.checked': 'Checked {date}',
+  'leave.teamChoice': 'The last one is a team choice, not from these pages.',
+
+  // --- the items: what to check, and why, in one line ---
+  'leave.item.rubbish': 'Every rubbish bag is in the car',
+  'leave.why.rubbish': 'Take all of it with you. Plastic bags left in the desert can kill animals that eat them.',
+  'leave.item.food': 'No food left on the sand',
+  'leave.why.food': 'Leftover and spilled food is rubbish too. Take it with you.',
+  'leave.item.fire': 'The fire is fully out and the ashes are cold',
+  'leave.why.fire': 'Put it out completely, then take the cold charcoal with you.',
+  'leave.item.buried': 'Nothing buried in the sand',
+  'leave.why.buried': 'Children have been burned by hot coals hidden under sand. Buried rubbish is still rubbish.',
+  'leave.item.tracks': 'Drive out on existing tracks',
+  'leave.why.tracks': 'Keep tyres off desert plants and animal burrows.',
+  'leave.item.walk': 'One last slow walk around the camp spot',
+  'leave.why.walk': 'Look for small rubbish and spilled food you missed.',
+  'leave.item.jugs': 'Jugs and kit packed',
+  'leave.why.jugs': 'Take the jugs home to refill for the next trip.',
+};
