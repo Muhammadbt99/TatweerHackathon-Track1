@@ -1,0 +1,35 @@
+/* "Report a rubbish spot" (the card on the Camp tab and its screen).
+   Uses the app's colours from src/ui/base.css. */
+
+/* --- the card: on the night sky, like the "Before you drive home" card --- */
+.report-card {
+  display: flex; align-items: center; gap: 0.75rem;
+  inline-size: 100%; min-block-size: 3.75rem; padding: 0.6rem 1rem;
+  border-radius: 1.25rem; text-align: start;
+  background: rgb(12 24 42 / 0.72); color: #fff3e0;
+  box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.45);
+}
+.report-card:focus-visible { outline: 3px solid #fff3e0; outline-offset: 3px; }
+.report-words { display: flex; flex-direction: column; line-height: 1.3; }
+.report-count { font-size: 0.95rem; }
+.report-go { margin-inline-start: auto; }
+
+/* --- the screen ------------------------------------------------------------ */
+.report-safe { display: flex; gap: 0.6rem; line-height: 1.35; }
+.report-kinds { display: flex; flex-direction: column; }
+.report-input {
+  display: block; inline-size: 100%; max-inline-size: 22rem; min-block-size: 3rem;
+  padding: 0.6rem 0.9rem; border: 2px solid var(--line); border-radius: 0.9rem;
+  background: var(--field); color: var(--ink); font: inherit;
+}
+.report-input[aria-invalid="true"] { border-color: var(--plastic-ink); }
+.report-heading { font-size: 1.125rem; margin-block-end: -0.5rem; }
+.report-preview {
+  padding: 0.75rem 1rem; border-radius: 1rem; white-space: pre-line;
+  background: var(--water-soft); color: var(--water-ink);
+}
+.report-list li { padding-block: 0.35rem; border-block-end: 1px solid var(--rule); }
+.report-who h2 { font-size: 1.125rem; margin-block-end: 0.25rem; }
+.report-who p { margin-block-end: 0.5rem; }
+.report-who li { display: flex; flex-direction: column; padding-block-end: 0.5rem; }
+.report-who .link { min-block-size: 2.5rem; }
