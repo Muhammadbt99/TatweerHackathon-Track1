@@ -15,5 +15,6 @@ import night from './night/index.js';
 import pack from './pack/index.js';
 import weather from './weather/index.js';
 import station from './station/index.js';
+import plastic from './plastic/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, night, pack, weather, station];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, night, pack, weather, station, plastic];
