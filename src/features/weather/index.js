@@ -1,17 +1,23 @@
 // FEATURE: Live weather forecast (a box on the Plan tab, under Normal / Hot).
 //
-// The family picks where they camp and the first day of the trip, then
-// presses "Check the forecast". Only then the app asks Open-Meteo.com for
-// that town's forecast (see forecast.js, the only file that goes online).
-// If any trip day is forecast over 30 °C, the plan's weather is set to
-// "Hot"; if every trip day is known and none is, to "Normal". The box then
-// says why, and the family can still change it by hand. With no signal, a
-// date too far ahead or missing days, the choice is left as it is.
+// When the Plan tab opens, the app asks Open-Meteo.com for the forecast of
+// ALL the towns in the list at once (see forecast.js, the only file that
+// goes online), at most once every few hours. So when the family picks a
+// town or a first day, the answer is already on the phone: no waiting. The
+// request is the same for everyone, so it says nothing about where they go.
+//
+// The town starts as the answer to "Where do you usually camp?" when that
+// is in Al Dhafra. If any trip day is forecast over 30 °C, the plan's
+// weather is set to "Hot"; if every trip day is known and none is, to
+// "Normal". The box says why, and the family can still change it by hand:
+// once they do, the box stops changing it, until they pick a town or day
+// again. With no signal, a date too far ahead or missing days, the choice
+// is left as it is.
 //
 // The box never saves the plan: the plan's own button does that as usual.
-// The last forecast is kept on this phone under "refillcamp.forecast", so
-// it still shows with no signal at camp, with the time it was checked.
-// Example mode (?demo=1) never asks the website.
+// The forecast is kept on this phone ("refillcamp.forecast"), so it still
+// shows with no signal at camp, with the time it was checked. Example mode
+// (?demo=1) never asks the website.
 //
 // The box sits inside the plan's <form>, so: every button is type="button",
 // Enter in its boxes does not send the form, and its own input/change
@@ -22,8 +28,8 @@ import { icon } from '../../ui/icons.js';
 import { button } from '../../ui/components.js';
 import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
-  TOWNS, HOT_LINE_C, FORECAST_DAYS, SAVED_KEY, townById, dubaiToday, tripDates, dateProblem,
-  getForecast, tripForecast, chooseWeather, isHot, roundC, isSavedForecast,
+  TOWNS, HOT_LINE_C, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
+  tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isSavedForecast, isFresh, isSavedPick,
 } from './forecast.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
@@ -40,13 +46,16 @@ const view = {
   town: null, // the picked town's id
   start: null, // the picked first day, like "2026-12-11"
   busy: false, // waiting for Open-Meteo
-  problem: null, // why there is no new forecast: see the 'weather.problem.*' words
-  unsaved: null, // a new forecast that could not be saved (phone full)
-  picked: undefined, // just checked: 'hot', 'normal', or null (left as it was)
-  focusAnswer: false, // move the keyboard focus to the answer after a redraw
+  problem: null, // why there is no forecast to show: see the 'weather.problem.*' words
+  tried: false, // already asked once on this visit (don't keep asking with no signal)
+  unsaved: null, // a forecast that could not be saved (phone full)
+  picked: undefined, // what the box just set: 'hot', 'normal', or null (left as it was)
+  manual: false, // the family changed Normal / Hot by hand: stop changing it
 };
 let lastCtx = null; // the newest ctx from the plan screen
 let box = null; // this box on the page now
+let answerBox = null; // the part under the boxes that shows the forecast
+const watchedForms = new WeakSet(); // plan forms we already listen to
 
 // --- small helpers for words and dates ------------------------------------------
 
@@ -78,6 +87,21 @@ function savedForecast(ctx) {
   const saved = ctx.keys.get(SAVED_KEY, null);
   return isSavedForecast(saved) ? saved : null;
 }
+
+// The first town to show: the family's last pick, else their answer to
+// "Where do you usually camp?" (this trip's, or the newest earlier one's).
+function firstTown(ctx, pick) {
+  if (pick) return pick.town;
+  const trips = [ctx.state?.trip, ...[...(ctx.state?.pastTrips ?? [])].reverse()];
+  for (const trip of trips) {
+    const town = townForRegion(trip?.baseline?.campRegion);
+    if (town) return town;
+  }
+  return TOWNS[0].id;
+}
+
+// An unfinished trip's plan is the family's: only change it when they pick.
+const tripOngoing = (ctx) => Boolean(ctx.trip && !ctx.trip.end);
 
 // Enter in the date box would send the plan's form. Not here.
 function noEnter(event) {
@@ -138,10 +162,10 @@ function credit() {
 // The sentence that says why. Straight after a check it says what we set;
 // a forecast shown again later only says what it points to, because the
 // weather above may have been changed since.
-function whySentence(saved, choice) {
-  const days = saved.days;
+function whySentence(shown, choice) {
+  const days = shown.days;
   const vars = {
-    town: t(`weather.town.${saved.town}`),
+    town: t(`weather.town.${shown.town}`),
     dates: datesText(days[0].date, days[days.length - 1].date),
     temp: degrees(choice.day.maxC),
     line: degrees(HOT_LINE_C),
@@ -153,16 +177,17 @@ function whySentence(saved, choice) {
   return t(fresh ? `weather.picked${kind}` : `weather.last${kind}`, vars);
 }
 
-// The saved (or new) forecast: the strip and one plain sentence.
-function forecastView(saved) {
-  const days = saved.days;
+// The trip's forecast: the strip and one plain sentence.
+// shown = { town, fetchedAt, days } (the trip's days only).
+function forecastView(shown) {
+  const days = shown.days;
   const choice = chooseWeather(days);
   const known = days.filter((day) => day.maxC !== null);
   return h('div', { class: 'weather-result' },
-    h('h3', { class: 'weather-result-title' }, t('weather.forecastFor', { town: t(`weather.town.${saved.town}`) })),
-    h('p', { class: 'hint weather-checked' }, checkedText(saved.fetchedAt)),
+    h('h3', { class: 'weather-result-title' }, t('weather.forecastFor', { town: t(`weather.town.${shown.town}`) })),
+    h('p', { class: 'hint weather-checked' }, checkedText(shown.fetchedAt)),
     h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
-    choice && h('p', { class: 'weather-why' }, whySentence(saved, choice)),
+    choice && h('p', { class: 'weather-why' }, whySentence(shown, choice)),
     known.length < days.length && known.length > 0
       && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('weather.partial', { date: formatDate(known[known.length - 1].date) }))),
     credit());
@@ -170,12 +195,74 @@ function forecastView(saved) {
 
 // --- the box ------------------------------------------------------------------
 
+// What to show for the picked town and days, from the forecast on the phone.
+// Returns { shown, choice } or { problem }.
+function trip(ctx) {
+  const plan = ctx.planForm.read();
+  if (!plan) return { problem: 'noPlan' };
+  const problem = dateProblem(view.start, dubaiToday());
+  if (problem) return { problem };
+  const saved = savedForecast(ctx);
+  const forecast = saved?.towns?.[view.town];
+  if (!forecast) return { problem: view.busy ? null : (view.problem ?? (ctx.isDemo ? null : 'offline')) };
+  const days = tripForecast(forecast, tripDates(view.start, plan.days));
+  const choice = chooseWeather(days);
+  if (!choice) return { problem: 'tooFar' }; // none of the trip days is in the forecast yet
+  return { shown: { town: view.town, fetchedAt: saved.fetchedAt, days }, choice };
+}
+
+// Works out the forecast for the trip, sets Normal / Hot when allowed, and
+// fills the answer part. byFamily: they just picked a town or day, or
+// pressed "Check again" (that always applies the forecast).
+function apply({ byFamily = false } = {}) {
+  const ctx = lastCtx;
+  if (!ctx || !answerBox?.isConnected) return;
+  const now = trip(ctx);
+  if (byFamily) view.manual = false;
+  view.picked = undefined;
+  if (now.choice && !ctx.isDemo && !view.manual && (byFamily || !tripOngoing(ctx))) {
+    if (now.choice.weather) ctx.planForm.setWeather(now.choice.weather);
+    view.picked = now.choice.weather;
+  }
+  const problemVars = { n: FORECAST_DAYS, date: view.start ? formatDate(view.start) : '' };
+  answerBox.replaceChildren(...[
+    view.busy && !now.shown && h('p', { class: 'hint' }, t('weather.checking')),
+    now.problem && h('p', { id: 'weather-problem', class: 'safety' }, icon('warn'), h('span', {}, t(`weather.problem.${now.problem}`, problemVars))),
+    now.shown && forecastView(now.shown),
+  ].filter(Boolean));
+}
+
+// Listens to the plan's own boxes: a new number of days changes which days
+// matter; a hand-picked Normal / Hot means "stop changing it".
+function watchForm(form) {
+  if (!form || watchedForms.has(form)) return;
+  watchedForms.add(form);
+  const onPlan = (event) => {
+    if (box?.contains(event.target)) return;
+    if (event.target?.name === 'weather') {
+      view.manual = true;
+      view.picked = undefined;
+      apply();
+    } else {
+      apply();
+    }
+  };
+  form.addEventListener('change', onPlan);
+  form.addEventListener('input', onPlan);
+}
+
+function savePick(ctx) {
+  if (townById(view.town) && view.start) ctx.keys.set(PICK_KEY, { town: view.town, start: view.start });
+}
+
 function render(ctx) {
   lastCtx = ctx;
   const saved = savedForecast(ctx);
+  const pick = ctx.keys.get(PICK_KEY, null);
+  const savedPick = isSavedPick(pick) ? pick : null;
   const today = dubaiToday();
-  if (view.town === null) view.town = saved?.town ?? TOWNS[0].id;
-  if (view.start === null) view.start = saved && saved.start >= today ? saved.start : today;
+  if (view.town === null) view.town = firstTown(ctx, savedPick);
+  if (view.start === null) view.start = savedPick && savedPick.start >= today ? savedPick.start : today;
 
   const townHint = h('p', { id: 'weather-town-hint', class: 'hint' }, t(`weather.townHint.${view.town}`));
   const townSelect = h('select', {
@@ -185,6 +272,8 @@ function render(ctx) {
       change: (event) => {
         view.town = event.target.value;
         townHint.textContent = t(`weather.townHint.${view.town}`);
+        savePick(ctx);
+        apply({ byFamily: true });
       },
     },
   }, TOWNS.map((town) => h('option', { value: town.id }, t(`weather.town.${town.id}`))));
@@ -200,11 +289,8 @@ function render(ctx) {
       keydown: noEnter,
       change: (event) => {
         view.start = event.target.value;
-        // A new date: an old "pick another day" message no longer applies.
-        if (['noDate', 'past', 'tooFar'].includes(view.problem)) {
-          view.problem = null;
-          document.getElementById('weather-problem')?.remove();
-        }
+        savePick(ctx);
+        apply({ byFamily: true });
       },
     },
   });
@@ -213,19 +299,14 @@ function render(ctx) {
   const action = ctx.isDemo
     ? h('p', { id: 'weather-demo', class: 'safety' }, icon('warn'), h('span', {}, t('weather.demo')))
     : button({
-      id: 'weather-check', kind: 'soft', iconName: 'sun',
+      id: 'weather-check', kind: 'quiet', iconName: 'sun',
       label: view.busy ? t('weather.checking') : t('weather.check'),
-      onClick: () => check(),
+      onClick: () => fetchAll({ byFamily: true }),
     });
-  if (view.busy) action.setAttribute('aria-disabled', 'true');
+  if (view.busy && !ctx.isDemo) action.setAttribute('aria-disabled', 'true');
   const status = h('p', { id: 'weather-status', class: 'weather-status', role: 'status' }, view.busy ? t('weather.checking') : '');
 
-  const problemVars = { n: FORECAST_DAYS, date: formatDate(view.start) };
-  const answer = h('div', { id: 'weather-answer', class: 'weather-answer', tabindex: '-1' },
-    view.problem && h('p', { id: 'weather-problem', class: 'safety' }, icon('warn'), h('span', {}, t(`weather.problem.${view.problem}`, problemVars))),
-    saved && ['offline', 'error'].includes(view.problem) && h('p', {}, t('weather.lastSaved')),
-    saved && forecastView(saved));
-  view.picked = undefined; // "we picked" is said once, straight after a check
+  answerBox = h('div', { id: 'weather-answer', class: 'weather-answer', 'aria-live': 'polite' });
 
   box = h('section', {
     id: 'weather-box',
@@ -235,7 +316,7 @@ function render(ctx) {
     on: { input: (event) => event.stopPropagation(), change: (event) => event.stopPropagation() },
   },
   h('h2', { id: 'weather-title', class: 'weather-title' }, icon('sun'), h('span', {}, t('weather.title'))),
-  h('p', { class: 'hint' }, keepWhole(t('weather.intro'))),
+  h('p', { class: 'hint' }, keepWhole(t('weather.intro', { n: TOWNS.length, hours: FRESH_HOURS }))),
   h('div', { class: 'field' },
     h('label', { for: 'weather-town', class: 'field-label' }, t('weather.where')),
     townSelect,
@@ -244,81 +325,59 @@ function render(ctx) {
     h('label', { for: 'weather-start', class: 'field-label' }, t('weather.when')),
     startInput,
     h('p', { id: 'weather-start-hint', class: 'hint' }, t('weather.whenHint'))),
+  answerBox,
   action,
-  status,
-  answer);
+  status);
 
-  // After a check, move the keyboard (and screen reader) to the answer.
-  if (view.focusAnswer) {
-    view.focusAnswer = false;
-    requestAnimationFrame(() => {
-      if (answer.isConnected) answer.focus();
-    });
-  }
+  // Once the box is on the page: listen to the plan, show what we have, and
+  // fetch a new forecast if ours is missing or old. (A timer, not
+  // requestAnimationFrame: that one waits while the page is in the background.)
+  setTimeout(() => {
+    if (!box.isConnected || lastCtx !== ctx) return;
+    watchForm(box.closest('form'));
+    apply();
+    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved))) fetchAll();
+  }, 0);
   return box;
 }
 
-// Draws the box again in the same place.
-function redraw() {
-  if (box?.isConnected && lastCtx) box.replaceWith(render(lastCtx));
+// Shows "Getting the forecast..." on the button without redrawing the box.
+function showBusy(busy) {
+  const btn = box?.querySelector('#weather-check');
+  if (btn) {
+    btn.querySelector('.btn-label').textContent = t(busy ? 'weather.checking' : 'weather.check');
+    if (busy) btn.setAttribute('aria-disabled', 'true');
+    else btn.removeAttribute('aria-disabled');
+  }
+  const status = box?.querySelector('#weather-status');
+  if (status) status.textContent = busy ? t('weather.checking') : '';
 }
 
-function showProblem(problem) {
-  view.problem = problem;
-  view.focusAnswer = true;
-  redraw();
-}
-
-// The button: check the dates, ask Open-Meteo, then set the plan's weather.
-async function check() {
+// Asks Open-Meteo for every town at once and keeps the answer on the phone.
+// On its own (Plan tab opened) or from "Check again" (byFamily).
+async function fetchAll({ byFamily = false } = {}) {
   if (view.busy || !lastCtx || lastCtx.isDemo) return;
   const ctx = lastCtx;
-  const plan = ctx.planForm.read(); // also marks a wrong number in the plan
-  if (!plan) {
-    showProblem('noPlan');
-    return;
-  }
-  const town = townById(view.town);
-  const start = view.start;
-  const problem = dateProblem(start, dubaiToday());
-  if (problem) {
-    showProblem(problem);
-    return;
-  }
-
-  // Show "Checking..." without redrawing, so the focus stays on the button.
   view.busy = true;
-  const btn = box.querySelector('#weather-check');
-  btn.querySelector('.btn-label').textContent = t('weather.checking');
-  btn.setAttribute('aria-disabled', 'true');
-  box.querySelector('#weather-status').textContent = t('weather.checking');
-
+  view.tried = true;
+  showBusy(true);
+  apply();
   let result;
   try {
-    result = await getForecast(town);
+    result = await getForecasts();
   } catch {
     result = { ok: false, problem: 'error' }; // never let the plan break
   }
   view.busy = false;
-  if (!result.ok) {
-    showProblem(result.problem);
-    return;
+  showBusy(false);
+  if (result.ok) {
+    const forecast = { fetchedAt: new Date().toISOString(), towns: result.byTown };
+    view.unsaved = ctx.keys.set(SAVED_KEY, forecast) ? null : forecast;
+    view.problem = null;
+  } else {
+    view.problem = result.problem;
   }
-  const days = tripForecast(result.days, tripDates(start, plan.days));
-  const choice = chooseWeather(days);
-  if (!choice) {
-    showProblem('tooFar'); // none of the trip days is in the forecast yet
-    return;
-  }
-  const forecast = { town: town.id, start, fetchedAt: new Date().toISOString(), days };
-  view.unsaved = ctx.keys.set(SAVED_KEY, forecast) ? null : forecast;
-  view.problem = null;
-  // Only the plan on the page now, and only when the forecast is clear.
-  const onPage = box?.isConnected && lastCtx === ctx;
-  if (onPage && choice.weather) ctx.planForm.setWeather(choice.weather);
-  view.picked = onPage ? choice.weather : undefined;
-  view.focusAnswer = onPage;
-  redraw();
+  if (lastCtx === ctx) apply({ byFamily });
 }
 
 export default {
@@ -352,6 +411,16 @@ export default {
       basis: 'source',
     },
     {
+      value: FRESH_HOURS,
+      labelKey: 'weather.src.fresh.label',
+      valueKey: 'weather.src.fresh.value',
+      noteKey: 'weather.src.fresh.note',
+      source: 'Refill Camp team',
+      where: 'How old a saved forecast may be before the Plan tab asks again',
+      checked: '2026-12-11',
+      basis: 'team choice',
+    },
+    {
       labelKey: 'weather.src.liwa.label',
       valueKey: 'weather.src.liwa.value',
       noteKey: 'weather.src.liwa.note',
@@ -379,6 +448,26 @@ export default {
       url: 'https://www.geonames.org/292688/ar-ruways.html',
       where: 'N 24°06′37″ E 52°43′50″ (24.11028, 52.73056), rounded. OpenStreetMap\'s town point for Ruwais is about 1 km away. We did not use Wikipedia\'s point (24.10333, 52.58361): it is about 15 km further west',
       checked: CHECKED,
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.mirfa.label',
+      valueKey: 'weather.src.mirfa.value',
+      noteKey: 'weather.src.mirfa.note',
+      source: 'OpenStreetMap: Al Mirfa (المرفأ), town (relation 11900265), via Nominatim search',
+      url: 'https://www.openstreetmap.org/relation/11900265',
+      where: 'Town point 24.0961596, 53.4870650, rounded. Wikipedia has no article with a map point for Al Mirfa',
+      checked: '2026-12-11',
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.sila.label',
+      valueKey: 'weather.src.sila.value',
+      noteKey: 'weather.src.sila.note',
+      source: 'Wikipedia: Sila, Abu Dhabi',
+      url: 'https://en.wikipedia.org/wiki/Sila,_Abu_Dhabi',
+      where: 'Infobox: 24°04′38″N 51°45′47″E (24.07722, 51.76306), rounded. OpenStreetMap\'s town point for Sila (node 4454361289: 24.0650, 51.7623) is within 1.5 km',
+      checked: '2026-12-11',
       basis: 'source',
     },
     {

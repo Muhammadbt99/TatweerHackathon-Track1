@@ -13,7 +13,8 @@ import { featureProblems } from '../src/ui/features.js';
 import coreEn from '../src/lang/en.js';
 import {
   API_URL, HOT_LINE_C, FORECAST_DAYS, SAVED_KEY, TOWNS, townById, dubaiToday, addDays, tripDates, dateProblem,
-  forecastUrl, parseForecast, tripForecast, chooseWeather, isHot, isSavedForecast, getForecast,
+  forecastUrl, parseForecast, parseForecasts, tripForecast, chooseWeather, isHot, isSavedForecast, isFresh, isSavedPick,
+  getForecasts, townForRegion, PICK_KEY, FRESH_HOURS,
 } from '../src/features/weather/forecast.js';
 
 const fixtureUrl = new URL('./fixtures/open-meteo-liwa-2026-12-08.json', import.meta.url);
@@ -106,7 +107,7 @@ test('the forecast address sends only the town\'s map point, no personal data', 
 });
 
 test('every town has a fixed map point in Al Dhafra (2 decimals), words and a source row', () => {
-  assert.deepEqual(TOWNS.map((town) => town.id), ['liwa', 'madinat-zayed', 'ruwais', 'al-dhafra']);
+  assert.deepEqual(TOWNS.map((town) => town.id), ['liwa', 'madinat-zayed', 'ruwais', 'mirfa', 'sila', 'al-dhafra']);
   for (const town of TOWNS) {
     for (const value of [town.lat, town.lon]) assert.equal(Math.round(value * 100) / 100, value, `${town.id} is rounded to 2 decimals`);
     assert.ok(town.lat > 22.5 && town.lat < 24.5 && town.lon > 51.5 && town.lon < 55, `${town.id} is in Al Dhafra`);
@@ -120,7 +121,7 @@ test('every town has a fixed map point in Al Dhafra (2 decimals), words and a so
     assert.equal(ar[`weather.src.${town.id}.value`], `${town.lat.toFixed(2)}° شمالًا، ${town.lon.toFixed(2)}° شرقًا`);
     const row = weather.sources.find((r) => r.labelKey === `weather.src.${town.id}.label`);
     assert.ok(row, `no source row for ${town.id}`);
-    assert.match(row.url, /^https:\/\/(en\.wikipedia\.org|www\.geonames\.org)\//);
+    assert.match(row.url, /^https:\/\/(en\.wikipedia\.org|www\.geonames\.org|www\.openstreetmap\.org)\//);
     assert.equal(row.basis, 'source');
   }
 });
@@ -233,13 +234,56 @@ test('days past the end of the forecast have no number, and are not guessed', ()
 });
 
 test('only a good saved forecast is shown again', () => {
-  const good = { town: 'liwa', start: '2026-12-11', fetchedAt: '2026-12-08T19:30:21.000Z', days: [{ date: '2026-12-11', maxC: 23.1 }, { date: '2026-12-12', maxC: null }] };
+  const days = [{ date: '2026-12-11', maxC: 23.1 }, { date: '2026-12-12', maxC: null }];
+  const good = { fetchedAt: '2026-12-08T19:30:21.000Z', towns: { liwa: days, sila: days } };
   assert.equal(isSavedForecast(good), true);
   assert.equal(isSavedForecast(null), false);
-  assert.equal(isSavedForecast({ ...good, town: 'paris' }), false);
+  assert.equal(isSavedForecast({ ...good, towns: { paris: days } }), false);
+  assert.equal(isSavedForecast({ ...good, towns: {} }), false);
   assert.equal(isSavedForecast({ ...good, fetchedAt: 'yesterday' }), false);
-  assert.equal(isSavedForecast({ ...good, days: [] }), false);
-  assert.equal(isSavedForecast({ ...good, days: [{ date: '2026-12-11', maxC: 'hot' }] }), false);
+  assert.equal(isSavedForecast({ ...good, towns: { liwa: [] } }), false);
+  assert.equal(isSavedForecast({ ...good, towns: { liwa: [{ date: '2026-12-11', maxC: 'hot' }] } }), false);
+  // Version 2.4.0 saved one town's trip days: refused, so the app fetches again.
+  assert.equal(isSavedForecast({ town: 'liwa', start: '2026-12-11', fetchedAt: good.fetchedAt, days }), false);
+});
+
+test('a saved forecast is used for a few hours, then fetched again', () => {
+  const saved = { fetchedAt: '2026-12-11T10:00:00.000Z' };
+  assert.equal(FRESH_HOURS, 3);
+  assert.equal(isFresh(saved, new Date('2026-12-11T12:59:00.000Z')), true);
+  assert.equal(isFresh(saved, new Date('2026-12-11T13:00:00.000Z')), false);
+  assert.equal(isFresh(saved, new Date('2026-12-11T09:00:00.000Z')), false, 'a time in the future (wrong clock) is not fresh');
+});
+
+test('the family\'s pick is kept under its own name, and checked when read back', () => {
+  assert.equal(PICK_KEY, 'forecastPick');
+  const removed = read('../app.js').match(/for \(const old of \[([^\]]*)\]\)/)?.[1] ?? '';
+  assert.ok(!removed.includes(`'${PICK_KEY}'`));
+  assert.equal(isSavedPick({ town: 'sila', start: '2026-12-20' }), true);
+  assert.equal(isSavedPick({ town: 'paris', start: '2026-12-20' }), false);
+  assert.equal(isSavedPick({ town: 'liwa', start: 'soon' }), false);
+  assert.equal(isSavedPick(null), false);
+});
+
+test('the town starts from "Where do you usually camp?" only inside Al Dhafra', () => {
+  assert.equal(townForRegion('liwa'), 'liwa');
+  assert.equal(townForRegion('dhafra'), 'al-dhafra');
+  assert.equal(townForRegion('other-emirate'), null);
+  assert.equal(townForRegion('none'), null);
+  assert.equal(townForRegion(undefined), null);
+});
+
+test('one request asks for every town, in order, and the answer is read town by town', () => {
+  const url = new URL(forecastUrl());
+  assert.equal(url.searchParams.get('latitude'), TOWNS.map((town) => String(town.lat)).join(','));
+  assert.equal(url.searchParams.get('longitude'), TOWNS.map((town) => String(town.lon)).join(','));
+  assert.deepEqual([...url.searchParams.keys()].sort(), ['daily', 'forecast_days', 'latitude', 'longitude', 'timezone']);
+  const one = fixture();
+  const byTown = parseForecasts(TOWNS.map(() => one));
+  assert.deepEqual(Object.keys(byTown), TOWNS.map((town) => town.id));
+  assert.equal(byTown.sila.length, 16);
+  assert.equal(parseForecasts([one, one]), null, 'too few answers');
+  assert.equal(parseForecasts([...TOWNS.slice(1).map(() => one), { daily: {} }]), null, 'one broken answer');
 });
 
 // --- asking Open-Meteo (with a pretend network) ----------------------------------------
@@ -252,9 +296,9 @@ test('a good answer gives the 16 days, and the request sends no cookies and no p
     calls.push({ url, options });
     return answer(fixture());
   };
-  const result = await getForecast(liwa, { fetchFn, isOnline: () => true });
+  const result = await getForecasts([liwa], { fetchFn, isOnline: () => true });
   assert.equal(result.ok, true);
-  assert.equal(result.days.length, 16);
+  assert.equal(result.byTown.liwa.length, 16);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, forecastUrl(liwa));
   assert.equal(calls[0].options.credentials, 'omit');
@@ -263,19 +307,19 @@ test('a good answer gives the 16 days, and the request sends no cookies and no p
 
 test('with no signal, it does not even try, and says "offline"', async () => {
   let called = false;
-  const result = await getForecast(liwa, { fetchFn: async () => { called = true; }, isOnline: () => false });
+  const result = await getForecasts([liwa], { fetchFn: async () => { called = true; }, isOnline: () => false });
   assert.deepEqual(result, { ok: false, problem: 'offline' });
   assert.equal(called, false);
 });
 
 test('a failed connection or a very slow answer says "offline"', async () => {
-  const broken = await getForecast(liwa, { fetchFn: async () => { throw new TypeError('Failed to fetch'); }, isOnline: () => true });
+  const broken = await getForecasts([liwa], { fetchFn: async () => { throw new TypeError('Failed to fetch'); }, isOnline: () => true });
   assert.deepEqual(broken, { ok: false, problem: 'offline' });
   // A pretend network that never answers until it is told to stop.
   const hangs = (url, { signal }) => new Promise((resolve, reject) => {
     signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
   });
-  const slow = await getForecast(liwa, { fetchFn: hangs, isOnline: () => true, timeoutMs: 20 });
+  const slow = await getForecasts([liwa], { fetchFn: hangs, isOnline: () => true, timeoutMs: 20 });
   assert.deepEqual(slow, { ok: false, problem: 'offline' });
 });
 
@@ -288,6 +332,6 @@ test('an error answer or a strange answer says "error", and never crashes', asyn
     async () => answer({ daily: { time: ['2026-12-08'], temperature_2m_max: ['hot'] } }),
   ];
   for (const fetchFn of cases) {
-    assert.deepEqual(await getForecast(liwa, { fetchFn, isOnline: () => true }), { ok: false, problem: 'error' });
+    assert.deepEqual(await getForecasts([liwa], { fetchFn, isOnline: () => true }), { ok: false, problem: 'error' });
   }
 });

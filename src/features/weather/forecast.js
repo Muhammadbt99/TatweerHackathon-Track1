@@ -4,8 +4,10 @@
 //
 // This is the ONLY file in Refill Camp that talks to another website
 // (tests/app-files.test.js allows this folder, and only api.open-meteo.com).
-// It asks only when the family presses "Check the forecast", and it sends
-// only a town's fixed map point. Never the phone's location, never a name.
+// It asks for ALL the towns below in one request, when the Plan tab opens
+// (at most once every FRESH_HOURS), so picking a town is instant and the
+// request says nothing about where the family is going. It sends only the
+// towns' fixed map points. Never the phone's location, never a name.
 
 export const API_URL = 'https://api.open-meteo.com/v1/forecast';
 
@@ -19,6 +21,13 @@ export const SAVED_KEY = 'forecast';
 // Open-Meteo's forecast goes up to 16 days ahead (today + 15 more days).
 export const FORECAST_DAYS = 16;
 
+// Where the family's last pick (town and first day) is kept ("refillcamp.forecastPick").
+export const PICK_KEY = 'forecastPick';
+
+// Team choice: a forecast younger than this is used as it is; an older one
+// is fetched again when the Plan tab opens. Forecasts change a few times a day.
+export const FRESH_HOURS = 3;
+
 // Give up after 10 seconds: weak desert signal can hang for a long time.
 export const TIMEOUT_MS = 10000;
 
@@ -28,11 +37,19 @@ export const TOWNS = [
   { id: 'liwa', lat: 23.13, lon: 53.80 }, // Mezairaa, the main town of Liwa Oasis
   { id: 'madinat-zayed', lat: 23.65, lon: 53.65 },
   { id: 'ruwais', lat: 24.11, lon: 52.73 },
+  { id: 'mirfa', lat: 24.10, lon: 53.49 }, // Al Mirfa, on the coast
+  { id: 'sila', lat: 24.08, lon: 51.76 }, // Sila, on the coast in the far west
   { id: 'al-dhafra', lat: 23.65, lon: 53.70 }, // the region's own map point
 ];
 
 export function townById(id) {
   return TOWNS.find((town) => town.id === id) ?? null;
+}
+
+// The answer to "Where do you usually camp?" (src/trip.js CAMP_REGIONS),
+// as a town to pick first. Only answers inside Al Dhafra have one.
+export function townForRegion(region) {
+  return { liwa: 'liwa', dhafra: 'al-dhafra' }[region] ?? null;
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -65,12 +82,14 @@ export function dateProblem(start, today) {
   return null;
 }
 
-// The address we ask. Only the town's map point and what we want back:
+// The address we ask. Only the towns' map points and what we want back:
 // the highest temperature of each day, in UAE time, for the next 16 days.
-export function forecastUrl(town) {
+// Takes one town or a list (Open-Meteo answers a list in the same order).
+export function forecastUrl(towns = TOWNS) {
+  const list = Array.isArray(towns) ? towns : [towns];
   const url = new URL(API_URL);
-  url.searchParams.set('latitude', String(town.lat));
-  url.searchParams.set('longitude', String(town.lon));
+  url.searchParams.set('latitude', list.map((town) => String(town.lat)).join(','));
+  url.searchParams.set('longitude', list.map((town) => String(town.lon)).join(','));
   url.searchParams.set('daily', 'temperature_2m_max');
   url.searchParams.set('timezone', 'Asia/Dubai');
   url.searchParams.set('forecast_days', String(FORECAST_DAYS));
@@ -92,6 +111,20 @@ export function parseForecast(json) {
     days.push({ date: dates[i], maxC: typeof t === 'number' && Number.isFinite(t) ? t : null });
   }
   return days;
+}
+
+// Reads the answer for a list of towns: { [town id]: days }, or null if
+// any part looks wrong. One town gets one object back, more get a list.
+export function parseForecasts(json, towns = TOWNS) {
+  const answers = Array.isArray(json) ? json : [json];
+  if (answers.length !== towns.length) return null;
+  const byTown = {};
+  for (let i = 0; i < towns.length; i += 1) {
+    const days = parseForecast(answers[i]);
+    if (!days) return null;
+    byTown[towns[i].id] = days;
+  }
+  return byTown;
 }
 
 // The trip's own days, picked out of the 16-day forecast. A day the forecast
@@ -120,24 +153,39 @@ export function chooseWeather(days, line = HOT_LINE_C) {
   return { weather: known.length === days.length ? 'normal' : null, day: hottest };
 }
 
+const isDays = (days) => Array.isArray(days) && days.length > 0
+  && days.every((day) => isDay(day?.date) && (day.maxC === null || typeof day.maxC === 'number'));
+
 // Is this a forecast we saved earlier (and not broken data)?
-// Saved shape: { town, start, fetchedAt, days: [{ date, maxC }] }.
+// Saved shape: { fetchedAt, towns: { [town id]: [{ date, maxC }] } }.
+// (Version 2.4.0 saved one town's trip days; that shape is refused, so the
+// app simply fetches again.)
 export function isSavedForecast(saved) {
-  return Boolean(saved)
-    && townById(saved.town) !== null
-    && isDay(saved.start)
-    && typeof saved.fetchedAt === 'string' && !Number.isNaN(Date.parse(saved.fetchedAt))
-    && Array.isArray(saved.days) && saved.days.length > 0
-    && saved.days.every((day) => isDay(day?.date) && (day.maxC === null || typeof day.maxC === 'number'));
+  if (!saved || typeof saved.fetchedAt !== 'string' || Number.isNaN(Date.parse(saved.fetchedAt))) return false;
+  const towns = saved.towns;
+  if (!towns || typeof towns !== 'object' || Array.isArray(towns)) return false;
+  const ids = Object.keys(towns);
+  return ids.length > 0 && ids.every((id) => townById(id) !== null && isDays(towns[id]));
 }
 
-// Asks Open-Meteo for one town's 16-day forecast.
-// Returns { ok: true, days } or { ok: false, problem }, where problem is
+// Is it young enough to use without asking again?
+export function isFresh(saved, now = new Date(), hours = FRESH_HOURS) {
+  const age = now.getTime() - Date.parse(saved.fetchedAt);
+  return age >= 0 && age < hours * 60 * 60 * 1000;
+}
+
+// Is this a pick we saved earlier? Shape: { town, start }.
+export function isSavedPick(pick) {
+  return Boolean(pick) && townById(pick.town) !== null && isDay(pick.start);
+}
+
+// Asks Open-Meteo for every town's 16-day forecast, in one request.
+// Returns { ok: true, byTown } or { ok: false, problem }, where problem is
 //   'offline'  no signal, no internet, or it took too long
 //   'error'    Open-Meteo answered, but not with a forecast we can read
 // It never throws, so the plan keeps working whatever happens.
 // fetchFn and isOnline can be swapped for fakes in the tests.
-export async function getForecast(town, {
+export async function getForecasts(towns = TOWNS, {
   fetchFn = globalThis.fetch,
   isOnline = () => globalThis.navigator?.onLine !== false,
   timeoutMs = TIMEOUT_MS,
@@ -151,7 +199,7 @@ export async function getForecast(town, {
       // credentials: 'omit' = no cookies; referrerPolicy 'no-referrer' = no
       // link to our page. (Like any request to another website, the browser
       // still says which website asked, e.g. the GitHub Pages address.)
-      response = await fetchFn(forecastUrl(town), {
+      response = await fetchFn(forecastUrl(towns), {
         signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       });
     } catch {
@@ -164,8 +212,8 @@ export async function getForecast(town, {
     } catch {
       return { ok: false, problem: stop.signal.aborted ? 'offline' : 'error' };
     }
-    const days = parseForecast(json);
-    return days ? { ok: true, days } : { ok: false, problem: 'error' };
+    const byTown = parseForecasts(json, towns);
+    return byTown ? { ok: true, byTown } : { ok: false, problem: 'error' };
   } finally {
     clearTimeout(timer);
   }

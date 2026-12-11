@@ -1,6 +1,6 @@
-# Refill Camp: build spec (version 2.4.0)
+# Refill Camp: build spec (version 2.4.1)
 
-This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 11 Dec features below (version 2.4.0), until 19 Dec 2026 we only fix problems.**
+This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 11 Dec features below (version 2.4.1), until 19 Dec 2026 we only fix problems.**
 
 ## What we are building, and why
 
@@ -81,7 +81,7 @@ They plug in through `src/features/registry.js`. A feature can add a box to the 
 | Packing list | `#pack`, menu; Camp and Plan tabs | Jugs, pump, one cup each, handle, rubbish bags, shade for the jugs. Numbers from the plan. Ticks saved per trip; printable. | No |
 | Before you drive home | Camp tab (a sheet) | 7 leave-no-trace ticks with a reason each, from EAD, the UAE Public Prosecution, UAE doctors and Leave No Trace (sources listed in the sheet). Ticks saved per trip. Doesn't change the trip. | No |
 | Night counting | Camp tab (a switch) | Dark, dim screen with very big tap buttons, and the screen stays on where the phone allows it. Same tap code; only the look changes. | No |
-| Weather forecast | Plan tab (under Normal / Hot) | On "Check the forecast", asks Open-Meteo.com for the forecast at a fixed town point (Liwa, Madinat Zayed, Ruwais, Al Dhafra; never the phone's location). If a trip day is over 30 °C it picks Hot, otherwise Normal, and says why; the family can change it. The only request to another website. | No |
+| Weather forecast | Plan tab (under Normal / Hot) | When the Plan tab opens (at most every 3 hours), asks Open-Meteo.com once for the forecast at all 6 fixed places (Liwa, Madinat Zayed, Ruwais, Al Mirfa, Sila, rest of Al Dhafra; never the phone's location), so picking a place is instant. The place starts from "Where do you usually camp?". If a trip day is over 30 °C it picks Hot, otherwise Normal, and says why; once the family changes it by hand, it stops. The only request to another website. | No |
 
 QR codes are made by `src/ui/qr.js` (no library) and always hold the public address (`src/ui/address.js`), so a sticker printed from a laptop still works on any phone. All numbers about water come from `planWater()`; no feature has maths of its own for how much to bring.
 

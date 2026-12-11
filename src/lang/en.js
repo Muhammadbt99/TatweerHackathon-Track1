@@ -55,7 +55,7 @@ export default {
   'start.begin': 'Start',
   'start.needBoth': 'Please tick both boxes to start.',
   'start.whatSaved': 'What is saved',
-  'start.saved': 'Only the numbers you type or tap, your short answers, and a random trip code. They stay on this phone until you press Send. No names, phone numbers, photos or locations. The weather button on the Plan tab asks Open-Meteo.com for the forecast at a town you pick: it sends only that town\'s map point, nothing about you.',
+  'start.saved': 'Only the numbers you type or tap, your short answers, and a random trip code. They stay on this phone until you press Send. No names, phone numbers, photos or locations. For the weather, the Plan tab asks Open-Meteo.com for the forecast at 6 fixed places in Al Dhafra at once: it sends only those map points, nothing about you.',
   'start.sameWay': 'Always open Refill Camp the same way, for example from your home screen icon. Each browser keeps its own copy.',
 
   // Plan
