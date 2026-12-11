@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.5.0';
+const CACHE_VERSION = 'refillcamp-2.6.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -211,13 +211,19 @@ async function fetchAndSave(request) {
   return response;
 }
 
-// Find a saved copy. A page with no saved copy gets the saved index.html.
+// Find a saved copy. A folder address like ".../demo/" gets that folder's
+// saved index.html; any other page with no saved copy gets the app's.
 async function fromCache(request) {
   const cache = await caches.open(CACHE_VERSION);
   const match = await cache.match(request, { ignoreSearch: true });
   if (match) return match;
-  if (request.mode === 'navigate') return cache.match('./index.html');
-  return undefined;
+  if (request.mode !== 'navigate') return undefined;
+  const url = new URL(request.url);
+  if (url.pathname.endsWith('/')) {
+    const folderPage = await cache.match(new URL('index.html', url).href);
+    if (folderPage) return folderPage;
+  }
+  return cache.match('./index.html');
 }
 
 async function networkFirst(request, fromNetwork) {

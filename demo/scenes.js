@@ -33,6 +33,12 @@ export const SAFE_TARGETS = [
 
 export const SCENES = [
   {
+    id: 'nature',
+    hash: 'nature',
+    seconds: 9,
+    steps: [{ do: 'scroll', to: 'top' }],
+  },
+  {
     id: 'plan',
     hash: 'plan',
     seconds: 9,

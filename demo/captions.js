@@ -58,6 +58,8 @@ export const CAPTIONS = {
     'scene.avalanche.title': 'Bottle Avalanche',
     'scene.avalanche.text': 'How many small plastic bottles would a family drink on one trip? Pick the people and days, and watch them pile up.',
 
+    'scene.nature.title': 'What we protect',
+    'scene.nature.text': 'Camels, Arabian oryx, sea turtles and dugongs live in Al Dhafra. The app shows how plastic left behind harms them, with a source for every fact.',
     'scene.board.title': 'Team results',
     'scene.board.text': 'Every test result in one place: only numbers, no names. The rows here are made-up examples. Real results are added after each test.',
 
@@ -110,6 +112,8 @@ export const CAPTIONS = {
     'scene.avalanche.title': 'سيل العبوات',
     'scene.avalanche.text': 'كم عبوة ماء بلاستيكية صغيرة ستشرب عائلة في رحلة واحدة؟ اختاروا عدد الأشخاص والأيام، وشاهدوها تتكدّس.',
 
+    'scene.nature.title': 'ما نحميه',
+    'scene.nature.text': 'تعيش في منطقة الظفرة الإبل والمها العربي والسلاحف البحرية والأطوم. يعرض التطبيق كيف يؤذيها البلاستيك المتروك، مع مصدر لكل معلومة.',
     'scene.board.title': 'نتائج الفريق',
     'scene.board.text': 'كل نتائج تجاربنا في مكان واحد: أرقام فقط، بلا أسماء. السطور هنا أمثلة مختلَقة للتوضيح، وتُضاف النتائج الحقيقية بعد كل تجربة.',
 

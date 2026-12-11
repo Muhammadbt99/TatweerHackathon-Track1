@@ -1,6 +1,6 @@
-# Refill Camp: build spec (version 2.5.0)
+# Refill Camp: build spec (version 2.6.0)
 
-This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 12 Dec features below (version 2.5.0), until 19 Dec 2026 we only fix problems.**
+This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 12 Dec features below (version 2.6.0), until 19 Dec 2026 we only fix problems.**
 
 ## What we are building, and why
 
@@ -68,7 +68,7 @@ This file says what the app should do. If the code and this page disagree, fix o
 
 ## Extra features
 
-They plug in through `src/features/registry.js`. A feature can add a box to the Result, Plan or Camp tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Fourteen are switched on:
+They plug in through `src/features/registry.js`. A feature can add a box to the Result, Plan or Camp tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Fifteen are switched on:
 
 | Feature | Where | What it does | Open before consent? |
 |---|---|---|---|
@@ -85,6 +85,7 @@ They plug in through `src/features/registry.js`. A feature can add a box to the 
 | Refill station | `#station`, menu | For a stall or event: staff tap each jug emptied; it shows litres poured and "the same water as N small bottles" (from the jug and bottle sizes in constants.js), with a QR code to the app. Saves only the counter. | Yes |
 | Plastic saved | Result tab | Fewer small bottles × 13 g, the weight of one empty 500 ml bottle (Masafi, 2011; another source says 12 g), shown as an estimate. Saves nothing. | No |
 | Report a rubbish spot | `#report`, menu; Camp tab | Pick an area (the 6 weather places, no GPS), what kind, how much and the day; it writes a message the family sends themselves through the share menu or WhatsApp (no number built in). Shows the government contact centre 800555 and EAD's online form. Keeps a short list on the phone (no landmark). | No |
+| What we protect | `#nature`, menu; Camp tab | Six short cards on Al Dhafra's camels, Arabian oryx, ghaf trees, sea turtles and dugongs, and the rubbish left at camps, each saying how litter harms them. Every fact has a source on the Sources screen (EAD pages, research papers, news). Saves nothing. | Yes |
 
 QR codes are made by `src/ui/qr.js` (no library) and always hold the public address (`src/ui/address.js`), so a sticker printed from a laptop still works on any phone. All numbers about water come from `planWater()`; no feature has maths of its own for how much to bring.
 
