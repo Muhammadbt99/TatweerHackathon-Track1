@@ -1,6 +1,6 @@
-# Refill Camp: build spec (version 2.4.1)
+# Refill Camp: build spec (version 2.5.0)
 
-This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 11 Dec features below (version 2.4.1), until 19 Dec 2026 we only fix problems.**
+This file says what the app should do. If the code and this page disagree, fix one of them and say so. **Feature freeze: after the 12 Dec features below (version 2.5.0), until 19 Dec 2026 we only fix problems.**
 
 ## What we are building, and why
 
@@ -68,7 +68,7 @@ This file says what the app should do. If the code and this page disagree, fix o
 
 ## Extra features
 
-They plug in through `src/features/registry.js`. A feature can add a box to the Result, Plan or Camp tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Ten are switched on:
+They plug in through `src/features/registry.js`. A feature can add a box to the Result, Plan or Camp tab, whole screens of its own, and rows in the menu. A screen marked `open` works before the consent screen; only screens that save nothing personal may be open. A broken feature is skipped and can't stop the app. Fourteen are switched on:
 
 | Feature | Where | What it does | Open before consent? |
 |---|---|---|---|
@@ -81,7 +81,10 @@ They plug in through `src/features/registry.js`. A feature can add a box to the 
 | Packing list | `#pack`, menu; Camp and Plan tabs | Jugs, pump, one cup each, handle, rubbish bags, shade for the jugs. Numbers from the plan. Ticks saved per trip; printable. | No |
 | Before you drive home | Camp tab (a sheet) | 7 leave-no-trace ticks with a reason each, from EAD, the UAE Public Prosecution, UAE doctors and Leave No Trace (sources listed in the sheet). Ticks saved per trip. Doesn't change the trip. | No |
 | Night counting | Camp tab (a switch) | Dark, dim screen with very big tap buttons, and the screen stays on where the phone allows it. Same tap code; only the look changes. | No |
-| Weather forecast | Plan tab (under Normal / Hot) | When the Plan tab opens (at most every 3 hours), asks Open-Meteo.com once for the forecast at all 6 fixed places (Liwa, Madinat Zayed, Ruwais, Al Mirfa, Sila, rest of Al Dhafra; never the phone's location), so picking a place is instant. The place starts from "Where do you usually camp?". If a trip day is over 30 °C it picks Hot, otherwise Normal, and says why; once the family changes it by hand, it stops. The only request to another website. | No |
+| Weather forecast | Plan tab (under Normal / Hot) | When the Plan tab opens (at most every 3 hours), asks Open-Meteo.com once for the forecast at all 6 fixed places (Liwa, Madinat Zayed, Ruwais, Al Mirfa, Sila, rest of Al Dhafra; never the phone's location), so picking a place is instant. The place starts from "Where do you usually camp?". If a trip day is over 30 °C it picks Hot, otherwise Normal, and says why; once the family changes it by hand, it stops. The same request asks for each day's strongest gust: 50 km/h or more shows a strong-wind warning (advice only; it never changes the plan). The only request to another website. | No |
+| Refill station | `#station`, menu | For a stall or event: staff tap each jug emptied; it shows litres poured and "the same water as N small bottles" (from the jug and bottle sizes in constants.js), with a QR code to the app. Saves only the counter. | Yes |
+| Plastic saved | Result tab | Fewer small bottles × 13 g, the weight of one empty 500 ml bottle (Masafi, 2011; another source says 12 g), shown as an estimate. Saves nothing. | No |
+| Report a rubbish spot | `#report`, menu; Camp tab | Pick an area (the 6 weather places, no GPS), what kind, how much and the day; it writes a message the family sends themselves through the share menu or WhatsApp (no number built in). Shows the government contact centre 800555 and EAD's online form. Keeps a short list on the phone (no landmark). | No |
 
 QR codes are made by `src/ui/qr.js` (no library) and always hold the public address (`src/ui/address.js`), so a sticker printed from a laptop still works on any phone. All numbers about water come from `planWater()`; no feature has maths of its own for how much to bring.
 

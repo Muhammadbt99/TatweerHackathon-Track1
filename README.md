@@ -11,7 +11,7 @@ A kit and a simple phone app that help families camp in the desert with less sin
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.4.1 works, with 414 automated tests passing. Testing with real people starts on 11 December 2026. |
+| Status | Version 2.5.0 works, with 462 automated tests passing. Testing with real people starts on 11 December 2026. |
 | Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
@@ -167,7 +167,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 - **The Arabic is a draft.** A fluent speaker still has to check it.
 - **The app keeps its data in one browser.** Families must always open it the same way.
 
-**Where we are:** version 2.4.1 is built, with 414 automated tests passing. On 10 December we added a kit library with QR stickers, the Bottle Avalanche demo, a water-order check for shops and schools, and a team results page. On 11 December we added a trip history, a packing list, a "before you drive home" check, night counting, and an optional weather forecast that picks Normal or Hot for the plan. The bottle counting and the 50% rule did not change. None of these new parts has been used by real people yet. After this, until 19 December, we only fix problems that testers find.
+**Where we are:** version 2.5.0 is built, with 462 automated tests passing. On 10 December we added a kit library with QR stickers, the Bottle Avalanche demo, a water-order check for shops and schools, and a team results page. On 11 December we added a trip history, a packing list, a "before you drive home" check, night counting, and a weather forecast that picks Normal or Hot for the plan. On 12 December we added a strong-wind warning, a refill station counter for stalls, the plastic saved in grams, a way to report a rubbish spot, and a livelier look. The bottle counting and the 50% rule did not change. None of these new parts has been used by real people yet. After this, until 19 December, we only fix problems that testers find.
 
 ---
 
@@ -231,13 +231,13 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 
 | Real now | Not yet |
 |---|---|
-| The app, working offline in English and Arabic, with 414 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
+| The app, working offline in English and Arabic, with 462 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
 | The claim and pass rules, fixed before testing (git tag `prereg-2026-12-10`) | Any bottle count, survey answer or kit return rate |
 | Sourced numbers for water needs, prices and the camel research | A count of what rubbish at a desert camp is made of (nobody has published one) |
 | A kit price list, with the pump price checked | Cup and handle prices confirmed; a kit actually bought and lent |
 | Outreach emails written | Any of them sent, or any reply |
 | Programmes that could run kits (section 6) | Any agreement or partner |
-| Kit library, Bottle Avalanche, order check, team results, trip history, packing list, "before you drive home" check, night counting and weather forecast, built and tested by us | Any of them used by real people |
+| Kit library, Bottle Avalanche, order check, team results, trip history, packing list, "before you drive home" check, night counting, weather and wind forecast, refill station, plastic saved and rubbish-spot report, built and tested by us | Any of them used by real people |
 
 ### Hard questions
 
