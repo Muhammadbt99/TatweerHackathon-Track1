@@ -1,0 +1,28 @@
+// The refill station counter's words in English.
+
+export default {
+  'station.title': 'Refill station counter',
+  'station.lede': 'For a stall or event. Tap each time a big jug is emptied into cups and bottles.',
+  'station.jugsLabel': 'big jugs emptied',
+  'station.litresLabel': 'litres poured',
+  'station.bottlesLabel': 'small bottles of water ({ml} ml)',
+  'station.sameWater': 'The same amount of water as this many small bottles.',
+  'station.cupsLabel': 'cups and bottles refilled',
+  'station.addJug': '+ one jug emptied',
+  'station.undoJug': 'Undo a jug',
+  'station.addCup': '+ one cup or bottle refilled',
+  'station.undoCup': 'Undo a cup',
+  'station.since': 'Counting since {date}',
+  'station.status': '{jugs} jugs emptied, {litres} litres poured, {cups} cups and bottles refilled.',
+  'station.fullscreen': 'Full screen',
+  'station.exitFullscreen': 'Leave full screen',
+  'station.again': 'Start again',
+  'station.againTitle': 'Start the counter again?',
+  'station.againText': 'This sets every number back to 0. It cannot be undone.',
+  'station.againYes': 'Yes, start again',
+  'station.reset': 'The counter is back at 0.',
+  'station.honest': 'This is the amount of water the jugs held, written as small bottles. It does not say how many bottles people would have bought.',
+  'station.nothingPersonal': 'Only these numbers and the start day are saved on this phone. Nothing about people.',
+  'station.qrLabel': 'QR code: open the Refill Camp water plan',
+  'station.qrHint': 'Scan to plan the water for your own trip.',
+};
