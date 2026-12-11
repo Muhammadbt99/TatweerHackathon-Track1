@@ -133,5 +133,10 @@ describe('the feature', () => {
       assert.ok(row[key] in en, `${key} ${row[key]} has English`);
       assert.ok(row[key] in ar, `${key} ${row[key]} has Arabic`);
     }
+    // The Sources screen fills {v} only in the value, never in the label or note.
+    for (const table of [en, ar]) {
+      assert.doesNotMatch(table[row.labelKey], /\{/);
+      assert.doesNotMatch(table[row.noteKey], /\{/);
+    }
   });
 });

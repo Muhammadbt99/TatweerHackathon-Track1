@@ -5,9 +5,9 @@
 import { t, formatNumber } from '../../strings.js';
 
 // Weight of one empty 500 ml water bottle, in grams. Source: Masafi's press
-// release (UAE, 16 March 2011): "At a weight of just 13 grams". Sidel gave
-// a market average of 12 g in 2013, so 13 g does not make the result bigger
-// than the sources allow. See `sources` in index.js.
+// release (UAE, 16 March 2011): "At a weight of just 13 grams". The two
+// sources checked give 12 g (Sidel's 2013 market average) and 13 g; we use
+// the UAE brand's 13 g. See `sources` in index.js.
 export const BOTTLE_GRAMS = 13;
 
 // Grams of plastic not thrown away, or null when there are not fewer

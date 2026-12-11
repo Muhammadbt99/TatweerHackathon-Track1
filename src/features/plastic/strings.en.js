@@ -9,5 +9,5 @@ export default {
   // --- the Sources screen ---
   'plastic.src.bottle.label': 'Weight of one empty small water bottle (500 ml)',
   'plastic.src.bottle.value': '{v} g',
-  'plastic.src.bottle.note': 'Used for "about ... g of plastic you did not throw away" on the Result tab: fewer small bottles × {v} g. A UAE water brand said its 500 ml bottle weighs 13 g. A bottle maker gave 12 g as the average for 500 ml water bottles in shops. Your bottles may be another size, so it is only an estimate.',
+  'plastic.src.bottle.note': 'Used for "about ... g of plastic you did not throw away" on the Result tab: fewer small bottles × 13 g. A UAE water brand said its 500 ml bottle weighs 13 g. A bottle maker gave 12 g as the average for 500 ml water bottles in shops. Your bottles may be another size, so it is only an estimate.',
 };

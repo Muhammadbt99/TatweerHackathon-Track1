@@ -32,7 +32,7 @@ export default {
       noteKey: 'plastic.src.bottle.note',
       source: 'Masafi press release, 16 March 2011: "Masafi unveils lightest 500ml water bottles in the UAE with 23 per cent reduced plastic" (published by Zawya)',
       url: 'https://www.zawya.com/en/press-release/masafi-unveils-lightest-500ml-water-bottles-in-the-uae-with-23-per-cent-reduced-plastic-yuxbg05l',
-      where: 'First paragraph: "At a weight of just 13 grams, Masafi is the first company in the food and beverage sector across the Middle East to introduce the new eco-friendly bottles". Checked against Sidel (FoodIngredientsFirst, 6 Dec 2013, https://www.foodingredientsfirst.com/news/new-sidel-rightweight-pet-water-bottle-results-in-less-weight-and-great-consumer-experience.html): "an average of 12 grams for commercial 0.5 litre water bottles available on the market". Sources give 12 to 13 g; we use the UAE brand\'s 13 g',
+      where: 'First paragraph: "At a weight of just 13 grams, Masafi is the first company in the food and beverage sector across the Middle East to introduce the new eco-friendly bottles". Checked against Sidel (FoodIngredientsFirst, 6 Dec 2013, https://www.foodingredientsfirst.com/news/new-sidel-rightweight-pet-water-bottle-results-in-less-weight-and-great-consumer-experience.html): "an average of 12 grams for commercial 0.5 litre water bottles available on the market". The two sources checked give 12 g and 13 g; we use the UAE brand\'s 13 g',
       checked: '2026-12-12',
       basis: 'source',
     },
