@@ -15,7 +15,6 @@
 .fact strong { display: block; font: 700 1.4rem/1.2 var(--text); color: var(--water-ink); white-space: nowrap; }
 .fact.is-plastic strong { color: var(--plastic-ink); }
 .minimum { text-align: center; color: var(--muted); }
-.count-hint { text-align: center; font-weight: 600; color: var(--water-ink); margin-block-start: -0.25rem; }
 
 /* The three steps of a trip (plan, count, result). */
 .trip-steps { list-style: none; margin: 0; padding: 0; display: flex; }

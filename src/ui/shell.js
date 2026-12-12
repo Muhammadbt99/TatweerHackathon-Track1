@@ -6,7 +6,7 @@ import { APP_VERSION } from '../constants.js';
 import { h, svg, byId } from './dom.js';
 import { icon } from './icons.js';
 import { languageToggle } from './language.js';
-import { button } from './components.js';
+import { button, fold } from './components.js';
 import { openSheet, askSure } from './sheet.js';
 
 export const TABS = [
@@ -73,8 +73,8 @@ export function createShell({ ctx, root, onLanguage }) {
       title: t('start.whatSaved'),
       render: (close) => [
         h('p', {}, t('start.saved')),
-        h('p', {}, t('start.sameWay')),
-        h('p', { class: 'hint' }, t('about.text')),
+        h('p', {}, t('start.savedWeather')),
+        fold({ id: 'saved-more', label: t('result.details'), children: [h('p', {}, t('start.sameWay')), h('p', {}, t('about.text'))] }),
         button({ label: t('common.ok'), onClick: () => close() }),
       ],
     });

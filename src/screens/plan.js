@@ -100,7 +100,6 @@ export default {
       renderWidgets(ctx.features?.planWidgets ?? [], { ...ctx, trip, planForm: { read: readPlan, setWeather } }),
       under,
       button({ id: 'plan-start', type: 'submit', iconEnd: 'arrow', label: t(ongoing ? 'plan.update' : 'plan.go') }),
-      !ongoing && h('p', { class: 'count-hint' }, t('plan.countHint')),
       minimum,
       h('div', { class: 'folds' },
         fold({
