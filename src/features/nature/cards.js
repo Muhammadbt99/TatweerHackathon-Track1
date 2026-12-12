@@ -3,7 +3,8 @@
 //
 // A card is an animal or a place of Al Dhafra's desert or sea, plus one card
 // on the threat itself. Each card has fact keys: "nature.<card>.why" (why it
-// matters) and "nature.<card>.harm" (how rubbish harms it). The words are in
+// matters) and "nature.<card>.harm" (how rubbish harms it), both short and
+// always shown, and "nature.<card>.more" (more detail, in a fold). The words are in
 // strings.en.js and strings.ar.js, written in our own words.
 //
 // SOURCES has one row per fact and page. A fact can rest on two pages. Each
@@ -88,11 +89,11 @@ const PAGES = {
 // The cards, in the order a family meets them: the desert first, then the
 // sea, then the threat. `drawing` names a small picture in drawings.js.
 export const CARDS = [
-  { id: 'camel', place: 'desert', drawing: 'camel', facts: ['nature.camel.why', 'nature.camel.harm'] },
-  { id: 'oryx', place: 'desert', drawing: 'oryx', facts: ['nature.oryx.why', 'nature.oryx.harm'] },
-  { id: 'plants', place: 'desert', drawing: 'tree', facts: ['nature.plants.why', 'nature.plants.harm'] },
-  { id: 'turtle', place: 'sea', drawing: 'turtle', facts: ['nature.turtle.why', 'nature.turtle.harm'] },
-  { id: 'dugong', place: 'sea', drawing: 'dugong', facts: ['nature.dugong.why', 'nature.dugong.harm'] },
+  { id: 'camel', place: 'desert', drawing: 'camel', facts: ['nature.camel.why', 'nature.camel.harm', 'nature.camel.more'] },
+  { id: 'oryx', place: 'desert', drawing: 'oryx', facts: ['nature.oryx.why', 'nature.oryx.harm', 'nature.oryx.more'] },
+  { id: 'plants', place: 'desert', drawing: 'tree', facts: ['nature.plants.why', 'nature.plants.harm', 'nature.plants.more'] },
+  { id: 'turtle', place: 'sea', drawing: 'turtle', facts: ['nature.turtle.why', 'nature.turtle.harm', 'nature.turtle.more'] },
+  { id: 'dugong', place: 'sea', drawing: 'dugong', facts: ['nature.dugong.why', 'nature.dugong.harm', 'nature.dugong.more'] },
   { id: 'threat', place: 'camp', drawing: 'rubbish', facts: ['nature.threat.camp', 'nature.threat.campers', 'nature.threat.winter'] },
 ];
 
@@ -111,12 +112,14 @@ export const SOURCES = [
   row('camel', 'nature.camel.why', 'camels',
     'Page 54: "In the UAE alone, populations of camels have been estimated at over 390,000 (FAO, 2019). Camels are browsing animals with up to 37% of their time in a 24-hour period spent grazing."'),
   row('camel', 'nature.camel.harm', 'camels',
-    'Page 54: "In the Central Veterinary Research Laboratory (CVRL) in Dubai, UAE, over 30,000 camels have been observed since 2008, with 300 cases of mortality due to ingesting anthropogenic waste, primarily plastic bags and ropes". Same page: "Plastic bags, parts of plastic bottles and caps, plastic ropes used to hold hay bales together, and other plastic utensils accumulate". The lab is in Dubai, and the camels in this study were found near Dubai, not in Al Dhafra'),
+    'Page 54: "In the Central Veterinary Research Laboratory (CVRL) in Dubai, UAE, over 30,000 camels have been observed since 2008, with 300 cases of mortality due to ingesting anthropogenic waste, primarily plastic bags and ropes". The lab is in Dubai, and the camels in this study were found near Dubai, not in Al Dhafra'),
+  row('camel', 'nature.camel.more', 'camels',
+    'Page 54: "up to 37% of their time in a 24-hour period spent grazing" and "primarily plastic bags and ropes". Same page: "Plastic bags, parts of plastic bottles and caps, plastic ropes used to hold hay bales together, and other plastic utensils accumulate"'),
 
   // --- Arabian oryx ---
   row('oryx', 'nature.oryx.why', 'oryx',
-    'For the part about the 1970s and the 6,900 oryx. Sections "Key threats" and "Abu Dhabi\'s efforts": "the extinction of the species in the wild"; "After the Arabian Oryx was declared extinct in the 1970s"; "The UAE is now home to the largest population of Arabian Oryx in the world, with more than 6900 individuals"'),
-  row('oryx', 'nature.oryx.why', 'protectedAreas',
+    'For the 1970s and the 6,900 oryx. Sections "Key threats" and "Abu Dhabi\'s efforts": "the extinction of the species in the wild"; "After the Arabian Oryx was declared extinct in the 1970s"; "The UAE is now home to the largest population of Arabian Oryx in the world, with more than 6900 individuals"'),
+  row('oryx', 'nature.oryx.more', 'protectedAreas',
     'For the part about the Empty Quarter. Section "Terrestrial Protected Areas", "Qasr Al Sarab Protected Area": "one of the areas in which the Arabian oryx roams free In the Empty Quarter desert"'),
   row('oryx', 'nature.oryx.harm', 'camels',
     'Page 56 (the paper citing Anajariyya and others, 2008): "In a study of Arabian oryx in the fenced Mahazat as-Sayd Protected Area in Saudi Arabia ... Thirty oryx were captured and contained in the fenced protected area. Within one year, seven died of plastic waste ingestion". This was in Saudi Arabia, not in the UAE'),
@@ -124,9 +127,9 @@ export const SOURCES = [
   // --- ghaf trees and wild plants ---
   row('plants', 'nature.plants.why', 'ghaf',
     'For the part about the ghaf. Section "Description": "The Ghaf is a drought-tolerant tree, which can remain green even in harsh desert environments.It is essential for the survival of animal and plant species alike. The Ghaf is the national tree of the UAE"'),
-  row('plants', 'nature.plants.why', 'camping',
+  row('plants', 'nature.plants.more', 'camping',
     'For the part about wild plants. Second paragraph: wild plants "serve as key food sources for livestock and places of refuge for animals to escape the heat of the sun"'),
-  row('plants', 'nature.plants.why', 'protectedAreas',
+  row('plants', 'nature.plants.more', 'protectedAreas',
     'For the part about Yaw Al Dibsa. Section "Terrestrial Protected Areas": "Yaw Al Dibsa Protected Area: This area is known for being the best representation and last refuge for native flora in the Al Dhafra region."'),
   row('plants', 'nature.plants.harm', 'camping',
     'Last paragraphs: leaving waste behind "causes a variety of negative effects", including "the damage that waste causes to the soil and wildlife"'),
@@ -134,7 +137,7 @@ export const SOURCES = [
   // --- sea turtles ---
   row('turtle', 'nature.turtle.why', 'greenTurtle',
     'For the part about green turtles. Section "Abu Dhabi\'s efforts": "This turtle is known to forage in UAE waters they occur at particularly high densities in our Marawah Marine Biosphere Reserve where they are protected."'),
-  row('turtle', 'nature.turtle.why', 'hawksbill',
+  row('turtle', 'nature.turtle.more', 'hawksbill',
     'For the part about hawksbill turtles. Section "IUCN status": "Critically Endangered". Section "Fun facts": "Hawksbill Turtles are the only sea turtles that lay their eggs in the UAE."'),
   row('turtle', 'nature.turtle.harm', 'turtlePlastic',
     'For the numbers (55, 85%, 47). Abstract: "We collected stranded sea turtles from different sites along the Abu Dhabi shoreline" and "All the live turtles (n = 55) passed plastics with their feces, and 85 % of the necropsied turtles (n = 47) had plastics in their gastrointestinal tracks." The turtles were young (juvenile); the paper does not name bottles'),
@@ -143,8 +146,10 @@ export const SOURCES = [
 
   // --- dugongs ---
   row('dugong', 'nature.dugong.why', 'dugong',
-    'For the part about seagrass, the 3,000 dugongs, Australia and Marawah. Sections "Where they\'re found today", "Abu Dhabi\'s efforts" and "Fun facts": "Australia has the largest population of Dugongs, followed by Abu Dhabi."; "We protect population of around 3000 Dugongs, mostly in the waters of Marawah Marine Biosphere Reserve (MMBR) and Al Yasat Marine Protected Area."; "they feed almost exclusively on sea grass"'),
-  row('dugong', 'nature.dugong.why', 'marineAreas',
+    'For the part about seagrass, the 3,000 dugongs and Australia. Sections "Where they\'re found today", "Abu Dhabi\'s efforts" and "Fun facts": "Australia has the largest population of Dugongs, followed by Abu Dhabi."; "We protect population of around 3000 Dugongs, mostly in the waters of Marawah Marine Biosphere Reserve (MMBR) and Al Yasat Marine Protected Area."; "they feed almost exclusively on sea grass"'),
+  row('dugong', 'nature.dugong.more', 'dugong',
+    'Section "Abu Dhabi\'s efforts": "We protect population of around 3000 Dugongs, mostly in the waters of Marawah Marine Biosphere Reserve (MMBR) and Al Yasat Marine Protected Area."'),
+  row('dugong', 'nature.dugong.more', 'marineAreas',
     'For the part about Al Yasat in Al Dhafra. Section "Which marine protected areas can visitors explore in Abu Dhabi?": "Al Yasat Protected Area: Located in Al Dhafra"'),
   row('dugong', 'nature.dugong.harm', 'dugong',
     'Section "Key threats": "Entrapment in abandoned fishing nets, habitat loss, marine pollution and boat collisions."'),

@@ -9,7 +9,7 @@ export default {
   'avalanche.show': 'Show me',
   'avalanche.again': 'Play again',
   'avalanche.intro': 'Pick the people and days, then tap "Show me".',
-  'avalanche.picture': 'Small plastic water bottles pile up until they fill the picture. Then they are swept away, and the big jugs that hold the same water drop in.',
+  'avalanche.picture': 'Small plastic bottles pile up and fill the picture. Then big jugs with the same water drop in.',
   'avalanche.nothingSaved': 'Nothing on this screen is saved.',
 
   // --- the numbers over the picture ---
@@ -28,7 +28,7 @@ export default {
 
   // --- how we worked it out ---
   'avalanche.working': '{people} × {days} × {perDay} L of drinking water a day ({cite}) = {litres} L. That fills {bottles} of {ml} ml ({bottleCite}), or {jugs} of {jugLitres} L ({jugCite}), rounded up.',
-  'avalanche.drinkingOnly': 'Drinking water only, because that is the water people buy in small bottles.',
+  'avalanche.drinkingOnly': 'Drinking water only: the water people buy in small bottles.',
 
   // --- our real results (src/features/avalanche/real-results.js) ---
   'avalanche.realTitle': 'Our real results',

@@ -94,7 +94,7 @@ describe('the feature', () => {
     assert.equal(new Set(CARDS.map((c) => c.id)).size, CARDS.length, 'card ids are unique');
     for (const card of CARDS) {
       assert.ok(DRAWING_NAMES.includes(card.drawing), `${card.id} has a drawing`);
-      if (card.place !== 'camp') assert.deepEqual(card.facts, [`nature.${card.id}.why`, `nature.${card.id}.harm`], card.id);
+      if (card.place !== 'camp') assert.deepEqual(card.facts, [`nature.${card.id}.why`, `nature.${card.id}.harm`, `nature.${card.id}.more`], card.id);
     }
   });
 });

@@ -28,13 +28,17 @@ import { drawing } from './drawings.js';
 // in order inside Arabic.
 const english = (text) => h('bdi', { lang: 'en', dir: 'ltr' }, text);
 
-function pageLinks(card) {
+// The fold under a card: the longer facts, then the pages they come from.
+function moreFold(card, more) {
   return fold({
     id: `nature-from-${card.id}`,
     label: t('nature.from'),
-    children: h('ul', { class: 'nature-from' }, cardPages(card.id).map((page) => h('li', {},
-      h('a', { class: 'link', href: page.url, target: '_blank', rel: 'noopener noreferrer' }, english(page.short)),
-      h('span', { class: 'hint' }, t('sources.checked', { date: formatDate(page.checked) }))))),
+    children: [
+      more.map((fact) => h('p', {}, fact)),
+      h('ul', { class: 'nature-from' }, cardPages(card.id).map((page) => h('li', {},
+        h('a', { class: 'link', href: page.url, target: '_blank', rel: 'noopener noreferrer' }, english(page.short)),
+        h('span', { class: 'hint' }, t('sources.checked', { date: formatDate(page.checked) }))))),
+    ],
   });
 }
 
@@ -42,11 +46,11 @@ function pageLinks(card) {
 // is literal and checked by tests/strings.test.js. The facts are in the
 // same order as card.facts in cards.js (tests/nature.test.js checks that).
 export const CARD_WORDS = {
-  camel: () => ({ title: t('nature.camel.title'), facts: [t('nature.camel.why'), t('nature.camel.harm')] }),
-  oryx: () => ({ title: t('nature.oryx.title'), facts: [t('nature.oryx.why'), t('nature.oryx.harm')] }),
-  plants: () => ({ title: t('nature.plants.title'), facts: [t('nature.plants.why'), t('nature.plants.harm')] }),
-  turtle: () => ({ title: t('nature.turtle.title'), facts: [t('nature.turtle.why'), t('nature.turtle.harm')] }),
-  dugong: () => ({ title: t('nature.dugong.title'), facts: [t('nature.dugong.why'), t('nature.dugong.harm')] }),
+  camel: () => ({ title: t('nature.camel.title'), facts: [t('nature.camel.why'), t('nature.camel.harm'), t('nature.camel.more')] }),
+  oryx: () => ({ title: t('nature.oryx.title'), facts: [t('nature.oryx.why'), t('nature.oryx.harm'), t('nature.oryx.more')] }),
+  plants: () => ({ title: t('nature.plants.title'), facts: [t('nature.plants.why'), t('nature.plants.harm'), t('nature.plants.more')] }),
+  turtle: () => ({ title: t('nature.turtle.title'), facts: [t('nature.turtle.why'), t('nature.turtle.harm'), t('nature.turtle.more')] }),
+  dugong: () => ({ title: t('nature.dugong.title'), facts: [t('nature.dugong.why'), t('nature.dugong.harm'), t('nature.dugong.more')] }),
   threat: () => ({ title: t('nature.threat.title'), facts: [t('nature.threat.camp'), t('nature.threat.campers'), t('nature.threat.winter')] }),
 };
 
@@ -58,19 +62,20 @@ export const PLACE_WORDS = {
 
 function cardItem(card) {
   const words = CARD_WORDS[card.id]();
-  const [first, ...rest] = words.facts;
   const isThreat = card.place === 'camp';
+  // Life cards: why, harm (always shown), more (in the fold). The threat
+  // card shows all three of its lines as a short list.
+  const [first, harm, more] = words.facts;
   return h('li', { class: ['nature-card', `is-${card.place}`], id: `nature-${card.id}` },
     h('div', { class: 'nature-head' },
       drawing(card.drawing),
       h('div', {},
         h('p', { class: 'nature-place' }, PLACE_WORDS[card.place]()),
         h('h2', {}, words.title))),
-    h('p', {}, first),
-    rest.map((fact) => (isThreat
-      ? h('p', {}, fact)
-      : h('p', { class: 'nature-harm' }, icon('warn'), h('span', {}, fact)))),
-    pageLinks(card));
+    isThreat
+      ? h('ul', { class: 'nature-points' }, words.facts.map((fact) => h('li', {}, fact)))
+      : [h('p', {}, first), h('p', { class: 'nature-harm' }, icon('warn'), h('span', {}, harm))],
+    moreFold(card, isThreat ? [] : [more]));
 }
 
 const screen = {
@@ -91,7 +96,7 @@ const screen = {
         h('ul', { class: 'nature-cards' }, CARDS.map(cardItem)),
         h('section', { class: 'nature-do' },
           h('h2', {}, icon('jug'), h('span', {}, t('nature.doTitle'))),
-          h('p', {}, t('nature.do'))),
+          h('ul', { class: 'nature-points' }, [t('nature.do1'), t('nature.do2'), t('nature.do3')].map((line) => h('li', {}, line)))),
         h('p', { class: 'hint' }, t('nature.allSources'), ' ', h('a', { class: 'link', href: '#sources' }, t('nature.sourcesLink')))),
     ];
   },
