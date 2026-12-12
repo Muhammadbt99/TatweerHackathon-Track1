@@ -6,7 +6,7 @@ export default {
   // --- the screen ---
   'kits.menu': 'Kit library',
   'kits.title': 'Kit library',
-  'kits.none': 'No kits lent yet. Lend one, and this page counts how many come back.',
+  'kits.none': 'No kits lent yet. Lend one to start counting returns.',
   'kits.noneBack.one': '{n} kit is out. No lend has finished yet.',
   'kits.noneBack.other': '{n} kits are out. No lend has finished yet.',
   'kits.ofLends.one': 'of 1 finished lend',
@@ -17,15 +17,15 @@ export default {
   'kits.factHeld': 'deposits held',
   'kits.factBroken': 'came back broken',
   'kits.factLost': 'lost',
-  'kits.meaning': '"Came back" means the kit came back to us, whole or broken. A kit that is still out is not counted until its lend ends.',
+  'kits.meaning': '"Came back" counts whole or broken kits. Kits still out are not counted.',
   'kits.listTitle': 'Kits',
-  'kits.empty': 'No kits yet. Add your first kit, then stick its QR sticker on it.',
+  'kits.empty': 'No kits yet. Add one, then stick its QR sticker on it.',
   'kits.add': 'Add a kit',
   'kits.added': 'Kit {code} added.',
   'kits.print': 'Print all stickers',
   'kits.copy': 'Copy as a table',
   'kits.copied': 'Table copied. Paste it into a spreadsheet.',
-  'kits.privacy': 'Only kit codes, family codes and dates are saved, on this phone.',
+  'kits.privacy': 'Kit codes, family codes and dates stay on this phone.',
 
   // --- a kit's status ---
   'kits.status.home': 'At home',
@@ -36,7 +36,7 @@ export default {
   // --- one kit (the sheet) ---
   'kits.kitTitle': 'Kit {code}',
   'kits.family': 'Family code',
-  'kits.familyHint': 'The family\'s trip code (like RC-4F7K) or a label like "Family 3". Never a name or a phone number.',
+  'kits.familyHint': 'A trip code (like RC-4F7K) or a label like "Family 3". Never a name or phone number.',
   'kits.deposit': 'Deposit taken ({aed})',
   'kits.lend': 'Lend this kit',
   'kits.lent': 'Kit {code} lent to {family}.',
@@ -66,13 +66,13 @@ export default {
   'kits.remove': 'Remove this kit',
   'kits.removeSure': 'Remove kit {code}? It was never lent.',
   'kits.removed': 'Kit {code} removed.',
-  'kits.unknown': 'Kit {code} is not on this phone. Open the kit library on the phone that keeps the list.',
+  'kits.unknown': 'Kit {code} is not on this phone. Open the kit library on the phone with the list.',
 
   // --- the QR sticker ---
   'kits.showQr': 'Show QR sticker',
   'kits.stickerTitle': 'Sticker for {code}',
   'kits.qrLabel': 'QR code for kit {code}',
-  'kits.qrHint': 'Scan it with a phone camera to open this kit in Refill Camp. It opens the kit on the phone that keeps the kit list.',
+  'kits.qrHint': 'Scan with a phone camera to open this kit on the phone that keeps the list.',
   'kits.printOne': 'Print this sticker',
   'kits.stickerLine': 'Refill Camp kit. Please bring it back.',
 };

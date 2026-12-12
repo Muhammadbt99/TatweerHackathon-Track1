@@ -10,7 +10,7 @@ export default {
 
   // --- the sheet ---
   'leave.intro': 'Tick each one before you leave the camp spot.',
-  'leave.done': 'All done. The camp spot is as clean as you found it. Thank you for caring for the desert.',
+  'leave.done': 'All done. Thank you for caring for the desert.',
   'leave.saveFailed': 'This tick could not be saved on this phone.',
   'leave.sources': 'Where these come from',
   'leave.checked': 'Checked {date}',

@@ -269,21 +269,21 @@ test('the English answers', () => {
 
     const enough = answerWords(checkOrder(family, { jugs: 4 }));
     assert.equal(enough.headline, 'Enough water');
-    assert.deepEqual(enough.lines, ['About 5.2 L spare. That is fine: the plan rounds up to whole jugs.']);
+    assert.deepEqual(enough.lines, ['About 5.2 L spare. Fine: the plan rounds up to whole jugs.']);
     // Only small bottles, enough, but some are not needed: never blame jug rounding.
     const bottlesOnly = checkOrder(family, { smallBottles: 151 }); // 75.5 L
     assert.equal(bottlesOnly.status, 'enough');
     assert.equal(bottlesOnly.spareSmallBottles, 10);
-    assert.deepEqual(answerWords(bottlesOnly).lines, ['About 5.1 L spare.', 'That\'s 10 small bottles that may come home or be thrown away.']);
+    assert.deepEqual(answerWords(bottlesOnly).lines, ['About 5.1 L spare.', '10 small bottles may come home or be thrown away.']);
     assert.equal(enough.includes, 'The trip total includes drinking and food, cooking, washing and wudu and 10% for spills.');
 
     const extra = answerWords(checkOrder(family, { smallBottles: 200 }));
     assert.equal(extra.headline, 'More than needed');
-    assert.deepEqual(extra.lines, ['About 29.6 L extra.', 'That\'s 59 small bottles that may come home or be thrown away.']);
-    assert.equal(answerWords(checkOrder(family, { jugs: 4, smallBottles: 1 })).lines[1], 'That\'s 1 small bottle that may come home or be thrown away.');
-    assert.equal(answerWords(checkOrder(family, { jugs: 6 })).lines[1], 'Water that is not opened can be kept for the next trip.');
+    assert.deepEqual(extra.lines, ['About 29.6 L extra.', '59 small bottles may come home or be thrown away.']);
+    assert.equal(answerWords(checkOrder(family, { jugs: 4, smallBottles: 1 })).lines[1], '1 small bottle may come home or be thrown away.');
+    assert.equal(answerWords(checkOrder(family, { jugs: 6 })).lines[1], 'Unopened water can be kept for the next trip.');
 
-    assert.equal(swapWords(checkOrder(family, { smallBottles: 200 })).text, 'Same water in big jugs instead of small bottles: 48 fewer small bottles.');
+    assert.equal(swapWords(checkOrder(family, { smallBottles: 200 })).text, 'Same water in big jugs: 48 fewer small bottles.');
     assert.equal(swapWords(checkOrder(family, { jugs: 4 })).text, 'No small bottles in this order.');
     assert.equal(swapWords(checkOrder(family, {})), null, 'nothing typed: no swap line');
   });

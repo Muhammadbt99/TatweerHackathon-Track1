@@ -29,7 +29,7 @@
 
 import { h, svg } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
-import { button } from '../../ui/components.js';
+import { button, fold } from '../../ui/components.js';
 import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
   TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
@@ -346,7 +346,10 @@ function render(ctx) {
     on: { input: (event) => event.stopPropagation(), change: (event) => event.stopPropagation() },
   },
   h('h2', { id: 'weather-title', class: 'weather-title' }, icon('sun'), h('span', {}, t('weather.title'))),
-  h('p', { class: 'hint' }, keepWhole(t('weather.intro', { n: TOWNS.length, hours: FRESH_HOURS }))),
+  h('p', { class: 'hint' }, keepWhole(t('weather.intro'))),
+  fold({ id: 'weather-how', label: t('weather.howTitle'), children: [
+    h('p', { class: 'hint' }, t('weather.how', { n: TOWNS.length, hours: FRESH_HOURS })),
+  ] }),
   h('div', { class: 'field' },
     h('label', { for: 'weather-town', class: 'field-label' }, t('weather.where')),
     townSelect,

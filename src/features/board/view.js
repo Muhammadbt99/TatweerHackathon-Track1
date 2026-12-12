@@ -79,11 +79,11 @@ function skippedItem(item) {
 function tripsView(model) {
   const s = tripSummary(model.trips);
   const from = s.fromPasted > 0 ? t('board.fromPasted', { n: count(s.trips), pasted: count(s.fromPasted) }) : t('board.from', { n: count(s.trips) });
-  const fromOf = (n) => t('board.fromOf', { n: count(n), total: count(s.trips) });
+  // "Rows used" is said once per section; a number built from fewer rows says so.
+  const fromOf = (n) => (n === s.trips ? null : t('board.fromOf', { n: count(n), total: count(s.trips) }));
   const goalNotes = [];
   if (s.trips > 0) goalNotes.push(s.trips < MIN_FOR_PERCENT ? t('board.trips.tooFew') : t('board.trips.pct', { pct: count(s.heldPct) }));
   if (s.cantTell > 0) goalNotes.push(t('board.trips.cantTell', { n: count(s.cantTell) }));
-  goalNotes.push(from);
 
   const { bars, noChange } = changeBars(model.trips);
   return {
@@ -93,11 +93,14 @@ function tripsView(model) {
     emptyText: t('board.empty.section'),
     fileNote: model.tripsFound ? null : t('board.fileMissing', { file: iso(model.tripsFile) }),
     stats: [
-      { id: 'trips', label: t('board.trips.count'), value: count(s.trips), notes: [t('board.trips.countNote'), s.fromTaps > 0 && t('board.trips.fromTaps', { n: count(s.fromTaps) }), from].filter(Boolean) },
+      { id: 'trips', label: t('board.trips.count'), value: count(s.trips), notes: [s.fromTaps > 0 && t('board.trips.fromTaps', { n: count(s.fromTaps) })].filter(Boolean) },
       { id: 'held', label: t('board.trips.held'), value: s.trips > 0 ? t('board.trips.xOfN', { x: count(s.held), n: count(s.trips) }) : none(), notes: goalNotes },
-      { id: 'avoided', label: t('board.trips.avoided'), value: s.avoided === null ? none() : count(s.avoided), notes: [t('board.trips.avoidedHow'), fromOf(s.avoidedFrom)] },
-      { id: 'median', label: t('board.trips.median'), value: changeText(s.medianChange), notes: [t('board.trips.medianHow'), fromOf(s.medianFrom)] },
+      { id: 'avoided', label: t('board.trips.avoided'), value: s.avoided === null ? none() : count(s.avoided), notes: [fromOf(s.avoidedFrom)].filter(Boolean) },
+      { id: 'median', label: t('board.trips.median'), value: changeText(s.medianChange), notes: [fromOf(s.medianFrom)].filter(Boolean) },
     ],
+    from,
+    howTitle: t('board.trips.howTitle'),
+    how: [t('board.trips.countNote'), t('board.trips.avoidedHow'), t('board.trips.medianHow'), t('board.trips.cantTellHow')],
     comparison: s.comparison > 0 ? t('board.trips.comparison', { n: count(s.comparison), change: changeText(s.comparisonMedian) }) : null,
     chart: {
       title: t('board.chart.title'),
@@ -117,7 +120,7 @@ function tripsView(model) {
       })),
       cutNote: bars.some((bar) => Math.abs(bar.changePct) > 100) ? t('board.chart.cut') : null,
       noChange: noChange.length > 0 ? t('board.trips.noChange', { codes: iso(noChange.join(', ')) }) : null,
-      from: t('board.fromOf', { n: count(bars.length), total: count(model.trips.length) }),
+      from: bars.length === model.trips.length ? null : t('board.fromOf', { n: count(bars.length), total: count(model.trips.length) }),
     },
   };
 }
@@ -168,8 +171,11 @@ function gatheringsView(model) {
   });
   return {
     title: t('board.gather.title'),
+    claimShort: t('board.gather.claimShort'),
+    claimTitle: t('board.gather.claimTitle'),
     claim: t('board.gather.claim'),
     rules: t('board.gather.rules'),
+    countedRule: t('board.gather.countedRule'),
     empty: model.gatherings.length === 0,
     emptyText: t('board.empty.section'),
     pairs,

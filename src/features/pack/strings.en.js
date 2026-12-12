@@ -5,9 +5,9 @@ export default {
   // --- the screen ---
   'pack.menu': 'Packing list',
   'pack.title': 'Packing list',
-  'pack.lede': 'Tick each thing when it is in the car. The numbers come from your water plan.',
+  'pack.lede': 'Tick each thing once it is in the car. Numbers come from your water plan.',
   'pack.count': '{packed} of {total} packed',
-  'pack.ticksSaved': 'Ticks are saved on this phone, for this trip only. A new trip starts with no ticks.',
+  'pack.ticksSaved': 'Ticks stay on this phone, for this trip only.',
   'pack.print': 'Print the list',
 
   // --- the things to pack ---
@@ -19,8 +19,8 @@ export default {
   'pack.hint.cups': 'One for each person on the trip.',
   'pack.item.handle': 'The jug carry handle',
   'pack.item.bags': 'Rubbish bags, to take all your rubbish home',
-  'pack.item.shade': 'A cover or a shady spot for the jugs. Keep them out of the sun and out of parked cars.',
-  'pack.reminder': 'Small bottles are not banned. The plan is a minimum, plus {pct}% for spills. If you need more water, bring more.',
+  'pack.item.shade': 'A cover or shade for the jugs, away from the sun and parked cars.',
+  'pack.reminder': 'Small bottles are not banned. The plan is a minimum plus {pct}% for spills: bring more if you need it.',
 
   // --- no trip yet ---
   'pack.emptyTitle': 'No trip yet',

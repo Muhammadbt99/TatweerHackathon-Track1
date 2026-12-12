@@ -353,7 +353,7 @@ test('the wind warning has words in English and Arabic', () => {
     assert.equal(t('weather.windTag'), 'Gusts');
     assert.equal(
       t('weather.windWarning', { days: 'Sat 13 Dec', speed: '55 km/h' }),
-      'Strong wind forecast on Sat 13 Dec (gusts up to 55 km/h): tie down the tent, keep the jugs low and covered, and watch for blowing sand.',
+      'Strong wind on Sat 13 Dec (gusts up to 55 km/h). Tie down the tent, keep the jugs low and covered, and watch for blowing sand.',
     );
     assert.doesNotMatch(t('weather.windWarning', vars), /sandstorm|dust storm/i, 'the forecast has no dust: say wind, not "sandstorm"');
   });
