@@ -48,7 +48,7 @@ function render(ctx) {
   };
   const jugs = bigNumber('station-jugs', t('station.jugsLabel'));
   const litres = bigNumber('station-litres', t('station.litresLabel'));
-  const bottles = bigNumber('station-bottles', t('station.bottlesLabel', { ml: formatNumber(CONSTANTS.smallBottleLitres.value * 1000, 0) }), h('p', { class: 'hint' }, t('station.sameWater')));
+  const bottles = bigNumber('station-bottles', t('station.bottlesLabel', { ml: formatNumber(CONSTANTS.smallBottleLitres.value * 1000, 0) }));
   const cups = bigNumber('station-cups', t('station.cupsLabel'));
   cups.root.classList.add('station-cups');
 

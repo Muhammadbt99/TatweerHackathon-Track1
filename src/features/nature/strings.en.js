@@ -5,7 +5,7 @@
 
 export default {
   'nature.title': 'What we protect',
-  'nature.lede': 'Al Dhafra\'s desert and sea are full of life. Meet who lives here, and see how rubbish left behind can hurt them.',
+  'nature.lede': 'Al Dhafra\'s desert and sea are full of life. See how rubbish can hurt it.',
 
   // --- the small card on the Camp tab ---
   'nature.cardTitle': 'Who lives here?',
@@ -15,37 +15,45 @@ export default {
   'nature.place.desert': 'Desert',
   'nature.place.sea': 'Sea',
   'nature.place.camp': 'Camp spots',
-  'nature.from': 'Where this comes from',
+  'nature.from': 'More facts and sources',
 
-  // --- the cards (each fact is in cards.js SOURCES) ---
+  // --- the cards (each fact is in cards.js SOURCES). "why" and "harm" are
+  // the two short lines shown on the card; "more" is inside the fold. ---
   'nature.camel.title': 'Camels',
-  'nature.camel.why': 'Camels walk the open desert and can spend over a third of the day grazing. The UAE has over 390,000 of them.',
-  'nature.camel.harm': 'Of more than 30,000 camels a Dubai vet lab has checked since 2008, 300 died from rubbish in their stomachs: mostly plastic bags and rope, but also bits of plastic bottles and caps.',
+  'nature.camel.why': 'The UAE has over 390,000 camels.',
+  'nature.camel.harm': 'A Dubai vet lab checked over 30,000 camels since 2008. 300 died from rubbish in their stomachs.',
+  'nature.camel.more': 'Camels graze for over a third of the day. The rubbish was mostly plastic bags and rope, but also bits of plastic bottles and caps.',
 
   'nature.oryx.title': 'Arabian oryx',
-  'nature.oryx.why': 'The Arabian oryx died out in the wild in the 1970s. Now the UAE has more than anywhere in the world, over 6,900, and some roam free in the Empty Quarter desert.',
-  'nature.oryx.harm': 'In a fenced reserve in Saudi Arabia, 7 of 30 oryx died within one year from eating plastic litter.',
+  'nature.oryx.why': 'Oryx died out in the wild in the 1970s. Now the UAE has over 6,900, the most in the world.',
+  'nature.oryx.harm': 'In a fenced Saudi reserve, 7 of 30 oryx died in one year from eating plastic litter.',
+  'nature.oryx.more': 'Some roam free in the Empty Quarter desert.',
 
   'nature.plants.title': 'Ghaf trees and wild plants',
-  'nature.plants.why': 'The ghaf, the UAE\'s national tree, stays green in the harsh desert and helps animals and plants survive. Wild plants feed farm animals and give animals shade, and Al Dhafra\'s Yaw Al Dibsa reserve is a last refuge for its native plants.',
-  'nature.plants.harm': 'The Environment Agency says rubbish left behind damages the soil and the wildlife.',
+  'nature.plants.why': 'The ghaf, the UAE\'s national tree, stays green in the harsh desert.',
+  'nature.plants.harm': 'The Environment Agency says rubbish damages the soil and wildlife.',
+  'nature.plants.more': 'Wild plants feed farm animals and give animals shade. Al Dhafra\'s Yaw Al Dibsa reserve is a last refuge for its native plants.',
 
   'nature.turtle.title': 'Sea turtles',
-  'nature.turtle.why': 'Green turtles feed in Abu Dhabi\'s sea, many in the protected Marawah reserve. Hawksbill turtles are critically endangered, and they are the only sea turtles that lay their eggs in the UAE.',
-  'nature.turtle.harm': 'Young turtles found stranded on Abu Dhabi\'s shore had eaten plastic: all 55 live ones passed plastic in their droppings, and 85% of 47 dead ones had plastic inside.',
+  'nature.turtle.why': 'Green turtles feed in Abu Dhabi\'s sea, many in the protected Marawah reserve.',
+  'nature.turtle.harm': 'Young turtles stranded in Abu Dhabi had plastic: all 55 live ones, and 85% of 47 dead ones.',
+  'nature.turtle.more': 'Hawksbill turtles are critically endangered. They are the only sea turtles that lay eggs in the UAE.',
 
   'nature.dugong.title': 'Dugongs',
-  'nature.dugong.why': 'Dugongs, or sea cows, eat seagrass. Abu Dhabi has about 3,000, the most anywhere after Australia, mostly at Marawah and at Al Yasat in Al Dhafra.',
-  'nature.dugong.harm': 'Old fishing nets left in the sea can trap them, and pollution is one of the main dangers they face.',
+  'nature.dugong.why': 'Dugongs, or sea cows, eat seagrass. Abu Dhabi has about 3,000, the most after Australia.',
+  'nature.dugong.harm': 'Old fishing nets can trap them, and pollution is one of the main dangers.',
+  'nature.dugong.more': 'Most live at Marawah and at Al Yasat in Al Dhafra.',
 
   'nature.threat.title': 'The danger: rubbish left behind',
-  'nature.threat.camp': 'Before building his desert camp, the owner of Liwa Nights hired 60 people for two weeks to clear piles of rubbish left by people camping there for earlier Liwa festivals.',
-  'nature.threat.campers': 'Scientists who study camel deaths say a lot of the plastic lost in the desert comes from campers, hunters and falconers.',
-  'nature.threat.winter': 'The Environment Agency sees more harm to the desert in winter, when more people go out, and warns that plastic bags kill animals that eat them.',
+  'nature.threat.camp': 'A Liwa camp owner hired 60 people for two weeks to clear campers\' rubbish.',
+  'nature.threat.campers': 'Scientists say much desert plastic comes from campers, hunters and falconers.',
+  'nature.threat.winter': 'The Environment Agency sees more harm in winter. Plastic bags kill animals that eat them.',
 
   // --- what a family can do (the team's words, not a fact from a source) ---
   'nature.doTitle': 'What your family can do',
-  'nature.do': 'Bring big jugs and cups instead of small bottles. Keep rubbish bags closed and take them all home. Every small bottle you don\'t buy is one less piece of plastic that could end up in the desert or the sea.',
-  'nature.allSources': 'Every fact here is also on the Sources screen, with the exact words we checked.',
+  'nature.do1': 'Bring big jugs and cups, not small bottles.',
+  'nature.do2': 'Keep rubbish bags closed. Take them all home.',
+  'nature.do3': 'Each bottle you skip is less plastic in the desert and sea.',
+  'nature.allSources': 'Every fact is also on the Sources screen.',
   'nature.sourcesLink': 'Open Sources',
 };

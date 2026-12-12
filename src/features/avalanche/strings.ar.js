@@ -21,7 +21,7 @@ export default {
   'avalanche.show': 'هيا نرى',
   'avalanche.again': 'شاهدوا مرة أخرى',
   'avalanche.intro': 'اختاروا عدد الأشخاص والأيام، ثم اضغطوا «هيا نرى».',
-  'avalanche.picture': 'عبوات ماء بلاستيكية صغيرة تتكدّس حتى تملأ الصورة، ثم تُزاح جانبًا وتنزل مكانها الجالونات الكبيرة التي تتسع للماء نفسه.',
+  'avalanche.picture': 'عبوات ماء بلاستيكية صغيرة تتكدّس حتى تملأ الصورة، ثم تنزل جالونات كبيرة فيها الماء نفسه.',
   'avalanche.nothingSaved': 'لا يُحفظ أي شيء من هذه الشاشة.',
 
   // --- the numbers over the picture ---
@@ -52,7 +52,7 @@ export default {
 
   // --- how we worked it out ---
   'avalanche.working': '{people} × {days} × {perDay} لتر من ماء الشرب في اليوم ({cite}) = {litres} لتر. وهذا يملأ {bottles} سعة {ml} مل ({bottleCite})، أو {jugs} سعة {jugLitres} لتر ({jugCite})، مع التقريب إلى الأعلى.',
-  'avalanche.drinkingOnly': 'ماء الشرب فقط، لأنه الماء الذي يشتريه الناس في عبوات صغيرة.',
+  'avalanche.drinkingOnly': 'ماء الشرب فقط: الماء الذي يشتريه الناس في عبوات صغيرة.',
 
   // --- our real results (src/features/avalanche/real-results.js) ---
   'avalanche.realTitle': 'نتائجنا الحقيقية',

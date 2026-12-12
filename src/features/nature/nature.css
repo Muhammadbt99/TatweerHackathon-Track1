@@ -27,6 +27,7 @@
 
 .nature-harm { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 500; }
 .nature-harm .icon { margin-block-start: 0.1em; color: var(--plastic-ink); }
+.fold-body > p + .nature-from { margin-block-start: 0.5rem; }
 .nature-from li { display: flex; flex-direction: column; }
 .nature-from .link { min-block-size: 2.5rem; }
 
@@ -36,7 +37,9 @@
   background: var(--water-soft); color: var(--water-ink);
 }
 .nature-do h2 { display: flex; align-items: center; gap: 0.5rem; font: 700 1.15rem/1.3 var(--head); margin-block-end: 0.25rem; }
-.nature-do p { font-weight: 500; }
+.nature-do li { font-weight: 500; }
+.nature-points { display: flex; flex-direction: column; gap: 0.4rem; padding-inline-start: 1.1rem; list-style: disc; }
+.nature-points li::marker { color: var(--plastic-ink); }
 
 /* --- the small card on the Camp tab: on the night sky, like "Before you
    drive home" ------------------------------------------------------------- */

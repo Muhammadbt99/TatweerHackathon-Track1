@@ -10,19 +10,19 @@ export default {
 
   // --- the screen ---
   'report.title': 'Report a rubbish spot',
-  'report.lede': 'Saw rubbish left behind at a camp spot? Write a short message and send it yourself.',
-  'report.noLocation': 'No photo and no location: you pick the area. The app never sends anything by itself.',
+  'report.lede': 'Saw rubbish left behind? Write a short message and send it yourself.',
+  'report.noLocation': 'No photo, no GPS: you pick the area. The app sends nothing itself.',
   'report.area': 'Where was it?',
   'report.kinds': 'What kind of rubbish? Pick all you saw.',
   'report.amount': 'Roughly how much?',
   'report.date': 'When did you see it?',
   'report.dateHint': 'Today, or up to {n} days ago.',
   'report.note': 'A landmark (you can leave this empty)',
-  'report.noteHint': 'For example: behind the big dune, past the second car park. Please don\'t write names or phone numbers. Up to {n} letters.',
+  'report.noteHint': 'For example: behind the big dune. No names or phone numbers. Up to {n} letters.',
   'report.preview': 'Your message',
-  'report.previewEmpty': 'Pick the area, the kind and how much, and your message shows here.',
+  'report.previewEmpty': 'Pick the area, kind and amount to see your message.',
   'report.send': 'Send the message',
-  'report.sendHint': 'Your phone opens its share menu or WhatsApp. You pick the chat, a family group, a friend or someone who can help, and press send.',
+  'report.sendHint': 'Your phone opens its share menu or WhatsApp. You pick the chat and press send.',
   'report.copy': 'Copy the message',
   'report.copied': 'Message copied. Paste it into a chat.',
   'report.shared': 'Shared. Thank you for passing it on.',
@@ -37,18 +37,18 @@ export default {
 
   // --- who else can help ---
   'report.whoTitle': 'Telling the authorities yourself',
-  'report.whoNoLink': 'Refill Camp is a school project. It has no link with any authority, and no authority asked for these messages.',
-  'report.whoCall': 'To report it to the government yourself, you can call the Abu Dhabi Government Contact Centre on {phone}.',
-  'report.whoForm': 'The Environment Agency - Abu Dhabi also has a form on its website for reporting an environmental violation:',
+  'report.whoNoLink': 'Refill Camp is a school project. No authority asked for these messages.',
+  'report.whoCall': 'To report it yourself, call the Abu Dhabi Government Contact Centre on {phone}.',
+  'report.whoForm': 'Or use the Environment Agency - Abu Dhabi form for environmental violations:',
   'report.checked': 'Checked {date}',
 
   // --- the list on this phone ---
   'report.past': 'Spots you wrote up',
-  'report.pastHint': 'We can\'t tell if a message was really sent: you press send yourself.',
+  'report.pastHint': 'We can\'t tell if a message was sent: you press send.',
   'report.clear': 'Clear this list',
   'report.clearSure': 'Clear the list of messages on this phone? The messages you sent stay in your chats.',
   'report.cleared': 'List cleared.',
-  'report.privacy': 'Only the area, the kinds, the amount and the date are kept on this phone, never the landmark. "Delete all my data" removes them.',
+  'report.privacy': 'Only the area, kinds, amount and date are kept on this phone. Never the landmark. "Delete all my data" removes them.',
 
   // --- the areas (the weather check's 6 places) ---
   'report.area.liwa': 'Liwa / Tal Moreeb',
@@ -75,7 +75,7 @@ export default {
   // --- the Sources screen ---
   'report.src.contact.label': 'Phone number shown on "Report a rubbish spot"',
   'report.src.contact.value': '800555',
-  'report.src.contact.note': 'The Abu Dhabi Government Contact Centre. The Environment Agency - Abu Dhabi lists it as the phone number of all its offices, including Madinat Zayed in Al Dhafra. We have no agreement with them.',
+  'report.src.contact.note': 'The Abu Dhabi Government Contact Centre. The Environment Agency - Abu Dhabi lists it for all its offices, including Madinat Zayed in Al Dhafra. We have no agreement with them.',
   'report.src.waste.label': 'Abu Dhabi Government Contact Centre for waste',
   'report.src.waste.value': '800555 or the TAMM app',
   'report.src.waste.note': 'Abu Dhabi City Municipality asks people to use it for bulky waste. It shows the contact centre takes waste requests; it is not a page about camps.',
@@ -84,7 +84,7 @@ export default {
   'report.src.form.note': 'A form on the agency\'s own website. The screen links to it; the app sends nothing to it.',
   'report.src.noNumber.label': 'Who the message goes to',
   'report.src.noNumber.value': 'The chat you pick',
-  'report.src.noNumber.note': 'We found no official WhatsApp number for reporting rubbish in Al Dhafra, so the app has no number built in. You pick the chat and press send.',
+  'report.src.noNumber.note': 'We found no official WhatsApp number for reporting rubbish in Al Dhafra, so none is built in. You pick the chat and press send.',
   'report.src.note.label': 'Longest landmark note',
   'report.src.note.value': '{v} letters',
   'report.src.note.note': 'Enough for a landmark. Longer text is cut, and phone numbers and emails are taken out of it.',
