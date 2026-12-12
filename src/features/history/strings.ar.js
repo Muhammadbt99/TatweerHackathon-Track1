@@ -18,14 +18,14 @@ export default {
   'history.finished.other': 'رحلة منتهية',
   'history.empty': 'لا توجد رحلات بعد. خططوا لرحلة وعدّوا عبواتكم، وستظهر هنا.',
   'history.plan': 'خططوا لرحلة',
-  'history.noneFinished': 'رحلتكم لم تنتهِ بعد. ستظهر نتيجتها هنا عندما تنتهي.',
-  'history.one': 'رحلتكم الأولى هنا. عودوا بعد رحلتكم القادمة لتروا كيف يتغيّر العدد.',
+  'history.noneFinished': 'رحلتكم لم تنتهِ بعد. ستظهر نتيجتها هنا بعد ذلك.',
+  'history.one': 'رحلتكم الأولى. أنهوا رحلة أخرى لتروا الاتجاه.',
   'history.example': 'بيانات مثال: هذه الرحلة غير حقيقية.',
-  'history.privacy': 'تبقى رحلاتكم على هذا الهاتف. هذه الصفحة تقرؤها فقط.',
+  'history.privacy': 'تبقى رحلاتكم على هذا الهاتف.',
 
   // --- the picture ---
   'history.chartTitle': 'عبوات الماء الصغيرة لكل شخص في اليوم',
-  'history.chartHint': 'الأقصر أفضل. كل شريط رحلة واحدة، والأقدم في الأعلى.',
+  'history.chartHint': 'الأقصر أفضل. الرحلة الأقدم في الأعلى.',
   'history.before': 'قبل Refill Camp',
   'history.trip': 'الرحلة {n}',
 
@@ -42,7 +42,7 @@ export default {
   'history.same': 'العدد نفسه',
   'history.goalHeld': 'حققتم الهدف: أقل بنسبة 50% على الأقل',
   'history.goalNotYet': 'لم يتحقق هدف «أقل بنسبة 50%»',
-  'history.compareHint': 'نقارن كل رحلة بالرحلة السابقة التي أخبرتمونا عنها عند بدايتها.',
+  'history.compareHint': 'نقارن كل رحلة بآخر رحلة أخبرتمونا عنها عند البداية.',
 
   // --- on the Result tab ---
   'history.widget.one': 'رحلة واحدة منتهية مع Refill Camp حتى الآن.',

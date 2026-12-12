@@ -14,8 +14,7 @@
 // ctx.keys as "boardPasted", so "Delete all my data" removes them too).
 
 import { h } from '../../ui/dom.js';
-import { icon } from '../../ui/icons.js';
-import { button, textField } from '../../ui/components.js';
+import { button, textField, fold } from '../../ui/components.js';
 import { askSure } from '../../ui/sheet.js';
 import { t, formatNumber } from '../../strings.js';
 import { localDate } from '../../trip.js';
@@ -103,15 +102,19 @@ function tripsSection(ctx, v) {
       h('span', { class: 'board-stat-label' }, stat.label),
       h('strong', { class: 'board-stat-value' }, stat.value),
       notes(stat.notes)))),
-    notes([v.comparison]),
-    chart(v.chart));
+    notes([v.from, v.comparison]),
+    chart(v.chart),
+    fold({ id: 'board-trips-how', label: v.howTitle, children: v.how.map((text) => h('p', { class: 'hint' }, text)) }));
 }
 
 function gatheringsSection(ctx, v) {
   return h('section', { class: 'board-section', id: 'board-gatherings' },
     sectionHead(ctx, v.title),
-    h('blockquote', { class: 'board-claim' }, v.claim),
-    notes([v.rules]),
+    h('p', {}, v.claimShort),
+    fold({ id: 'board-claim-fold', label: v.claimTitle, children: [
+      h('blockquote', { class: 'board-claim' }, v.claim),
+      notes([v.rules, v.countedRule]),
+    ] }),
     v.empty && h('p', { class: 'board-empty-line' }, v.emptyText),
     v.pairs.map((pair) => h('div', { class: ['board-pair', pair.counts && 'is-counted'] },
       h('h3', {}, pair.title),
@@ -137,12 +140,13 @@ function appTestsSection(ctx, v) {
 
 function pasteSection(ctx) {
   const pastedCount = readPasted(ctx.keys).length;
-  const field = textField({ id: 'board-paste-box', label: t('board.paste.label'), hint: t('board.paste.how'), maxLength: 50000, rows: 4 });
+  const field = textField({ id: 'board-paste-box', label: t('board.paste.label'), maxLength: 50000, rows: 4 });
   const box = field.querySelector('textarea');
   box.setAttribute('dir', 'ltr');
   box.setAttribute('spellcheck', 'false');
   return h('section', { class: 'board-section', id: 'board-paste' },
     h('h2', {}, t('board.paste.title')),
+    fold({ id: 'board-paste-how', label: t('board.paste.howTitle'), children: [h('p', { class: 'hint' }, t('board.paste.how'))] }),
     field,
     h('div', { class: 'stack' },
       button({ id: 'board-paste-add', label: t('board.paste.add'), iconName: 'plus', onClick: () => { addPasted(ctx, box.value); ctx.refresh(); } }),
@@ -163,8 +167,7 @@ function pasteSection(ctx) {
 function skippedSection(v) {
   if (v.skipped.length === 0) return null;
   return h('section', { class: 'board-section board-skipped', id: 'board-skipped' },
-    h('h2', {}, icon('warn'), h('span', {}, v.skippedTitle)),
-    h('ul', {}, v.skipped.map((text) => h('li', {}, text))));
+    fold({ id: 'board-skipped-fold', label: v.skippedTitle, children: [h('ul', {}, v.skipped.map((text) => h('li', {}, text)))] }));
 }
 
 function renderBoard(ctx) {

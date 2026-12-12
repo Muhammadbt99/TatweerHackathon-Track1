@@ -9,16 +9,16 @@ export default {
   'history.title': 'Your trips',
   'history.finished.one': 'finished trip',
   'history.finished.other': 'finished trips',
-  'history.empty': 'No trips yet. Plan a trip and count your bottles, and it will show here.',
+  'history.empty': 'No trips yet. Plan one and count your bottles: it shows here.',
   'history.plan': 'Plan a trip',
-  'history.noneFinished': 'Your trip is not finished yet. Its result will show here when it is.',
-  'history.one': 'Your first trip is here. Come back after your next trip to see a trend.',
+  'history.noneFinished': 'Your trip is not finished yet. Its result shows here after.',
+  'history.one': 'Your first trip. Finish another to see a trend.',
   'history.example': 'Example data: this trip is made up.',
-  'history.privacy': 'Your trips stay on this phone. This page only reads them.',
+  'history.privacy': 'Your trips stay on this phone.',
 
   // --- the picture ---
   'history.chartTitle': 'Small water bottles per person per day',
-  'history.chartHint': 'Shorter is better. Each bar is one trip, oldest at the top.',
+  'history.chartHint': 'Shorter is better. Oldest trip at the top.',
   'history.before': 'Before Refill Camp',
   'history.trip': 'Trip {n}',
 
@@ -35,7 +35,7 @@ export default {
   'history.same': 'the same',
   'history.goalHeld': 'Goal reached: at least 50% fewer',
   'history.goalNotYet': 'Goal of 50% fewer not reached',
-  'history.compareHint': 'Each trip is compared with the last trip you told us about when it started.',
+  'history.compareHint': 'Compared with the last trip you told us about at the start.',
 
   // --- on the Result tab ---
   'history.widget.one': '{n} finished trip with Refill Camp so far.',

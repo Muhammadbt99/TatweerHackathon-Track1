@@ -431,18 +431,20 @@ describe('the words on the board', () => {
     const v = boardView(boardModel({ files: partial }));
     const held = v.trips.stats.find((s) => s.id === 'held');
     assert.equal(held.value, '1 of 1');
-    assert.ok(held.notes.includes('Too few trips to give a percentage.'));
+    assert.ok(held.notes.includes('Too few trips for a percentage.'));
     assert.doesNotMatch(allText(held).join(' '), /\d+% of trips/);
     assert.equal(v.empty, false);
   });
 
   it('every number says how many rows it came from', () => {
     const v = boardView(boardModel({ files: EXAMPLE_FILES }));
-    for (const stat of v.trips.stats) assert.ok(stat.notes.some((n) => /^Rows used: \d/.test(n)), stat.id);
+    // Said once per section; a number built from fewer rows says "x of total".
+    assert.equal(v.trips.from, 'Rows used: 4');
     assert.match(v.trips.chart.from, /^Rows used: 4 of 5$/);
     assert.equal(v.gatherings.from, 'Rows used: 2');
     assert.equal(v.appTests.from, 'Rows used: 4');
-    assert.equal(v.trips.stats.find((s) => s.id === 'avoided').notes[1], 'Rows used: 3 of 4');
+    assert.deepEqual(v.trips.stats.find((s) => s.id === 'avoided').notes, ['Rows used: 3 of 4']);
+    assert.ok(v.trips.stats.every((stat) => !stat.notes.includes('Rows used: 4')), 'not repeated on every number');
   });
 
   it('the example data shows each part (and says it is an estimate where it is)', () => {
@@ -489,11 +491,11 @@ describe('the words on the board', () => {
   it('a trip counted from taps (not the rubbish) says so, in English and Arabic', () => {
     const data = files({ trips: [tripRecord({ trip_code: 'RC-TAP', count_source: 'counter', change_pct: '-60', claim_held: 'yes' })] });
     const v = boardView(boardModel({ files: data }));
-    assert.deepEqual(v.trips.chart.bars[0].tags, ['from taps, not the rubbish count']);
-    assert.ok(v.trips.stats[0].notes.includes('Counted from taps at camp, not from the rubbish at the end: 1'));
+    assert.deepEqual(v.trips.chart.bars[0].tags, ['from taps']);
+    assert.ok(v.trips.stats[0].notes.includes('Counted from taps at camp: 1'));
     inLanguage('ar', () => {
       const ar = boardView(boardModel({ files: data }));
-      assert.deepEqual(ar.trips.chart.bars[0].tags, ['من الضغطات، لا من عدّ القمامة']);
+      assert.deepEqual(ar.trips.chart.bars[0].tags, ['من الضغطات']);
     });
   });
 
@@ -557,7 +559,7 @@ describe('the board feature', () => {
       assert.doesNotMatch(text, /secret|windy|counter|Bigger/);
       // And the board reads it like the real file.
       const v = boardView(boardModel({ files: data }));
-      assert.equal(v.gatherings.pairs[0].notes[0], 'Not a fair pair, so it does not count: the team marked it "not a fair pair".');
+      assert.equal(v.gatherings.pairs[0].notes[0], 'Not a fair pair, so not counted: the team marked it "not a fair pair".');
 
       // A renamed column stops the tool with a clear message.
       writeFileSync(join(dir, 'evidence/usability-results.csv'), 'tester,task1_result\n');
