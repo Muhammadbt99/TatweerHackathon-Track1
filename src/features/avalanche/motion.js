@@ -10,52 +10,105 @@ import { seeded } from '../../scene/land.js';
 
 // A bottle is drawn 20 x 50 (src/ui/art.js), so it is 0.4 times as thick as long.
 export const BOTTLE_RATIO = 0.4;
-// Bottles lie on their side. Each one takes this much room in the pile,
-// as parts of its length (a little overlap looks like a real heap).
-const CELL_W = 0.86;
-const CELL_H = 0.44;
+// Bottles lie on their side. A bottle is a capsule: a line with round ends.
+// For the maths it is five circles along its length, each as wide as the
+// bottle is thick, so two bottles can be tested for touching with simple sums.
+const TILT = 0.3; // how far a bottle may lean from flat, in radians
+const SPOTS = [-0.3, -0.15, 0, 0.15, 0.3]; // the circles, as parts of the length from the middle
+const HEAP = 0.06; // a small push towards the middle, so the pile makes a heap
 
-// The pile: `count` bottles lying in rows inside a `width` x `height` box,
-// filling it from the bottom (the floor is y = height). Bottles are in
-// landing order: bottom row first, and each row from the middle outwards,
-// so a half-full top row makes a heap in the middle.
+// Drops `count` bottles of this `length`, one after another, each one falling
+// straight down until it rests on the floor or on bottles already landed. So
+// bottles never overlap, and a bottle always lands on what came before it.
+// Each one picks the lowest place along the floor, with a small pull to the
+// middle. Fills x, y, angle, drift and spin (the falling look), and says how
+// high the heap got (`top`: 0 or more means it fits inside the box).
+function dropBottles(pile, { width, height, length, seed }) {
+  const { count, x, y, angle, spin, drift } = pile;
+  const rnd = seeded(seed);
+  const r = (length * BOTTLE_RATIO) / 2;
+  const cell = r * 2; // circles are sorted into columns this wide, so a bottle only looks at its neighbours
+  const columns = Array.from({ length: Math.ceil(width / cell) + 3 }, () => []);
+  const cx = new Float32Array(count * SPOTS.length);
+  const cy = new Float32Array(count * SPOTS.length);
+  const dx = new Float32Array(SPOTS.length);
+  const dy = new Float32Array(SPOTS.length);
+  let top = height;
+  for (let i = 0; i < count; i += 1) {
+    const a = (rnd() < 0.5 ? -1 : 1) * (Math.PI / 2) + (rnd() - 0.5) * 2 * TILT;
+    const phase = rnd();
+    spin[i] = (rnd() - 0.5) * 3;
+    drift[i] = (rnd() - 0.5) * length * 0.3;
+    let reach = 0;
+    let low = -Infinity;
+    for (let k = 0; k < SPOTS.length; k += 1) {
+      dx[k] = -Math.sin(a) * SPOTS[k] * length;
+      dy[k] = Math.cos(a) * SPOTS[k] * length;
+      reach = Math.max(reach, Math.abs(dx[k]));
+      low = Math.max(low, dy[k]);
+    }
+    const from = Math.min(width / 2, reach + r);
+    const to = Math.max(width / 2, width - reach - r);
+    const steps = Math.max(1, Math.round((to - from) / (length * 0.9)));
+    let bestScore = Infinity;
+    let bestX = width / 2;
+    let bestY = height;
+    for (let s = 0; s <= steps; s += 1) {
+      const px = from + ((s + phase - 0.5) / steps) * (to - from);
+      const tryX = Math.min(to, Math.max(from, px));
+      let rest = height - r - low; // lowest it can go: the floor
+      for (let k = 0; k < SPOTS.length; k += 1) {
+        const sx = tryX + dx[k];
+        const col = Math.floor(sx / cell) + 1;
+        for (let c = col - 1; c <= col + 1; c += 1) {
+          const here = columns[c];
+          for (let m = here ? here.length - 1 : -1; m >= 0; m -= 1) {
+            const j = here[m];
+            const gap = sx - cx[j];
+            if (gap > -cell && gap < cell) rest = Math.min(rest, cy[j] - Math.sqrt(cell * cell - gap * gap) - dy[k]);
+          }
+        }
+      }
+      const score = -rest + Math.abs(tryX - width / 2) * HEAP;
+      if (score < bestScore) { bestScore = score; bestX = tryX; bestY = rest; }
+    }
+    for (let k = 0; k < SPOTS.length; k += 1) {
+      const j = i * SPOTS.length + k;
+      cx[j] = bestX + dx[k];
+      cy[j] = bestY + dy[k];
+      columns[Math.floor(cx[j] / cell) + 1].push(j);
+    }
+    x[i] = bestX;
+    y[i] = bestY;
+    angle[i] = a;
+    top = Math.min(top, bestY - r - low); // (low is also the biggest upward reach)
+    if (top < 0 && length > 4) break; // too big for the box: no need to go on
+  }
+  return top;
+}
+
+// The pile: `count` bottles lying in a `width` x `height` box, heaped from
+// the bottom (the floor is y = height). Bottles are in landing order, and
+// none overlaps another (they are dropped one by one, see dropBottles).
+// The bottle length is the biggest that still fits them all in the box.
 // Uses typed arrays: one block of memory per show, nothing per frame.
 export function pileLayout(count, { width, height, maxLength = 170, seed = 7 }) {
-  // The biggest bottle that still lets `count` of them fill the box.
-  let length = Math.sqrt((width * height) / (Math.max(1, count) * CELL_W * CELL_H));
-  length = Math.max(4, Math.min(length, maxLength, height * 0.3, width * 0.45));
-  let cols;
-  let rows;
-  for (let tries = 0; ; tries += 1) {
-    cols = Math.max(1, Math.floor(width / (length * CELL_W)));
-    rows = Math.ceil(count / cols);
-    if (rows * length * CELL_H <= height || tries > 80 || length <= 4) break;
-    length *= 0.97;
+  const most = Math.max(4, Math.min(maxLength, height * 0.3, width * 0.45));
+  let length = Math.min(most, Math.sqrt((width * height * 0.7) / (Math.max(1, count) * BOTTLE_RATIO)));
+  const pile = {
+    count, height,
+    x: new Float32Array(count),
+    y: new Float32Array(count),
+    angle: new Float32Array(count),
+    spin: new Float32Array(count),
+    drift: new Float32Array(count),
+  };
+  for (let tries = 0; tries < 60; tries += 1) {
+    if (dropBottles(pile, { width, height, length, seed }) >= 0 || length <= 4) break;
+    length = Math.max(4, length * 0.94);
   }
-  const colW = width / cols;
-  const rowH = length * CELL_H;
-  const rnd = seeded(seed);
-  const x = new Float32Array(count);
-  const y = new Float32Array(count);
-  const angle = new Float32Array(count);
-  const spin = new Float32Array(count);
-  const drift = new Float32Array(count);
-  let i = 0;
-  for (let row = 0; row < rows && i < count; row += 1) {
-    const here = Math.min(cols, count - i);
-    const middleFirst = Array.from({ length: cols }, (_, c) => [Math.abs(c - (cols - 1) / 2) + rnd() * cols * 0.3, c])
-      .sort((a, b) => a[0] - b[0]).slice(0, here);
-    const shift = (row % 2 ? -0.25 : 0.25) * colW;
-    for (const [, c] of middleFirst) {
-      x[i] = Math.min(width, Math.max(0, (c + 0.5) * colW + (cols > 1 ? shift : 0) + (rnd() - 0.5) * colW * 0.4));
-      y[i] = Math.min(height, height - rowH * (row + 0.5) + (rnd() - 0.5) * rowH * 0.6);
-      angle[i] = (rnd() < 0.5 ? -1 : 1) * (Math.PI / 2) + (rnd() - 0.5) * 1.1;
-      spin[i] = (rnd() - 0.5) * 3;
-      drift[i] = (rnd() - 0.5) * colW * 0.8;
-      i += 1;
-    }
-  }
-  return { count, length, thickness: length * BOTTLE_RATIO, rows, cols, height, x, y, angle, spin, drift };
+  const cols = Math.max(1, Math.floor(width / (length * 0.95)));
+  return { ...pile, length, thickness: length * BOTTLE_RATIO, rows: Math.ceil(count / cols), cols };
 }
 
 // The jugs standing on the floor (y = bottom), between `top` and `bottom`.
@@ -131,16 +184,22 @@ export function bottlePose(pile, i, t, tl, out) {
   if (t < land) {
     const e = Math.max(0, t - spawn);
     const left = 1 - e / falling;
-    out.x = tx + pile.drift[i] * left;
+    // The sideways drift and the turn fade out early, so the bottle comes
+    // straight down, and flat, onto the bottles below it.
+    const ease = left * left * left;
+    out.x = tx + pile.drift[i] * ease;
     out.y = startY + 0.5 * gravity * e * e;
-    out.angle = pile.angle[i] + pile.spin[i] * left;
+    out.angle = pile.angle[i] + pile.spin[i] * ease;
     return out;
   }
   const k = t - land;
   out.x = tx;
   out.angle = pile.angle[i];
   if (k < tl.settle) {
-    const hop = Math.min(pile.thickness * 0.8, distance * 0.06);
+    // A small bounce. When bottles land close together the next one sits on
+    // this one almost at once, so the bounce is smaller (no overlap).
+    const gap = pile.count > 1 ? tl.rain / (pile.count - 1) : Infinity;
+    const hop = Math.min(pile.thickness * 0.3, distance * 0.06) * Math.min(1, gap / 0.2);
     out.y = ty - hop * Math.exp(-k * 9) * Math.abs(Math.sin(k * 18));
   } else {
     out.y = ty;

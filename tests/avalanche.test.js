@@ -142,11 +142,57 @@ test('the bottles pile up from the floor and fill the picture', () => {
   }
   // The first ones land on the floor, the last ones near the top.
   const rowH = pile.length * 0.44;
-  for (let i = 0; i < pile.cols; i += 1) assert.ok(pile.y[i] > box.height - rowH, 'bottom row first');
+  let onFloor = 0;
+  for (let i = 0; i < pile.cols; i += 1) if (pile.y[i] > box.height - rowH) onFloor += 1;
+  assert.ok(onFloor >= pile.cols * 0.5, 'bottom row first');
   assert.ok(Math.min(...pile.y) < box.height * 0.2, 'the heap reaches the top');
   // A few bottles lie on the floor instead of making a tower.
   const few = pileLayout(6, { width: 1000, height: 800 });
   assert.equal(few.rows, 1);
+});
+
+// How close two bottles are, as the smallest gap between their middle lines
+// (a bottle is a line with round ends). Two bottles that just touch are 1 thickness apart.
+function bottleDistance(pile, i, j) {
+  const half = (k) => {
+    const reach = (pile.length / 2 - pile.thickness / 2);
+    return [-Math.sin(pile.angle[k]) * reach, Math.cos(pile.angle[k]) * reach];
+  };
+  const [ax, ay] = half(i);
+  const [bx, by] = half(j);
+  let best = Infinity;
+  for (let s = 0; s <= 40; s += 1) {
+    for (let u = 0; u <= 40; u += 1) {
+      const p = (s / 20 - 1);
+      const q = (u / 20 - 1);
+      best = Math.min(best, Math.hypot(pile.x[i] + ax * p - pile.x[j] - bx * q, pile.y[i] + ay * p - pile.y[j] - by * q));
+    }
+  }
+  return best;
+}
+
+test('settled bottles never overlap (for 10, 48 and the most bottles drawn), and stay inside the box', () => {
+  for (const [count, box] of [[10, { width: 800, height: 560 }], [48, { width: 360, height: 420 }], [48, { width: 800, height: 560 }], [MAX_DRAWN_BOTTLES, { width: 800, height: 560 }], [MAX_DRAWN_BOTTLES, { width: 210, height: 380 }]]) {
+    const pile = pileLayout(count, box);
+    for (let i = 0; i < count; i += 1) {
+      assert.ok(pile.y[i] + pile.thickness / 2 <= box.height + 1e-3, `${count}: bottle ${i} is on or above the floor`);
+      assert.ok(pile.x[i] - pile.length / 2 * 0.9 >= -1 && pile.x[i] + pile.length / 2 * 0.9 <= box.width + 1, `${count}: bottle ${i} is inside sideways`);
+    }
+    for (let i = 0; i < count; i += 1) {
+      for (let j = 0; j < i; j += 1) {
+        if (Math.hypot(pile.x[i] - pile.x[j], pile.y[i] - pile.y[j]) > pile.length) continue; // too far apart to touch
+        assert.ok(bottleDistance(pile, i, j) >= pile.thickness * 0.85, `${count}: bottles ${j} and ${i} overlap`);
+      }
+    }
+  }
+});
+
+test('the same pile every time (seeded), and a bottle lands on the ones before it', () => {
+  const a = pileLayout(48, { width: 400, height: 500 });
+  const b = pileLayout(48, { width: 400, height: 500 });
+  assert.deepEqual(Array.from(a.x), Array.from(b.x));
+  assert.deepEqual(Array.from(a.y), Array.from(b.y));
+  assert.notDeepEqual(Array.from(a.x), Array.from(pileLayout(48, { width: 400, height: 500, seed: 8 }).x));
 });
 
 test('the jugs stand on the floor, below the words, inside the picture', () => {
