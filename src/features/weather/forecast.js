@@ -160,10 +160,11 @@ export function tripForecast(forecastDays, dates) {
   });
 }
 
-// We show whole degrees (like a weather app), and we compare the same whole
-// number with the line, so what you see always matches the decision:
-// "Hot, over 30 °C" means 31 °C or more on screen.
-export const roundC = (maxC) => Math.round(maxC);
+// To be safe we add 1 degree to the forecast and round up (team choice).
+// We compare that same whole number with the line, so what you see always
+// matches the decision: Hot means 31 °C or more on screen.
+export const SAFETY_C = 1;
+export const roundC = (maxC) => Math.ceil(maxC + SAFETY_C);
 export const isHot = (maxC, line = HOT_LINE_C) => maxC !== null && roundC(maxC) > line;
 
 // Wind: whole km/h on screen, and the same whole number against the line,

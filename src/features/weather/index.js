@@ -29,7 +29,7 @@
 
 import { h, svg } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
-import { button, fold } from '../../ui/components.js';
+import { button } from '../../ui/components.js';
 import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
   TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
@@ -82,10 +82,6 @@ const dayMonth = (day) => dayPart(day, { day: 'numeric', month: 'short' });
 function dayList(days) {
   const names = days.map((day) => `${weekday(day.date)} ${dayMonth(day.date)}`);
   return new Intl.ListFormat(languageInfo().locale, { type: 'conjunction' }).format(names);
-}
-
-function datesText(from, to) {
-  return from === to ? formatDate(from) : t('weather.dates', { from: formatDate(from), to: formatDate(to) });
 }
 
 // When it was checked, in UAE time (the trip is in the UAE).
@@ -167,15 +163,7 @@ function dayTile(day) {
       h('span', { class: 'weather-wind-speed' }, kmh(day.gustKmh))));
 }
 
-// Wraps "Open-Meteo.com" in the text in a <bdi> that never breaks, so an
-// Arabic line can't split it at the dash.
-function keepWhole(text) {
-  const parts = text.split('Open-Meteo.com');
-  return parts.flatMap((part, i) => (i === 0 ? [part] : [h('bdi', { lang: 'en', dir: 'ltr', class: 'weather-name' }, 'Open-Meteo.com'), part]));
-}
-
-// The open licence asks for a credit and a link next to the data,
-// and to say what we changed.
+// The open licence asks for a credit and a link next to the data.
 function credit() {
   const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   // <bdi> keeps the English names from jumbling the brackets in Arabic.
@@ -184,26 +172,13 @@ function credit() {
   // The words have {site} and {licence} holes; the links go in them.
   const parts = t('weather.credit').split(/(\{site\}|\{licence\})/);
   return h('p', { class: 'weather-credit' },
-    parts.map((part) => (part === '{site}' ? site : part === '{licence}' ? licence : part)),
-    ' ', t('weather.creditNote'));
+    parts.map((part) => (part === '{site}' ? site : part === '{licence}' ? licence : part)));
 }
 
-// The sentence that says why. Straight after a check it says what we set;
-// a forecast shown again later only says what it points to, because the
-// weather above may have been changed since.
-function whySentence(shown, choice) {
-  const days = shown.days;
-  const vars = {
-    town: t(`weather.town.${shown.town}`),
-    dates: datesText(days[0].date, days[days.length - 1].date),
-    temp: degrees(choice.day.maxC),
-    line: degrees(HOT_LINE_C),
-    choice: t(choice.weather === 'hot' ? 'plan.weatherHot' : 'plan.weatherNormal'),
-  };
-  const fresh = view.picked !== undefined;
-  if (choice.weather === null) return t(fresh ? 'weather.keptPartial' : 'weather.lastPartial', vars);
-  const kind = choice.weather === 'hot' ? 'Hot' : 'Normal';
-  return t(fresh ? `weather.picked${kind}` : `weather.last${kind}`, vars);
+// One short line, only when the forecast made the plan Hot.
+function hotLine(choice) {
+  if (choice.weather !== 'hot') return null;
+  return t(view.picked !== undefined ? 'weather.pickedHot' : 'weather.lastHot');
 }
 
 // The trip's forecast: the strip and one plain sentence.
@@ -217,7 +192,7 @@ function forecastView(shown) {
     h('h3', { class: 'weather-result-title' }, t('weather.forecastFor', { town: t(`weather.town.${shown.town}`) })),
     h('p', { class: 'hint weather-checked' }, checkedText(shown.fetchedAt)),
     h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
-    choice && h('p', { class: 'weather-why' }, whySentence(shown, choice)),
+    choice && hotLine(choice) && h('p', { class: 'weather-why' }, hotLine(choice)),
     wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
       h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),
         ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))),
@@ -297,14 +272,11 @@ function render(ctx) {
   if (view.town === null) view.town = firstTown(ctx, savedPick);
   if (view.start === null) view.start = savedPick && savedPick.start >= today ? savedPick.start : today;
 
-  const townHint = h('p', { id: 'weather-town-hint', class: 'hint' }, t(`weather.townHint.${view.town}`));
   const townSelect = h('select', {
     id: 'weather-town',
-    'aria-describedby': 'weather-town-hint',
     on: {
       change: (event) => {
         view.town = event.target.value;
-        townHint.textContent = t(`weather.townHint.${view.town}`);
         savePick(ctx);
         apply({ byFamily: true });
       },
@@ -317,7 +289,6 @@ function render(ctx) {
     type: 'date',
     min: today,
     value: view.start ?? '',
-    'aria-describedby': 'weather-start-hint',
     on: {
       keydown: noEnter,
       change: (event) => {
@@ -349,18 +320,12 @@ function render(ctx) {
     on: { input: (event) => event.stopPropagation(), change: (event) => event.stopPropagation() },
   },
   h('h2', { id: 'weather-title', class: 'weather-title' }, icon('sun'), h('span', {}, t('weather.title'))),
-  h('p', { class: 'hint' }, keepWhole(t('weather.intro'))),
-  fold({ id: 'weather-how', label: t('weather.howTitle'), children: [
-    h('p', { class: 'hint' }, t('weather.how', { n: TOWNS.length, hours: FRESH_HOURS })),
-  ] }),
   h('div', { class: 'field' },
     h('label', { for: 'weather-town', class: 'field-label' }, t('weather.where')),
-    townSelect,
-    townHint),
+    townSelect),
   h('div', { class: 'field' },
     h('label', { for: 'weather-start', class: 'field-label' }, t('weather.when')),
-    startInput,
-    h('p', { id: 'weather-start-hint', class: 'hint' }, t('weather.whenHint'))),
+    startInput),
   answerBox,
   action,
   status);

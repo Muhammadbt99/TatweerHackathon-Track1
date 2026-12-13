@@ -7,7 +7,6 @@ export default {
   'pack.title': 'Packing list',
   'pack.lede': 'Tick each thing once it is in the car. Numbers come from your water plan.',
   'pack.count': '{packed} of {total} packed',
-  'pack.ticksSaved': 'Ticks stay on this phone, for this trip only.',
   'pack.print': 'Print the list',
 
   // --- the things to pack ---

@@ -9,8 +9,8 @@ import { newTripCode, createTrip } from '../trip.js';
 import { jugScale } from '../scene/camp.js';
 import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-import { button, stepper, choices, tickBox, fold, tripSteps } from '../ui/components.js';
-import { readWholeNumber, setFieldError, radioValue, focusFirstError } from '../ui/forms.js';
+import { button, stepper, tickBox, fold, tripSteps } from '../ui/components.js';
+import { readWholeNumber, setFieldError, focusFirstError } from '../ui/forms.js';
 import { askSure } from '../ui/sheet.js';
 import { askLastTrip } from './before-sheet.js';
 import { renderWidgets } from '../ui/features.js';
@@ -86,16 +86,11 @@ export default {
     const workingBody = h('div');
 
     const ongoing = trip && !trip.end;
+    // Normal or Hot. No buttons: the forecast sets it (Hot if a trip day is over 30 °C).
+    let weather = saved.weather === 'hot' ? 'hot' : 'normal';
     const form = h('form', { id: 'form-plan', class: 'stack', novalidate: true },
       tripSteps('plan'),
       h('div', { class: 'pair' }, people.root, days.root),
-      choices({
-        name: 'weather', legend: t('plan.weather'), hideLegend: true, value: saved.weather,
-        options: [
-          { value: 'normal', label: t('plan.weatherNormal'), iconName: 'sun' },
-          { value: 'hot', label: t('plan.weatherHot'), iconName: 'hot' },
-        ],
-      }),
       // Extra features (for example the forecast) can add something here.
       renderWidgets(ctx.features?.planWidgets ?? [], { ...ctx, trip, planForm: { read: readPlan, setWeather } }),
       under,
@@ -129,18 +124,16 @@ export default {
       return {
         people: read[0].value,
         days: read[1].value,
-        weather: radioValue(form, 'weather') === 'hot' ? 'hot' : 'normal',
+        weather,
         cooking: form.querySelector('#p-cooking').checked,
         washing: form.querySelector('#p-washing').checked,
         extraLitresPerPersonDay: read[2].value,
       };
     }
 
-    // Lets a feature pick the weather for the family (they can still change it).
+    // The forecast sets the weather.
     function setWeather(value) {
-      const radio = form.querySelector(`input[name="weather"][value="${value === 'hot' ? 'hot' : 'normal'}"]`);
-      if (!radio) return;
-      radio.checked = true;
+      weather = value === 'hot' ? 'hot' : 'normal';
       update();
     }
 

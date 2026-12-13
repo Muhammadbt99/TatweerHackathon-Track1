@@ -16,7 +16,6 @@ export default {
   'pack.title': 'قائمة الأغراض',
   'pack.lede': 'ضعوا علامة على كل شيء عندما يصبح في السيارة. الأرقام من خطة الماء.',
   'pack.count': 'جاهز {packed} من {total}',
-  'pack.ticksSaved': 'تبقى العلامات على هذا الهاتف، لهذه الرحلة فقط.',
   'pack.print': 'طباعة القائمة',
 
   // --- the things to pack ---

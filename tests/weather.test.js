@@ -18,7 +18,7 @@ import { STRINGS, addStrings, setLanguage, t } from '../src/strings.js';
 import {
   API_URL, HOT_LINE_C, FORECAST_DAYS, SAVED_KEY, TOWNS, townById, dubaiToday, addDays, tripDates, dateProblem,
   forecastUrl, parseForecast, parseForecasts, tripForecast, chooseWeather, isHot, isSavedForecast, isFresh, isSavedPick,
-  getForecasts, townForRegion, PICK_KEY, FRESH_HOURS, WIND_LINE_KMH, isWindy, windWarning, hasWind,
+  getForecasts, townForRegion, PICK_KEY, FRESH_HOURS, WIND_LINE_KMH, isWindy, windWarning, hasWind, roundC,
 } from '../src/features/weather/forecast.js';
 
 const fixtureUrl = new URL('./fixtures/open-meteo-liwa-2026-12-08.json', import.meta.url);
@@ -68,14 +68,7 @@ test('every weather word the box uses exists', () => {
   const used = [...code.matchAll(/t\('(weather\.[\w.-]+)'/g)].map((m) => m[1]);
   assert.ok(used.length > 10);
   for (const key of used) assert.ok(key in en, `missing ${key}`);
-  for (const kind of ['Hot', 'Normal', 'Partial']) {
-    for (const when of ['picked', 'last', 'kept']) {
-      const key = `weather.${when}${kind}`;
-      if (when === 'kept' && kind !== 'Partial') continue;
-      if (when === 'picked' && kind === 'Partial') continue;
-      assert.ok(key in en, `missing ${key}`);
-    }
-  }
+  for (const key of ['weather.pickedHot', 'weather.lastHot']) assert.ok(key in en, `missing ${key}`);
 });
 
 test('the Arabic draft has the same words (keys and {placeholders}) as the English', () => {
@@ -118,7 +111,7 @@ test('every town has a fixed map point in Al Dhafra (2 decimals), words and a so
   for (const town of TOWNS) {
     for (const value of [town.lat, town.lon]) assert.equal(Math.round(value * 100) / 100, value, `${town.id} is rounded to 2 decimals`);
     assert.ok(town.lat > 22.5 && town.lat < 24.5 && town.lon > 51.5 && town.lon < 55, `${town.id} is in Al Dhafra`);
-    for (const key of [`weather.town.${town.id}`, `weather.townHint.${town.id}`, `weather.src.${town.id}.label`, `weather.src.${town.id}.note`]) {
+    for (const key of [`weather.town.${town.id}`, `weather.src.${town.id}.label`, `weather.src.${town.id}.note`]) {
       assert.ok(key in en, `missing ${key}`);
     }
     // The Sources screen shows the same numbers the app sends.
@@ -241,14 +234,14 @@ test('a trip with a day over 30 °C is hot; otherwise normal', () => {
 test('we round to whole degrees first, so the decision matches the number shown', () => {
   assert.equal(HOT_LINE_C, 30, 'the plan\'s "Hot, over 30 °C" line');
   assert.equal(isHot(31), true);
-  assert.equal(isHot(30.5), true, 'shown as 31 °C, over the line');
-  assert.equal(isHot(30), false, '30 °C is not over 30 °C');
-  assert.equal(isHot(30.4), false, 'shown as 30 °C');
-  assert.equal(isHot(29.6), false, 'shown as 30 °C');
+  assert.equal(isHot(30), true, 'shown as 31 °C (plus 1), over the line');
+  assert.equal(isHot(29.1), true, 'plus 1 is 30.1, rounded up to 31 °C');
+  assert.equal(isHot(29), false, 'shown as 30 °C: not over 30 °C');
+  assert.equal(isHot(28.4), false, 'shown as 30 °C');
   assert.equal(isHot(null), false);
-  // The real answer has 29.6 °C on 17 Dec: shown as 30 °C, so not hot.
+  // The real answer has 29.6 °C on 17 Dec: plus 1, rounded up, is 31 °C, so hot.
   const days = parseForecast(fixture());
-  assert.equal(chooseWeather(tripForecast(days, ['2026-12-17'])).weather, 'normal');
+  assert.equal(chooseWeather(tripForecast(days, ['2026-12-17'])).weather, 'hot');
 });
 
 test('the choice is a plain function of the days: hot, normal, or leave it (null)', () => {
@@ -494,4 +487,12 @@ test('the wind warning also says to weigh down rubbish bags, with a sourced dist
   assert.equal(row.basis, 'source');
   assert.match(row.url, /^https:\/\/www\.thenationalnews\.com\//);
   assert.match(row.where, /100km on the wind/);
+});
+
+test('the Plan tab has no Normal / Hot buttons: the forecast sets the weather', () => {
+  const plan = withoutComments(read('../src/screens/plan.js'));
+  assert.doesNotMatch(plan, /name: 'weather'/);
+  assert.match(plan, /function setWeather\(value\)/);
+  assert.equal(roundC(29.6), 31, 'plus 1, rounded up');
+  assert.equal(roundC(25), 26);
 });

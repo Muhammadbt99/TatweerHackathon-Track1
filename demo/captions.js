@@ -33,7 +33,7 @@ export const CAPTIONS = {
     'scene.plan.plain': 'Pick the people and days, and the app says how many big jugs to bring, and how many small plastic bottles that water would fill.',
 
     'scene.weather.title': 'Weather and wind',
-    'scene.weather.text': 'With signal, the Plan tab gets the forecast for {places} places in Al Dhafra. It picks Normal or Hot, and warns before a day with strong wind. Example mode stays offline, so no forecast shows here.',
+    'scene.weather.text': 'The Plan tab shows the weather for {places} places in Al Dhafra and warns before strong wind. The example has no forecast.',
     'scene.weather.plain': 'With signal, the Plan tab gets the forecast for Al Dhafra. It picks Normal or Hot, and warns before a day with strong wind. Example mode stays offline, so no forecast shows here.',
 
     'scene.camp.title': 'Count at camp',
@@ -87,7 +87,7 @@ export const CAPTIONS = {
     'scene.plan.plain': 'اختاروا عدد الأشخاص والأيام، فيخبركم التطبيق كم جالونًا كبيرًا تحضرون، وكم عبوة بلاستيكية صغيرة كان سيملأ هذا الماء.',
 
     'scene.weather.title': 'الطقس والرياح',
-    'scene.weather.text': 'عند توفر الشبكة، تجلب شاشة الخطة توقعات الطقس للأماكن الـ{places} في منطقة الظفرة. تختار «عادي» أو «حار»، وتنبّهكم قبل يوم فيه رياح قوية. وضع المثال لا يتصل بالإنترنت، لذلك لا تظهر توقعات هنا.',
+    'scene.weather.text': 'تعرض شاشة الخطة الطقس للأماكن الـ{places} في منطقة الظفرة، وتنبّهكم قبل الرياح القوية. لا توجد توقعات في المثال.',
     'scene.weather.plain': 'عند توفر الشبكة، تجلب شاشة الخطة توقعات الطقس في منطقة الظفرة. تختار «عادي» أو «حار»، وتنبّهكم قبل يوم فيه رياح قوية. وضع المثال لا يتصل بالإنترنت، لذلك لا تظهر توقعات هنا.',
 
     'scene.camp.title': 'عدّوا في المخيم',

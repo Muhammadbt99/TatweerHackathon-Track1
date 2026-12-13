@@ -108,8 +108,7 @@ const packScreen = {
         form,
         promiseCard(ctx, trip),
         h('p', { class: 'safety' }, icon('warn'), h('span', {}, reminderWords())),
-        button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }),
-        h('p', { class: 'hint pack-privacy' }, icon('lock'), h('span', {}, say('ticksSaved'))))),
+        button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }))),
       sheet,
     ];
   },
@@ -121,25 +120,28 @@ const promiseWidget = {
   render: (ctx) => (ctx.trip?.code ? promiseCard(ctx, ctx.trip) : null),
 };
 
-// On the Camp tab: "Packing list: 4 of 6 packed", a link to #pack.
+// On the Camp tab: a big card "Packing list / 4 of 6 packed" that opens #pack.
 const campWidget = {
   id: 'pack-camp',
   render(ctx) {
     const list = packList(ctx.trip);
     if (!list) return null;
     const ticks = loadTicks(ctx, ctx.trip.code);
-    return h('a', { class: 'link pack-link', id: 'pack-camp-link', href: '#pack' },
-      icon('check'), h('span', {}, campWords(list, ticks)));
+    return h('a', { class: 'pack-card', id: 'pack-camp-link', href: '#pack', 'aria-label': campWords(list, ticks) },
+      icon('check', { className: 'pack-card-icon' }),
+      h('span', { class: 'pack-card-words' }, h('b', {}, say('title')), h('span', {}, countWords(list, ticks))),
+      icon('arrow', { className: 'pack-card-go' }));
   },
 };
 
-// On the Plan tab, under the weather: a plain link (not a button, so it can
-// never send the plan form), only once there is a trip.
+// On the Plan tab, under the weather: a link that looks like a big button
+// (a link, so it can never send the plan form), only once there is a trip.
 const planWidget = {
   id: 'pack-plan',
   render(ctx) {
     if (!packList(ctx.trip)) return null;
-    return h('a', { class: 'link pack-link', id: 'pack-plan-link', href: '#pack' }, icon('check'), h('span', {}, say('planLink')));
+    return h('a', { class: 'btn btn-quiet pack-plan-btn', id: 'pack-plan-link', href: '#pack' },
+      icon('check'), h('span', { class: 'btn-label' }, say('planLink')), icon('arrow'));
   },
 };
 
