@@ -1,7 +1,7 @@
 {
   "name": "Refill Camp",
   "short_name": "Refill Camp",
-  "description": "Plan camping water in big refillable jugs instead of small plastic bottles.",
+  "description": "Cut the plastic your desert camp leaves behind: big refill jugs instead of small bottles, and every rubbish bag home.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

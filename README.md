@@ -2,16 +2,16 @@
 
 [![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml)
 
-**Bring the big jug. Leave no bottles.**
+**Bring the big jug. Take every bag home.**
 
-A kit and a simple phone app that help families camp in the desert with less single-use plastic.
+A kit and a simple phone app that cut the rubbish a family's desert camp leaves behind, starting with the part they can prevent before the trip even starts: small plastic water bottles.
 
 | | |
 |---|---|
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.6.1 works, with 490 automated tests passing. Testing with real people starts on 11 December 2026. |
+| Status | Version 2.7.0 works, with 517 automated tests passing. No test results with real people are in this repo yet. |
 | Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
 | Self-running demo | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/demo/>** plays the app by itself with example data, for a stall or a projector. |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
@@ -24,8 +24,8 @@ A kit and a simple phone app that help families camp in the desert with less sin
 |---|---|
 | **What we protect** | Al Dhafra's desert camping areas, and the camels and wildlife that live on them. |
 | **What threatens it** | Rubbish left at camps. Peer-reviewed research found "parts of plastic bottles and caps" in the plastic that kills camels, and names campers as a source ([section 1](#1-the-challenge-and-the-problem)). |
-| **What we do** | Lend families a kit (two big refillable water jugs, a pump and steel cups), so fewer small plastic bottles are brought to camp at all. A free phone app sizes the order and counts the bottles. |
-| **Evidence it reduces the harm** | Two real gatherings, one without jugs and one with them, with pass rules [written before the first test](#4-impact-and-testable-claim). We publish the result, good or bad. **No results yet: testing starts 11 Dec.** |
+| **What we do** | Lend families a kit (two big refillable water jugs, a pump and steel cups), so fewer small plastic bottles come to camp at all, and help them take every rubbish bag home. A free phone app sizes the order, counts the bottles against a goal from their last trip, and checks the bags before they drive home. |
+| **Evidence it reduces the harm** | Two real gatherings, one without jugs and one with them, with pass rules [written before the first test](#4-impact-and-testable-claim). We publish the result, good or bad. **No results in this repo yet.** |
 
 **Others pick rubbish up after the trip. We stop some of it arriving.** Water bottles are also the big single-use item the UAE's 2026 plastic ban leaves out.
 
@@ -168,7 +168,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 - **The Arabic is a draft.** A fluent speaker still has to check it.
 - **The app keeps its data in one browser.** Families must always open it the same way.
 
-**Where we are:** version 2.6.1 is built, with 490 automated tests passing. On 10 December we added a kit library with QR stickers, the Bottle Avalanche demo, a water-order check for shops and schools, and a team results page. On 11 December we added a trip history, a packing list, a "before you drive home" check, night counting, and a weather forecast that picks Normal or Hot for the plan. On 12 December we added a strong-wind warning, a refill station counter for stalls, the plastic saved in grams, a way to report a rubbish spot, a livelier look, a "What we protect" page about Al Dhafra's wildlife (every fact sourced), and a self-running demo at /demo/ for our stall at the finals. Later that day we cut the text on the busiest screens by about a third and put longer notes behind "More" buttons, and bottles in the Bottle Avalanche no longer overlap. The bottle counting and the 50% rule did not change. None of these new parts has been used by real people yet. After this, until 19 December, we only fix problems that testers find.
+**Where we are:** version 2.7.0 is built, with 517 automated tests passing. On 10 December we added a kit library with QR stickers, the Bottle Avalanche demo, a water-order check for shops and schools, and a team results page. On 11 December we added a trip history, a packing list, a "before you drive home" check, night counting, and a weather forecast that picks Normal or Hot for the plan. On 12 December we added a strong-wind warning, a refill station counter for stalls, the plastic saved in grams, a way to report a rubbish spot, a livelier look, a "What we protect" page about Al Dhafra's wildlife (every fact sourced), and a self-running demo at /demo/ for our stall at the finals. On 13 December we added a live goal bar on the Camp tab ("at most N small bottles", from the family's own last trip), "bag in, bag out" (a bag count on the packing list, a promise to take every bag home, and bags counted back before driving home), and a line in the wind warning to weigh down rubbish bags. Later that day we cut the text on the busiest screens by about a third and put longer notes behind "More" buttons, and bottles in the Bottle Avalanche no longer overlap. The bottle counting and the 50% rule did not change. None of these new parts has been used by real people yet. After this, until 19 December, we only fix problems that testers find.
 
 ---
 
@@ -232,7 +232,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 
 | Real now | Not yet |
 |---|---|
-| The app, working offline in English and Arabic, with 490 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
+| The app, working offline in English and Arabic, with 517 automated tests | Timed app tasks and gatherings with real people (5 people have tried the app and given feedback) |
 | The claim and pass rules, fixed before testing (git tag `prereg-2026-12-10`) | Any bottle count, survey answer or kit return rate |
 | Sourced numbers for water needs, prices and the camel research | A count of what rubbish at a desert camp is made of (nobody has published one) |
 | A kit price list, with the pump price checked | Cup and handle prices confirmed; a kit actually bought and lent |

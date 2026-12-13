@@ -37,7 +37,7 @@ export const CAPTIONS = {
     'scene.weather.plain': 'With signal, the Plan tab gets the forecast for Al Dhafra. It picks Normal or Hot, and warns before a day with strong wind. Example mode stays offline, so no forecast shows here.',
 
     'scene.camp.title': 'Count at camp',
-    'scene.camp.text': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Jug fills so far: {fills}. Small bottles: {opened}.',
+    'scene.camp.text': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Jug fills so far: {fills}. Small bottles: {opened}. A bar shows the goal from their last trip.',
     'scene.camp.plain': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Every tap is saved, even with no signal.',
 
     'scene.report.title': 'Report a rubbish spot',
@@ -91,7 +91,7 @@ export const CAPTIONS = {
     'scene.weather.plain': 'عند توفر الشبكة، تجلب شاشة الخطة توقعات الطقس في منطقة الظفرة. تختار «عادي» أو «حار»، وتنبّهكم قبل يوم فيه رياح قوية. وضع المثال لا يتصل بالإنترنت، لذلك لا تظهر توقعات هنا.',
 
     'scene.camp.title': 'عدّوا في المخيم',
-    'scene.camp.text': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. التعبئات حتى الآن: {fills}. العبوات الصغيرة: {opened}.',
+    'scene.camp.text': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. التعبئات حتى الآن: {fills}. العبوات الصغيرة: {opened}. وشريطٌ يُظهر الهدف من رحلتهم السابقة.',
     'scene.camp.plain': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. تُحفظ كل ضغطة، حتى بلا شبكة.',
 
     'scene.report.title': 'الإبلاغ عن مكان فيه قمامة',

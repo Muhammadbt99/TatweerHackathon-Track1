@@ -42,7 +42,7 @@ export default {
   'err.choose': 'Please choose one.',
 
   // First open
-  'start.title': 'Bring the big jug. Leave no bottles.',
+  'start.title': 'Bring the big jug. Take every bag home.',
   'steps.label': 'How it works',
   'steps.plan': 'Plan your big jugs',
   'steps.count': 'Count your bottles',
