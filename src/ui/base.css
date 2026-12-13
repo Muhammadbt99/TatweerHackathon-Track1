@@ -83,6 +83,16 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
+/* A thin scrollbar in the app's own colours (phones mostly hide it anyway). */
+html { scrollbar-width: thin; scrollbar-color: rgb(122 45 12 / 0.45) transparent; }
+::-webkit-scrollbar { inline-size: 8px; block-size: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(122 45 12 / 0.45); border-radius: 99px; }
+[data-time="night"] ::-webkit-scrollbar-thumb { background: rgb(255 243 224 / 0.35); }
+[data-time="night"] { scrollbar-color: rgb(255 243 224 / 0.35) transparent; }
+/* Inside the demo page's phone: no scrollbar at all, like a real phone. */
+html.is-framed { scrollbar-width: none; }
+html.is-framed ::-webkit-scrollbar { display: none; }
 /* In-page jumps glide; a new screen still starts at the top at once (router.js). */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 :root[data-time="night"] { background: #151a26; }

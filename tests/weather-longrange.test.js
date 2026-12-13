@@ -99,3 +99,8 @@ test('trips can start at most about 2 months ahead (the date box says so too)', 
   assert.match(code, /max: addDays\(today, MAX_AHEAD_DAYS\)/);
   assert.match(code, /problem: 'tooFarAhead'/);
 });
+
+test('a far-off trip says when to come back for a real forecast', () => {
+  const code = readFileSync(new URL('../src/features/weather/index.js', import.meta.url), 'utf8');
+  assert.match(code, /t\('weather\.comeBack', \{ date: formatDate\(addDays\(days\[0\]\.date, -\(FORECAST_DAYS - 1\)\)\) \}\)/);
+});

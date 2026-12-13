@@ -61,6 +61,11 @@
 .weather-pick-other .weather-pick-face { gap: 0.3rem; }
 .weather-pick-other .icon { inline-size: 1.6rem; block-size: 1.6rem; }
 .weather-other { margin-block-start: 0.5rem; }
+.weather-come-back {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-radius: 1rem;
+  background: var(--water-soft); color: var(--water-ink); font-weight: 600;
+}
+.weather-come-back .icon { inline-size: 1.5rem; block-size: 1.5rem; }
 .weather-other[hidden] { display: none; }
 .weather-other input[type="date"] {
   display: block; inline-size: 100%; max-inline-size: 22rem; min-block-size: 3rem; padding: 0.6rem 0.9rem;

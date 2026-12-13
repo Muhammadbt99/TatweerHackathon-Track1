@@ -256,6 +256,9 @@ function forecastView(shown) {
       h('p', { id: 'weather-usual-warning', class: 'safety' }, icon('warn'),
         h('span', {}, t(model ? 'weather.modelWarning' : 'weather.usualWarning', { years: HISTORY_YEARS }))),
       h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
+      // When the real forecast first reaches the trip's first day.
+      h('p', { id: 'weather-come-back', class: 'weather-come-back' }, icon('calendar'),
+        h('span', {}, t('weather.comeBack', { date: formatDate(addDays(days[0].date, -(FORECAST_DAYS - 1))) }))),
       choice && hotLine(choice) && h('p', { class: 'weather-why' }, hotLine(choice)),
       wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
         h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),

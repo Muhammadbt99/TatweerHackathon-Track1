@@ -102,6 +102,8 @@ const router = createRouter({ ctx, screens: [...SCREENS, ...ctx.features.screens
 // Wait for the features' CSS, so nothing flashes unstyled, then start.
 await addFeatureStyles(ctx.features.styles);
 shell.build();
+// Shown inside another page (the demo's phone): hide the scrollbar (base.css).
+if (window.self !== window.top) document.documentElement.classList.add('is-framed');
 router.start();
 // The app never scrolls sideways. If a phone tries (for example to show a
 // focused box), put it straight back, so the screen can't slide off.
