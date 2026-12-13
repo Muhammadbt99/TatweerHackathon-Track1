@@ -185,7 +185,7 @@
 
 /* --- sources ---------------------------------------------------------------------------- */
 .screen-sources .sky { block-size: 24vh; min-block-size: 11rem; }
-.screen-sources .panel { display: block; }
+.screen-sources .panel { display: block; overflow-wrap: anywhere; } /* long titles and web addresses wrap, never push the page sideways */
 .source-group h2 { font-size: 1.5rem; margin-block-end: 0.5rem; }
 .source { padding-block: 1rem; border-block-start: 1px solid var(--rule); }
 .source h3 { font: 600 1.0625rem/1.3 var(--text); }

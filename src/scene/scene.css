@@ -176,3 +176,9 @@
 @media (min-width: 60rem) {
   .painting { inset-inline-start: calc(-1 * var(--panel)); }
 }
+
+/* Short phones (or a phone with big browser bars): the sky is short, so the
+   camp moves down a little and the screen's title never sits on the tent. */
+@media (max-width: 59.99rem) and (max-height: 700px) {
+  .painting { transform: translateY(9vh); }
+}
