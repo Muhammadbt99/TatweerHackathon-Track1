@@ -69,7 +69,9 @@ function promiseCard(ctx, trip) {
 
 const packScreen = {
   id: 'pack',
-  time: 'morning',
+  // Keeps the picture it was opened from: night from the Camp tab, morning
+  // from the Plan tab.
+  time: 'same',
   titleKey: 'pack.title',
 
   render(ctx) {
@@ -167,7 +169,6 @@ const packScreen = {
         h('p', {}, say('lede')),
         form,
         ownForm,
-        promiseCard(ctx, trip),
         h('p', { class: 'safety' }, icon('warn'), h('span', {}, reminderWords())),
         button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }),
         button({ id: 'pack-back', label: say('back'), kind: 'soft', iconName: 'back', onClick: () => (ctx.back ? ctx.back('camp') : ctx.go('camp')) }))),

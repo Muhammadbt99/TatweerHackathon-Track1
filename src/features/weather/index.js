@@ -30,7 +30,6 @@
 import { isOnline, EVENT as CONNECTION_EVENT } from '../../ui/connection.js';
 import { h, svg } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
-import { button } from '../../ui/components.js';
 import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
   TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
@@ -145,14 +144,17 @@ function noEnter(event) {
   if (event.key === 'Enter') event.preventDefault();
 }
 
-// The first day: one big button per day the forecast reaches, in a row you
-// can swipe. Real radio buttons, so arrow keys and screen readers just work.
+// The first day: big buttons in a row. Real radio buttons, so arrow keys
+// and screen readers just work. The next 7 days as big buttons, then "Other date" for any later day (up to
+// 2 months ahead). Days 8 to 16 still get a real forecast; later ones get
+// the long-range estimate.
+export const BUTTON_DAYS = 7;
 function dayPicker(today, onPick) {
-  const last = addDays(today, FORECAST_DAYS - 1);
+  const last = addDays(today, BUTTON_DAYS - 1);
   const other = Boolean(view.start && view.start > last);
   const { locale } = languageInfo();
   const at = (day, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
-  const days = Array.from({ length: FORECAST_DAYS }, (_, i) => addDays(today, i));
+  const days = Array.from({ length: BUTTON_DAYS }, (_, i) => addDays(today, i));
   const row = h('div', { class: 'weather-picker', role: 'radiogroup', 'aria-labelledby': 'weather-when' },
     days.map((day, i) => {
       const top = i === 0 ? t('weather.today') : i === 1 ? t('weather.tomorrow') : at(day, { weekday: 'short' });
@@ -169,7 +171,7 @@ function dayPicker(today, onPick) {
           h('b', { class: 'weather-pick-day' }, at(day, { day: 'numeric' })),
           h('span', { class: 'weather-pick-month' }, at(day, { month: 'short' }))));
     }),
-    // Any later day: opens a date box. Those days get past years' weather, not a forecast.
+    // Any later day: opens a date box.
     h('label', { class: 'weather-pick weather-pick-other' },
       h('input', {
         type: 'radio', name: 'weather-start', form: 'weather-none', value: 'other', class: 'visually-hidden',
@@ -252,8 +254,8 @@ function dayTile(day) {
       h('span', { class: 'weather-wind-speed' }, kmh(day.gustKmh))));
 }
 
-// The open licence asks for a credit and a link. It is at the bottom of the
-// Plan tab (planNotes), with the app's other sources, so the box stays short.
+// The open licence asks for a credit and a link. It is on the Numbers and
+// sources page (sourcesNotes), with the app's other sources.
 function credit() {
   const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   // <bdi> keeps the English names from jumbling the brackets in Arabic.
@@ -444,13 +446,10 @@ function render(ctx) {
     apply({ byFamily: true });
   });
 
-  const action = button({
-    id: 'weather-check', kind: 'quiet', iconName: 'sun',
-    label: view.busy ? t('weather.checking') : t('weather.check'),
-    onClick: () => fetchAll({ byFamily: true }),
-  });
-  if (view.busy) action.setAttribute('aria-disabled', 'true');
-  const status = h('p', { id: 'weather-status', class: 'weather-status', role: 'status' }, view.busy ? t('weather.checking') : '');
+  // No button: the forecast is fetched by itself (when the Plan tab opens
+  // and when the signal comes back). This line is for screen readers only;
+  // the box shows "Getting the forecast..." itself.
+  const status = h('p', { id: 'weather-status', class: 'weather-status visually-hidden', role: 'status' }, view.busy ? t('weather.checking') : '');
 
   answerBox = h('div', { id: 'weather-answer', class: 'weather-answer', 'aria-live': 'polite' });
 
@@ -469,7 +468,6 @@ function render(ctx) {
     h('p', { id: 'weather-when', class: 'field-label' }, t('weather.when')),
     startPicker),
   answerBox,
-  action,
   status);
 
   // Once the box is on the page: listen to the plan, show what we have, and
@@ -480,19 +478,14 @@ function render(ctx) {
     watchForm(box.closest('form'));
     apply();
     // A young forecast saved by version 2.4.1 has no wind in it: fetch again.
-    if (!view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved) && hasAllTowns(saved))) fetchAll();
+    // Every time the Plan tab opens, unless the saved one is young enough.
+    if (!view.busy && !(saved && isFresh(saved) && hasWind(saved) && hasAllTowns(saved))) fetchAll();
   }, 0);
   return box;
 }
 
-// Shows "Getting the forecast..." on the button without redrawing the box.
+// Says "Getting the forecast..." to screen readers without redrawing the box.
 function showBusy(busy) {
-  const btn = box?.querySelector('#weather-check');
-  if (btn) {
-    btn.querySelector('.btn-label').textContent = t(busy ? 'weather.checking' : 'weather.check');
-    if (busy) btn.setAttribute('aria-disabled', 'true');
-    else btn.removeAttribute('aria-disabled');
-  }
   const status = box?.querySelector('#weather-status');
   if (status) status.textContent = busy ? t('weather.checking') : '';
 }
@@ -514,7 +507,7 @@ if (typeof window !== 'undefined') {
 }
 
 // Asks Open-Meteo for every town at once and keeps the answer on the phone.
-// On its own (Plan tab opened) or from "Check again" (byFamily).
+// On its own: when the Plan tab opens, or when the signal comes back.
 async function fetchAll({ byFamily = false } = {}) {
   if (view.busy || !lastCtx) return;
   const ctx = lastCtx;
@@ -546,7 +539,7 @@ export default {
   styles: [new URL('./weather.css', import.meta.url).href],
 
   planWidgets: [{ id: 'weather-plan', render }],
-  planNotes: [{ id: 'weather-credit', render: () => credit() }],
+  sourcesNotes: [{ id: 'weather-credit', render: () => credit() }],
 
   // Every number this feature shows, with where it comes from (Sources screen).
   sources: [

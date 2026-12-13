@@ -6,8 +6,10 @@ import { t, formatNumber } from '../strings.js';
 import { litterParts } from '../litter.js';
 import { h } from './dom.js';
 import { litterArt, LITTER_COLOURS } from './litter-art.js';
+import { kindLabel } from '../litter-name.js';
 
-export function rubbishBar(counts) {
+// name: what the family called its "Other" rubbish, if anything.
+export function rubbishBar(counts, name = null) {
   const parts = litterParts(counts);
   if (parts.length === 0) return null;
   return h('div', {},
@@ -15,5 +17,5 @@ export function rubbishBar(counts) {
     h('ul', { class: 'key' }, parts.map((p) => h('li', {},
       h('span', { class: 'key-dot', 'aria-hidden': 'true', style: { 'background-color': LITTER_COLOURS[p.kind] } }),
       litterArt(p.kind),
-      h('span', {}, t(`litter.${p.kind}`)), ' ', h('b', {}, formatNumber(p.count, 0)), ' ', h('span', { class: 'key-pct' }, `${formatNumber(p.pct, 0)}%`)))));
+      h('span', {}, kindLabel(p.kind, name)), ' ', h('b', {}, formatNumber(p.count, 0)), ' ', h('span', { class: 'key-pct' }, `${formatNumber(p.pct, 0)}%`)))));
 }

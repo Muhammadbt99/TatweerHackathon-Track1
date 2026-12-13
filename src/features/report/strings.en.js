@@ -11,21 +11,15 @@ export default {
   // --- the screen ---
   'report.title': 'Report a rubbish spot',
   'report.lede': 'Saw rubbish left behind? Write a short message and send it yourself.',
-  'report.noLocation': 'No photo, no GPS: you pick the area. The app sends nothing itself.',
   'report.area': 'Where was it?',
   'report.kinds': 'What kind of rubbish? Pick all you saw.',
   'report.amount': 'Roughly how much?',
   'report.date': 'When did you see it?',
-  'report.dateHint': 'Today, or up to {n} days ago.',
-  'report.note': 'A landmark (you can leave this empty)',
-  'report.noteHint': 'For example: behind the big dune. No names or phone numbers. Up to {n} letters.',
+  'report.note': 'Note (optional)',
   'report.preview': 'Your message',
   'report.previewEmpty': 'Pick the area, kind and amount to see your message.',
   'report.send': 'Send the message',
-  'report.sendHint': 'Your phone opens its share menu or WhatsApp. You pick the chat and press send.',
-  'report.copy': 'Copy the message',
   'report.copied': 'Message copied. Paste it into a chat.',
-  'report.shared': 'Shared. Thank you for passing it on.',
   'report.openedWhatsApp': 'WhatsApp opened. Pick a chat and press send.',
   'report.saveFailed': 'The message is ready, but it could not be added to the list on this phone.',
 
@@ -36,8 +30,6 @@ export default {
   'report.err.date': 'Pick a day from the last {n} days, not after today.',
 
   // --- who else can help ---
-  'report.whoTitle': 'Telling the authorities yourself',
-  'report.whoNoLink': 'Refill Camp is a school project. No authority asked for these messages.',
   'report.whoCall': 'To report it yourself, call the Abu Dhabi Government Contact Centre on {phone}.',
   'report.whoForm': 'Or use the Environment Agency - Abu Dhabi form for environmental violations:',
   'report.checked': 'Checked {date}',
@@ -48,7 +40,6 @@ export default {
   'report.clear': 'Clear this list',
   'report.clearSure': 'Clear the list of messages on this phone? The messages you sent stay in your chats.',
   'report.cleared': 'List cleared.',
-  'report.privacy': 'Only the area, kinds, amount and date are kept on this phone. Never the landmark. "Delete all my data" removes them.',
 
   // --- the areas (the weather check's places) ---
   'report.area.liwa': 'Liwa Oasis',
@@ -90,7 +81,7 @@ export default {
   'report.src.noNumber.label': 'Who the message goes to',
   'report.src.noNumber.value': 'The chat you pick',
   'report.src.noNumber.note': 'We found no official WhatsApp number for reporting rubbish in Al Dhafra, so none is built in. You pick the chat and press send.',
-  'report.src.note.label': 'Longest landmark note',
+  'report.src.note.label': 'Longest note',
   'report.src.note.value': '{v} letters',
-  'report.src.note.note': 'Enough for a landmark. Longer text is cut, and phone numbers and emails are taken out of it.',
+  'report.src.note.note': 'Enough to say where it is. Longer text is cut, and phone numbers and emails are taken out of it.',
 };

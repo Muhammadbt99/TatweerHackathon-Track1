@@ -4,7 +4,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createTrip, tripResults, lastTripFromApp } from '../src/trip.js';
+import { createTrip, tripResults, lastTripFromApp, latestFinishedTrip } from '../src/trip.js';
 import { planWater } from '../src/plan.js';
 import { pickScreen } from '../src/ui/routes.js';
 import { setLanguage, t } from '../src/strings.js';
@@ -41,6 +41,14 @@ describe('the first page on every opening', () => {
   });
 });
 
+test('the last trip is filled in from the newest finished trip on the phone, even if the current one was not finished', () => {
+  const older = trip({ baseline: null, end: { actualPeople: 3, actualDays: 2, bottlesInRubbish: 5, finishedAt: '2026-11-01T10:00:00.000Z' } });
+  const newer = trip({ baseline: null, end: { actualPeople: 6, actualDays: 3, bottlesInRubbish: 9, finishedAt: '2026-12-01T10:00:00.000Z' } });
+  const unfinished = trip({ baseline: null });
+  assert.equal(latestFinishedTrip(unfinished, [older, newer]).people, 6);
+  assert.equal(latestFinishedTrip(unfinished, []), null);
+});
+
 describe('lastTripFromApp', () => {
   test('a finished trip fills the next last trip with its counted numbers', () => {
     const done = trip({ baseline: { campRegion: 'liwa' }, end: { actualPeople: 3, actualDays: 2, bottlesInRubbish: 5 } });
@@ -61,7 +69,7 @@ describe('a first camping trip', () => {
       const r = tripResults(trip({ baseline: first, end }));
       assert.equal(r.changePct, null);
       assert.equal(r.sentence, t('result.sentenceFirstTrip'));
-      for (const key of ['before.first', 'before.firstHint', 'before.fromApp', 'result.sentenceFirstTrip', 'sureness.first',
+      for (const key of ['before.add', 'before.addHint', 'before.fromApp', 'result.sentenceFirstTrip', 'sureness.first',
         'start.continue', 'start.lastTrip', 'start.openTrip']) assert.ok(words[key], `${code} ${key}`);
     });
   }

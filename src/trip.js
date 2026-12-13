@@ -6,6 +6,7 @@
 
 import { CONSTANTS, APP_VERSION, LIMITS } from './constants.js';
 import { t, formatNumber, formatMoney } from './strings.js';
+import { otherName, kindLabel } from './litter-name.js';
 
 // No 0/O or 1/I, so a code read out loud or copied by hand can't be mixed up.
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -243,6 +244,14 @@ export function goalProgress(trip) {
 
 // A finished trip in this app is the next trip's "last trip": its counted
 // numbers fill the sheet, so a family never types them twice.
+// The newest finished trip, from the current one and every past trip kept
+// on this phone, as a "last trip" answer. null when none was finished.
+export function latestFinishedTrip(trip, pastTrips = []) {
+  const finished = [trip, ...pastTrips].filter((x) => x?.end && lastTripFromApp(x));
+  finished.sort((a, b) => String(b.end.finishedAt ?? '').localeCompare(String(a.end.finishedAt ?? '')));
+  return finished[0] ? lastTripFromApp(finished[0]) : null;
+}
+
 export function lastTripFromApp(trip) {
   if (!trip?.end) return null;
   const r = tripResults(trip);
@@ -336,7 +345,7 @@ export function toShareText(trip, results) {
     ['charcoalWood', end.litter?.charcoalWood], ['other', end.litter?.other],
   ].filter(([, n]) => countOrNull(n) !== null);
   if (rubbish.length > 0) {
-    lines.push(t('share.litter', { list: rubbish.map(([kind, n]) => `${t(`litter.${kind}`)} ${formatNumber(n, 0)}`).join(t('common.comma')) }));
+    lines.push(t('share.litter', { list: rubbish.map(([kind, n]) => `${kindLabel(kind, otherName(end))} ${formatNumber(n, 0)}`).join(t('common.comma')) }));
   }
   lines.push(t('share.version', { v: APP_VERSION }));
   // Version 1 had two comment boxes; version 2 has one.

@@ -9,6 +9,7 @@ import { CONSTANTS } from '../constants.js';
 import { planWater } from '../plan.js';
 import { h } from '../ui/dom.js';
 import { button } from '../ui/components.js';
+import { renderWidgets } from '../ui/features.js';
 import { working } from './plan.js';
 import { tripNumbers } from './result.js';
 
@@ -105,6 +106,8 @@ export default {
         featureRows.length > 0 && h('section', { class: 'source-group' },
           h('h2', {}, t('sources.group.features')),
           h('ul', {}, featureRows.map(featureItem))),
+        // Credits that a source's licence asks for (the weather's).
+        renderWidgets(ctx.features?.sourcesNotes ?? [], ctx),
         h('p', { class: 'hint' }, t('about.text')),
         h('div', { class: 'sources-back' }, back('sources-back-end'))),
     ];

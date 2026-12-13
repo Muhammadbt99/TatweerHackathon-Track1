@@ -19,10 +19,12 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
       const people = stepper({ id: 'b-people', label: t('before.people'), value: old?.people, ...LIMITS.people, iconName: 'people' });
       const days = stepper({ id: 'b-days', label: t('before.days'), value: old?.days, ...LIMITS.days, iconName: 'calendar' });
       const bottles = stepper({ id: 'b-bottles', label: t('before.bottles'), value: old?.bottles, ...LIMITS.bottles, maxLength: 4, iconName: 'bottle' });
-      // A first-timer has no last trip: one tick hides the questions.
-      const isFirst = old?.sureness === 'first';
-      const first = tickBox({ id: 'b-first', label: t('before.first'), hint: t('before.firstHint'), checked: isFirst });
-      const questions = h('div', { class: 'stack', hidden: isFirst },
+      // Skipped unless they tick "Add your last trip". Once they have added
+      // one (or the app counted one), it is ticked and filled in next time:
+      // the answer is kept with the trip, on this phone.
+      const adding = Boolean(old) && old.sureness !== 'first';
+      const add = tickBox({ id: 'b-add', label: t('before.add'), hint: t('before.addHint'), checked: adding });
+      const questions = h('div', { class: 'stack', hidden: !adding },
         fromApp && h('p', { id: 'b-from-app', class: 'hint' }, t('before.fromApp')),
         h('div', { class: 'pair' }, people.root, days.root),
         h('div', {}, bottles.root, h('p', { class: 'hint' }, t('before.bottlesHint'))),
@@ -35,16 +37,16 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
           options: CAMP_REGIONS.map((value) => ({ value, label: t(`region.${value}`) })),
         }));
       const forgotButton = button({ id: 'b-forgot', label: t('before.forgot'), kind: 'quiet', onClick: forgot });
-      forgotButton.hidden = isFirst;
+      forgotButton.hidden = !adding;
       const form = h('form', { id: 'form-before', class: 'stack', novalidate: true },
+        add,
         questions,
-        first,
         button({ id: 'b-save', label: saveLabel, type: 'submit', iconEnd: 'arrow' }),
         forgotButton);
-      const firstBox = first.querySelector('input');
-      firstBox.addEventListener('change', () => {
-        questions.hidden = firstBox.checked;
-        forgotButton.hidden = firstBox.checked;
+      const addBox = add.querySelector('input');
+      addBox.addEventListener('change', () => {
+        questions.hidden = !addBox.checked;
+        forgotButton.hidden = !addBox.checked;
       });
 
       const region = () => radioValue(form, 'region');
@@ -56,7 +58,8 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        if (firstBox.checked) {
+        // Not ticked: no last trip to compare with ("first" in the saved data).
+        if (!addBox.checked) {
           close({ people: null, days: null, bottles: null, sureness: 'first', campRegion: null, otherDrinks: null });
           return;
         }

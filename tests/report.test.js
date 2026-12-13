@@ -212,18 +212,11 @@ test('example mode never sends: no share menu, no WhatsApp, nothing saved', asyn
   });
 });
 
-test('sending opens the share menu, or WhatsApp with no number filled in; it never asks where the phone is', async () => {
+test('sending opens WhatsApp straight away (never the share menu), with no number filled in; it never asks where the phone is', async () => {
   await inLanguage('en', async () => {
     const text = buildMessage(SPOT);
-    // The share menu.
-    let phone = fakePhone();
-    assert.equal(await shareMessage(fakeCtx(), text, phone), true);
-    assert.deepEqual(phone.calls, [['share', text]]);
-    // Closing the share menu sends nothing and counts nothing.
-    phone = fakePhone({ share: 'closed' });
-    assert.equal(await shareMessage(fakeCtx(), text, phone), false);
-    // No share menu: WhatsApp, with no phone number in the link.
-    phone = fakePhone({ share: false });
+    // Even on a phone with a share menu, WhatsApp opens directly.
+    const phone = fakePhone();
     const ctx = fakeCtx();
     assert.equal(await shareMessage(ctx, text, phone), true);
     const [[what, url]] = phone.calls;
@@ -231,7 +224,7 @@ test('sending opens the share menu, or WhatsApp with no number filled in; it nev
     assert.equal(url, `https://wa.me/?text=${encodeURIComponent(text)}`);
     assert.match(url, /^https:\/\/wa\.me\/\?text=/, 'no number: the person picks the chat');
     assert.deepEqual(ctx.toasts, ['WhatsApp opened. Pick a chat and press send.']);
-    for (const p of [phone, fakePhone(), fakePhone({ share: 'closed' })]) {
+    for (const p of [phone]) {
       assert.ok(!p.calls.some((call) => call === 'geolocation'), 'never reads navigator.geolocation');
     }
   });

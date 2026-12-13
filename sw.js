@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.15.1';
+const CACHE_VERSION = 'refillcamp-2.16.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -74,11 +74,6 @@ const APP_FILES = [
   './src/features/nature/nature.css',
   './src/features/nature/strings.ar.js',
   './src/features/nature/strings.en.js',
-  './src/features/night/index.js',
-  './src/features/night/night.css',
-  './src/features/night/night.js',
-  './src/features/night/strings.ar.js',
-  './src/features/night/strings.en.js',
   './src/features/order/check.js',
   './src/features/order/index.js',
   './src/features/order/order.css',
@@ -122,6 +117,7 @@ const APP_FILES = [
   './src/features/weather/weather.css',
   './src/lang/ar.js',
   './src/lang/en.js',
+  './src/litter-name.js',
   './src/litter.js',
   './src/plan.js',
   './src/scene/animals.js',

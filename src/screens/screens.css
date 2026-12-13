@@ -286,7 +286,7 @@
   margin-block-start: 1rem; padding-block-start: 1rem;
   border-block-start: 1px solid var(--rule); text-align: center;
 }
-.plan-notes .weather-credit { margin: 0; font-size: 0.95rem; }
+.source-group + .weather-credit, .panel > .weather-credit { margin-block: 1.25rem 0; }
 
 /* Numbers and sources: a back button at the top and at the end. */
 .sources-back { display: flex; margin-block: 0 1rem; }

@@ -15,6 +15,7 @@ import { copyText, sendText } from '../ui/send.js';
 import { askLastTrip } from './before-sheet.js';
 import { finishTrip } from './finish-sheet.js';
 import { facts } from './plan.js';
+import { otherName } from '../litter-name.js';
 
 // The bottles the family's old habit would have used on this trip.
 // null when we can't know.
@@ -143,7 +144,7 @@ export default {
         h('p', { class: ['goal', r.claimHeld && 'is-held'] }, icon(r.claimHeld ? 'check' : 'chart'), h('span', {}, r.sentence)),
         compareBox(r),
         facts(resultFacts(r)),
-        litterParts(tripLitter(trip.end)).length > 0 && h('section', { class: 'made-of' }, h('h2', {}, t('result.madeOf')), rubbishBar(tripLitter(trip.end))),
+        litterParts(tripLitter(trip.end)).length > 0 && h('section', { class: 'made-of' }, h('h2', {}, t('result.madeOf')), rubbishBar(tripLitter(trip.end), otherName(trip.end))),
         h('div', { class: 'stack actions' },
           noBaseline && button({ id: 'r-add-before', label: t('result.addBefore'), kind: 'soft', iconName: 'calendar', onClick: addLastTrip }),
           button({ id: 'r-send', label: t('result.send'), iconName: 'share', onClick: () => sendText(ctx, toShareText(trip, r)) }),

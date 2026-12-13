@@ -510,13 +510,14 @@ test('tapping a far day never slides the page sideways (the hidden radio stays i
   assert.match(read('../app.js'), /window\.scrollX !== 0\) window\.scrollTo\(0, window\.scrollY\)/);
 });
 
-test('the weather credit sits at the bottom of the Plan tab, not in the weather box', async () => {
+test('the weather credit is on the Numbers and sources page, not on the Plan tab', async () => {
   const { readFileSync } = await import('node:fs');
-  assert.equal(weather.planNotes.length, 1);
+  assert.equal(weather.sourcesNotes.length, 1);
   const plan = readFileSync(new URL('../src/screens/plan.js', import.meta.url), 'utf8');
-  // The notes are the last thing in the plan form.
-  assert.match(plan, /h\('footer', \{ class: 'plan-notes'[\s\S]*planNotes[\s\S]*\)\)\);\n/);
+  assert.doesNotMatch(plan, /Notes/, 'no credit lines on the Plan tab');
+  const sources = readFileSync(new URL('../src/screens/sources.js', import.meta.url), 'utf8');
+  assert.match(sources, /sourcesNotes/);
   const box = readFileSync(new URL('../src/features/weather/index.js', import.meta.url), 'utf8');
-  // Once where it is written, once in planNotes: nowhere in the box.
-  assert.equal((box.match(/credit\(\)/g) ?? []).length, 2, 'credit() is only used by planNotes');
+  // Once where it is written, once in sourcesNotes: nowhere in the box.
+  assert.equal((box.match(/credit\(\)/g) ?? []).length, 2, 'credit() is only used by sourcesNotes');
 });

@@ -151,8 +151,8 @@ export default {
   'before.campRegion': 'أين تخيّمون عادةً؟',
   'before.forgot': 'لا نتذكر',
   'before.fromApp': 'عبّأناها من رحلتكم السابقة في هذا التطبيق. غيّروا أي رقم غير صحيح.',
-  'before.first': 'تخطٍّ: هذه أول رحلة تخييم لنا',
-  'before.firstHint': 'لا توجد رحلة سابقة للمقارنة. ستكون هذه الرحلة هي الرقم الذي نحاول التغلب عليه في المرة القادمة.',
+  'before.add': 'أضيفوا رحلتكم السابقة',
+  'before.addHint': 'لتقارنوا هذه الرحلة بها وتتغلّبوا عليها. اتركوها فارغة للتخطي.',
   'before.save': 'احفظ',
 
   // Camp
@@ -177,7 +177,6 @@ export default {
   'goal.under': 'تسيرون جيدًا. استخدموا الجالون كلما أمكن.',
   'goal.close': 'اقتربتم. جرّبوا الجالون أولًا.',
   'goal.over': 'تجاوزتم الهدف. واصلوا العدّ بصدق.',
-  'goal.add': 'أضيفوا رحلتكم السابقة لرؤية الهدف',
 
   // Counting rubbish
   'litter.waterBottles': 'عبوات ماء صغيرة',
@@ -186,6 +185,7 @@ export default {
   'litter.foodPacks': 'أغلفة طعام',
   'litter.charcoalWood': 'فحم وحطب',
   'litter.other': 'غير ذلك',
+  'litter.otherNamed': 'غير ذلك ({name})',
   'tally.more': 'إضافة واحدة: {label}',
   'tally.less': 'إنقاص واحدة: {label}',
   'tally.count': 'العدد: {label}',
@@ -193,15 +193,16 @@ export default {
 
   // Trip finished (two short pages of one sheet)
   'finish.countTitle': 'عُدّوا القمامة',
+  'finish.otherNameAdd': 'اكتبوا ما هو «غير ذلك» (اختياري)',
+  'finish.otherName': 'ما نوع النفايات في «غير ذلك»؟',
+  'finish.otherNameExample': 'مثلًا: أوتاد الخيمة',
   'finish.countHint': 'اضغطوا مرة لكل قطعة ترمونها.',
   'finish.next': 'التالي',
   'finish.notCounted': 'لم نعدّها',
   'finish.zeroTitle': 'ألا توجد أي عبوة ماء صغيرة؟',
   'finish.zeroYes': 'نعم، لا توجد',
   'finish.zeroNo': 'نكمل العدّ',
-  'finish.aboutTitle': 'من جاء؟',
-  'finish.people': 'الأشخاص',
-  'finish.days': 'الأيام',
+  'finish.aboutTitle': 'بضعة أسئلة أخيرة',
   'finish.jugsUsed': 'الجالونات الكبيرة المستخدمة',
   'finish.refilled': 'هل أعدتم تعبئة جالون أثناء الرحلة؟',
   'finish.useAgain': 'هل ستستخدمون Refill\u00A0Camp مرة أخرى؟',
@@ -266,7 +267,7 @@ export default {
   'result.sentenceSame': 'العدد نفسه لكل شخص في اليوم كما في رحلتكم السابقة. الهدف أقل بنسبة 50%. شكرًا على العدّ بصدق.',
   'result.sentenceMore': 'أكثر بنسبة {n}% لكل شخص في اليوم. الهدف أقل بنسبة 50%. شكرًا على العدّ بصدق.',
   'result.sentenceNoNow': 'نحتاج إلى عدد عبوات هذه الرحلة لنعرف هل تحقق الهدف.',
-  'result.sentenceFirstTrip': 'هذه أول رحلة تخييم لكم، لذلك لا يوجد ما نقارن به بعد. في الرحلة القادمة، حاولوا التغلب على هذا الرقم.',
+  'result.sentenceFirstTrip': 'لم تُضيفوا رحلة سابقة، لذلك لا يوجد ما نقارن به بعد. في الرحلة القادمة، حاولوا التغلب على هذا الرقم.',
   'result.sentenceNoBefore': 'لا نعرف رحلتكم السابقة، لذلك لا توجد نسبة مئوية.',
   'result.sentenceZeroBefore': 'لم تكن في رحلتكم السابقة أي عبوة ماء صغيرة، فلم يكن هناك ما يمكن تقليله.',
 
@@ -326,7 +327,7 @@ export default {
   'sureness.good-guess': 'تخمين جيد',
   'sureness.rough-guess': 'تخمين تقريبي',
   'sureness.forgot': 'لا نتذكر',
-  'sureness.first': 'أول رحلة تخييم',
+  'sureness.first': 'لم تُضف رحلة سابقة',
   'region.liwa': 'ليوا / تل مرعب',
   'region.dhafra': 'مكان آخر في منطقة الظفرة',
   'region.other-emirate': 'إمارة أخرى',

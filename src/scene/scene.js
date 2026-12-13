@@ -14,19 +14,20 @@ import { jug, jugDefs, bottle, bottleOutline, BOTTLE, JUG } from '../ui/art.js';
 import { LAND, TIMES, land } from './land.js';
 import { person, familySpots, seated, SEATS } from './people.js';
 import { tent, fire, jugLevels, jugSpots, bottleCounts, bottleSpots } from './camp.js';
-import { animals } from './animals.js';
+import { animals, nearAnimals } from './animals.js';
 
 const TENT = { x: 706, y: 524 };
 const MAX_NIGHT_BOTTLES = 24;
 
 // The whole drawing of one time of day. `things` is where its moving parts go.
-// The land (with the far animals in it), the tent, then the things in front.
+// The land (with the far animals in it), the oryx in front of the palms,
+// the tent, then the things in front (the family, the jugs).
 export function painting(time, ...things) {
   return svg('svg', {
     viewBox: `0 0 ${LAND.width} ${LAND.height}`,
     preserveAspectRatio: 'xMidYMin slice',
     focusable: 'false',
-  }, land(time, time === 'night' ? null : animals(time)), tent(time, TENT.x, TENT.y), things);
+  }, land(time, time === 'night' ? null : animals(time)), time !== 'night' && nearAnimals(), tent(time, TENT.x, TENT.y), things);
 }
 
 // A bottle lying on the sand, with its shadow. `outline` = one that was

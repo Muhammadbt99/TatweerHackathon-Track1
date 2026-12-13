@@ -2,7 +2,8 @@
 // #plan, #camp, #result, #count and #sources.
 //
 // A screen is an object: { id, time, titleKey, render(ctx), scene(ctx) }
-//   time   'morning', 'night' or 'sunrise': which scene is behind it
+//   time   'morning', 'night' or 'sunrise': which scene is behind it ('same':
+//          keep the one it was opened from)
 //   scene  (optional) puts the right things in the scene
 
 import { t } from '../strings.js';
@@ -38,13 +39,18 @@ function markEntrance(section, fromId, toId) {
 export function createRouter({ ctx, mount, screens, onShow }) {
   let currentId = null;
   let lastId = null; // the screen before this one, for Back buttons
+  let lastTime = 'morning'; // the picture behind the screen now
 
   function show(id, moveFocus) {
     const screen = screens.find((s) => s.id === id);
     const section = h('section', { class: ['screen', `screen-${id}`] });
     try {
       section.append(...[screen.render(ctx)].flat(Infinity).filter(Boolean));
-      ctx.scene.show(screen.time, id);
+      // time 'same': keep the picture of the screen it was opened from (the
+      // packing list opened from the Camp tab stays at night).
+      const time = screen.time === 'same' ? lastTime : screen.time;
+      ctx.scene.show(time, id);
+      lastTime = time;
       screen.scene?.(ctx);
     } catch (err) {
       // A broken screen should say so, not leave a blank page.

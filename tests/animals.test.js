@@ -14,7 +14,7 @@ test('the animals are drawn in the land, before the palms and the tent', () => {
   assert.ok(far < land.indexOf('palm(c, 1294'), 'the animals must come before the palms');
   assert.ok(far < land.indexOf('url(#${id}-front)'), 'the animals must come before the front dunes');
   const scene = read('src/scene/scene.js');
-  assert.match(scene, /land\(time, [^)]*animals\(time\)\), tent\(/, 'the land, with the animals, comes before the tent');
+  assert.match(scene, /land\(time, [^)]*animals\(time\)\), [^,]*nearAnimals\(\), tent\(/, 'the land with the far animals, then the oryx, then the tent');
   assert.doesNotMatch(scene, /painting\([^)]*animals\(/, 'animals passed as front things would cover the camp');
 });
 
@@ -29,4 +29,15 @@ test('the camels walk the dune tops past the tent, never behind it', () => {
   // With reduced motion the camels stand still, so where they stand must also be past the tent.
   const animals = read('src/scene/animals.js');
   for (const [, x] of animals.matchAll(/class: 'walks', transform: 'translate\((\d+) /g)) assert.ok(Number(x) >= 1000);
+});
+
+test('the oryx stands in front of the palms and grazes a shrub, not the sand', () => {
+  const animals = read('src/scene/animals.js');
+  const near = /export function nearAnimals[\s\S]*?oryx\(\{ x: (\d+), y: (\d+)/.exec(animals);
+  assert.ok(near, 'the oryx is not in nearAnimals');
+  const land = read('src/scene/land.js');
+  const palmFeet = [...land.matchAll(/palm\(c, \d+, (\d+),/g)].map(([, y]) => Number(y));
+  assert.ok(palmFeet.length > 0);
+  for (const y of palmFeet) assert.ok(Number(near[2]) > y, 'the oryx stands nearer than every palm, so it is drawn in front');
+  assert.match(animals, /desert shrub/);
 });

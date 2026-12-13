@@ -5,6 +5,8 @@ import { APP_VERSION } from './constants.js';
 import { CODE_ALPHABET, csvCell } from './trip.js';
 import { t, formatNumber, formatDate } from './strings.js';
 
+export { otherName, kindLabel, OTHER_NAME_LENGTH } from './litter-name.js';
+
 // The six kinds of rubbish, in the order they are shown and saved.
 // Only the first one, small WATER bottles, is used for the 50% goal.
 export const LITTER_KINDS = ['waterBottles', 'juiceSoda', 'bags', 'foodPacks', 'charcoalWood', 'other'];

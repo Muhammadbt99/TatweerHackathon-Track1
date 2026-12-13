@@ -11,7 +11,6 @@ import avalanche from './avalanche/index.js';
 import kits from './kits/index.js';
 import history from './history/index.js';
 import leave from './leave/index.js';
-import night from './night/index.js';
 import pack from './pack/index.js';
 import weather from './weather/index.js';
 import station from './station/index.js';
@@ -19,4 +18,4 @@ import plastic from './plastic/index.js';
 import report from './report/index.js';
 import nature from './nature/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, night, pack, weather, station, plastic, report, nature];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, pack, weather, station, plastic, report, nature];

@@ -11,7 +11,6 @@ import { button } from '../ui/components.js';
 import { jugPour, bottlePop } from '../scene/tap-art.js';
 import { finishTrip } from './finish-sheet.js';
 import { renderWidgets } from '../ui/features.js';
-import { askLastTrip } from './before-sheet.js';
 
 const COUNTERS = [
   { key: 'jugFills', id: 'jug', labelKey: 'camp.jug', art: jugPour },
@@ -28,25 +27,20 @@ function play(node, className) {
 // The goal line and bar under the counters. It compares only with the
 // family's own last trip, and it never says "done": the goal is a limit to
 // stay under until the trip ends, so even the calm state keeps encouraging.
-// With no last trip number there is no bar, only a way to add one.
+// With no last trip number there is nothing here (the last trip is asked
+// when the trip starts).
 export function goalBox(ctx, trip) {
   const box = h('div', { class: 'goal-box', id: 'camp-goal' });
-
-  async function addLastTrip() {
-    const baseline = await askLastTrip(trip.baseline, t('before.save'));
-    if (!baseline) return;
-    trip.baseline = baseline;
-    ctx.save();
-    ctx.refresh();
-  }
 
   function show() {
     const progress = goalProgress(trip);
     if (!progress) {
       box.setAttribute('class', 'goal-box');
-      fill(box, button({ id: 'camp-goal-add', label: t('goal.add'), kind: 'quiet', iconName: 'chart', onClick: addLastTrip }));
+      box.hidden = true;
+      box.replaceChildren();
       return;
     }
+    box.hidden = false;
     const { goal, bottles, state } = progress;
     const max = Math.max(1, goal); // a goal of 0 still needs a bar to draw
     const share = Math.min(1, bottles / max);

@@ -21,9 +21,6 @@
   padding: 0.75rem 1rem; border-radius: 1rem;
   background: var(--water-soft); color: var(--water-ink); font-weight: 600;
 }
-.leave-sources h3 { font-size: 1.05rem; margin-block: 1rem 0.25rem; }
-.leave-sources li { display: flex; flex-direction: column; padding-block-end: 0.5rem; }
-.leave-sources .link { min-block-size: 2.5rem; }
 
 /* --- bags in the car (the stepper under the rubbish tick) ---------------- */
 .leave-bags { display: flex; flex-direction: column; gap: 0.5rem; padding-block-end: 0.75rem; padding-inline-start: 2.75rem; }

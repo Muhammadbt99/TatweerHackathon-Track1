@@ -177,7 +177,7 @@
 .strides.is-back { animation-direction: alternate-reverse; }
 @keyframes stride { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 .grazes { transform-box: fill-box; transform-origin: 0% 100%; animation: graze 7s ease-in-out infinite; }
-@keyframes graze { 0%, 30%, 100% { transform: none; } 40%, 80% { transform: rotate(48deg); } }
+@keyframes graze { 0%, 30%, 100% { transform: none; } 40%, 80% { transform: rotate(60deg); } }
 .glides { animation: glide 24s ease-in-out infinite; }
 @keyframes glide {
   0%, 100% { transform: translate(0, 0); }
@@ -201,7 +201,13 @@
 .is-filling .jug-bubbles circle:nth-child(3) { animation-delay: calc(var(--i, 0) * 0.15s + 0.8s); }
 .is-filling .jug-water ellipse { animation: wobble 0.45s ease-in-out 3 calc(var(--i, 0) * 0.15s); transform-box: fill-box; transform-origin: center; }
 @keyframes filler { 0%, 100% { opacity: 0; } 10%, 80% { opacity: 1; } }
-@keyframes stream { 0% { transform: scaleY(0); } 25%, 80% { transform: scaleY(1); } 100% { transform: translateY(60px) scaleY(0.2); } }
+/* The bottle tips from lying on its side to mouth-down, pours, and tips
+   back. It turns round its mouth (the top middle of its own box). */
+.jug-pourer { transform-box: fill-box; transform-origin: 50% 0%; transform: rotate(-80deg); }
+.is-filling .jug-pourer { animation: pour 1.7s ease-in-out both calc(var(--i, 0) * 0.15s); }
+@keyframes pour { 0%, 100% { transform: rotate(-80deg); } 22%, 78% { transform: rotate(-130deg); } }
+/* The stream starts only once the bottle is tipped, and its tail falls in last. */
+@keyframes stream { 0%, 20% { transform: scaleY(0); } 34%, 76% { transform: scaleY(1); } 92%, 100% { transform: translateY(60px) scaleY(0); } }
 @keyframes bubble { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-110px); opacity: 0; } }
 @keyframes wobble { 50% { transform: scaleX(0.9) translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) {

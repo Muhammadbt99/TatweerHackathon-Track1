@@ -8,8 +8,7 @@
 //                                            choice. ctx.planForm has read() (the plan now,
 //                                            or null) and setWeather('normal' | 'hot'). Call
 //                                            them later (on a tap), not inside render.
-//   planNotes      [{ id, render(ctx) }]     a source or credit line at the very bottom of
-//                                            the Plan tab, with the other numbers and links
+//   sourcesNotes   [{ id, render(ctx) }]     a credit line on the Numbers and sources page
 //   campWidgets    [{ id, render(ctx) }]     something on the Camp tab, under the taps
 //                                            (only when there is a trip; ctx.trip is it)
 //   screens        [screen]                  whole screens of its own, opened by
@@ -31,7 +30,7 @@ import { h } from './dom.js';
 const isList = (x) => x === undefined || Array.isArray(x);
 
 // The places on the core screens where a feature can add a widget.
-export const WIDGET_SLOTS = ['resultsWidgets', 'planWidgets', 'planNotes', 'campWidgets'];
+export const WIDGET_SLOTS = ['resultsWidgets', 'planWidgets', 'sourcesNotes', 'campWidgets'];
 
 // Checks one feature. Returns a list of problems in plain words (empty = fine).
 export function featureProblems(feature) {
@@ -51,7 +50,7 @@ export function featureProblems(feature) {
   for (const screen of feature.screens ?? []) {
     if (typeof screen?.id !== 'string' || !screen.id.startsWith(feature.id)) problems.push(`screen "${screen?.id}" must have an id starting with "${feature.id}"`);
     if (typeof screen?.render !== 'function') problems.push(`screen "${screen?.id}" needs a render(ctx) function`);
-    if (!['morning', 'night', 'sunrise'].includes(screen?.time)) problems.push(`screen "${screen?.id}" needs a time: morning, night or sunrise`);
+    if (!['morning', 'night', 'sunrise', 'same'].includes(screen?.time)) problems.push(`screen "${screen?.id}" needs a time: morning, night, sunrise or same`);
     if (typeof screen?.titleKey !== 'string') problems.push(`screen "${screen?.id}" needs a titleKey`);
   }
   const screenIds = (feature.screens ?? []).map((s) => s?.id);
@@ -80,7 +79,7 @@ export function featureProblems(feature) {
 // Collects every feature's additions into one object the screens can use.
 // Problems are returned (and shown in the console) instead of crashing.
 export function loadFeatures(features) {
-  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], planNotes: [], campWidgets: [], styles: [], screens: [], menuItems: [], sources: [], problems: [] };
+  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], sourcesNotes: [], campWidgets: [], styles: [], screens: [], menuItems: [], sources: [], problems: [] };
   for (const feature of features) {
     const problems = featureProblems(feature);
     if (problems.length > 0) {

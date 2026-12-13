@@ -125,8 +125,8 @@ export default {
   'before.campRegion': 'Where do you usually camp?',
   'before.forgot': 'I don\'t remember',
   'before.fromApp': 'Filled in from your last trip in this app. Change anything that is wrong.',
-  'before.first': 'Skip: this is my first camping trip',
-  'before.firstHint': 'No last trip to compare with. This trip becomes the one to beat next time.',
+  'before.add': 'Add your last trip',
+  'before.addHint': 'So you can compare this trip with it, and beat it. Leave it off to skip.',
   'before.save': 'Save',
 
   // Camp
@@ -148,7 +148,6 @@ export default {
   'goal.under': 'Going well. Use the jug when you can.',
   'goal.close': 'Getting close. Try the jug first.',
   'goal.over': 'Over the goal. Keep counting honestly.',
-  'goal.add': 'Add last trip to see a goal',
 
   // Counting rubbish
   'litter.waterBottles': 'Small water bottles',
@@ -157,6 +156,7 @@ export default {
   'litter.foodPacks': 'Food packs',
   'litter.charcoalWood': 'Charcoal and wood',
   'litter.other': 'Other',
+  'litter.otherNamed': 'Other ({name})',
   'tally.more': 'Add one: {label}',
   'tally.less': 'One less: {label}',
   'tally.count': 'How many: {label}',
@@ -164,15 +164,16 @@ export default {
 
   // Trip finished (two short pages of one sheet)
   'finish.countTitle': 'Count your rubbish',
+  'finish.otherNameAdd': 'Say what the “Other” was (optional)',
+  'finish.otherName': 'What was the “Other” rubbish?',
+  'finish.otherNameExample': 'For example: tent pegs',
   'finish.countHint': 'Tap once for each one you throw away.',
   'finish.next': 'Next',
   'finish.notCounted': 'We didn\'t count',
   'finish.zeroTitle': 'No small water bottles at all?',
   'finish.zeroYes': 'Yes, none',
   'finish.zeroNo': 'Keep counting',
-  'finish.aboutTitle': 'Who came?',
-  'finish.people': 'People',
-  'finish.days': 'Days',
+  'finish.aboutTitle': 'A few last questions',
   'finish.jugsUsed': 'Big jugs used',
   'finish.refilled': 'Did you refill a jug during the trip?',
   'finish.useAgain': 'Would you use Refill Camp again?',
@@ -225,7 +226,7 @@ export default {
   'result.sentenceSame': 'The same per person per day as last trip. The goal is 50% fewer. Thank you for counting honestly.',
   'result.sentenceMore': '{n}% more per person per day. The goal is 50% fewer. Thank you for counting honestly.',
   'result.sentenceNoNow': 'We need this trip\'s bottle count to check the goal.',
-  'result.sentenceFirstTrip': 'Your first camping trip, so there is nothing to compare yet. Next trip, try to beat this number.',
+  'result.sentenceFirstTrip': 'No last trip was added, so there is nothing to compare yet. Next trip, try to beat this number.',
   'result.sentenceNoBefore': 'We don\'t know your last trip, so there is no percentage.',
   'result.sentenceZeroBefore': 'Your last trip had no small water bottles, so there was nothing to cut.',
 
@@ -279,7 +280,7 @@ export default {
   'sureness.good-guess': 'Good guess',
   'sureness.rough-guess': 'Rough guess',
   'sureness.forgot': 'don\'t remember',
-  'sureness.first': 'first camping trip',
+  'sureness.first': 'no last trip added',
   'region.liwa': 'Liwa / Tal Moreeb',
   'region.dhafra': 'Elsewhere in Al Dhafra',
   'region.other-emirate': 'Another emirate',

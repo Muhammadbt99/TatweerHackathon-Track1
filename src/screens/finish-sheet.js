@@ -4,7 +4,7 @@
 import { play } from '../ui/sound.js';
 import { t } from '../strings.js';
 import { LIMITS } from '../constants.js';
-import { tripLitter } from '../litter.js';
+import { tripLitter, otherName, OTHER_NAME_LENGTH } from '../litter.js';
 import { h, fill } from '../ui/dom.js';
 import { button, stepper, choices, textField } from '../ui/components.js';
 import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError } from '../ui/forms.js';
@@ -25,24 +25,37 @@ export function startingCounts(trip, draft) {
 
 const NOT_COUNTED = { waterBottles: null, juiceSoda: null, bags: null, foodPacks: null, charcoalWood: null, other: null };
 
-// Page 1. `next` gets the six counts (null = not counted).
-function countPage(values, next, onChange) {
+// Page 1. `next` gets the six counts (null = not counted), and the name of
+// the "Other" rubbish if they gave one.
+function countPage(values, next, onChange, oldName) {
   const tally = createTally({ values, onChange });
   const foot = h('div', { class: 'sheet-foot' });
+
+  // "What was the Other?" is optional: a small button, and the box only
+  // shows once it is tapped (or when a name was given before).
+  const nameInput = h('input', { type: 'text', id: 'f-other-name', maxlength: OTHER_NAME_LENGTH, dir: 'auto', autocomplete: 'off', value: oldName ?? '', placeholder: t('finish.otherNameExample') });
+  const nameField = h('div', { class: 'field', id: 'f-other-field', hidden: !oldName },
+    h('label', { for: 'f-other-name', class: 'field-label' }, t('finish.otherName')), nameInput);
+  const nameButton = button({
+    id: 'f-other-add', label: t('finish.otherNameAdd'), kind: 'quiet', iconName: 'plus',
+    onClick: () => { nameField.hidden = false; nameButton.hidden = true; nameInput.focus(); },
+  });
+  nameButton.hidden = Boolean(oldName);
+  const withName = (counts) => ({ ...counts, otherName: nameInput.value.replace(/\s+/g, ' ').trim().slice(0, OTHER_NAME_LENGTH) || null });
 
   // "No water bottles" must be a real answer, never a skipped tile: a
   // skipped tile saved as 0 would wrongly say "100% fewer".
   function done() {
     const counts = tally.values();
     if (counts.waterBottles > 0) {
-      next(counts);
+      next(withName(counts));
       return;
     }
     fill(foot,
       h('p', { class: 'ask', role: 'alert' }, t('finish.zeroTitle')),
       h('div', { class: 'pair' },
         button({ id: 'f-zero-no', label: t('finish.zeroNo'), kind: 'soft', onClick: buttons }),
-        button({ id: 'f-zero-yes', label: t('finish.zeroYes'), onClick: () => next({ ...counts, waterBottles: 0 }) })));
+        button({ id: 'f-zero-yes', label: t('finish.zeroYes'), onClick: () => next(withName({ ...counts, waterBottles: 0 })) })));
   }
   function buttons() {
     fill(foot,
@@ -50,20 +63,18 @@ function countPage(values, next, onChange) {
       button({ id: 'f-skip', label: t('finish.notCounted'), kind: 'quiet', onClick: () => next({ ...NOT_COUNTED }) }));
   }
   buttons();
-  return [h('p', { class: 'sheet-lede' }, t('finish.countHint')), tally.root, foot];
+  return [h('p', { class: 'sheet-lede' }, t('finish.countHint')), tally.root, nameButton, nameField, foot];
 }
 
-// Page 2. `finish` gets the other answers.
+// Page 2. `finish` gets the other answers. Who came and for how many days
+// are not asked again: they come from the plan (or the trip's earlier
+// finish, when the counts are changed later).
 function aboutPage(trip, finish) {
   const end = trip.end;
-  // Start from the plan: most families come as planned.
-  const people = stepper({ id: 'a-people', label: t('finish.people'), value: end?.actualPeople ?? trip.plan?.people, ...LIMITS.people, iconName: 'people' });
-  const days = stepper({ id: 'a-days', label: t('finish.days'), value: end?.actualDays ?? trip.plan?.days, ...LIMITS.days, iconName: 'calendar' });
   const jugs = stepper({ id: 'a-jugs', label: t('finish.jugsUsed'), value: end?.jugsUsed, ...LIMITS.jugs, iconName: 'jug' });
   const yes = { value: 'yes', label: t('common.yes') };
   const no = { value: 'no', label: t('common.no') };
   const form = h('form', { id: 'form-about', class: 'stack', novalidate: true },
-    h('div', { class: 'pair' }, people.root, days.root),
     jugs.root,
     choices({ name: 'refilled', legend: t('finish.refilled'), options: [yes, no], value: end ? (end.refilledDuringTrip ? 'yes' : 'no') : null }),
     choices({ name: 'again', legend: t('finish.useAgain'), options: [yes, { value: 'maybe', label: t('common.maybe') }, no], value: end?.useAgain }),
@@ -72,23 +83,19 @@ function aboutPage(trip, finish) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const p = readWholeNumber(people.input, LIMITS.people);
-    const d = readWholeNumber(days.input, LIMITS.days);
     const j = readWholeNumber(jugs.input, LIMITS.jugs);
     const refilled = radioValue(form, 'refilled');
     const again = radioValue(form, 'again');
-    setFieldError(people.input, p.error ?? null);
-    setFieldError(days.input, d.error ?? null);
     setFieldError(jugs.input, j.error ?? null);
     setMessage('refilled-error', refilled ? null : t('err.choose'));
     setMessage('again-error', again ? null : t('err.choose'));
-    if (p.error || d.error || j.error || !refilled || !again) {
+    if (j.error || !refilled || !again) {
       focusFirstError(form);
       return;
     }
     finish({
-      actualPeople: p.value,
-      actualDays: d.value,
+      actualPeople: end?.actualPeople ?? trip.plan?.people ?? null,
+      actualDays: end?.actualDays ?? trip.plan?.days ?? null,
       jugsUsed: j.value,
       refilledDuringTrip: refilled === 'yes',
       useAgain: again,
@@ -112,10 +119,10 @@ export async function finishTrip(ctx) {
         ...answers,
         bottlesInRubbish: counts.waterBottles,
         otherDrinksInRubbish: counts.juiceSoda,
-        litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other },
+        litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other, otherName: counts.otherName ?? null },
         finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
       })));
-    }, saveDraft),
+    }, saveDraft, otherName(trip.end)),
   });
   if (!end) return;
   ctx.keys.remove(FINISH_DRAFT);

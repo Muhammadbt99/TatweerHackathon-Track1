@@ -5,7 +5,7 @@
 import { t, plural, formatNumber, formatMoney, formatDate } from '../strings.js';
 import { CONSTANTS, LIMITS } from '../constants.js';
 import { planWater } from '../plan.js';
-import { newTripCode, createTrip, lastTripFromApp } from '../trip.js';
+import { newTripCode, createTrip, latestFinishedTrip } from '../trip.js';
 import { jugScale } from '../scene/camp.js';
 import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -106,12 +106,11 @@ export default {
           ],
         }),
       ),
-      // At the very bottom: every number, source and credit, for those who
-      // want them. Not everyone reads them, so they never sit between the
-      // family and the plan.
+      // At the very bottom: one link to every number and source, for those
+      // who want them. Not everyone reads them, so they never sit between
+      // the family and the plan.
       h('footer', { class: 'plan-notes', id: 'plan-notes' },
-        h('a', { id: 'plan-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link'))),
-        renderWidgets(ctx.features?.planNotes ?? [], ctx)));
+        h('a', { id: 'plan-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link')))));
 
     // Reads the form, or gives null if a number is missing or wrong.
     function readPlan() {
@@ -187,7 +186,8 @@ export default {
       // history, so starting a new one loses nothing.
       // A finished trip fills it in; otherwise the last answer is kept (for
       // example "first camping trip"), so the family isn't asked from scratch.
-      const fromApp = lastTripFromApp(trip);
+      // The newest finished trip on this phone (this one or an older one).
+      const fromApp = latestFinishedTrip(trip, ctx.state.pastTrips);
       const baseline = await askLastTrip(fromApp ?? trip?.baseline ?? null, t('plan.start'), Boolean(fromApp));
       if (!baseline) return; // closed the sheet: no trip yet
       if (trip) ctx.state.pastTrips.push(trip);

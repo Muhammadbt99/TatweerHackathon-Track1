@@ -205,11 +205,11 @@ describe('the Camp goal box', () => {
     assert.match(draw(tripWith({ last: none, people: 2, days: 1 })).text, /Goal: no small bottles/);
   });
 
-  test('no last trip: no bar, one button to add it', () => {
+  test('no last trip: no bar and no button, nothing at all', () => {
     const { box, text, bar } = draw(tripWith({ last: null }));
     assert.equal(bar, undefined);
-    assert.match(text, /Add last trip/);
-    assert.ok(box.all().some((n) => n.tagName === 'button' && n.attributes.id === 'camp-goal-add'));
+    assert.equal(text.trim(), '');
+    assert.ok(!box.all().some((n) => n.tagName === 'button'));
     assert.doesNotMatch(text, /NaN|undefined|null|goal\./);
   });
 
@@ -219,7 +219,7 @@ describe('the Camp goal box', () => {
       assert.match(text, /الهدف: 18 عبوة صغيرة كحد أقصى/);
       assert.doesNotMatch(text, /[A-Za-z]|goal\./);
     }
-    assert.match(draw(tripWith({ last: null }), 'ar').text, /أضيفوا رحلتكم السابقة/);
+    assert.equal(draw(tripWith({ last: null }), 'ar').text.trim(), '');
   });
 
   test('the words never tell families they are finished', () => {

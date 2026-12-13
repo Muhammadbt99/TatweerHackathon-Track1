@@ -33,7 +33,6 @@ export default {
   'weather.src.usual.label': 'Trips too far ahead for a forecast',
   'weather.src.usual.value': '{v} years',
   'weather.src.usual.note': 'For a day the forecast can\'t reach yet, we average the 50 runs of a long-range weather model (high and strongest gust). Too far even for that (about 7 months), we average that day\'s high over the last 5 years. Then we add 1 °C and round up like the forecast. Neither is an accurate forecast.',
-  'weather.check': 'Check again',
   'weather.checking': 'Getting the forecast...',
 
   // When we can't show a new forecast

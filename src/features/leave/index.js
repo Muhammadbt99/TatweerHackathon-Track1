@@ -16,7 +16,7 @@ import { h } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
 import { tickBox } from '../../ui/components.js';
 import { openSheet } from '../../ui/sheet.js';
-import { t, formatNumber, formatDate } from '../../strings.js';
+import { t, formatNumber } from '../../strings.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 import { bagsToPack, loadBags, saveBags, allBagsBack } from '../pack/bags.js';
@@ -31,16 +31,6 @@ export const say = (key, vars) => t(`leave.${key}`, vars);
 export function countText(ticked) {
   if (allDone(ticked)) return say('cardDone');
   return say('count', { done: formatNumber(ticked.length, 0), total: formatNumber(ITEMS.length, 0) });
-}
-
-function sourceList() {
-  return h('div', { class: 'leave-sources' },
-    h('h3', {}, say('sources')),
-    h('ul', {}, SOURCES.map((s) => h('li', {},
-      h('a', { class: 'link', href: s.url, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr', lang: 'en' }, s.title),
-      h('span', { class: 'hint', dir: 'ltr', lang: 'en' }, s.site),
-      h('span', { class: 'hint' }, say('checked', { date: formatDate(s.checked) }))))),
-    h('p', { class: 'hint' }, say('teamChoice')));
 }
 
 // "Bags in the car: 2 of 3 packed" with a small [-] N [+]. The tick above it
@@ -98,7 +88,7 @@ async function openCheck(ctx, code) {
         return h('li', {}, box, item.id === 'rubbish' && bagsStepper(ctx, code));
       }));
       showDone();
-      return [h('p', {}, say('intro')), list, done, sourceList()];
+      return [h('p', {}, say('intro')), list, done];
     },
   });
 }
@@ -126,4 +116,15 @@ export default {
   strings: { en, ar },
   styles: [new URL('./leave.css', import.meta.url).href],
   campWidgets: [{ id: 'leave', render: renderCard }],
+  // The checklist's sources are on the Numbers and sources page, not in the
+  // sheet, so packing up stays short. The last item is a team choice.
+  sources: SOURCES.map((s) => ({
+    labelKey: `leave.src.${s.id}`,
+    valueKey: 'leave.src.value',
+    source: `${s.title} (${s.site})`,
+    url: s.url,
+    where: 'Advice for desert campers, used for the "Before you drive home" list',
+    checked: s.checked,
+    basis: 'source',
+  })),
 };

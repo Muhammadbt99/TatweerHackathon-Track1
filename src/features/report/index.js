@@ -56,15 +56,9 @@ export async function shareMessage(ctx, text, { nav = globalThis.navigator, win 
     ctx.toast(t('demo.disabled'));
     return false;
   }
-  if (nav?.share) {
-    try {
-      await nav.share({ text });
-      ctx.toast(t('report.shared'));
-      return true;
-    } catch (err) {
-      if (err?.name === 'AbortError') return false; // the person closed the menu
-    }
-  }
+  // Straight to WhatsApp (no share menu), with no number filled in: the
+  // person picks the chat. If the phone blocks the new tab, the message is
+  // copied instead so it can be pasted.
   const opened = win?.open?.(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   if (opened) {
     opened.opener = null;
@@ -92,9 +86,8 @@ function dateField(day) {
     h('label', { for: 'report-date', class: 'field-label' }, icon('calendar'), h('span', {}, t('report.date'))),
     h('input', {
       id: 'report-date', type: 'date', class: 'report-input', value: day, max: day, min: daysBefore(day, MAX_DAYS_BACK),
-      'aria-describedby': 'report-date-hint report-date-error',
+      'aria-describedby': 'report-date-error',
     }),
-    h('p', { id: 'report-date-hint', class: 'hint' }, t('report.dateHint', { n: formatNumber(MAX_DAYS_BACK, 0) })),
     h('p', { id: 'report-date-error', class: 'field-error', hidden: true }));
 }
 
@@ -108,8 +101,6 @@ function callLine() {
 
 function whoElse() {
   return h('div', { class: 'report-who' },
-    h('h2', {}, t('report.whoTitle')),
-    h('p', {}, t('report.whoNoLink')),
     callLine(),
     h('p', {}, t('report.whoForm')),
     h('ul', {}, LINKS.map((link) => h('li', {},
@@ -122,12 +113,12 @@ function whoElse() {
 
 function render(ctx) {
   const day = today(ctx);
-  const note = textField({ id: 'report-note', label: t('report.note'), hint: t('report.noteHint', { n: formatNumber(NOTE_MAX, 0) }), maxLength: NOTE_MAX });
+  // A plain note box. Phone numbers and emails are still taken out of it (report.js).
+  const note = textField({ id: 'report-note', label: t('report.note'), maxLength: NOTE_MAX });
   const preview = h('p', { class: 'report-preview', dir: 'auto', 'aria-live': 'polite' });
   const past = h('div', { class: 'report-past' });
 
   const form = h('form', { id: 'form-report', class: 'stack', novalidate: true },
-    h('p', { class: 'hint report-safe' }, icon('lock'), h('span', {}, t('report.noLocation'))),
     choices({ name: 'report-area', legend: t('report.area'), grid: true, options: AREAS.map((value) => ({ value, label: t(`report.area.${value}`) })) }),
     kindsField(),
     choices({ name: 'report-amount', legend: t('report.amount'), options: AMOUNTS.map((value) => ({ value, label: t(`report.amount.${value}`) })) }),
@@ -135,12 +126,7 @@ function render(ctx) {
     note,
     h('h2', { class: 'report-heading' }, t('report.preview')),
     preview,
-    button({ id: 'report-send', label: t('report.send'), type: 'submit', iconName: 'share' }),
-    h('p', { class: 'hint' }, t('report.sendHint')),
-    button({ id: 'report-copy', label: t('report.copy'), kind: 'soft', iconName: 'copy', onClick: async () => {
-      const report = check();
-      if (report) await copyText(ctx, buildMessage(report), t('report.copied'));
-    } }));
+    button({ id: 'report-send', label: t('report.send'), type: 'submit', iconName: 'share' }));
 
   const dateInput = form.querySelector('#report-date');
   const read = () => ({
@@ -206,11 +192,12 @@ function render(ctx) {
   return [
     h('div', { class: 'sky' }, h('h1', {}, t('report.title')), h('p', { class: 'lede' }, t('report.lede'))),
     h('div', { class: 'panel' }, h('div', { class: 'stack' },
+      h('div', { class: 'sources-back' },
+        button({ id: 'report-back', label: t('common.back'), kind: 'soft', iconName: 'back', onClick: () => (ctx.back ? ctx.back('camp') : ctx.go('camp')) })),
       ctx.isDemo && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('demo.disabled'))),
       form,
       past,
-      whoElse(),
-      h('p', { class: 'hint report-safe' }, icon('lock'), h('span', {}, t('report.privacy'))))),
+      whoElse())),
   ];
 }
 
@@ -233,7 +220,8 @@ export default {
   strings: { en, ar },
   styles: [new URL('./report.css', import.meta.url).href],
   campWidgets: [{ id: 'report', render: renderCard }],
-  screens: [{ id: 'report', time: 'morning', titleKey: 'report.title', render }],
+  // time 'same': dark when opened from the Camp tab, light from the menu on the Plan tab.
+  screens: [{ id: 'report', time: 'same', titleKey: 'report.title', render }],
   menuItems: [{ screen: 'report', iconName: 'trash', labelKey: 'report.menu' }],
   sources: [
     {
