@@ -133,16 +133,32 @@ We count real bottles, because published evidence is weak: a river refill statio
 
 ## 7. Testing
 
-5 people outside our team, who camp, many of them in Al Dhafra, tested the app and gave feedback.
+5 people outside our team tested the app and gave feedback. All of them camp, and many camp in Al Dhafra.
+
+**Interview videos:** [interviews/](interviews/)
 
 ## 8. Run it yourself
 
-Needs Python. In this folder:
+1. **Download it:** click the green **Code** button at the top of this page, then **Download ZIP**, and unzip it. Or, with Git:
 
-```bash
-python tools/serve.py . 8080
-```
+   ```bash
+   git clone https://github.com/Muhammadbt99/TatweerHackathon-Track1.git
+   ```
 
-Then open <http://localhost:8080/> (add `?demo=1` for example data). Tests: `npm test` (needs Node.js).
+2. **Open a terminal in the folder:**
+
+   ```bash
+   cd TatweerHackathon-Track1
+   ```
+
+3. **Start it** (needs [Python](https://www.python.org/downloads/)):
+
+   ```bash
+   python tools/serve.py . 8080
+   ```
+
+4. **Open <http://localhost:8080/>** in your browser. Add `?demo=1` to the address to see it with example data.
+
+To run the tests (needs [Node.js](https://nodejs.org/)): `npm test`
 
 Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
