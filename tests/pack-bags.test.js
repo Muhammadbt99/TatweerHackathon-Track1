@@ -3,6 +3,7 @@
 // promise, the bags-back stepper, and example mode never writing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import pack from '../src/features/pack/index.js';
 import leave from '../src/features/leave/index.js';
 import { SAVED_KEY, bagsToPack, readBags, loadBags, saveBags, allBagsBack } from '../src/features/pack/bags.js';
@@ -107,4 +108,12 @@ test('the new words exist in both languages with the same {placeholders}', () =>
     }
   }
   assert.ok(leave.strings.en['leave.bags.thanks'] && pack.strings.en['pack.promise.button']);
+});
+
+test('the packing list has a Back button to where you came from', () => {
+  const code = readFileSync(new URL('../src/features/pack/index.js', import.meta.url), 'utf8');
+  assert.match(code, /id: 'pack-back'/);
+  assert.match(code, /ctx\.back\('camp'\)/);
+  const router = readFileSync(new URL('../src/ui/router.js', import.meta.url), 'utf8');
+  assert.match(router, /function back\(fallback\)/);
 });

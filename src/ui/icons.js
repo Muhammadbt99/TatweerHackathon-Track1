@@ -20,6 +20,7 @@ const PATHS = {
   minus: ['M5 12h14'],
   check: ['M5 12.5l4.5 4.5L19 7.5'],
   arrow: ['M5 12h14', 'M13 6l6 6-6 6'],
+  back: ['M19 12H5', 'M11 6l-6 6 6 6'],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   book: ['M5 4.5h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z', 'M5 17.5a3 3 0 0 1 3-3h11'],
   lock: ['M6 11h12v10H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3'],
@@ -42,7 +43,7 @@ const PATHS = {
 };
 
 // Icon names that point "forward": they flip in right-to-left languages.
-const FLIPS = new Set(['arrow', 'undo']);
+const FLIPS = new Set(['arrow', 'back', 'undo']);
 
 export function icon(name, { className = '' } = {}) {
   const paths = PATHS[name] ?? PATHS.warn;

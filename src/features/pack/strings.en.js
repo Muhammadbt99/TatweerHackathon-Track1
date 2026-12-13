@@ -5,6 +5,7 @@ export default {
   // --- the screen ---
   'pack.menu': 'Packing list',
   'pack.title': 'Packing list',
+  'pack.back': 'Back',
   'pack.lede': 'Tick each thing once it is in the car. Numbers come from your water plan.',
   'pack.count': '{packed} of {total} packed',
   'pack.print': 'Print the list',

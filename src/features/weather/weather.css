@@ -41,7 +41,11 @@
   overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
 }
 .weather-picker::-webkit-scrollbar { display: none; }
-.weather-pick { flex: none; scroll-snap-align: start; cursor: pointer; touch-action: manipulation; }
+/* position: relative keeps the hidden radio inside its own day. Without it the
+   radio sits off to the side, and tapping a later day scrolled the whole page
+   sideways until the screen looked blank. */
+.weather-pick { position: relative; flex: none; scroll-snap-align: start; cursor: pointer; touch-action: manipulation; }
+.weather-pick input { inset: 0; }
 .weather-pick-face {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-inline-size: 4.25rem; min-block-size: 5rem; padding: 0.4rem 0.6rem; border-radius: 1rem;

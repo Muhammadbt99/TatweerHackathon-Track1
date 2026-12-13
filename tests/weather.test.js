@@ -498,3 +498,9 @@ test('the Plan tab has no Normal / Hot buttons: the forecast sets the weather', 
   assert.equal(roundC(29.6), 31, 'plus 1, rounded up');
   assert.equal(roundC(25), 26);
 });
+
+test('tapping a far day never slides the page sideways (the hidden radio stays inside its day)', () => {
+  const css = read('../src/features/weather/weather.css');
+  assert.match(css, /\.weather-pick \{ position: relative;/);
+  assert.match(read('../app.js'), /window\.scrollX !== 0\) window\.scrollTo\(0, window\.scrollY\)/);
+});

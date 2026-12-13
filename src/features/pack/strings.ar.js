@@ -14,6 +14,7 @@ export default {
   // --- the screen ---
   'pack.menu': 'قائمة الأغراض',
   'pack.title': 'قائمة الأغراض',
+  'pack.back': 'رجوع',
   'pack.lede': 'ضعوا علامة على كل شيء عندما يصبح في السيارة. الأرقام من خطة الماء.',
   'pack.count': 'جاهز {packed} من {total}',
   'pack.print': 'طباعة القائمة',

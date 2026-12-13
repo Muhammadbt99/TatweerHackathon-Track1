@@ -37,6 +37,7 @@ function markEntrance(section, fromId, toId) {
 
 export function createRouter({ ctx, mount, screens, onShow }) {
   let currentId = null;
+  let lastId = null; // the screen before this one, for Back buttons
 
   function show(id, moveFocus) {
     const screen = screens.find((s) => s.id === id);
@@ -54,6 +55,7 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     const heading = section.querySelector('h1');
     heading?.setAttribute('tabindex', '-1');
     mount().replaceChildren(section);
+    if (id !== currentId) lastId = currentId;
     currentId = id;
     document.title = t('common.title', { screen: t(screen.titleKey) });
     onShow(id);
@@ -84,5 +86,10 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     route({ moveFocus: false });
   }
 
-  return { go, start, refresh: () => show(currentId, false), get current() { return currentId; } };
+  // Back to where the family came from (or the fallback when they came by a link).
+  function back(fallback) {
+    go(lastId && lastId !== currentId && lastId !== 'start' ? lastId : fallback);
+  }
+
+  return { go, back, start, refresh: () => show(currentId, false), get current() { return currentId; } };
 }

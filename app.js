@@ -73,6 +73,7 @@ const ctx = {
     return ok;
   },
   go: (id) => router.go(id),
+  back: (fallback) => router.back(fallback),
   refresh: () => router.refresh(),
   toast: (text) => shell.toast(text),
   openSaved: () => shell.openSaved(),
@@ -102,6 +103,9 @@ const router = createRouter({ ctx, screens: [...SCREENS, ...ctx.features.screens
 await addFeatureStyles(ctx.features.styles);
 shell.build();
 router.start();
+// The app never scrolls sideways. If a phone tries (for example to show a
+// focused box), put it straight back, so the screen can't slide off.
+window.addEventListener('scroll', () => { if (window.scrollX !== 0) window.scrollTo(0, window.scrollY); }, { passive: true });
 
 // Offline support: the service worker keeps a copy of the app's own files.
 // updateViaCache 'none' makes the phone check for a new sw.js every time.

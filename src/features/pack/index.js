@@ -108,7 +108,8 @@ const packScreen = {
         form,
         promiseCard(ctx, trip),
         h('p', { class: 'safety' }, icon('warn'), h('span', {}, reminderWords())),
-        button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }))),
+        button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }),
+        button({ id: 'pack-back', label: say('back'), kind: 'soft', iconName: 'back', onClick: () => (ctx.back ? ctx.back('camp') : ctx.go('camp')) }))),
       sheet,
     ];
   },
