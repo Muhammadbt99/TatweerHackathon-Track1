@@ -252,7 +252,8 @@ function dayTile(day) {
       h('span', { class: 'weather-wind-speed' }, kmh(day.gustKmh))));
 }
 
-// The open licence asks for a credit and a link next to the data.
+// The open licence asks for a credit and a link. It is at the bottom of the
+// Plan tab (planNotes), with the app's other sources, so the box stays short.
 function credit() {
   const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   // <bdi> keeps the English names from jumbling the brackets in Arabic.
@@ -290,8 +291,7 @@ function forecastView(shown) {
       choice && hotLine(choice) && h('p', { class: 'weather-why' }, hotLine(choice)),
       wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
         h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),
-          ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))),
-      credit());
+          ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))));
   }
   const known = days.filter((day) => day.maxC !== null);
   const wind = windWarning(days);
@@ -305,8 +305,7 @@ function forecastView(shown) {
       h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),
         ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))),
     known.length < days.length && known.length > 0
-      && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('weather.partial', { date: formatDate(known[known.length - 1].date) }))),
-    credit());
+      && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('weather.partial', { date: formatDate(known[known.length - 1].date) }))));
 }
 
 // --- the box ------------------------------------------------------------------
@@ -551,6 +550,7 @@ export default {
   styles: [new URL('./weather.css', import.meta.url).href],
 
   planWidgets: [{ id: 'weather-plan', render }],
+  planNotes: [{ id: 'weather-credit', render: () => credit() }],
 
   // Every number this feature shows, with where it comes from (Sources screen).
   sources: [

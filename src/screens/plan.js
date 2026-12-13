@@ -107,8 +107,12 @@ export default {
           ],
         }),
       ),
-      // Every number and sum is on one page, so the Plan tab stays short.
-      h('a', { id: 'plan-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link'))));
+      // At the very bottom: every number, source and credit, for those who
+      // want them. Not everyone reads them, so they never sit between the
+      // family and the plan.
+      h('footer', { class: 'plan-notes', id: 'plan-notes' },
+        h('a', { id: 'plan-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link'))),
+        renderWidgets(ctx.features?.planNotes ?? [], ctx)));
 
     // Reads the form, or gives null if a number is missing or wrong.
     function readPlan() {

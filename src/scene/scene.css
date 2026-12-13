@@ -244,3 +244,12 @@
 @media (max-width: 59.99rem) and (max-height: 700px) {
   .painting { transform: translateY(9vh); }
 }
+
+/* On the Plan tab on phones the camp is drawn bigger (the controls start
+   lower, parts.css), so the family and their jugs are the first thing seen. */
+@media (max-width: 59.99rem) {
+  [data-view="plan"] .painting { transform-origin: 50% 0%; transform: scale(1.12); }
+}
+@media (max-width: 59.99rem) and (max-height: 700px) {
+  [data-view="plan"] .painting { transform: translateY(4vh) scale(1.06); }
+}
