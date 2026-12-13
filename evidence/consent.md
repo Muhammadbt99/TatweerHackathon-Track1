@@ -69,7 +69,7 @@ These are already in the messages in [survey.md](survey.md).
 
 **What your family would do.**
 
-- **App family:** before the trip, plan your water in the app and answer a few questions about your last trip. At camp, tap two counters. At the end, count your rubbish and press "Send to the team".
+- **App family:** before the trip, plan your water in the app and answer a few questions about your last trip. At camp, tap two counters. At the end, count your rubbish and press "Share your trip".
 - **Comparison family:** camp as you normally do, without the app. Fill in a short paper form before and after.
 
 **What is recorded.** Only numbers and short answers: people, days, normal or hot weather, jugs, bottles and other rubbish, where you usually camp (one of four broad choices, never an exact place), and a comment if you want to write one. The app saves no names, phone numbers, emails, photos or locations. The numbers stay on your phone unless you press Send. Like any website, the computer that runs our link can see your phone's internet address when you open it; we don't put it in our results. If you send by WhatsApp, we see your number as in any message; we never write it in our results.
@@ -101,7 +101,7 @@ These are already in the messages in [survey.md](survey.md).
 
 **ما الذي ستقوم به عائلتكم.**
 
-- **عائلة التطبيق:** قبل الرحلة، خططوا للماء في التطبيق وأجيبوا عن بضعة أسئلة عن رحلتكم السابقة. في المخيم، اضغطوا على عدّادين. في النهاية، عُدّوا القمامة واضغطوا «إرسال إلى الفريق».
+- **عائلة التطبيق:** قبل الرحلة، خططوا للماء في التطبيق وأجيبوا عن بضعة أسئلة عن رحلتكم السابقة. في المخيم، اضغطوا على عدّادين. في النهاية، عُدّوا القمامة واضغطوا «شاركوا رحلتكم».
 - **عائلة المقارنة:** خيّموا كما تفعلون عادةً، دون التطبيق، واملؤوا ورقة قصيرة قبل الرحلة وبعدها.
 
 **ما الذي يُسجَّل.** أرقام وإجابات قصيرة فقط: عدد الأشخاص والأيام، والطقس عادي أو حار، والجالونات، والعبوات وباقي القمامة، والمكان الذي تخيّمون فيه عادةً (أحد أربعة خيارات عامة، وليس مكانًا محددًا أبدًا)، وتعليق إذا أردتم كتابته. لا يحفظ التطبيق أسماء أو أرقام هواتف أو بريدًا إلكترونيًا أو صورًا أو مواقع. تبقى الأرقام على هاتفكم إلا إذا ضغطتم زر الإرسال. وكما في أي موقع إلكتروني، يمكن للجهاز الذي يشغّل رابطنا أن يرى عنوان الإنترنت الخاص بهاتفكم عند فتحه، لكننا لا نضعه في نتائجنا. وإذا أرسلتم عبر واتساب فسنرى رقمكم كما في أي رسالة، ولن نكتبه أبدًا في نتائجنا.

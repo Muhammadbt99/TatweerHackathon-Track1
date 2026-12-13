@@ -21,7 +21,7 @@ Six people use app version 2.0 on their own phones, for a pretend trip, without 
 - If they are stuck for 1 minute or ask for help, help them and mark the task **help**. Keep timing.
 - **Never write a name.** People are `U-01`, `U-02` and so on.
 - Count everyone, including people who struggle or stop early.
-- **Pretend trips are not results.** If they press "Send to the team", don't send the message. At the end, show them **Menu** (the three dots) → **Delete all my data**.
+- **Pretend trips are not results.** If they press "Share your trip", don't send the message. At the end, show them **Menu** (the three dots) → **Delete all my data**.
 
 ## 2. Consent (before you start)
 

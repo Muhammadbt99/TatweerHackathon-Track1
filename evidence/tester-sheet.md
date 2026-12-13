@@ -34,7 +34,7 @@ Keep your rubbish in bags until you have counted it.
 
 1. Press **Trip finished**. **Count your rubbish:** tap once for each piece. Wear gloves, and let an adult handle anything sharp.
 2. **Who came?** Say how many people and days it really was, and the big jugs you used. Then press **See the result**.
-3. Press **Send to the team** and send it to [TEAM CONTACT].
+3. Press **Share your trip** and send it to [TEAM CONTACT].
 
 ### What counts
 
@@ -89,7 +89,7 @@ Questions? [TEAM CONTACT]. Thank you!
 
 1. اضغطوا **«انتهت الرحلة»**. **«عُدّوا القمامة»:** اضغطوا مرة لكل قطعة. البسوا القفازات، ودعوا شخصًا بالغًا يتعامل مع أي شيء حاد.
 2. **«من جاء؟»:** أدخلوا عدد الأشخاص والأيام الفعلي، والجالونات الكبيرة المستخدمة، ثم اضغطوا **«شاهدوا النتيجة»**.
-3. اضغطوا **«إرسال إلى الفريق»** وأرسلوها إلى [TEAM CONTACT].
+3. اضغطوا **«شاركوا رحلتكم»** وأرسلوها إلى [TEAM CONTACT].
 
 ### ماذا نحسب
 

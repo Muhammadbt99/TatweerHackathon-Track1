@@ -6,7 +6,7 @@ This file holds the families' own words. The results spreadsheet (`evidence/resu
 
 ## Rules for this file
 
-- **Copy answers exactly**, including spelling, from the text the family sent with "Send to the team".
+- **Copy answers exactly**, including spelling, from the text the family sent with "Share your trip".
 - **If an answer is in Arabic,** keep the original and add an English translation under it, marked "Translation (team)".
 - **No names, phone numbers or addresses.** If a family wrote one by mistake, replace it with `[removed]`. For a refill place, keep only the place name the family gave, never an address.
 - **Never delete or soften negative feedback.** Complaints show what to fix, and judges value them.
