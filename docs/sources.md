@@ -8,7 +8,7 @@ Every number in Refill Camp and in these documents comes from a source on this p
 - **Team calculation** means we did the maths ourselves from sourced numbers. We show the formula so anyone can check it.
 - **Team choice** means a design decision we made, such as which end of a WHO range to use. It is not a fact from a source.
 
-The app keeps its own numbers in one file, `src/constants.js`. Each number there has its source, its link and the date it was checked. The app's **Sources** screen shows the same list. If this page and the app ever disagree, the build spec ([docs/spec.md](spec.md)) decides, and we fix the other one.
+The app keeps its own numbers in one file, `src/constants.js`. Each number there has its source, its link and the date it was checked. The app's **Sources** screen shows the same list. If this page and the app ever disagree, `src/constants.js` decides, and we fix this page.
 
 ---
 
@@ -174,7 +174,7 @@ All of these use only the prices and WHO figures above.
 | Saving per trip | 59.40 − 23.10 | about **60 bottles and AED 36** |
 | First trip only, if the family must buy 2 empty jugs | 2 × AED 15.00 + AED 23.10 | AED 53.10, which is still less than AED 59.40 |
 
-This covers **drinking water only**. The app's full plan also adds cooking water, washing water and a 10% reserve, so it shows more jugs. For this family on a normal winter day, with both boxes ticked, the spec gives 5 × 2 × 8 L = 80 L, plus 10% = 88 L, which is 5 jugs. Only the drinking part replaces small bottles, so only the drinking part is compared.
+This covers **drinking water only**. The app's full plan also adds cooking water, washing water and a 10% reserve, so it shows more jugs. For this family on a normal winter day, with both boxes ticked, the app gives 5 × 2 × 8 L = 80 L, plus 10% = 88 L, which is 5 jugs. Only the drinking part replaces small bottles, so only the drinking part is compared.
 
 **Money saved per bottle avoided (used for the app's "estimated AED saved")**
 

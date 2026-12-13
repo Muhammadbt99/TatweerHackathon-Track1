@@ -2,3 +2,22 @@ node_modules/
 .DS_Store
 Thumbs.db
 evidence/results.csv.bak
+
+# Team-only notes and test sheets: kept on our computers, not on GitHub
+docs/spec.md
+docs/checkin-2.md
+docs/refill-call-script.md
+docs/arabic-glossary.md
+evidence/README.md
+evidence/consent.md
+evidence/feedback.md
+evidence/gathering-results.csv
+evidence/gathering-test.md
+evidence/kit-returns.md
+evidence/litter-counts.csv
+evidence/results-template.csv
+evidence/survey-results.csv
+evidence/survey.md
+evidence/tester-sheet.md
+evidence/usability-results.csv
+evidence/usability-test.md

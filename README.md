@@ -7,6 +7,7 @@
 A kit and a simple phone app that cut the rubbish a family's desert camp leaves behind, starting with the part they can prevent before the trip even starts: small plastic water bottles.
 
 | | |
+|---|---|
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
@@ -18,6 +19,7 @@ A kit and a simple phone app that cut the rubbish a family's desert camp leaves 
 <img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
 
 | | |
+|---|---|
 | **What we protect** | Al Dhafra's desert camping areas, and the camels and wildlife that live on them. |
 | **What threatens it** | Rubbish left at camps. Peer-reviewed research found "parts of plastic bottles and caps" in the plastic that kills camels, and names campers as a source ([section 1](#1-the-challenge-and-the-problem)). |
 | **What we do** | Lend families a kit (two big refillable water jugs, a pump and steel cups), so fewer small plastic bottles come to camp at all, and help them take every rubbish bag home. A free phone app sizes the order, counts the bottles against a goal from their last trip, and checks the bags before they drive home. |
@@ -68,6 +70,7 @@ Two methods, one picture: **bottles are a real part of camp rubbish, not most of
 
 **What already exists, and where we fit.**
 | | |
+|---|---|
 | Who | What they do | When |
 | Al Dhafra Municipality, Tadweer | Clean-camp campaigns and camp walkthroughs | After the rubbish is made |
 | Clean-up and reporting apps | Find, report and pick up rubbish | After the rubbish is made |
@@ -123,6 +126,7 @@ It works offline, in English and Arabic, with no account, so it reveals nothing 
 ## 5. Feasibility
 
 | | Cost |
+|---|---|
 | **One kit** | About **AED 110–185**: two jugs AED 30, a manual pump AED 27.68, 4–5 steel cups about AED 50–90, a carry handle about AED 10–35. The pump price was checked on the shop page; the cups and handle are shop listings still to confirm. ([prices](docs/sources.md#15-kit-prices-seen-on-10-dec-2026-not-used-in-the-app)) |
 | **Water** | AED 11.55 a refill, about AED 0.61 a litre. Small bottles are about AED 1.98 a litre. |
 | **The app** | Nothing for families. It is a set of plain files, so any web server can run it. GitHub Pages hosts it for free. |
@@ -157,6 +161,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 - **More places:** the same kit and app fit beach camping, school trips, sports days and majlis gatherings. Only the prices need changing.
 
 | Route | Why it fits |
+|---|---|
 | Liwa International Festival app | Visitors already book camping spots in it, so a booking could offer a kit. |
 | Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste. |
 | EAD Murshed Youth Rangers (ages 14–17) | Students could look after their school's kits, as we do. |

@@ -129,7 +129,7 @@ export const CONSTANTS = {
   claimTarget: {
     value: 0.5, unit: 'share fewer bottles (50%)',
     source: 'Refill Camp team: our testable claim', url: '',
-    where: 'docs/spec.md, "Testable claim"',
+    where: 'README, "4. Impact and testable claim"',
     checked: CHECKED, basis: 'team choice',
   },
 };

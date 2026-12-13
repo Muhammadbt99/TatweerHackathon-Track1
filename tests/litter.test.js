@@ -2,7 +2,7 @@
 // trip saved by version 1.3.0 still loads and finishes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   LITTER_KINDS, tripLitter, litterTotal, sharePct, litterParts,
   SPOT_PLACES, newCountId, createSpotCount, SPOT_CSV_COLUMNS, SPOT_CSV_HEADER, spotCsvRow,
@@ -124,7 +124,8 @@ test('a last trip nobody remembers: no percentage, blank cells', () => {
 
 // --- counting at a spot --------------------------------------------------------------
 
-test('the spot count header matches evidence/litter-counts.csv', () => {
+// evidence/ stays on the team's computers (not on GitHub), so skip without it.
+test('the spot count header matches evidence/litter-counts.csv', { skip: !existsSync(new URL('../evidence/litter-counts.csv', import.meta.url)) }, () => {
   const file = readFileSync(new URL('../evidence/litter-counts.csv', import.meta.url), 'utf8');
   assert.equal(file.trim().split(/\r?\n/)[0], SPOT_CSV_HEADER);
   assert.equal(SPOT_CSV_HEADER, 'count_id,date,place,minutes,water_bottles,juice_soda,bags,food_packs,charcoal_wood,other,total,water_bottle_share_pct,app_version');

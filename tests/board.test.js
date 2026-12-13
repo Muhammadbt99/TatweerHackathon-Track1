@@ -4,7 +4,7 @@
 // is up to date with the CSV files in evidence/.
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { FEATURES } from '../src/features/registry.js';
@@ -43,6 +43,8 @@ function withBoardWords() {
 }
 
 const root = new URL('../', import.meta.url);
+// evidence/ stays on the team's computers (not on GitHub); tests that read it skip without it.
+const HAVE_EVIDENCE = existsSync(new URL('evidence/gathering-results.csv', root)) && existsSync(new URL('evidence/usability-results.csv', root));
 
 // --- helpers ---------------------------------------------------------------------
 
@@ -520,7 +522,7 @@ describe('the board feature', () => {
     assert.equal(pickScreen('board', { consent: false, trip: null, extraIds: ['board'], openIds: ['board'] }), 'board');
   });
 
-  it(`${DATA_PATH} is up to date with the CSV files in evidence/ (if not: npm run board)`, () => {
+  it(`${DATA_PATH} is up to date with the CSV files in evidence/ (if not: npm run board)`, { skip: !HAVE_EVIDENCE }, () => {
     const file = readFileSync(new URL(DATA_PATH, root), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(file, boardDataText(), `${DATA_PATH} is out of date. Run: npm run board`);
     assert.deepEqual(Object.keys(DATA).sort(), ['APP_TEST_FILE', 'GATHERING_FILE', 'TRIP_FILE']);
@@ -533,7 +535,7 @@ describe('the board feature', () => {
     }
   });
 
-  it('the tool reads Windows files with a BOM, keeps only some columns, and turns notes into yes/no', () => {
+  it('the tool reads Windows files with a BOM, keeps only some columns, and turns notes into yes/no', { skip: !HAVE_EVIDENCE }, () => {
     const dir = mkdtempSync(join(tmpdir(), 'board-'));
     try {
       mkdirSync(join(dir, 'evidence'));

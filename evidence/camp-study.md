@@ -27,7 +27,7 @@ They are small. They are not a survey of every camp. But the two use different m
 - **About 1 in 7 items (13.7%) were plastic water bottles or their caps.**
 - **Most rubbish was within about 5 m of the camp.** This is what he noticed; he did not count by distance.
 
-Each camp's counts, by type, go in [litter-counts.csv](litter-counts.csv): [TO ADD].
+Each camp's counts, by type, are kept by the team.
 
 ### What it means, and what it doesn't
 
