@@ -36,7 +36,9 @@ import {
   tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
   isSavedForecast, isFresh, hasWind, isSavedPick, addDays,
 } from './forecast.js';
-import { HISTORY_YEARS, MAX_AHEAD_DAYS, getLongRange, tripDays } from './history.js';
+import {
+  HISTORY_YEARS, MAX_AHEAD_DAYS, getLongRange, tripDays, USUAL_KEY, savedUsual, rememberUsual, usualIsFresh,
+} from './history.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 
@@ -96,10 +98,22 @@ function dayList(days) {
 }
 
 // When it was checked, in UAE time (the trip is in the UAE).
-function checkedText(fetchedAt) {
+function whenParts(fetchedAt) {
   const when = new Date(fetchedAt);
   const time = new Intl.DateTimeFormat(languageInfo().locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' }).format(when);
-  return t('weather.checkedOn', { date: formatDate(dubaiToday(when)), time });
+  return { date: formatDate(dubaiToday(when)), time };
+}
+const checkedText = (fetchedAt) => t('weather.checkedOn', whenParts(fetchedAt));
+
+// No signal right now (the browser's own guess).
+const isOffline = () => globalThis.navigator?.onLine === false;
+
+// A forecast from the phone that may be out of date: offline, or older than
+// the app would normally use. Says when it was saved.
+function oldNote(savedAt, fresh) {
+  if (!savedAt || (fresh && !isOffline())) return null;
+  return h('p', { id: 'weather-old', class: 'safety weather-old' }, icon('warn'),
+    h('span', {}, t(isOffline() ? 'weather.oldOffline' : 'weather.oldSaved', whenParts(savedAt))));
 }
 
 // The newest forecast: one that could not be saved (phone full) wins over
@@ -265,6 +279,7 @@ function forecastView(shown) {
     const wind = model && windWarning(days);
     return h('div', { class: 'weather-result' },
       h('h3', { class: 'weather-result-title' }, t(model ? 'weather.modelFor' : 'weather.usualFor', { town: t(`weather.town.${shown.town}`) })),
+      shown.savedAt && oldNote(shown.savedAt, usualIsFresh({ savedAt: shown.savedAt })),
       h('p', { id: 'weather-usual-warning', class: 'safety' }, icon('warn'),
         h('span', {}, t(model ? 'weather.modelWarning' : 'weather.usualWarning', { years: HISTORY_YEARS }))),
       h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
@@ -282,6 +297,7 @@ function forecastView(shown) {
   return h('div', { class: 'weather-result' },
     h('h3', { class: 'weather-result-title' }, t('weather.forecastFor', { town: t(`weather.town.${shown.town}`) })),
     h('p', { class: 'hint weather-checked' }, checkedText(shown.fetchedAt)),
+    oldNote(shown.fetchedAt, isFresh({ fetchedAt: shown.fetchedAt })),
     h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
     choice && hotLine(choice) && h('p', { class: 'weather-why' }, hotLine(choice)),
     wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
@@ -318,9 +334,16 @@ function usualTrip(ctx, plan) {
   const key = `${view.town}|${view.start}|${plan.days}`;
   if (view.usual?.key === key) {
     const days = view.usual.days;
-    return { shown: { town: view.town, days, usual: true, kind: view.usual.kind }, choice: chooseWeather(days) };
+    return { shown: { town: view.town, days, usual: true, kind: view.usual.kind, savedAt: view.usual.savedAt }, choice: chooseWeather(days) };
   }
   if (ctx.isDemo) return { problem: null };
+  // Saved on the phone: shown straight away when there is no signal, or
+  // when it is young enough not to ask again.
+  const saved = savedUsual(ctx.keys.get(USUAL_KEY, null), key);
+  if (saved && (isOffline() || usualIsFresh(saved))) {
+    view.usual = { key, days: saved.days, kind: saved.kind, savedAt: saved.savedAt };
+    return usualTrip(ctx, plan);
+  }
   if (!view.usualBusy) fetchUsual(key, view.town, tripDays(view.start, plan.days));
   return { problem: view.usualBusy ? null : view.usualProblem };
 }
@@ -337,8 +360,15 @@ async function fetchUsual(key, townId, dates) {
     result = { ok: false, problem: 'error' };
   }
   view.usualBusy = false;
-  if (result.ok) view.usual = { key, days: result.days, kind: result.kind };
-  else view.usualProblem = result.problem === 'offline' ? 'usualOffline' : 'usualError';
+  if (result.ok) {
+    view.usual = { key, days: result.days, kind: result.kind };
+    const ctx = lastCtx;
+    if (ctx && !ctx.isDemo) ctx.keys.set(USUAL_KEY, rememberUsual(ctx.keys.get(USUAL_KEY, null), key, result));
+  } else if (savedUsual(lastCtx?.keys.get(USUAL_KEY, null), key)) {
+    // No signal after all: the saved one is better than nothing.
+    const saved = savedUsual(lastCtx.keys.get(USUAL_KEY, null), key);
+    view.usual = { key, days: saved.days, kind: saved.kind, savedAt: saved.savedAt };
+  } else view.usualProblem = result.problem === 'offline' ? 'usualOffline' : 'usualError';
   apply({ byFamily: view.usualByFamily });
 }
 
@@ -469,6 +499,19 @@ function showBusy(busy) {
   }
   const status = box?.querySelector('#weather-status');
   if (status) status.textContent = busy ? t('weather.checking') : '';
+}
+
+// Signal lost: redraw so the "may be out of date" note shows. Signal back:
+// ask again straight away, so the forecast is new.
+if (typeof window !== 'undefined') {
+  window.addEventListener('offline', () => apply());
+  window.addEventListener('online', () => {
+    view.tried = false;
+    view.problem = null;
+    view.usualProblem = null;
+    if (view.usual?.savedAt) view.usual = null; // ask for a new estimate too
+    if (lastCtx && box?.isConnected) fetchAll();
+  });
 }
 
 // Asks Open-Meteo for every town at once and keeps the answer on the phone.

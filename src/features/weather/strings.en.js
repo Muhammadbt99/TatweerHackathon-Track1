@@ -43,6 +43,8 @@ export default {
 
   // The forecast
   'weather.forecastFor': 'Forecast for {town}',
+  'weather.oldOffline': 'Offline: this is the weather saved on this phone on {date}, {time}. It may be out of date. It updates by itself when you are back online.',
+  'weather.oldSaved': 'Saved on this phone on {date}, {time}, so it may be out of date. Press Check again for the newest.',
   'weather.checkedOn': 'Checked {date}, {time}',
   'weather.stripLabel': 'Highest temperature each day',
   'weather.degrees': '{n} °C',

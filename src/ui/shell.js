@@ -107,6 +107,14 @@ export function createShell({ ctx, root, onLanguage }) {
     toastTimer = setTimeout(() => box.classList.remove('is-on'), 4500);
   }
 
+  const offline = () => globalThis.navigator?.onLine === false;
+  function showOffline() {
+    const bar = root.querySelector('#offline-bar');
+    if (bar) bar.hidden = !offline();
+  }
+  window.addEventListener('online', showOffline);
+  window.addEventListener('offline', showOffline);
+
   function build() {
     mount = h('main', { id: 'main' });
     tabLinks = TABS.map((tab) => h('a', { href: `#${tab.id}`, class: 'tab', 'data-tab': tab.id },
@@ -114,6 +122,8 @@ export function createShell({ ctx, root, onLanguage }) {
     root.replaceChildren(
       ctx.scene.root,
       ctx.isDemo ? h('p', { id: 'demo-label', class: 'demo-label' }, t('demo.label')) : '',
+      // No signal: everything still works from the phone. Shown and hidden by the browser's online / offline events.
+      h('p', { id: 'offline-bar', class: 'offline-bar', role: 'status', hidden: !offline() }, icon('cloudOff'), h('span', {}, t('offline.bar'))),
       h('header', { class: 'top' },
         h('p', { class: 'brand' }, logo(), h('span', {}, t('app.name'))),
         languageToggle({ onPick: onLanguage }), // only on the first screen

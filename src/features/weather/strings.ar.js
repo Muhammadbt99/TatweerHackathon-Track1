@@ -45,6 +45,8 @@ export default {
 
   // The forecast
   'weather.forecastFor': 'توقعات الطقس في {town}',
+  'weather.oldOffline': 'بدون إنترنت: هذا هو الطقس المحفوظ على هذا الهاتف يوم {date}، {time}. قد لا يكون حديثًا. سيتحدّث وحده عند عودة الإنترنت.',
+  'weather.oldSaved': 'محفوظ على هذا الهاتف يوم {date}، {time}، لذلك قد لا يكون حديثًا. اضغطوا «تحقّقوا مرة أخرى» لأحدث توقعات.',
   'weather.checkedOn': 'آخر تحديث: {date}، {time}',
   'weather.stripLabel': 'أعلى درجة حرارة في كل يوم',
   'weather.degrees': '{n}\u00A0°م',

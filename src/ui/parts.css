@@ -309,3 +309,13 @@ textarea:focus { border-color: var(--water-ink); }
   touch-action: manipulation; user-select: none;
 }
 :is(.leave-card, .report-card, .pack-card, .nature-card-link):active { transform: scale(0.98); }
+
+/* "Offline mode" strip at the very top, like the demo label. */
+.offline-bar {
+  position: fixed; inset: 0 0 auto; z-index: 5; block-size: var(--strip);
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0;
+  background: #7a2e0e; color: #fff3e0; font-size: 0.9rem; font-weight: 600; line-height: 1;
+}
+.offline-bar[hidden] { display: none; }
+.offline-bar .icon { inline-size: 1.1rem; block-size: 1.1rem; }
+:root:has(.offline-bar:not([hidden])) { --strip: 1.75rem; }

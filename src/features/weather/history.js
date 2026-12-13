@@ -174,3 +174,33 @@ export async function getLongRange(town, dates, {
   if (fromPast && fromPast.some((day) => day.maxC !== null)) return { ok: true, days: fromPast, kind: 'past' };
   return { ok: false, problem: past.problem ?? 'error' };
 }
+
+// --- kept on the phone, for offline -----------------------------------------------
+// Each estimate the family has seen is saved under "town|first day|days", so
+// it still shows with no signal. Only the newest few are kept.
+export const USUAL_KEY = 'forecastUsual';
+export const USUAL_KEEP = 12; // team choice: enough for a family's trips, still tiny
+export const USUAL_FRESH_HOURS = 24; // team choice: the model only changes every few days
+
+const isUsualEntry = (entry) => Boolean(entry) && Array.isArray(entry.days) && entry.days.length > 0
+  && (entry.kind === 'model' || entry.kind === 'past') && typeof entry.savedAt === 'string';
+
+// The saved estimate for this key, or null.
+export function savedUsual(saved, key) {
+  const entry = saved && typeof saved === 'object' ? saved[key] : null;
+  return isUsualEntry(entry) ? entry : null;
+}
+
+// The saved list with this estimate added, keeping only the newest USUAL_KEEP.
+export function rememberUsual(saved, key, { days, kind }, now = new Date()) {
+  const all = { ...(saved && typeof saved === 'object' ? saved : {}), [key]: { days, kind, savedAt: now.toISOString() } };
+  const newest = Object.entries(all).filter(([, entry]) => isUsualEntry(entry))
+    .sort(([, a], [, b]) => b.savedAt.localeCompare(a.savedAt)).slice(0, USUAL_KEEP);
+  return Object.fromEntries(newest);
+}
+
+// Young enough to show without asking again (with signal).
+export function usualIsFresh(entry, now = new Date()) {
+  const age = now.getTime() - Date.parse(entry.savedAt);
+  return age >= 0 && age < USUAL_FRESH_HOURS * 60 * 60 * 1000;
+}
