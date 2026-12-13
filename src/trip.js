@@ -193,6 +193,54 @@ export function tripResults(trip) {
   };
 }
 
+// --- the live goal on the Camp screen ---------------------------------------
+
+// The most small bottles this trip can have and still keep the claim (at
+// least 50% fewer per person per day than the last trip). It is the same
+// test as claimHeld in tripResults: now*bP*bD*100 <= before*nP*nD*keepPct,
+// solved for `now` and rounded DOWN, so the Camp bar and the Result can
+// never disagree. Whole numbers only, so there are no rounding errors.
+// Returns null when there is no usable last trip. A last trip with 0 bottles
+// also gives null: there is nothing to cut (the Result says so too).
+export function goalBottles({ lastBottles, lastPeople, lastDays, people, days }) {
+  const before = countOrNull(lastBottles);
+  const basePeople = positiveOrNull(lastPeople);
+  const baseDays = positiveOrNull(lastDays);
+  const nowPeople = positiveOrNull(people);
+  const nowDays = positiveOrNull(days);
+  if (before === null || before === 0) return null;
+  if (basePeople === null || baseDays === null || nowPeople === null || nowDays === null) return null;
+  const keepPct = Math.round((1 - CONSTANTS.claimTarget.value) * 100);
+  const top = before * nowPeople * nowDays * keepPct;
+  const bottom = 100 * basePeople * baseDays;
+  return (top - (top % bottom)) / bottom;
+}
+
+// Where the family stands against the goal, for the bar:
+//   { goal, bottles, state } or null when there is no goal to show.
+// state: 'under' (calm), 'close' (75% of the goal or more, still within it),
+// 'over' (more bottles than the goal). People and days are the ones the
+// Result uses: what really happened if the trip is finished, else the plan.
+// "bottles" is the Camp counter, so it matches the big number on screen.
+export function goalProgress(trip) {
+  const plan = trip?.plan ?? {};
+  const baseline = trip?.baseline ?? {};
+  const end = trip?.end ?? {};
+  const goal = goalBottles({
+    lastBottles: baseline.bottles,
+    lastPeople: baseline.people,
+    lastDays: baseline.days,
+    people: positiveOrNull(end.actualPeople) ?? plan.people,
+    days: positiveOrNull(end.actualDays) ?? plan.days,
+  });
+  if (goal === null) return null;
+  const bottles = countOrNull(trip?.counters?.bottlesOpened) ?? 0;
+  let state = 'under';
+  if (bottles > goal) state = 'over';
+  else if (goal > 0 && bottles * 4 >= goal * 3) state = 'close';
+  return { goal, bottles, state };
+}
+
 // One honest sentence about the 50% claim, for every possible case.
 function claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }) {
   if (!hasNow) return t('result.sentenceNoNow');

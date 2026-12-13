@@ -150,6 +150,18 @@ export default {
   'camp.seeResult': 'شاهدوا النتيجة',
   'camp.emptyTitle': 'مخيمكم في انتظاركم',
   'camp.emptyButton': 'خططوا لرحلة أولًا',
+  'goal.line.one': 'الهدف: عبوة صغيرة واحدة كحد أقصى',
+  'goal.line.two': 'الهدف: عبوتان صغيرتان كحد أقصى',
+  'goal.line.few': 'الهدف: {n} عبوات صغيرة كحد أقصى',
+  'goal.line.many': 'الهدف: {n} عبوة صغيرة كحد أقصى',
+  'goal.line.other': 'الهدف: {n} عبوة صغيرة كحد أقصى',
+  'goal.lineNone': 'الهدف: بلا عبوات صغيرة',
+  'goal.count': '{n} من {max} حتى الآن',
+  'goal.barLabel': 'العبوات الصغيرة مقابل الهدف',
+  'goal.under': 'تسيرون جيدًا. استخدموا الجالون كلما أمكن.',
+  'goal.close': 'اقتربتم. جرّبوا الجالون أولًا.',
+  'goal.over': 'تجاوزتم الهدف. واصلوا العدّ بصدق.',
+  'goal.add': 'أضيفوا رحلتكم السابقة لرؤية الهدف',
 
   // Counting rubbish
   'litter.waterBottles': 'عبوات ماء صغيرة',
