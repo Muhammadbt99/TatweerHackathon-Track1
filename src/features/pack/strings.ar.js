@@ -28,8 +28,18 @@ export default {
   'pack.hint.cups': 'كوب لكل شخص في الرحلة.',
   'pack.item.handle': 'مقبض حمل الجالون',
   'pack.item.bags': 'أكياس للقمامة، لتعيدوا كل القمامة معكم إلى البيت',
+  'pack.item.bagsN': 'أكياس القمامة: {n}',
+  'pack.hint.bags': 'كيس لكل يوم، وكيس احتياطي.',
   'pack.item.shade': 'غطاء أو ظل للجالونات، بعيدًا عن الشمس وعن السيارات المتوقفة.',
   'pack.reminder': 'العبوات الصغيرة ليست ممنوعة. الخطة حدّ أدنى مع {pct}% احتياطي الانسكاب: أحضروا المزيد إن احتجتم.',
+
+  // --- bag in, bag out ---
+  'pack.promise.title': 'وعدنا: كل كيس يعود معنا إلى البيت',
+  'pack.promise.button': 'نعد بذلك',
+  'pack.promise.done': 'تم الوعد. كل كيس يعود إلى البيت.',
+  'pack.src.bags.label': 'أكياس القمامة للتعبئة',
+  'pack.src.bags.value': 'كيس لكل يوم، مع {v} احتياطي',
+  'pack.src.bags.note': 'قاعدة من الفريق. لم نجد رقمًا منشورًا.',
 
   // --- no trip yet ---
   'pack.emptyTitle': 'لا توجد رحلة بعد',

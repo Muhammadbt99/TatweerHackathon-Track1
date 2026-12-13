@@ -24,6 +24,10 @@ export default {
   // --- the items: what to check, and why, in one line ---
   'leave.item.rubbish': 'كل أكياس القمامة في السيارة',
   'leave.why.rubbish': 'خذوها كلها معكم. الأكياس البلاستيكية المتروكة في الصحراء قد تقتل الحيوانات التي تأكلها.',
+  'leave.bags.line': 'الأكياس في السيارة: {back} من {total}',
+  'leave.bags.less': 'كيس أقل في السيارة',
+  'leave.bags.more': 'كيس أكثر في السيارة',
+  'leave.bags.thanks': 'كل الأكياس معكم. شكرًا لكم.',
   'leave.item.food': 'لا طعام متروك على الرمل',
   'leave.why.food': 'بقايا الطعام والطعام المنسكب قمامة أيضًا. خذوها معكم.',
   'leave.item.fire': 'النار مطفأة تمامًا والرماد بارد',

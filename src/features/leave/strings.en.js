@@ -19,6 +19,10 @@ export default {
   // --- the items: what to check, and why, in one line ---
   'leave.item.rubbish': 'Every rubbish bag is in the car',
   'leave.why.rubbish': 'Take all of it with you. Plastic bags left in the desert can kill animals that eat them.',
+  'leave.bags.line': 'Bags in the car: {back} of {total} packed',
+  'leave.bags.less': 'One bag fewer in the car',
+  'leave.bags.more': 'One bag more in the car',
+  'leave.bags.thanks': 'Every bag is home with you. Thank you.',
   'leave.item.food': 'No food left on the sand',
   'leave.why.food': 'Leftover and spilled food is rubbish too. Take it with you.',
   'leave.item.fire': 'The fire is fully out and the ashes are cold',

@@ -5,6 +5,7 @@
 //
 // Files in this folder:
 //   list.js  the rules: the list from the trip's plan, the ticks (tested)
+//   bags.js  the rubbish bags: how many, the promise, bags back (tested)
 //
 // Every number on the list comes from the trip's plan (trip.plan and
 // trip.planResult). The list itself is never saved and the trip is never
@@ -17,6 +18,7 @@ import { icon } from '../../ui/icons.js';
 import { button, tickBox } from '../../ui/components.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
+import { loadBags, saveBags, SPARE_BAGS } from './bags.js';
 import { SAVED_KEY, say, packList, itemWords, reminderWords, ticksFor, withTick, countWords, campWords } from './list.js';
 
 const loadTicks = (ctx, code) => ticksFor(ctx.keys.get(SAVED_KEY), code);
@@ -34,6 +36,26 @@ function printSheet(trip, list, ticks) {
     h('p', {}, reminderWords()),
     h('p', { class: 'pack-print-small' }, say('madeWith')),
   ];
+}
+
+// "Our promise: every bag goes home" and one button. After the tap it is a
+// calm confirmed line. Saved for this trip only (bags.js).
+function promiseCard(ctx, trip) {
+  const card = h('div', { class: 'pack-promise', id: 'pack-promise' });
+  function show() {
+    const made = loadBags(ctx.keys, trip.code).promise;
+    card.classList.toggle('is-made', made);
+    fill(card, made
+      ? [icon('check'), h('p', { role: 'status' }, say('promise.done'))]
+      : [h('p', {}, h('b', {}, say('promise.title'))),
+        button({ id: 'pack-promise-button', label: say('promise.button'), kind: 'soft', onClick: tapPromise })]);
+  }
+  function tapPromise() {
+    if (!saveBags(ctx.keys, trip.code, { promise: true })) ctx.showAlert('common.saveFailed');
+    show();
+  }
+  show();
+  return card;
 }
 
 const packScreen = {
@@ -84,12 +106,19 @@ const packScreen = {
       h('div', { class: 'panel' }, h('div', { class: 'stack' },
         h('p', {}, say('lede')),
         form,
+        promiseCard(ctx, trip),
         h('p', { class: 'safety' }, icon('warn'), h('span', {}, reminderWords())),
         button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }),
         h('p', { class: 'hint pack-privacy' }, icon('lock'), h('span', {}, say('ticksSaved'))))),
       sheet,
     ];
   },
+};
+
+// On the Camp tab, only with a trip: the bag promise.
+const promiseWidget = {
+  id: 'pack-promise',
+  render: (ctx) => (ctx.trip?.code ? promiseCard(ctx, ctx.trip) : null),
 };
 
 // On the Camp tab: "Packing list: 4 of 6 packed", a link to #pack.
@@ -120,6 +149,16 @@ export default {
   styles: [new URL('./pack.css', import.meta.url).href],
   screens: [packScreen],
   menuItems: [{ screen: 'pack', iconName: 'check', labelKey: 'pack.menu' }],
-  campWidgets: [campWidget],
+  campWidgets: [promiseWidget, campWidget],
   planWidgets: [planWidget],
+  sources: [{
+    value: SPARE_BAGS,
+    labelKey: 'pack.src.bags.label',
+    valueKey: 'pack.src.bags.value',
+    noteKey: 'pack.src.bags.note',
+    source: 'Refill Camp team',
+    where: 'Our own rule: one rubbish bag for each day of the trip, plus one spare',
+    checked: '2026-12-13',
+    basis: 'team choice',
+  }],
 };

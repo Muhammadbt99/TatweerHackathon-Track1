@@ -3,8 +3,8 @@
 // tested.
 //
 // Rule: every number on the list comes from the trip's plan. Nothing is
-// invented. A thing with no sourced number (the pump, rubbish bags) has no
-// number on the list at all.
+// invented. A thing with no sourced number (the pump) has no number on the
+// list at all. The rubbish bags number is a team choice (bags.js).
 //
 // The list is never saved. It is worked out from trip.plan and
 // trip.planResult each time, so if the plan changes (more jugs), the jug
@@ -14,6 +14,7 @@
 
 import { CONSTANTS } from '../../constants.js';
 import { t, formatNumber } from '../../strings.js';
+import { bagsToPack } from './bags.js';
 
 export const SAVED_KEY = 'pack';
 
@@ -40,11 +41,18 @@ export function packList(trip) {
     { id: 'cups', key: 'pack.item.cups', hintKey: 'pack.hint.cups', vars: { n: plan.people } },
     // In the Refill Camp kit (README, "The Refill Camp kit").
     { id: 'handle', key: 'pack.item.handle', vars: {} },
-    // No number on purpose: how many bags a family needs is not known.
-    { id: 'bags', key: 'pack.item.bags', vars: {} },
+    // One bag for each day plus one spare: a team choice (bags.js). With no
+    // days on the trip there is no number.
+    bagsItem(plan.days),
     // README, "Keeping it clean": jugs stay in the shade and out of parked cars.
     { id: 'shade', key: 'pack.item.shade', vars: {} },
   ];
+}
+
+function bagsItem(days) {
+  const n = bagsToPack(days);
+  if (n === null) return { id: 'bags', key: 'pack.item.bags', vars: {} };
+  return { id: 'bags', key: 'pack.item.bagsN', hintKey: 'pack.hint.bags', vars: { n } };
 }
 
 // The reminder under the list: small bottles are not banned, and the plan is
