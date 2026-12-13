@@ -483,3 +483,15 @@ test('an error answer or a strange answer says "error", and never crashes', asyn
     assert.deepEqual(await getForecasts([liwa], { fetchFn, isOnline: () => true }), { ok: false, problem: 'error' });
   }
 });
+
+// --- rubbish in the wind -------------------------------------------------------------
+
+test('the wind warning also says to weigh down rubbish bags, with a sourced distance', () => {
+  assert.match(en['weather.windRubbish'], /rubbish bag/);
+  assert.match(en['weather.windRubbish'], /\{km\}/);
+  const row = weather.sources.find((r) => r.labelKey === 'weather.src.windPlastic.label');
+  assert.equal(row.value, 100);
+  assert.equal(row.basis, 'source');
+  assert.match(row.url, /^https:\/\/www\.thenationalnews\.com\//);
+  assert.match(row.where, /100km on the wind/);
+});

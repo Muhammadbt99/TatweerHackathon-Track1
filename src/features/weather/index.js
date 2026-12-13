@@ -42,6 +42,8 @@ import ar from './strings.ar.js';
 const ID = 'weather';
 const CHECKED = '2026-12-08';
 const WIND_CHECKED = '2026-12-12';
+// How far wind can carry plastic from camp spots (source row below).
+const PLASTIC_WIND_KM = 100;
 
 // The credit's names stay exactly as they are, in every language.
 const OPEN_METEO = 'Open-Meteo.com';
@@ -217,7 +219,8 @@ function forecastView(shown) {
     h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
     choice && h('p', { class: 'weather-why' }, whySentence(shown, choice)),
     wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
-      h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }))),
+      h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),
+        ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))),
     known.length < days.length && known.length > 0
       && h('p', { class: 'safety' }, icon('warn'), h('span', {}, t('weather.partial', { date: formatDate(known[known.length - 1].date) }))),
     credit());
@@ -443,6 +446,17 @@ export default {
       where: 'Table, row 7 "Near Gale": 28-33 kt, 13.9-17.1 m/s, "50-61" km/h, on land "Whole trees in motion, difficult to walk against the wind." Row 4 "Moderate Breeze" (20-28 km/h) already "Rises dust and loose paper". The table gives the average wind; using its 50 km/h for the day\'s strongest gust (Open-Meteo wind_gusts_10m_max) is our choice. We found no published wind or dust warning line from the UAE National Center of Meteorology',
       checked: WIND_CHECKED,
       basis: 'team choice',
+    },
+    {
+      value: PLASTIC_WIND_KM,
+      labelKey: 'weather.src.windPlastic.label',
+      valueKey: 'weather.src.windPlastic.value',
+      noteKey: 'weather.src.windPlastic.note',
+      source: 'The National: UAE volunteers dismayed as portable toilet and mountains of plastic found in desert clean-up (19 January 2021)',
+      url: 'https://www.thenationalnews.com/uae/environment/uae-volunteers-dismayed-as-portable-toilet-and-mountains-of-plastic-found-in-desert-clean-up-1.1149273',
+      where: 'Laboratory director Dr Ulrich Wernery: "Plastic can travel 100km on the wind from the hotspots."',
+      checked: '2026-12-13',
+      basis: 'source',
     },
     {
       value: FORECAST_DAYS,
