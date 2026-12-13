@@ -80,8 +80,8 @@ function cardItem(card) {
 
 const screen = {
   id: 'nature',
-  // Keeps the picture it was opened from: night from the Camp tab's card.
-  time: 'same',
+  // Always the Camp tab's night picture, however it is opened (card, menu or link).
+  time: 'night',
   titleKey: 'nature.title',
   open: true, // saves nothing, so judges and families can read it before the consent ticks
 
