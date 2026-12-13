@@ -4,7 +4,7 @@
 //
 // Until the lead adds "pack" to src/features/registry.js, the core string
 // and Arabic tests can't see this feature, so its words are checked here too.
-import { test } from 'node:test';
+import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import pack from '../src/features/pack/index.js';
@@ -215,4 +215,42 @@ test('every word the packing list uses exists in both languages', () => {
     assert.ok(key in english, `missing English: ${key}`);
     assert.ok(key in arabic, `missing Arabic: ${key}`);
   }
+});
+
+describe('your own things on the packing list', async () => {
+  const { OWN_MAX, OWN_LENGTH, cleanText, normalizeOwn, ownItems, withOwn, withoutOwn } = await import('../src/features/pack/list.js');
+
+  test('a thing is added once, tidied, and gets a new id', () => {
+    const one = withOwn([], '  Prayer   mat ');
+    assert.deepEqual(one, [{ id: 'own-1', text: 'Prayer mat' }]);
+    const two = withOwn(one, 'Phone charger');
+    assert.equal(two[1].id, 'own-2');
+    assert.equal(withOwn(two, 'prayer MAT'), null, 'the same thing twice');
+    assert.equal(withOwn(two, '   '), null, 'empty');
+    assert.equal(cleanText('x'.repeat(200)).length, OWN_LENGTH);
+  });
+
+  test('removing a thing never lets its id come back for a new one', () => {
+    const saved = withOwn(withOwn([], 'A'), 'B');
+    const left = withoutOwn(saved, 'own-1');
+    assert.deepEqual(left, [{ id: 'own-2', text: 'B' }]);
+    assert.equal(withOwn(left, 'C')[1].id, 'own-3');
+  });
+
+  test('the list has a limit, and broken saved data is cleaned', () => {
+    let saved = [];
+    for (let i = 0; i < OWN_MAX; i += 1) saved = withOwn(saved, `Thing ${i}`);
+    assert.equal(withOwn(saved, 'One more'), null);
+    assert.deepEqual(normalizeOwn('nonsense'), []);
+    assert.deepEqual(normalizeOwn([{ id: 'own-1', text: 'Ok' }, { id: 'jugs', text: 'Bad id' }, { id: 'own-1', text: 'Twice' }, null, { id: 'own-2', text: '  ' }]),
+      [{ id: 'own-1', text: 'Ok' }]);
+  });
+
+  test('own things show their own words and count with the rest', () => {
+    const items = ownItems([{ id: 'own-1', text: 'Prayer mat' }]);
+    assert.deepEqual(itemWords(items[0]), { label: 'Prayer mat', hint: null });
+    const list = [...packList(makeTrip('RC-4F7K')), ...items];
+    assert.equal(packedCount(list, ['own-1']), 1);
+    assert.equal(list.at(-1).id, 'own-1');
+  });
 });

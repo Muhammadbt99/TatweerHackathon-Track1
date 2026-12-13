@@ -53,4 +53,16 @@ export default {
   // --- the printed list ---
   'pack.printTitle': 'قائمة الأغراض للرحلة {code}',
   'pack.madeWith': 'أُعدّت باستخدام Refill Camp.',
+
+  // --- أشياؤكم ---
+  'pack.own.label': 'أضيفوا أشياءكم',
+  'pack.own.placeholder': 'مثلًا: سجادة صلاة',
+  'pack.own.add': 'إضافة',
+  'pack.own.hint': 'تبقى أشياؤكم على هذا الهاتف لكل رحلة.',
+  'pack.own.added': 'أُضيف: {item}',
+  'pack.own.removed': 'حُذف: {item}',
+  'pack.own.remove': 'حذف {item}',
+  'pack.own.empty': 'اكتبوا شيئًا لإضافته أولًا.',
+  'pack.own.twice': 'هذا موجود في القائمة.',
+  'pack.own.full': 'القائمة ممتلئة ({n} من أشيائكم). احذفوا واحدًا لإضافة غيره.',
 };

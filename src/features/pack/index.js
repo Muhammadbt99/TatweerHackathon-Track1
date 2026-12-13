@@ -1,6 +1,6 @@
 // PACKING LIST (#pack, "Packing list" in the menu). A short list to tick
 // before the trip: the big jugs, the pump, the cups, rubbish bags and shade
-// for the jugs. The Camp tab shows "Packing list: 4 of 6 packed", and the
+// for the jugs, then anything the family adds themselves ("Add your own"). The Camp tab shows "Packing list: 4 of 6 packed", and the
 // Plan tab has a small link to it once there is a trip.
 //
 // Files in this folder:
@@ -19,9 +19,18 @@ import { button, tickBox } from '../../ui/components.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 import { loadBags, saveBags, SPARE_BAGS } from './bags.js';
-import { SAVED_KEY, say, packList, itemWords, reminderWords, ticksFor, withTick, countWords, campWords } from './list.js';
+import {
+  SAVED_KEY, OWN_KEY, OWN_MAX, OWN_LENGTH, say, packList, itemWords, reminderWords, ticksFor, withTick, countWords, campWords,
+  ownItems, withOwn, withoutOwn, cleanText, normalizeOwn,
+} from './list.js';
 
 const loadTicks = (ctx, code) => ticksFor(ctx.keys.get(SAVED_KEY), code);
+
+// The planned things and then the family's own, or null with no plan yet.
+function fullList(ctx, trip) {
+  const planned = packList(trip);
+  return planned && [...planned, ...ownItems(ctx.keys.get(OWN_KEY))];
+}
 
 // The list on paper: hidden on screen (pack.css), alone when printed.
 function printSheet(trip, list, ticks) {
@@ -65,7 +74,7 @@ const packScreen = {
 
   render(ctx) {
     const trip = ctx.state.trip;
-    const list = packList(trip);
+    let list = fullList(ctx, trip);
     if (!list) {
       return [
         h('div', { class: 'sky' }, h('h1', {}, say('title')), h('p', { class: 'lede' }, say('emptyTitle'))),
@@ -83,12 +92,21 @@ const packScreen = {
       fill(sheet, printSheet(trip, list, ticks));
     }
 
-    const ticks = loadTicks(ctx, trip.code);
-    const boxes = list.map((item) => {
-      const words = itemWords(item);
-      return tickBox({ id: `pack-${item.id}`, label: words.label, hint: words.hint, checked: ticks.includes(item.id) });
-    });
-    const form = h('form', { id: 'form-pack', class: 'stack pack-list', novalidate: true }, boxes);
+    const form = h('form', { id: 'form-pack', class: 'stack pack-list', novalidate: true });
+    // One row per thing. The family's own things have a remove button.
+    function drawList() {
+      const ticks = loadTicks(ctx, trip.code);
+      fill(form, list.map((item) => {
+        const words = itemWords(item);
+        const box = tickBox({ id: `pack-${item.id}`, label: words.label, hint: words.hint, checked: ticks.includes(item.id) });
+        if (!item.own) return box;
+        return h('div', { class: 'pack-own-row' }, box,
+          h('button', {
+            type: 'button', class: 'pack-own-remove', id: `pack-remove-${item.id}`,
+            'aria-label': say('own.remove', { item: item.text }), on: { click: () => removeOwn(item.id) },
+          }, icon('trash')));
+      }));
+    }
     form.addEventListener('submit', (event) => event.preventDefault()); // nothing to send
     form.addEventListener('change', (event) => {
       const id = event.target.id?.replace(/^pack-/, '');
@@ -100,12 +118,54 @@ const packScreen = {
       show();
     });
 
+    // "Add your own": a text box and a button, under the list.
+    const ownInput = h('input', {
+      type: 'text', id: 'pack-own-text', maxlength: OWN_LENGTH, dir: 'auto', autocomplete: 'off',
+      placeholder: say('own.placeholder'), 'aria-describedby': 'pack-own-note',
+    });
+    const ownNote = h('p', { class: 'hint', id: 'pack-own-note', 'aria-live': 'polite' }, say('own.hint'));
+    const ownForm = h('form', { class: 'pack-own', id: 'form-pack-own', novalidate: true },
+      h('label', { class: 'field-label', for: 'pack-own-text' }, say('own.label')),
+      h('div', { class: 'pack-own-line' }, ownInput,
+        button({ id: 'pack-own-add', label: say('own.add'), kind: 'soft', iconName: 'plus', type: 'submit' })),
+      ownNote);
+    ownForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const saved = ctx.keys.get(OWN_KEY);
+      const text = cleanText(ownInput.value);
+      if (!text) { ownNote.textContent = say('own.empty'); ownInput.focus(); return; }
+      const next = withOwn(saved, text);
+      if (!next) {
+        ownNote.textContent = normalizeOwn(saved).length >= OWN_MAX ? say('own.full', { n: OWN_MAX }) : say('own.twice');
+        return;
+      }
+      if (!ctx.keys.set(OWN_KEY, next)) { ctx.showAlert('common.saveFailed'); return; }
+      ownInput.value = '';
+      ownNote.textContent = say('own.added', { item: text });
+      redraw();
+      ownInput.focus();
+    });
+    function removeOwn(id) {
+      const gone = normalizeOwn(ctx.keys.get(OWN_KEY)).find((row) => row.id === id);
+      if (!ctx.keys.set(OWN_KEY, withoutOwn(ctx.keys.get(OWN_KEY), id))) { ctx.showAlert('common.saveFailed'); return; }
+      ownNote.textContent = say('own.removed', { item: gone?.text ?? '' });
+      redraw();
+      ownInput.focus();
+    }
+    function redraw() {
+      list = fullList(ctx, trip);
+      drawList();
+      show();
+    }
+
+    drawList();
     show();
     return [
       h('div', { class: 'sky' }, h('h1', {}, say('title')), count),
       h('div', { class: 'panel' }, h('div', { class: 'stack' },
         h('p', {}, say('lede')),
         form,
+        ownForm,
         promiseCard(ctx, trip),
         h('p', { class: 'safety' }, icon('warn'), h('span', {}, reminderWords())),
         button({ id: 'pack-print', label: say('print'), kind: 'soft', iconName: 'print', onClick: () => window.print() }),
@@ -125,7 +185,7 @@ const promiseWidget = {
 const campWidget = {
   id: 'pack-camp',
   render(ctx) {
-    const list = packList(ctx.trip);
+    const list = fullList(ctx, ctx.trip);
     if (!list) return null;
     const ticks = loadTicks(ctx, ctx.trip.code);
     return h('a', { class: 'pack-card', id: 'pack-camp-link', href: '#pack', 'aria-label': campWords(list, ticks) },

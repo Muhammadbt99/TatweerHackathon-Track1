@@ -44,4 +44,16 @@ export default {
   // --- the printed list ---
   'pack.printTitle': 'Packing list for trip {code}',
   'pack.madeWith': 'Made with Refill Camp.',
+
+  // --- your own things ---
+  'pack.own.label': 'Add your own',
+  'pack.own.placeholder': 'For example: prayer mat',
+  'pack.own.add': 'Add',
+  'pack.own.hint': 'Your own things stay on this phone for every trip.',
+  'pack.own.added': 'Added: {item}',
+  'pack.own.removed': 'Removed: {item}',
+  'pack.own.remove': 'Remove {item}',
+  'pack.own.empty': 'Write something to add first.',
+  'pack.own.twice': 'That is already on the list.',
+  'pack.own.full': 'The list is full ({n} of your own). Remove one to add another.',
 };

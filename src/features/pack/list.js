@@ -64,6 +64,7 @@ export function reminderWords() {
 // The words for one thing: { label, hint }. Numbers are written for the
 // language that is on now.
 export function itemWords(item) {
+  if (item.own) return { label: item.text, hint: null };
   const vars = {
     n: formatNumber(item.vars.n, 0),
     litres: formatNumber(item.vars.litres),
@@ -108,3 +109,43 @@ const countVars = (list, ticks) => ({ packed: formatNumber(packedCount(list, tic
 // "4 of 6 packed" (the screen) and "Packing list: 4 of 6 packed" (the Camp tab).
 export const countWords = (list, ticks) => say('count', countVars(list, ticks));
 export const campWords = (list, ticks) => say('campLink', countVars(list, ticks));
+
+// --- your own things --------------------------------------------------------------------
+
+// Things the family adds themselves ("Prayer mat", "Phone charger"). They are
+// kept on this phone under "refillcamp.packOwn" and come back on every trip,
+// because a family packs the same things each time. Their ticks are saved
+// with the others, by trip code. [{ id: 'own-1', text: 'Prayer mat' }]
+export const OWN_KEY = 'packOwn';
+export const OWN_MAX = 20;
+export const OWN_LENGTH = 60;
+
+// Spaces tidied and cut to OWN_LENGTH. Empty text gives ''.
+export const cleanText = (text) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, OWN_LENGTH);
+
+// Saved own things from an older version or a broken write: only good rows stay.
+export function normalizeOwn(saved) {
+  if (!Array.isArray(saved)) return [];
+  const seen = new Set();
+  return saved.filter((row) => {
+    const ok = row && /^own-\d+$/.test(row.id) && typeof row.text === 'string' && cleanText(row.text) && !seen.has(row.id);
+    if (ok) seen.add(row.id);
+    return ok;
+  }).map((row) => ({ id: row.id, text: cleanText(row.text) })).slice(0, OWN_MAX);
+}
+
+// The own things as list items, after the planned ones.
+export const ownItems = (saved) => normalizeOwn(saved).map((row) => ({ ...row, own: true }));
+
+// A copy with one more thing, or null when the text is empty, already on the
+// list (any case), or the list is full. New ids never reuse an old number.
+export function withOwn(saved, text) {
+  const rows = normalizeOwn(saved);
+  const clean = cleanText(text);
+  if (!clean || rows.length >= OWN_MAX || rows.some((row) => row.text.toLowerCase() === clean.toLowerCase())) return null;
+  const next = Math.max(0, ...rows.map((row) => Number(row.id.slice(4)))) + 1;
+  return [...rows, { id: `own-${next}`, text: clean }];
+}
+
+// A copy without one thing.
+export const withoutOwn = (saved, id) => normalizeOwn(saved).filter((row) => row.id !== id);
