@@ -65,10 +65,17 @@ export function historyUrl(town, dates) {
 
 const asNumber = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
 const average = (values) => Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10;
+// The value below which a share p (0 to 1) of the numbers fall (nearest rank).
+export function percentile(values, p) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(p * (sorted.length - 1))))];
+}
 const monthDay = (day) => (day.slice(5) === '02-29' ? '02-28' : day.slice(5));
 
-// The model's answer -> [{ date, maxC, gustKmh }] for the trip's days: the
-// average of the runs (members). null when it is not an answer we can read.
+// The model's answer -> [{ date, maxC, lowC, highC, gustKmh }] for the trip's
+// days: the average of the runs (members), and the range most runs agree on
+// (from the 10th to the 90th percentile, so one odd run doesn't stretch it).
+// null when it is not an answer we can read.
 export function modelDays(answer, dates) {
   const daily = answer?.daily;
   const time = daily?.time;
@@ -83,16 +90,20 @@ export function modelDays(answer, dates) {
     const at = (keys) => (i < 0 ? [] : keys.map((key) => asNumber(daily[key][i])).filter((x) => x !== null));
     const temps = at(tempRuns);
     const gusts = at(gustRuns);
+    const enough = temps.length >= MIN_RUNS;
     return {
       date,
-      maxC: temps.length >= MIN_RUNS ? average(temps) : null,
+      maxC: enough ? average(temps) : null,
+      lowC: enough ? percentile(temps, 0.1) : null,
+      highC: enough ? percentile(temps, 0.9) : null,
       gustKmh: gusts.length >= MIN_RUNS ? average(gusts) : null,
     };
   });
 }
 
-// Past years' answer -> [{ date, maxC, gustKmh: null }]: the average high of
-// that calendar day, or null with fewer than MIN_YEARS years.
+// Past years' answer -> [{ date, maxC, lowC, highC, gustKmh: null }]: the
+// average high of that calendar day and the coolest and hottest year, or
+// null with fewer than MIN_YEARS years.
 export function pastDays(answer, dates) {
   const time = answer?.daily?.time;
   const temps = answer?.daily?.temperature_2m_max;
@@ -106,7 +117,14 @@ export function pastDays(answer, dates) {
   });
   return dates.map((date) => {
     const values = byDay.get(monthDay(date)) ?? [];
-    return { date, maxC: values.length >= MIN_YEARS ? average(values) : null, gustKmh: null };
+    const enough = values.length >= MIN_YEARS;
+    return {
+      date,
+      maxC: enough ? average(values) : null,
+      lowC: enough ? Math.min(...values) : null,
+      highC: enough ? Math.max(...values) : null,
+      gustKmh: null,
+    };
   });
 }
 

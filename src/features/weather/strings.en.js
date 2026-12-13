@@ -45,6 +45,7 @@ export default {
   'weather.checkedOn': 'Checked {date}, {time}',
   'weather.stripLabel': 'Highest temperature each day',
   'weather.degrees': '{n} °C',
+  'weather.degreesRange': '{low}–{high} °C',
   'weather.hotTag': 'Hot',
   'weather.kmh': '{n} km/h',
   'weather.windTag': 'Gusts',

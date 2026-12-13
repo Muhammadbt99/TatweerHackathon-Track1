@@ -47,6 +47,7 @@ export default {
   'weather.checkedOn': 'آخر تحديث: {date}، {time}',
   'weather.stripLabel': 'أعلى درجة حرارة في كل يوم',
   'weather.degrees': '{n}\u00A0°م',
+  'weather.degreesRange': '{low}–{high}\u00A0°م',
   'weather.hotTag': 'حار',
   'weather.kmh': '{n}\u00A0كم/س',
   'weather.windTag': 'هبّات',

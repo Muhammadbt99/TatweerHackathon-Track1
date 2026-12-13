@@ -73,6 +73,12 @@ const watchedForms = new WeakSet(); // plan forms we already listen to
 // --- small helpers for words and dates ------------------------------------------
 
 const degrees = (maxC) => t('weather.degrees', { n: formatNumber(roundC(maxC), 0) });
+// A far-off day shows a range ("23–27 °C"), rounded the same way as one number.
+function dayDegrees(day) {
+  if (typeof day.lowC !== 'number' || typeof day.highC !== 'number') return degrees(day.maxC);
+  const [low, high] = [roundC(day.lowC), roundC(day.highC)];
+  return low === high ? degrees(day.maxC) : t('weather.degreesRange', { low: formatNumber(low, 0), high: formatNumber(high, 0) });
+}
 const kmh = (gustKmh) => t('weather.kmh', { n: formatNumber(roundKmh(gustKmh), 0) });
 
 // "2026-12-11" as "Fri" and "11 Dec", in the chosen language.
@@ -212,7 +218,7 @@ function dayTile(day) {
     h('span', { class: 'weather-dayname' }, weekday(day.date)),
     h('span', { class: 'weather-date' }, dayMonth(day.date)),
     sunArt(known ? (hot ? 'hot' : 'sun') : 'unknown'),
-    h('span', { class: 'weather-temp' }, known ? degrees(day.maxC) : t('weather.notYet')),
+    h('span', { class: 'weather-temp' }, known ? dayDegrees(day) : t('weather.notYet')),
     hot && h('span', { class: 'weather-tag' }, t('weather.hotTag')),
     windy && h('span', { class: 'weather-wind-tag' },
       h('span', { class: 'weather-wind-word' }, windArt(), t('weather.windTag')),

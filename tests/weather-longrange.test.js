@@ -46,6 +46,9 @@ describe('reading the answers', () => {
     const days = modelDays(model(20), dates);
     assert.equal(days[0].maxC, 25.1); // 24 + (1..20)/10 averaged = 24 + 1.05, one decimal
     assert.equal(days[0].gustKmh, 30);
+    // Runs are 24.1 .. 26.0: the range most runs agree on (10th to 90th percentile).
+    assert.equal(days[0].lowC, 24.3);
+    assert.equal(days[0].highC, 25.8);
   });
   test('the model needs enough runs', () => {
     assert.equal(modelDays(model(MIN_RUNS - 1), dates), null);
@@ -56,6 +59,7 @@ describe('reading the answers', () => {
     const time = ['2022-01-20', '2023-01-20', '2024-01-20', '2022-01-21', '2023-01-21'];
     const days = pastDays({ daily: { time, temperature_2m_max: [20, 22, 24, 30, 30] } }, dates);
     assert.equal(days[0].maxC, 22);
+    assert.deepEqual([days[0].lowC, days[0].highC], [20, 24], 'coolest and hottest year');
     assert.equal(days[1].maxC, null, 'only 2 years');
     assert.equal(pastDays({ daily: {} }, dates), null);
   });
