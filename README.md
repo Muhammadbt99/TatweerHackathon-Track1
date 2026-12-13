@@ -16,18 +16,18 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
-<img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
+<img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the big jugs to bring">
 
 | | |
 |---|---|
 | **What we protect** | Al Dhafra's desert camping areas, and the camels and wildlife that live on them. |
 | **What threatens it** | Rubbish left at camps, including plastic bottles, which are found in the plastic that kills camels. |
-| **What we do** | A shared kit (two big refillable jugs, a pump and steel cups), lent by a group of families or a shop, so fewer small bottles reach camp, and help them take every rubbish bag home. The app sizes the order, counts bottles against their last trip, and checks the bags before they drive home. |
+| **What we do** | A shared kit (two big refillable jugs, a pump and steel cups), lent by a group of families or a shop, so fewer small bottles reach camp. The app also helps them take every bag home. The app sizes the order, counts bottles against their last trip, and checks the bags before they drive home. |
 
 **Others pick rubbish up after the trip. We stop some of it arriving.**
 
 <p>
-<img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: 4 big jugs instead of 48 small bottles">
+<img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: the full plan (drinking, cooking and washing) in big jugs instead of small bottles">
 <img src="docs/screenshots/v2-camp-390.png" width="240" alt="Camp tab: one button for filling from a jug, one for opening a small bottle">
 <img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip">
 </p>
@@ -60,8 +60,8 @@ No one has published what desert camp rubbish is made of, so we checked ourselve
 | **The rule** | Count all rubbish within about 10 m of each camp |
 
 - **About 40 rubbish items per camp** (about 200 in all).
-- **About 1 in 7 items (13.7%) were plastic water bottles or caps.** UAE coastal clean-ups found about 1 in 6.
-- **Most rubbish lay within about 5 m of the camp,** so campers left it; it did not blow in.
+- **About 1 in 7 items (13.7%) were plastic water bottles or caps.** UAE coastal clean-ups found about 1 in 6 items were plastic drink bottles.
+- **Most rubbish lay within about 5 m of the camp,** which suggests campers left it rather than it blowing in.
 
 **2. A "top 3" question**
 
@@ -91,14 +91,14 @@ We asked people who live near the camping area or camp there often: "What are th
 
 ## 3. The solution
 
-**The kit:** two 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. It is shared: a group of families, a shop or a school keeps a few kits and lends them, and each kit comes back for the next family. The water company refills and checks the jugs.
+**The kit:** two 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. It is shared: a group of families, a shop or a school keeps a few kits and lends them, and each kit comes back for the next family. The water company can refill and check the jugs, as it does for homes.
 
 **The app:**
 
 | Tab | What it does |
 |---|---|
 | **Plan** | Pick people, days and the first day. The weather forecast sets the water needed, and the app shows how many jugs to bring instead of how many small bottles. |
-| **Camp** | Tap "Filled from a jug" or "Opened a small bottle". A goal bar shows the most small bottles to beat the last trip. Packing list and a "before you drive home" bag check. |
+| **Camp** | Tap "Filled from a jug" or "Opened a small bottle". A goal bar shows how many small bottles they can open and still beat the last trip. Packing list and a "before you drive home" bag check. |
 | **Result** | Count the rubbish by tapping pictures, then see last trip's bottles next to this trip's, per person per day. |
 
 It works offline, in English and Arabic, with no account and no location.
@@ -122,7 +122,7 @@ We count real bottles, because published evidence is weak: a river refill statio
 
 | | Cost |
 |---|---|
-| **One kit** | About **AED 110–185**: two jugs AED 30, pump AED 27.68, steel cups about AED 50–90, handle about AED 10–35 |
+| **One kit** | About **AED 120–185**: two jugs AED 30, pump AED 27.68, steel cups about AED 50–90, handle about AED 10–35 |
 | **Water** | About AED 0.61 a litre from a jug, AED 1.98 a litre in small bottles |
 | **The app** | Free. Plain files on free hosting |
 
@@ -139,7 +139,7 @@ We count real bottles, because published evidence is weak: a river refill statio
 ## 6. Scalability
 
 - **More families:** each phone does its own maths, so more users cost nothing.
-- **More kits:** any group of families or shop can start lending kits. Ten kits cost about AED 1,100–1,850, and each is used again and again.
+- **More kits:** any group of families or shop can start lending kits. Ten kits cost about AED 1,200–1,850, and each is used again and again.
 - **More places:** beach camping, school trips, sports days and majlis gatherings.
 
 | Route | Why it fits |

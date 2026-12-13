@@ -32,13 +32,11 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 | A Liwa camp owner hired 60 people for two weeks to clear "piles of trash" left by campers. | CNN, 28 Sep 2022: <https://www.cnn.com/travel/article/abu-dhabi-liwa-nights-glamping> |
 | 1,715 winter camps visited in winter 2021–22 by a municipality awareness campaign (festival, desert and beach camps). | WAM via Emirates News Network, 28 Feb 2022: <https://enn.ae/389487/> |
 | Of 25 news and official reports about Al Dhafra (2022–26), 9 mention rubbish left at camps. None names bottles. | Team count, 9 Dec 2026 |
+| At 5 camp spots in Al Dhafra: about 40 items per camp (about 200 in all), 13.7% plastic water bottles or caps, most within 5 m of the camp. 9–19% is the likely range for 13.7% of about 200 items. | Our case study, December 2026 (README, section 1) |
 | UAE coastal clean-ups, 2025: 2,426 plastic drink bottles among 15,569 items (about 1 in 6). | Ocean Conservancy 2025–2026 report, page 23: <https://oceanconservancy.org/wp-content/uploads/2026/08/2026-ICC-Report_digital.pdf> |
-| Umm Al Quwain camping beach: plastic drink bottles were 380 of 3,669 items (10%) in 2017 and 63 of 1,572 (4%) in 2018. | Emirates Diving Association magazine, page 9: [Dec 2017](https://cdnm.heyzine.com/flip-book/pdf/c276bce6d86bd8b7bf05acedb2a85b47ba27adc1.pdf), [Dec 2018](https://cdnc.heyzine.com/flip-book/pdf/8d412e5361bb17e37f0f46c05b096cab15efd7d2.pdf) |
-| A 13-person rally team used eight 20 L bottles and a pump for six days and reports saving "more than 5kg of plastic waste". | Vendetta Racing, 8 May 2019: <https://www.vendettaracinguae.com/post/green-is-the-new-vendetta-red> |
 | The festival says "refill stations are limited" and tells campers to carry plenty of water. | Liwa International Festival: <https://liwainternationalfestival.ae/en/plan-your-visit> |
 | Campers praised the refill stations at the Moreeb Dune camps. | Aletihad, 30 Dec 2025: <https://en.aletihad.ae/news/culture/4633711/campers-say-well-organised-moreeb-dune-sites-make-for-comfor> |
 | The next festival runs 11 Dec 2026 – 2 Jan 2027. | Abu Dhabi Media Office, 18 Oct 2026: <https://www.mediaoffice.abudhabi/ar/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/> |
-| Ma Hawa does not publish plastic-saving figures until they are measured. | Ma Hawa: <https://www.mahawa.ae/en/sustainability> |
 
 ## Camels
 
@@ -53,7 +51,6 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 | Fact | Source |
 |---|---|
 | From 1 Jan 2026 the UAE bans single-use cups and lids, cutlery, plates, straws, foam food boxes and bags. Water bottles are not on the list. | Gulf News: <https://gulfnews.com/living-in-uae/ask-us/uae-single-use-plastic-ban-explained-what-changes-from-2026-1.500382836> |
-| Dubai allows a 5-gallon jug to be refilled 33 times (reported, 2016). | What's On, 24 Aug 2016: <https://whatson.ae/2016/08/dubai-municipality-water-bottles-dubai/> |
 
 ## Refill points and reuse elsewhere
 
@@ -73,7 +70,7 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 
 ## Team maths
 
-Only the prices and WHO figures above.
+Uses only the prices and WHO figures above, and our own count.
 
 | What | Maths | Result |
 |---|---|---|
@@ -82,6 +79,8 @@ Only the prices and WHO figures above.
 | Jug refills | 30 ÷ 18.9 = 1.59, rounded up | 2 refills = AED 23.10 |
 | Saved per trip | 59.40 − 23.10 | AED 36.30 |
 | Saved per bottle avoided | 0.99 − (11.55 × 0.5 ÷ 18.9) | about AED 0.68 |
-| Kit cost | 30 + 27.68 + 50 to 30 + 27.68 + 90 + 35 | about AED 110–185 |
-| Trips for a bought kit to pay back | 107.68 ÷ 36.30 to 182.68 ÷ 36.30 | about 3–5 trips |
+| Kit cost | 30 + 27.68 + 50 + 10 to 30 + 27.68 + 90 + 35 | about AED 120–185 |
+| Trips for a bought kit to pay back | 117.68 ÷ 36.30 to 182.68 ÷ 36.30 | about 3–5 trips |
+| Water per litre | 11.55 ÷ 18.9 (jug); 0.99 ÷ 0.5 (small bottle) | AED 0.61; AED 1.98 |
+| Brisbane River study | (775 − 592) ÷ 775 | about 24% fewer |
 | 1,000 families, one such trip each | 1,000 × 60 | 60,000 fewer small bottles (estimate) |
