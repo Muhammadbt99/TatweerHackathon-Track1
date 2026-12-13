@@ -57,10 +57,12 @@ A kit and a simple phone app that cut the rubbish a family's desert camp leaves 
 
 Those are coastal, and they count all plastic drink bottles, not only water.
 
-**So we checked ourselves ([camp study](evidence/camp-study.md)).** Small, but our own:
+**So we checked ourselves (December 2026).** Small, but our own:
 
 - **A rubbish count at 5 camp spots.** A volunteer drove past about 12 camps, picked 5 at random, and counted everything within about 10 m of each. There were about 40 items per camp, and **about 1 in 7 (13.7%) were plastic water bottles or caps**, close to the coastal count above. Most rubbish lay within about 5 m of the camp, so it is left by the campers themselves, not blown in.
 - **A "top 3" question** to people who live near the camping area or go there often. They named: 1) food containers, 2) metal and broken equipment such as tent parts, 3) plastic water bottles.
+
+- **Limits:** one volunteer (a friend of the team, not a team member) counted 5 camps on one quick visit. With about 200 items in all, the true bottle share could be anywhere from about 9% to 19%, so we say "about 1 in 7", not an exact number. The "top 3" is what people notice, not a count: big or shiny things are easier to remember.
 
 Two methods, one picture: **bottles are a real part of camp rubbish, not most of it.** We say that openly. Bottles are the one part a family can cut before the trip starts; the rest the app asks them to take home.
 
@@ -69,9 +71,9 @@ Two methods, one picture: **bottles are a real part of camp rubbish, not most of
 **What the law leaves out.** From 1 January 2026, the UAE bans single-use cups, cutlery, plates, straws, foam food boxes and bags. **Water bottles are not on the list** ([Gulf News](docs/sources.md#22-the-law)). A reusable kit covers that gap, and its cups must be reusable too.
 
 **What already exists, and where we fit.**
-| | |
-|---|---|
+
 | Who | What they do | When |
+|---|---|---|
 | Al Dhafra Municipality, Tadweer | Clean-camp campaigns and camp walkthroughs | After the rubbish is made |
 | Clean-up and reporting apps | Find, report and pick up rubbish | After the rubbish is made |
 | **Refill Camp** | **Fewer bottles bought and carried in** | **Before the trip** |
