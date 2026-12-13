@@ -11,7 +11,6 @@ import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { button, stepper, tickBox, fold, tripSteps } from '../ui/components.js';
 import { readWholeNumber, setFieldError, focusFirstError } from '../ui/forms.js';
-import { askSure } from '../ui/sheet.js';
 import { askLastTrip } from './before-sheet.js';
 import { renderWidgets } from '../ui/features.js';
 
@@ -184,8 +183,8 @@ export default {
         ctx.go('camp');
         return;
       }
-      // The finished trip can't be sent after this, so check first.
-      if (trip && !await askSure({ title: t('plan.startNew'), text: t('result.newTripText'), yes: t('result.newTripYes') })) return;
+      // No "are you sure" question: the finished trip stays in the trip
+      // history, so starting a new one loses nothing.
       // A finished trip fills it in; otherwise the last answer is kept (for
       // example "first camping trip"), so the family isn't asked from scratch.
       const fromApp = lastTripFromApp(trip);

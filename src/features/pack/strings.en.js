@@ -49,7 +49,6 @@ export default {
   'pack.own.label': 'Add your own',
   'pack.own.placeholder': 'For example: prayer mat',
   'pack.own.add': 'Add',
-  'pack.own.hint': 'Your own things stay on this phone for every trip.',
   'pack.own.added': 'Added: {item}',
   'pack.own.removed': 'Removed: {item}',
   'pack.own.remove': 'Remove {item}',

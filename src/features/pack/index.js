@@ -123,7 +123,8 @@ const packScreen = {
       type: 'text', id: 'pack-own-text', maxlength: OWN_LENGTH, dir: 'auto', autocomplete: 'off',
       placeholder: say('own.placeholder'), 'aria-describedby': 'pack-own-note',
     });
-    const ownNote = h('p', { class: 'hint', id: 'pack-own-note', 'aria-live': 'polite' }, say('own.hint'));
+    // Empty until there is something to say (added, removed, already there).
+    const ownNote = h('p', { class: 'hint', id: 'pack-own-note', 'aria-live': 'polite' });
     const ownForm = h('form', { class: 'pack-own', id: 'form-pack-own', novalidate: true },
       h('label', { class: 'field-label', for: 'pack-own-text' }, say('own.label')),
       h('div', { class: 'pack-own-line' }, ownInput,

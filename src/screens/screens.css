@@ -287,3 +287,8 @@
   border-block-start: 1px solid var(--rule); text-align: center;
 }
 .plan-notes .weather-credit { margin: 0; font-size: 0.95rem; }
+
+/* Numbers and sources: a back button at the top and at the end. */
+.sources-back { display: flex; margin-block: 0 1rem; }
+.sources-back .btn { inline-size: auto; }
+.sources-back:last-child { margin-block: 1.25rem 0; }

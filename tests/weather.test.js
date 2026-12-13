@@ -64,8 +64,8 @@ test('the box is safe inside the plan form: no submit buttons, no form names', (
   assert.match(code, /stopPropagation/, 'the box\'s own changes stay out of the plan form');
   // Ids the plan's weather choice already uses.
   assert.doesNotMatch(code, /'weather-(normal|hot|error)'/);
-  // Example mode never asks the website.
-  assert.match(code, /lastCtx\.isDemo\) return;/);
+  // Example mode asks for the forecast too (kept in memory only, like all its data).
+  assert.match(code, /if \(view\.busy \|\| !lastCtx\) return;/);
 });
 
 test('every weather word the box uses exists', () => {

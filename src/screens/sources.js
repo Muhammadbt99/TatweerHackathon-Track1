@@ -8,6 +8,7 @@ import { t, formatNumber, formatMoney, formatDate } from '../strings.js';
 import { CONSTANTS } from '../constants.js';
 import { planWater } from '../plan.js';
 import { h } from '../ui/dom.js';
+import { button } from '../ui/components.js';
 import { working } from './plan.js';
 import { tripNumbers } from './result.js';
 
@@ -90,9 +91,13 @@ export default {
 
   render(ctx) {
     const featureRows = ctx.features?.sources ?? [];
+    // Back to where they came from (usually the Plan or Result tab); the Plan
+    // tab if they opened this page straight from a link.
+    const back = (id) => button({ id, label: t('common.back'), kind: 'soft', iconName: 'back', onClick: () => (ctx.back ? ctx.back('plan') : ctx.go('plan')) });
     return [
       h('div', { class: 'sky' }, h('h1', {}, t('nav.sources')), h('p', { class: 'lede' }, t('sources.lede'))),
       h('div', { class: 'panel' },
+        h('div', { class: 'sources-back' }, back('sources-back')),
         yourNumbers(ctx),
         groupedConstantKeys().map((g) => h('section', { class: 'source-group' },
           h('h2', {}, t(`sources.group.${g.id}`)),
@@ -100,7 +105,8 @@ export default {
         featureRows.length > 0 && h('section', { class: 'source-group' },
           h('h2', {}, t('sources.group.features')),
           h('ul', {}, featureRows.map(featureItem))),
-        h('p', { class: 'hint' }, t('about.text'))),
+        h('p', { class: 'hint' }, t('about.text')),
+        h('div', { class: 'sources-back' }, back('sources-back-end'))),
     ];
   },
 };

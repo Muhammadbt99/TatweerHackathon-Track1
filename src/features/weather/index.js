@@ -21,7 +21,7 @@
 // The box never saves the plan: the plan's own button does that as usual.
 // The forecast is kept on this phone ("refillcamp.forecast"), so it still
 // shows with no signal at camp, with the time it was checked. Example mode
-// (?demo=1) never asks the website.
+// (?demo=1) asks the website too, and keeps the answer in memory only.
 //
 // The box sits inside the plan's <form>, so: every button is type="button",
 // Enter in its boxes does not send the form, and its own input/change
@@ -321,7 +321,7 @@ function trip(ctx) {
   if (problem) return { problem };
   const saved = savedForecast(ctx);
   const forecast = saved?.towns?.[view.town];
-  if (!forecast) return { problem: view.busy ? null : (view.problem ?? (ctx.isDemo ? null : 'offline')) };
+  if (!forecast) return { problem: view.busy ? null : (view.problem ?? 'offline') };
   const days = tripForecast(forecast, tripDates(view.start, plan.days));
   const choice = chooseWeather(days);
   if (!choice) return usualTrip(ctx, plan); // none of the trip days is in the forecast yet
@@ -329,14 +329,13 @@ function trip(ctx) {
 }
 
 // A trip too far ahead: the usual weather of past years, asked once per
-// town, first day and length. Example mode never asks.
+// town, first day and length.
 function usualTrip(ctx, plan) {
   const key = `${view.town}|${view.start}|${plan.days}`;
   if (view.usual?.key === key) {
     const days = view.usual.days;
     return { shown: { town: view.town, days, usual: true, kind: view.usual.kind, savedAt: view.usual.savedAt }, choice: chooseWeather(days) };
   }
-  if (ctx.isDemo) return { problem: null };
   // Saved on the phone: shown straight away when there is no signal, or
   // when it is young enough not to ask again.
   const saved = savedUsual(ctx.keys.get(USUAL_KEY, null), key);
@@ -363,7 +362,7 @@ async function fetchUsual(key, townId, dates) {
   if (result.ok) {
     view.usual = { key, days: result.days, kind: result.kind };
     const ctx = lastCtx;
-    if (ctx && !ctx.isDemo) ctx.keys.set(USUAL_KEY, rememberUsual(ctx.keys.get(USUAL_KEY, null), key, result));
+    if (ctx) ctx.keys.set(USUAL_KEY, rememberUsual(ctx.keys.get(USUAL_KEY, null), key, result));
   } else if (savedUsual(lastCtx?.keys.get(USUAL_KEY, null), key)) {
     // No signal after all: the saved one is better than nothing.
     const saved = savedUsual(lastCtx.keys.get(USUAL_KEY, null), key);
@@ -382,7 +381,7 @@ function apply({ byFamily = false } = {}) {
   const now = trip(ctx);
   if (byFamily) view.manual = false;
   view.picked = undefined;
-  if (now.choice && !ctx.isDemo && !view.manual && (byFamily || !tripOngoing(ctx))) {
+  if (now.choice && !view.manual && (byFamily || !tripOngoing(ctx))) {
     if (now.choice.weather) ctx.planForm.setWeather(now.choice.weather);
     view.picked = now.choice.weather;
   }
@@ -445,15 +444,12 @@ function render(ctx) {
     apply({ byFamily: true });
   });
 
-  // Example mode shows the box but never asks the website.
-  const action = ctx.isDemo
-    ? h('p', { id: 'weather-demo', class: 'safety' }, icon('warn'), h('span', {}, t('weather.demo')))
-    : button({
-      id: 'weather-check', kind: 'quiet', iconName: 'sun',
-      label: view.busy ? t('weather.checking') : t('weather.check'),
-      onClick: () => fetchAll({ byFamily: true }),
-    });
-  if (view.busy && !ctx.isDemo) action.setAttribute('aria-disabled', 'true');
+  const action = button({
+    id: 'weather-check', kind: 'quiet', iconName: 'sun',
+    label: view.busy ? t('weather.checking') : t('weather.check'),
+    onClick: () => fetchAll({ byFamily: true }),
+  });
+  if (view.busy) action.setAttribute('aria-disabled', 'true');
   const status = h('p', { id: 'weather-status', class: 'weather-status', role: 'status' }, view.busy ? t('weather.checking') : '');
 
   answerBox = h('div', { id: 'weather-answer', class: 'weather-answer', 'aria-live': 'polite' });
@@ -484,7 +480,7 @@ function render(ctx) {
     watchForm(box.closest('form'));
     apply();
     // A young forecast saved by version 2.4.1 has no wind in it: fetch again.
-    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved) && hasAllTowns(saved))) fetchAll();
+    if (!view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved) && hasAllTowns(saved))) fetchAll();
   }, 0);
   return box;
 }
@@ -520,7 +516,7 @@ if (typeof window !== 'undefined') {
 // Asks Open-Meteo for every town at once and keeps the answer on the phone.
 // On its own (Plan tab opened) or from "Check again" (byFamily).
 async function fetchAll({ byFamily = false } = {}) {
-  if (view.busy || !lastCtx || lastCtx.isDemo) return;
+  if (view.busy || !lastCtx) return;
   const ctx = lastCtx;
   view.busy = true;
   view.tried = true;

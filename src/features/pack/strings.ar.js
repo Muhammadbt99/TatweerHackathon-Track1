@@ -58,7 +58,6 @@ export default {
   'pack.own.label': 'أضيفوا أشياءكم',
   'pack.own.placeholder': 'مثلًا: سجادة صلاة',
   'pack.own.add': 'إضافة',
-  'pack.own.hint': 'تبقى أشياؤكم على هذا الهاتف لكل رحلة.',
   'pack.own.added': 'أُضيف: {item}',
   'pack.own.removed': 'حُذف: {item}',
   'pack.own.remove': 'حذف {item}',
