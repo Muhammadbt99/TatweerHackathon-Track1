@@ -12,8 +12,8 @@ A kit and a simple phone app that cut the rubbish a family's desert camp leaves 
 | Team TechNebula | **Muhammad** (app and data) and **Abdullah** (testing and community) |
 | School | GEMS Westminster School Sharjah |
 | Status | Version 2.16.4 works, with 543 automated tests passing. No test results with real people are in this repo yet. |
-| Try the app | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/?demo=1>** (opens with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
-| Self-running demo | **<https://muhammadbt99.github.io/TatweerHackathon-Track1/demo/>** plays the app by itself with example data, for a stall or a projector. |
+| Try the app | **<https://track1.technebula.org/>** (add `?demo=1` to open it with example data), or [run it on your computer](#8-run-it-check-it-and-tools) in one minute. A 2-minute video is coming. |
+| Self-running demo | **<https://track1.technebula.org/demo/>** plays the app by itself with example data, for a stall or a projector. |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
 <img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the 4 big jugs to bring">
@@ -274,7 +274,7 @@ Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out th
 python tools/serve.py . 8080
 ```
 
-Then open <http://localhost:8080/?demo=1>. The self-running demo for a stall or a projector is at <http://localhost:8080/demo/> (online: <https://muhammadbt99.github.io/TatweerHackathon-Track1/demo/>).
+Then open <http://localhost:8080/?demo=1>. The self-running demo for a stall or a projector is at <http://localhost:8080/demo/> (online: <https://track1.technebula.org/demo/>).
 
 **Run the tests** (needs Node.js, nothing to install): `npm test`. GitHub also runs them on every push (the badge at the top).
 
