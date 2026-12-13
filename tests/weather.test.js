@@ -56,7 +56,8 @@ test('the box is safe inside the plan form: no submit buttons, no form names', (
   assert.doesNotMatch(code, /'submit'/, 'a submit button would save the plan');
   // The day buttons need a name to work as one group; form: 'weather-none' takes them out of the plan form.
   const names = [...code.matchAll(/\bname: '([\w-]+)'(, form: 'weather-none')?/g)];
-  assert.deepEqual(names.map((m) => [m[1], Boolean(m[2])]), [['weather-start', true]], 'a named box would be read as part of the plan');
+  assert.ok(names.length >= 1);
+  for (const m of names) assert.deepEqual([m[1], Boolean(m[2])], ['weather-start', true], 'a named box would be read as part of the plan');
   assert.match(code, /keydown: noEnter/, 'Enter in a box must not send the plan');
   assert.match(code, /stopPropagation/, 'the box\'s own changes stay out of the plan form');
   // Ids the plan's weather choice already uses.

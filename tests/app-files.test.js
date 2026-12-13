@@ -185,7 +185,8 @@ test('no file loads anything from another website (no CDN, no font website, no t
 // added here on purpose, so the team sees it in the code review.
 // Each entry: the feature's folder, and the ONE website its code may ask.
 const NETWORK_ALLOWED = [
-  { folder: 'src/features/weather/', host: 'api.open-meteo.com' },
+  // Open-Meteo: the forecast, the long-range model and past years' weather.
+  { folder: 'src/features/weather/', hosts: ['api.open-meteo.com', 'seasonal-api.open-meteo.com', 'archive-api.open-meteo.com'] },
 ];
 
 test('the app code never uses innerHTML, never asks where you are, and goes online only where allowed', () => {
@@ -205,17 +206,17 @@ test('the app code never uses innerHTML, never asks where you are, and goes onli
     assert.doesNotMatch(code, /XMLHttpRequest|sendBeacon|WebSocket|EventSource/, `${file} makes a network call`);
     if (/\bfetch\b/.test(code)) {
       for (const m of code.matchAll(/https?:\/\/([^/'"`\s]+)/g)) {
-        assert.equal(m[1], allowed.host, `${file} may only ask ${allowed.host}, not ${m[1]}`);
+        assert.ok(allowed.hosts.includes(m[1]), `${file} may only ask ${allowed.hosts.join(', ')}, not ${m[1]}`);
       }
     }
   }
 });
 
 test('each allowed folder really asks its one website (else take it off the list)', () => {
-  for (const { folder, host } of NETWORK_ALLOWED) {
+  for (const { folder, hosts } of NETWORK_ALLOWED) {
     const files = APP_JS.filter((file) => file.startsWith(folder) && /\bfetch\b/.test(withoutComments(read(file))));
     assert.ok(files.length > 0, `${folder} is allowed to go online but never does: remove it from NETWORK_ALLOWED`);
-    assert.ok(files.some((file) => read(file).includes(`https://${host}/`)), `${folder} should ask https://${host}/`);
+    for (const host of hosts) assert.ok(files.some((file) => read(file).includes(`https://${host}/`)), `${folder} should ask https://${host}/`);
   }
 });
 

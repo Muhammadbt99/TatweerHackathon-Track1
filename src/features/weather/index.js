@@ -36,6 +36,7 @@ import {
   tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
   isSavedForecast, isFresh, hasWind, isSavedPick, addDays,
 } from './forecast.js';
+import { HISTORY_YEARS, getLongRange, tripDays } from './history.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 
@@ -59,6 +60,10 @@ const view = {
   unsaved: null, // a forecast that could not be saved (phone full)
   picked: undefined, // what the box just set: 'hot', 'normal', or null (left as it was)
   manual: false, // the family changed Normal / Hot by hand: stop changing it
+  usual: null, // a trip too far ahead: { key, days, kind: 'model' | 'past' }
+  usualBusy: false, // waiting for the archive
+  usualProblem: null, // why there is no usual weather to show
+  usualByFamily: false, // the family's own pick started this
 };
 let lastCtx = null; // the newest ctx from the plan screen
 let box = null; // this box on the page now
@@ -122,6 +127,8 @@ function noEnter(event) {
 // The first day: one big button per day the forecast reaches, in a row you
 // can swipe. Real radio buttons, so arrow keys and screen readers just work.
 function dayPicker(today, onPick) {
+  const last = addDays(today, FORECAST_DAYS - 1);
+  const other = Boolean(view.start && view.start > last);
   const { locale } = languageInfo();
   const at = (day, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
   const days = Array.from({ length: FORECAST_DAYS }, (_, i) => addDays(today, i));
@@ -140,7 +147,22 @@ function dayPicker(today, onPick) {
           h('span', { class: 'weather-pick-top' }, top),
           h('b', { class: 'weather-pick-day' }, at(day, { day: 'numeric' })),
           h('span', { class: 'weather-pick-month' }, at(day, { month: 'short' }))));
-    }));
+    }),
+    // Any later day: opens a date box. Those days get past years' weather, not a forecast.
+    h('label', { class: 'weather-pick weather-pick-other' },
+      h('input', {
+        type: 'radio', name: 'weather-start', form: 'weather-none', value: 'other', class: 'visually-hidden',
+        checked: other, 'aria-controls': 'weather-other',
+        on: { keydown: noEnter, change: () => { dateField.hidden = false; dateInput.focus({ preventScroll: true }); } },
+      }),
+      h('span', { class: 'weather-pick-face' }, icon('calendar'), h('span', { class: 'weather-pick-top' }, t('weather.otherDate')))));
+  const dateInput = h('input', {
+    id: 'weather-other-date', type: 'date', min: addDays(last, 1), form: 'weather-none',
+    value: other ? view.start : '',
+    on: { keydown: noEnter, change: (event) => { if (event.target.value) onPick(event.target.value); } },
+  });
+  const dateField = h('div', { id: 'weather-other', class: 'weather-other', hidden: !other },
+    h('label', { for: 'weather-other-date', class: 'field-label' }, t('weather.pickDate')), dateInput);
   // Once on the page, bring the picked day into view inside the row only.
   setTimeout(() => {
     const picked = row.querySelector('input:checked')?.closest('.weather-pick');
@@ -150,7 +172,7 @@ function dayPicker(today, onPick) {
     const rtl = getComputedStyle(row).direction === 'rtl';
     row.scrollLeft += rtl ? spot.right - box.right + 8 : spot.left - box.left - 8;
   }, 0);
-  return row;
+  return h('div', { class: 'weather-when' }, row, dateField);
 }
 
 // --- the drawing --------------------------------------------------------------
@@ -220,6 +242,20 @@ function hotLine(choice) {
 function forecastView(shown) {
   const days = shown.days;
   const choice = chooseWeather(days);
+  if (shown.usual) {
+    const model = shown.kind === 'model';
+    const wind = model && windWarning(days);
+    return h('div', { class: 'weather-result' },
+      h('h3', { class: 'weather-result-title' }, t(model ? 'weather.modelFor' : 'weather.usualFor', { town: t(`weather.town.${shown.town}`) })),
+      h('p', { id: 'weather-usual-warning', class: 'safety' }, icon('warn'),
+        h('span', {}, t(model ? 'weather.modelWarning' : 'weather.usualWarning', { years: HISTORY_YEARS }))),
+      h('ol', { class: 'weather-days', 'aria-label': t('weather.stripLabel') }, days.map(dayTile)),
+      choice && hotLine(choice) && h('p', { class: 'weather-why' }, hotLine(choice)),
+      wind && h('p', { id: 'weather-wind', class: 'safety weather-wind-warning' }, icon('warn'),
+        h('span', {}, t('weather.windWarning', { days: dayList(wind.days), speed: kmh(wind.strongest.gustKmh) }),
+          ' ', t('weather.windRubbish', { km: PLASTIC_WIND_KM }))),
+      credit());
+  }
   const known = days.filter((day) => day.maxC !== null);
   const wind = windWarning(days);
   return h('div', { class: 'weather-result' },
@@ -243,14 +279,45 @@ function trip(ctx) {
   const plan = ctx.planForm.read();
   if (!plan) return { problem: 'noPlan' };
   const problem = dateProblem(view.start, dubaiToday());
+  if (problem === 'tooFar') return usualTrip(ctx, plan); // too far for a forecast: past years
   if (problem) return { problem };
   const saved = savedForecast(ctx);
   const forecast = saved?.towns?.[view.town];
   if (!forecast) return { problem: view.busy ? null : (view.problem ?? (ctx.isDemo ? null : 'offline')) };
   const days = tripForecast(forecast, tripDates(view.start, plan.days));
   const choice = chooseWeather(days);
-  if (!choice) return { problem: 'tooFar' }; // none of the trip days is in the forecast yet
+  if (!choice) return usualTrip(ctx, plan); // none of the trip days is in the forecast yet
   return { shown: { town: view.town, fetchedAt: saved.fetchedAt, days }, choice };
+}
+
+// A trip too far ahead: the usual weather of past years, asked once per
+// town, first day and length. Example mode never asks.
+function usualTrip(ctx, plan) {
+  const key = `${view.town}|${view.start}|${plan.days}`;
+  if (view.usual?.key === key) {
+    const days = view.usual.days;
+    return { shown: { town: view.town, days, usual: true, kind: view.usual.kind }, choice: chooseWeather(days) };
+  }
+  if (ctx.isDemo) return { problem: null };
+  if (!view.usualBusy) fetchUsual(key, view.town, tripDays(view.start, plan.days));
+  return { problem: view.usualBusy ? null : view.usualProblem };
+}
+
+async function fetchUsual(key, townId, dates) {
+  const town = townById(townId);
+  if (!town) return;
+  view.usualBusy = true;
+  view.usualProblem = null;
+  let result;
+  try {
+    result = await getLongRange(town, dates);
+  } catch {
+    result = { ok: false, problem: 'error' };
+  }
+  view.usualBusy = false;
+  if (result.ok) view.usual = { key, days: result.days, kind: result.kind };
+  else view.usualProblem = result.problem === 'offline' ? 'usualOffline' : 'usualError';
+  apply({ byFamily: view.usualByFamily });
 }
 
 // Works out the forecast for the trip, sets Normal / Hot when allowed, and
@@ -259,6 +326,7 @@ function trip(ctx) {
 function apply({ byFamily = false } = {}) {
   const ctx = lastCtx;
   if (!ctx || !answerBox?.isConnected) return;
+  if (byFamily) view.usualByFamily = true;
   const now = trip(ctx);
   if (byFamily) view.manual = false;
   view.picked = undefined;
@@ -269,6 +337,7 @@ function apply({ byFamily = false } = {}) {
   const problemVars = { n: FORECAST_DAYS, date: view.start ? formatDate(view.start) : '' };
   answerBox.replaceChildren(...[
     view.busy && !now.shown && h('p', { class: 'hint' }, t('weather.checking')),
+    view.usualBusy && !now.shown && h('p', { class: 'hint' }, t('weather.checkingUsual')),
     now.problem && h('p', { id: 'weather-problem', class: 'safety' }, icon('warn'), h('span', {}, t(`weather.problem.${now.problem}`, problemVars))),
     now.shown && forecastView(now.shown),
   ].filter(Boolean));
@@ -458,6 +527,17 @@ export default {
       where: 'Docs, "forecast_days": "Up to 16 days of forecast are possible". Terms (open-meteo.com/en/terms): free for non-commercial use, under 10,000 calls a day. Licence (open-meteo.com/en/licence): CC BY 4.0, credit "Weather data by Open-Meteo.com" with a link. Daily variables (checked 2026-12-12): "wind_gusts_10m_max", "km/h", "Maximum wind speed and gusts on a day"',
       checked: CHECKED,
       basis: 'source',
+    },
+    {
+      value: HISTORY_YEARS,
+      labelKey: 'weather.src.usual.label',
+      valueKey: 'weather.src.usual.value',
+      noteKey: 'weather.src.usual.note',
+      source: 'Open-Meteo: Seasonal Forecast API (ECMWF long-range model) and Historical Weather API (documentation)',
+      url: 'https://open-meteo.com/en/docs/seasonal-forecast-api',
+      where: 'Seasonal: daily "temperature_2m_max" and "wind_gusts_10m_max" for each of 50 model runs ("_member01" to "_member50"), about 7 months ahead (checked 2026-12-13: allowed up to 2027-07-17). Historical: open-meteo.com/en/docs/historical-weather-api, daily "temperature_2m_max" for past dates. Averaging the runs, the 5 years and needing at least 3 of them (10 runs for the model) are our choice.',
+      checked: '2026-12-13',
+      basis: 'team choice',
     },
     {
       value: FRESH_HOURS,

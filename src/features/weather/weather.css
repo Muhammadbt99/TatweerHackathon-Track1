@@ -58,6 +58,14 @@
 .weather-pick:active .weather-pick-face { transform: scale(0.95); }
 .weather-pick input:checked + .weather-pick-face { background: var(--action); color: var(--on-action); box-shadow: none; }
 .weather-pick input:checked + .weather-pick-face .weather-pick-top { color: inherit; }
+.weather-pick-other .weather-pick-face { gap: 0.3rem; }
+.weather-pick-other .icon { inline-size: 1.6rem; block-size: 1.6rem; }
+.weather-other { margin-block-start: 0.5rem; }
+.weather-other[hidden] { display: none; }
+.weather-other input[type="date"] {
+  display: block; inline-size: 100%; max-inline-size: 22rem; min-block-size: 3rem; padding: 0.6rem 0.9rem;
+  border: 2px solid var(--line); border-radius: 0.9rem; background: var(--field); color: var(--ink); font: inherit; font-size: 1.125rem;
+}
 .weather-pick input:focus-visible + .weather-pick-face { outline: 3px solid var(--action); outline-offset: 2px; }
 .weather-status:empty { display: none; }
 .weather-status { font-weight: 600; color: var(--muted); }
