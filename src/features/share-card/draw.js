@@ -220,6 +220,8 @@ async function loadScene() {
     familySpots(4).map((spot, i) => person(i, { ...spot, x: spot.x + 70 })),
     svg('path', { d: 'M1300 640q-150 18-330 22q120-22 300-34z', fill: '#6b2a0c', 'fill-opacity': 0.28 }),
     jugs);
+  // A still picture: the walking animals would stand at the edge, so leave them out.
+  scene.querySelector('.animals')?.remove();
   scene.setAttribute('width', LAND.width);
   scene.setAttribute('height', LAND.height);
   const picture = new Image();

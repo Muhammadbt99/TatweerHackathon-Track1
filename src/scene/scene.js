@@ -20,12 +20,13 @@ const TENT = { x: 706, y: 524 };
 const MAX_NIGHT_BOTTLES = 24;
 
 // The whole drawing of one time of day. `things` is where its moving parts go.
+// The land (with the far animals in it), the tent, then the things in front.
 export function painting(time, ...things) {
   return svg('svg', {
     viewBox: `0 0 ${LAND.width} ${LAND.height}`,
     preserveAspectRatio: 'xMidYMin slice',
     focusable: 'false',
-  }, land(time), tent(time, TENT.x, TENT.y), things);
+  }, land(time, time === 'night' ? null : animals(time)), tent(time, TENT.x, TENT.y), things);
 }
 
 // A bottle lying on the sand, with its shadow. `outline` = one that was
@@ -40,12 +41,12 @@ export function lyingBottle({ x, y, turn, scale }, { outline = false, className 
 export function createScene() {
   const jugLayer = svg('g');
   const family = svg('g');
-  const morning = painting('morning', svg('defs', {}, jugDefs('scenejug')), animals('morning'), family, jugLayer);
+  const morning = painting('morning', svg('defs', {}, jugDefs('scenejug')), family, jugLayer);
   const seats = svg('g');
   const nightBottles = svg('g');
   const night = painting('night', fire(), seats, nightBottles);
   const resultBottles = svg('g');
-  const sunrise = painting('sunrise', animals('sunrise'), resultBottles);
+  const sunrise = painting('sunrise', resultBottles);
 
   const layers = { morning, night, sunrise };
   const root = h('div', { class: 'scene', 'aria-hidden': 'true', dir: 'ltr' },

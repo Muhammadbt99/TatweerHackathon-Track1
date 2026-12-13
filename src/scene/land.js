@@ -169,7 +169,10 @@ function ghaf(colours, x, y, size) {
 
 // The whole land for one time of day. `time` is 'morning', 'night' or
 // 'sunrise'. Returns SVG shapes; scene.js puts the camp on top of them.
-export function land(time) {
+// far: things that live far away, in the open desert (the animals). They go
+// just behind the palms, trees, front dunes and camp, so the camp is always
+// nearer than them.
+export function land(time, far = null) {
   const c = TIMES[time];
   const id = time;
   const fade = (name, pair) => gradient(`${id}-${name}`, [[0, pair[0]], [1, pair[1]]]);
@@ -192,6 +195,7 @@ export function land(time) {
     PEAKS.filter((p) => p.tone === 'mid').map((p) => peak(id, p, c.crest)),
     svg('path', { fill: `url(#${id}-ground)`, d: `${start(GROUND)}${curve(GROUND)}V1500H-20Z` }),
     svg('path', { fill: 'none', stroke: c.crest, 'stroke-width': 3, 'stroke-opacity': 0.5, d: `${start(GROUND)}${curve(GROUND)}` }),
+    far,
     palm(c, 1294, 460, 0.84, 1, 0), palm(c, 1340, 466, 0.62, -1, 1), palm(c, 290, 462, 1, 1, 2), palm(c, 226, 470, 0.72, -1, 3),
     ghaf(c, 1560, 478, 1.15), ghaf(c, 560, 452, 0.8),
     svg('path', { fill: `url(#${id}-front)`, d: `${start(FRONT.left)}${curve(FRONT.left)}${curve(FRONT.right)}V1500H-20Z` }),

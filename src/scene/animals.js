@@ -56,9 +56,11 @@ export function animals(time) {
   const dim = time === 'sunrise' ? { colour: '#8a4c26', shade: '#6c3a1c' } : {};
   return svg('g', { class: 'animals', 'aria-hidden': 'true' },
     falcon({ x: 1080, y: 250, scale: 1.4 }),
-    // The camels walk the far dunes, right along the horizon.
-    svg('g', { class: 'walks' },
-      camel({ x: 0, y: 438, scale: 0.9, ...dim }),
-      camel({ x: -62, y: 440, scale: 0.55, delay: -0.4, ...dim })),
+    // The camels walk the crests of the far dunes (scene.css .walks). With
+    // reduced motion they stand still on the dune top just past the tent.
+    svg('g', { class: 'walks', transform: 'translate(1180 321)', style: { '--lag': '-2.2s' } },
+      camel({ x: 0, y: 0, scale: 0.6, ...dim })),
+    svg('g', { class: 'walks', transform: 'translate(1140 351)', style: { '--lag': '0s' } },
+      camel({ x: 0, y: 0, scale: 0.38, delay: -0.4, ...dim })),
     oryx({ x: 1265, y: 486, scale: 0.85 }));
 }

@@ -144,10 +144,35 @@
    everyone where they were while it fades, so nothing jumps. */
 .painting:not(.is-on) :is(.alive, .waves, .leans, .sips, .sways, .drifts, .stars-2, .walks, .strides, .grazes, .glides, .flaps) { animation-play-state: paused; }
 
-/* The animals (src/scene/animals.js). The camels cross the whole land in
-   90 s, starting and ending out of sight, so the jump back is never seen. */
-.walks { animation: walk 90s linear infinite; }
-@keyframes walk { from { transform: translateX(-120px); } to { transform: translateX(2120px); } }
+/* The animals (src/scene/animals.js). The camels walk the crests of the
+   far dunes, from just past the tent to the edge of the land, then are out
+   of sight for a while. They never walk the horizon behind the tent: its
+   roof is as low as the horizon, so they looked like they were on it.
+   The points are the dune tops in the land's box (checked in the browser,
+   13 Dec 2026). The calf follows its mother (--lag). */
+.walks { animation: walk 60s linear infinite; animation-delay: var(--lag, 0s); }
+@keyframes walk {
+  0% { transform: translate(1000px, 425px); opacity: 0; }
+  4.6% { transform: translate(1060px, 399px); opacity: 1; }
+  9.3% { transform: translate(1120px, 363px); }
+  13.9% { transform: translate(1180px, 321px); }
+  18.5% { transform: translate(1240px, 355px); }
+  23.2% { transform: translate(1300px, 389px); }
+  27.8% { transform: translate(1360px, 393px); }
+  32.4% { transform: translate(1420px, 373px); }
+  37.1% { transform: translate(1480px, 339px); }
+  41.7% { transform: translate(1540px, 299px); }
+  46.3% { transform: translate(1600px, 249px); }
+  50.9% { transform: translate(1660px, 295px); }
+  55.6% { transform: translate(1720px, 331px); }
+  60.2% { transform: translate(1780px, 361px); }
+  64.8% { transform: translate(1840px, 353px); }
+  69.5% { transform: translate(1900px, 377px); }
+  74.1% { transform: translate(1960px, 409px); }
+  78.7% { transform: translate(2020px, 419px); }
+  83.4% { transform: translate(2080px, 441px); }
+  88%, 100% { transform: translate(2140px, 447px); opacity: 1; }
+}
 .strides { transform-box: fill-box; transform-origin: 50% 0%; animation: stride 1.1s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
 .strides.is-back { animation-direction: alternate-reverse; }
 @keyframes stride { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
