@@ -66,9 +66,9 @@ Those are coastal, and they count all plastic drink bottles, not only water.
 
 Two methods, one picture: **bottles are a real part of camp rubbish, not most of it.** We say that openly. Bottles are the one part a family can cut before the trip starts; the rest the app asks them to take home.
 
-**What the rubbish harms.** A 2021 study by the Central Veterinary Research Laboratory in Dubai and others found over 300 camels killed by plastic among more than 30,000 examined since 2008: about 1%. The plastic that builds up in their stomachs includes "parts of plastic bottles and caps", although bags and rope are most of it. The paper also says "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste." ([Wernery and others, 2021](docs/sources.md#21-what-the-rubbish-harms-camels)). So bottles are part of the harm, not the main cause, and we say so.
+**What the rubbish harms.** A 2021 study by the Central Veterinary Research Laboratory in Dubai and others found over 300 camels killed by plastic among more than 30,000 examined since 2008: about 1%. The plastic that builds up in their stomachs includes "parts of plastic bottles and caps", although bags and rope are most of it. The paper also says "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste." ([Wernery and others, 2021](docs/sources.md#camels)). So bottles are part of the harm, not the main cause, and we say so.
 
-**What the law leaves out.** From 1 January 2026, the UAE bans single-use cups, cutlery, plates, straws, foam food boxes and bags. **Water bottles are not on the list** ([Gulf News](docs/sources.md#22-the-law)). A reusable kit covers that gap, and its cups must be reusable too.
+**What the law leaves out.** From 1 January 2026, the UAE bans single-use cups, cutlery, plates, straws, foam food boxes and bags. **Water bottles are not on the list** ([Gulf News](docs/sources.md#the-law)). A reusable kit covers that gap, and its cups must be reusable too.
 
 **What already exists, and where we fit.**
 
@@ -86,7 +86,7 @@ Two methods, one picture: **bottles are a real part of camp rubbish, not most of
 
 - **How many:** in winter 2021–22 a municipality awareness campaign visited [1,715 winter camps](https://enn.ae/389487/) across Al Dhafra, in the desert, on beaches and at the Liwa festival.
 - **Where first:** family camps **away from** the festival. At the festival itself, campers [praised the water refill stations](https://en.aletihad.ae/news/culture/4633711/campers-say-well-organised-moreeb-dune-sites-make-for-comfor) in December 2025, although its website still says ["refill stations are limited"](https://liwainternationalfestival.ae/en/plan-your-visit).
-- **Their situation:** shops are far away, so they carry all their water in. A family of 5 on a 2-day trip needs about 30 litres just for drinking. In 500 ml bottles, that is **60 bottles** ([our calculation](docs/sources.md#5-team-calculations)).
+- **Their situation:** shops are far away, so they carry all their water in. A family of 5 on a 2-day trip needs about 30 litres just for drinking. In 500 ml bottles, that is **60 bottles** ([our calculation](docs/sources.md#team-maths)).
 
 ---
 
@@ -117,7 +117,7 @@ It works offline, in English and Arabic, with no account, so it reveals nothing 
 
 **It could easily be wrong.** Guests may ignore the jugs, or bring their own bottles.
 
-**Why we count bottles instead of quoting others.** Published evidence that refill points cut bottles is weak. One study of a river refill station saw 24% fewer bottles on land, but the authors found the effect "not statistically significant". Dubai Can's "30 million bottles" is 15 million litres of water divided by half a litre, not a count ([sources](docs/sources.md#23-do-refill-points-cut-bottles-what-others-found)). So we count real bottles at real gatherings.
+**Why we count bottles instead of quoting others.** Published evidence that refill points cut bottles is weak. One study of a river refill station saw 24% fewer bottles on land, but the authors found the effect "not statistically significant". Dubai Can's "30 million bottles" is 15 million litres of water divided by half a litre, not a count ([sources](docs/sources.md#refill-points-and-reuse-elsewhere)). So we count real bottles at real gatherings.
 
 **What one family could save** (our calculation): drinking water for 5 people for 2 days is 60 small bottles for AED 59.40, or 2 jug refills for AED 23.10.
 
@@ -129,19 +129,19 @@ It works offline, in English and Arabic, with no account, so it reveals nothing 
 
 | | Cost |
 |---|---|
-| **One kit** | About **AED 110–185**: two jugs AED 30, a manual pump AED 27.68, 4–5 steel cups about AED 50–90, a carry handle about AED 10–35. The pump price was checked on the shop page; the cups and handle are shop listings still to confirm. ([prices](docs/sources.md#15-kit-prices-seen-on-10-dec-2026-not-used-in-the-app)) |
+| **One kit** | About **AED 110–185**: two jugs AED 30, a manual pump AED 27.68, 4–5 steel cups about AED 50–90, a carry handle about AED 10–35. The pump price was checked on the shop page; the cups and handle are shop listings still to confirm. ([prices](docs/sources.md#prices-seen-810-dec-2026)) |
 | **Water** | AED 11.55 a refill, about AED 0.61 a litre. Small bottles are about AED 1.98 a litre. |
 | **The app** | Nothing for families. It is a set of plain files, so any web server can run it. GitHub Pages hosts it for free. |
 
 Prices seen on 8 and 10 December 2026. Our first guess, AED 60–80, left out the pump and cups; we corrected it.
 
-**Does it pay for itself?** (family of 5, 2 days, drinking water only; [our maths](docs/sources.md#5-team-calculations))
+**Does it pay for itself?** (family of 5, 2 days, drinking water only; [our maths](docs/sources.md#team-maths))
 
 - A family that **borrows** a kit saves about AED 36 from the first trip, because it pays only for refills.
 - A family that **buys** a kit is ahead after about **3 to 5 trips**.
 - If one kit is lent for 10 such trips, it costs about **AED 0.30 per bottle avoided** (dearest kit). For 20 trips, about AED 0.15. These are "what ifs": we don't know yet how many trips a kit lasts.
 - 
-**Keeping it clean.** The water company refills and checks the jugs, as it already does for homes (Dubai allows a company to refill a jug 33 times, [reported](docs/sources.md#22-the-law)).
+**Keeping it clean.** The water company refills and checks the jugs, as it already does for homes (Dubai allows a company to refill a jug 33 times, [reported](docs/sources.md#the-law)).
 
 **Kits that don't come back.** We lend to people we know first, and plan a refundable AED 50 deposit, about the price of the cups. A study of reusable cups at festivals found a deposit cuts losses. We will report "X of N kits came back", including lost or broken ones.
 
