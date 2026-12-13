@@ -29,6 +29,19 @@
 .trip-steps.is-list { flex-direction: column; align-items: flex-start; gap: 0.45rem; margin-block-start: 1rem; font-size: 1.0625rem; font-weight: 600; }
 .trip-steps.is-list li { padding: 0.25rem 0.85rem 0.25rem 0.25rem; border-radius: 99px; background: rgb(255 253 248 / 0.8); box-shadow: 0 0.2rem 0.8rem rgb(122 45 12 / 0.12); }
 [dir="rtl"] .trip-steps.is-list li { padding: 0.25rem 0.25rem 0.25rem 0.85rem; }
+.trip-steps .step-short { display: none; }
+/* Phones: one short row, so the long list doesn't cover the camp scene. */
+@media (max-width: 39.99rem) {
+  .trip-steps.is-list { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; font-size: 0.875rem; }
+  .trip-steps.is-list li { gap: 0.35rem; padding: 0.2rem 0.6rem 0.2rem 0.2rem; }
+  [dir="rtl"] .trip-steps.is-list li { padding: 0.2rem 0.2rem 0.2rem 0.6rem; }
+  .trip-steps.is-list .step-number { inline-size: 1.5rem; block-size: 1.5rem; font-size: 0.85rem; }
+  /* The long words stay for screen readers; the short ones are shown. */
+  .trip-steps.is-list .step-words {
+    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .trip-steps.is-list .step-short { display: inline; white-space: nowrap; }
+}
 /* Plan screen: a small strip showing where you are. */
 .trip-steps.is-strip { font-size: 0.875rem; color: var(--muted); }
 .trip-steps.is-strip li { gap: 0.35rem; white-space: nowrap; }

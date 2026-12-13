@@ -317,5 +317,6 @@ textarea:focus { border-color: var(--water-ink); }
   background: #7a2e0e; color: #fff3e0; font-size: 0.9rem; font-weight: 600; line-height: 1;
 }
 .offline-bar[hidden] { display: none; }
+.offline-bar.is-back { background: #1f6b3a; }
 .offline-bar .icon { inline-size: 1.1rem; block-size: 1.1rem; }
 :root:has(.offline-bar:not([hidden])) { --strip: 1.75rem; }

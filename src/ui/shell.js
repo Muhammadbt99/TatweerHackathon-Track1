@@ -1,6 +1,7 @@
 // The frame around every screen: the scene behind, the name and the menu
 // button at the top, the three tabs at the bottom, and short messages.
 
+import { isOnline, EVENT as CONNECTION_EVENT } from './connection.js';
 import { soundOn, setSoundOn } from './sound.js';
 import { t, availableLanguages, languageInfo, getLanguage } from '../strings.js';
 import { APP_VERSION } from '../constants.js';
@@ -107,13 +108,29 @@ export function createShell({ ctx, root, onLanguage }) {
     toastTimer = setTimeout(() => box.classList.remove('is-on'), 4500);
   }
 
-  const offline = () => globalThis.navigator?.onLine === false;
-  function showOffline() {
+  // The strip at the top: "Offline mode" while there is no internet, then
+  // "Back online" in green for a few seconds when it returns.
+  const offline = () => !isOnline();
+  let backTimer;
+  function showConnection(event) {
     const bar = root.querySelector('#offline-bar');
-    if (bar) bar.hidden = !offline();
+    if (!bar) return;
+    clearTimeout(backTimer);
+    const words = bar.querySelector('span');
+    if (offline()) {
+      bar.classList.remove('is-back');
+      words.textContent = t('offline.bar');
+      bar.hidden = false;
+    } else if (event?.detail?.changed) {
+      bar.classList.add('is-back');
+      words.textContent = t('offline.back');
+      bar.hidden = false;
+      backTimer = setTimeout(() => { bar.hidden = true; bar.classList.remove('is-back'); }, 3500);
+    } else {
+      bar.hidden = true;
+    }
   }
-  window.addEventListener('online', showOffline);
-  window.addEventListener('offline', showOffline);
+  window.addEventListener(CONNECTION_EVENT, showConnection);
 
   function build() {
     mount = h('main', { id: 'main' });

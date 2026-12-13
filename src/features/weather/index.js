@@ -27,6 +27,7 @@
 // Enter in its boxes does not send the form, and its own input/change
 // events stop here (the plan only listens for its own numbers).
 
+import { isOnline, EVENT as CONNECTION_EVENT } from '../../ui/connection.js';
 import { h, svg } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
 import { button } from '../../ui/components.js';
@@ -105,8 +106,8 @@ function whenParts(fetchedAt) {
 }
 const checkedText = (fetchedAt) => t('weather.checkedOn', whenParts(fetchedAt));
 
-// No signal right now (the browser's own guess).
-const isOffline = () => globalThis.navigator?.onLine === false;
+// No internet right now (src/ui/connection.js checks for real).
+const isOffline = () => !isOnline();
 
 // A forecast from the phone that may be out of date: offline, or older than
 // the app would normally use. Says when it was saved.
@@ -504,8 +505,11 @@ function showBusy(busy) {
 // Signal lost: redraw so the "may be out of date" note shows. Signal back:
 // ask again straight away, so the forecast is new.
 if (typeof window !== 'undefined') {
-  window.addEventListener('offline', () => apply());
-  window.addEventListener('online', () => {
+  window.addEventListener(CONNECTION_EVENT, (event) => {
+    if (!event.detail.online) {
+      apply();
+      return;
+    }
     view.tried = false;
     view.problem = null;
     view.usualProblem = null;

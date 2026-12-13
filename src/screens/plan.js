@@ -182,8 +182,10 @@ export default {
       }
       // The finished trip can't be sent after this, so check first.
       if (trip && !await askSure({ title: t('plan.startNew'), text: t('result.newTripText'), yes: t('result.newTripYes') })) return;
+      // A finished trip fills it in; otherwise the last answer is kept (for
+      // example "first camping trip"), so the family isn't asked from scratch.
       const fromApp = lastTripFromApp(trip);
-      const baseline = await askLastTrip(fromApp, t('plan.start'), Boolean(fromApp));
+      const baseline = await askLastTrip(fromApp ?? trip?.baseline ?? null, t('plan.start'), Boolean(fromApp));
       if (!baseline) return; // closed the sheet: no trip yet
       if (trip) ctx.state.pastTrips.push(trip);
       ctx.state.trip = createTrip({ code: uniqueTripCode(ctx), plan: ready.plan, planResult: ready.result });

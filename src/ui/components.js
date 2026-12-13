@@ -20,7 +20,10 @@ export function tripSteps(current = null) {
       'aria-current': i === at ? 'step' : undefined,
     },
     h('span', { class: 'step-number' }, i < at ? icon('check') : String(i + 1)),
-    h('span', { class: 'step-words' }, words(step)))));
+    h('span', { class: 'step-words' }, words(step)),
+    // Phones: the first screen's list shows these short words in one row,
+    // so the tent, family and jugs behind it stay in view (screens.css).
+    !current && h('span', { class: 'step-short', 'aria-hidden': 'true' }, t(`steps.short.${step}`)))));
 }
 
 // A button. kind = 'primary' (the main action), 'soft', 'quiet' or 'danger'.

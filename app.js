@@ -11,6 +11,7 @@
 // Safety rule: text is always put on the page as text, never as HTML
 // (see src/ui/dom.js), so nothing a user types can turn into code.
 
+import { watchConnection } from './src/ui/connection.js';
 import { setupSound, listenForTaps } from './src/ui/sound.js';
 import { t } from './src/strings.js';
 import { createStore } from './src/store.js';
@@ -107,6 +108,7 @@ shell.build();
 // Shown inside another page (the demo's phone): hide the scrollbar (base.css).
 if (window.self !== window.top) document.documentElement.classList.add('is-framed');
 setupSound(keys);
+watchConnection({ skip: isDemo && window.self !== window.top });
 listenForTaps(byId('app'));
 router.start();
 // The app never scrolls sideways. If a phone tries (for example to show a

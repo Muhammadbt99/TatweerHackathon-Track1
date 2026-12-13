@@ -61,6 +61,7 @@ export default {
   'nav.soundNowOn': 'Sounds on',
   'nav.soundNowOff': 'Sounds off',
   'offline.bar': 'Offline mode: weather may be out of date',
+  'offline.back': 'Back online',
   'start.needBoth': 'Please tick both boxes to start.',
   'start.whatSaved': 'What is saved',
   'start.saved': 'Only the numbers you tap or type, short answers, and a random trip code. They stay on this phone until you press Send. No names, phone numbers, photos or locations.',

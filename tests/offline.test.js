@@ -44,9 +44,25 @@ describe('offline words and wiring', () => {
   });
   test('the strip listens for signal coming and going, and the weather asks again when it is back', () => {
     const shell = readFileSync(new URL('../src/ui/shell.js', import.meta.url), 'utf8');
-    assert.match(shell, /addEventListener\('offline', showOffline\)/);
-    assert.match(shell, /addEventListener\('online', showOffline\)/);
+    assert.match(shell, /addEventListener\(CONNECTION_EVENT, showConnection\)/);
     const weather = readFileSync(new URL('../src/features/weather/index.js', import.meta.url), 'utf8');
-    assert.match(weather, /addEventListener\('online'[\s\S]{0,300}fetchAll\(\)/);
+    assert.match(weather, /addEventListener\(CONNECTION_EVENT[\s\S]{0,400}fetchAll\(\)/);
+  });
+});
+
+describe('the real internet check', async () => {
+  const { checkNow, isOnline } = await import('../src/ui/connection.js');
+  test('an answer from our website means online; no answer means offline', async () => {
+    assert.equal(await checkNow(async () => { throw new TypeError('Failed to fetch'); }), false);
+    assert.equal(isOnline(), false);
+    assert.equal(await checkNow(async () => ({ ok: true })), true);
+    assert.equal(isOnline(), true);
+  });
+  test('it only asks with HEAD, for our own small file, never from the saved copy', async () => {
+    let asked;
+    await checkNow(async (url, options) => { asked = { url, options }; return { ok: true }; });
+    assert.match(asked.url, /^manifest\.webmanifest\?check=\d+$/);
+    assert.equal(asked.options.method, 'HEAD');
+    assert.equal(asked.options.cache, 'no-store');
   });
 });
