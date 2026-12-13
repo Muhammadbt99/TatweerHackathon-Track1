@@ -14,6 +14,8 @@ export default {
   'weather.town.sila': 'السلع (الساحل، أقصى الغرب)',
   'weather.town.al-dhafra': 'مكان آخر في منطقة الظفرة',
   'weather.when': 'أول يوم في الرحلة',
+  'weather.today': 'اليوم',
+  'weather.tomorrow': 'غدًا',
   'weather.check': 'تحقّقوا مرة أخرى',
   'weather.checking': 'جارٍ جلب التوقعات...',
   'weather.demo': 'وضع المثال لا يطّلع على توقعات الطقس.',

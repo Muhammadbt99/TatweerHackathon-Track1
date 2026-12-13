@@ -34,7 +34,7 @@ import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
   TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
   tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
-  isSavedForecast, isFresh, hasWind, isSavedPick,
+  isSavedForecast, isFresh, hasWind, isSavedPick, addDays,
 } from './forecast.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
@@ -114,9 +114,43 @@ function firstTown(ctx, pick) {
 // An unfinished trip's plan is the family's: only change it when they pick.
 const tripOngoing = (ctx) => Boolean(ctx.trip && !ctx.trip.end);
 
-// Enter in the date box would send the plan's form. Not here.
+// Enter on a day button would send the plan's form. Not here.
 function noEnter(event) {
   if (event.key === 'Enter') event.preventDefault();
+}
+
+// The first day: one big button per day the forecast reaches, in a row you
+// can swipe. Real radio buttons, so arrow keys and screen readers just work.
+function dayPicker(today, onPick) {
+  const { locale } = languageInfo();
+  const at = (day, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+  const days = Array.from({ length: FORECAST_DAYS }, (_, i) => addDays(today, i));
+  const row = h('div', { class: 'weather-picker', role: 'radiogroup', 'aria-labelledby': 'weather-when' },
+    days.map((day, i) => {
+      const top = i === 0 ? t('weather.today') : i === 1 ? t('weather.tomorrow') : at(day, { weekday: 'short' });
+      return h('label', { class: 'weather-pick' },
+        h('input', {
+          // form: a form id that doesn't exist, so these never belong to the plan's form.
+          type: 'radio', name: 'weather-start', form: 'weather-none', value: day, class: 'visually-hidden',
+          checked: day === view.start,
+          'aria-label': `${top}, ${at(day, { weekday: 'long', day: 'numeric', month: 'long' })}`,
+          on: { keydown: noEnter, change: () => onPick(day) },
+        }),
+        h('span', { class: 'weather-pick-face' },
+          h('span', { class: 'weather-pick-top' }, top),
+          h('b', { class: 'weather-pick-day' }, at(day, { day: 'numeric' })),
+          h('span', { class: 'weather-pick-month' }, at(day, { month: 'short' }))));
+    }));
+  // Once on the page, bring the picked day into view inside the row only.
+  setTimeout(() => {
+    const picked = row.querySelector('input:checked')?.closest('.weather-pick');
+    if (!picked) return;
+    // Measured on screen, so it works the same in Arabic (right to left).
+    const [box, spot] = [row.getBoundingClientRect(), picked.getBoundingClientRect()];
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    row.scrollLeft += rtl ? spot.right - box.right + 8 : spot.left - box.left - 8;
+  }, 0);
+  return row;
 }
 
 // --- the drawing --------------------------------------------------------------
@@ -284,19 +318,10 @@ function render(ctx) {
   }, TOWNS.map((town) => h('option', { value: town.id }, t(`weather.town.${town.id}`))));
   townSelect.value = view.town;
 
-  const startInput = h('input', {
-    id: 'weather-start',
-    type: 'date',
-    min: today,
-    value: view.start ?? '',
-    on: {
-      keydown: noEnter,
-      change: (event) => {
-        view.start = event.target.value;
-        savePick(ctx);
-        apply({ byFamily: true });
-      },
-    },
+  const startPicker = dayPicker(today, (day) => {
+    view.start = day;
+    savePick(ctx);
+    apply({ byFamily: true });
   });
 
   // Example mode shows the box but never asks the website.
@@ -324,8 +349,8 @@ function render(ctx) {
     h('label', { for: 'weather-town', class: 'field-label' }, t('weather.where')),
     townSelect),
   h('div', { class: 'field' },
-    h('label', { for: 'weather-start', class: 'field-label' }, t('weather.when')),
-    startInput),
+    h('p', { id: 'weather-when', class: 'field-label' }, t('weather.when')),
+    startPicker),
   answerBox,
   action,
   status);

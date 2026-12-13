@@ -12,6 +12,8 @@ export default {
   'weather.town.sila': 'Sila (coast, far west)',
   'weather.town.al-dhafra': 'Somewhere else in Al Dhafra',
   'weather.when': 'First day of the trip',
+  'weather.today': 'Today',
+  'weather.tomorrow': 'Tomorrow',
   'weather.check': 'Check again',
   'weather.checking': 'Getting the forecast...',
   'weather.demo': 'Example mode does not check the forecast.',
