@@ -31,7 +31,11 @@ export default {
   'nav.menu': 'القائمة',
   'nav.tabs': 'مراحل الرحلة',
   'nav.language': 'اللغة',
-  'nav.sources': 'المصادر',
+  'nav.sources': 'الأرقام والمصادر',
+  'numbers.link': 'كيف حسبناها، وكل الأرقام',
+  'numbers.yourPlan': 'خطتكم: كيف حسبناها',
+  'numbers.examplePlan': 'خطة مثال: كيف نحسبها',
+  'numbers.yourTrip': 'رحلتكم بالأرقام',
   'tab.plan': 'الخطة',
   'tab.camp': 'المخيم',
   'tab.result': 'النتيجة',
@@ -331,7 +335,7 @@ export default {
   'region.none': 'لا نخيّم عادةً',
 
   // Sources and delete
-  'sources.lede': 'كل رقم في التطبيق، ومن أين جاء',
+  'sources.lede': 'كل حساب ورقم في التطبيق، ومن أين جاء',
   'sources.checked': 'تاريخ التحقق: {date}',
   'sources.basis.source': 'منقول من المصدر',
   'sources.basis.team choice': 'اختيار الفريق',

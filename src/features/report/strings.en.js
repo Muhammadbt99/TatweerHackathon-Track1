@@ -50,8 +50,13 @@ export default {
   'report.cleared': 'List cleared.',
   'report.privacy': 'Only the area, kinds, amount and date are kept on this phone. Never the landmark. "Delete all my data" removes them.',
 
-  // --- the areas (the weather check's 6 places) ---
-  'report.area.liwa': 'Liwa / Tal Moreeb',
+  // --- the areas (the weather check's places) ---
+  'report.area.liwa': 'Liwa Oasis',
+  'report.area.tal-moreeb': 'Tal Moreeb',
+  'report.area.hameem': 'Hameem',
+  'report.area.ghayathi': 'Ghayathi',
+  'report.area.jebel-dhanna': 'Jebel Dhanna',
+  'report.area.delma': 'Delma Island',
   'report.area.madinat-zayed': 'Madinat Zayed',
   'report.area.ruwais': 'Ruwais',
   'report.area.mirfa': 'Al Mirfa',

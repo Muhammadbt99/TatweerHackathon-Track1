@@ -14,7 +14,11 @@ export default {
   'nav.menu': 'Menu',
   'nav.tabs': 'Parts of the trip',
   'nav.language': 'Language',
-  'nav.sources': 'Sources',
+  'nav.sources': 'Numbers and sources',
+  'numbers.link': 'How we worked it out, and every number',
+  'numbers.yourPlan': 'Your plan: how we worked it out',
+  'numbers.examplePlan': 'An example plan: how we work it out',
+  'numbers.yourTrip': 'Your trip in numbers',
   'tab.plan': 'Plan',
   'tab.camp': 'Camp',
   'tab.result': 'Result',
@@ -284,7 +288,7 @@ export default {
   'region.none': 'We don\'t usually camp',
 
   // Sources and delete
-  'sources.lede': 'Every number in the app, and where it comes from',
+  'sources.lede': 'Every sum and number in the app, and where it comes from',
   'sources.checked': 'Checked {date}',
   'sources.basis.source': 'From the source',
   'sources.basis.team choice': 'Our team\'s choice',

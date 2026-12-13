@@ -7,9 +7,9 @@
 import { LITTER_KINDS } from '../../litter.js';
 import { t, formatDate } from '../../strings.js';
 
-// The areas: the same 6 fixed places as the weather check
+// The areas: the same fixed places as the weather check
 // (src/features/weather/forecast.js TOWNS; a test checks they match).
-export const AREAS = ['liwa', 'madinat-zayed', 'ruwais', 'mirfa', 'sila', 'al-dhafra'];
+export const AREAS = ['liwa', 'tal-moreeb', 'hameem', 'madinat-zayed', 'ghayathi', 'mirfa', 'ruwais', 'jebel-dhanna', 'sila', 'delma', 'al-dhafra'];
 
 // Roughly how much rubbish was there.
 export const AMOUNTS = ['few', 'bag', 'lot'];

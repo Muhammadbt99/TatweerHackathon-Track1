@@ -41,12 +41,20 @@ export const TIMEOUT_MS = 10000;
 
 // Fixed map points, rounded to 2 decimals (about 1 km). Where each one comes
 // from is on the Sources screen (see `sources` in index.js).
+// Camping places first, then towns. Places added on 13 Dec 2026, checked
+// in GeoNames (through Open-Meteo's place search), except Tal
+// Moreeb: Wikipedia, "Moreeb Dune", 22°58′46.8″N 53°47′10.4″E.
 export const TOWNS = [
   { id: 'liwa', lat: 23.13, lon: 53.80 }, // Mezairaa, the main town of Liwa Oasis
+  { id: 'tal-moreeb', lat: 22.98, lon: 53.79 }, // Moreeb Dune: the festival and its camps
+  { id: 'hameem', lat: 22.96, lon: 54.30 }, // Hameem, east of Liwa, at the edge of the sands
   { id: 'madinat-zayed', lat: 23.65, lon: 53.65 },
-  { id: 'ruwais', lat: 24.11, lon: 52.73 },
+  { id: 'ghayathi', lat: 23.84, lon: 52.81 },
   { id: 'mirfa', lat: 24.10, lon: 53.49 }, // Al Mirfa, on the coast
+  { id: 'ruwais', lat: 24.11, lon: 52.73 },
+  { id: 'jebel-dhanna', lat: 24.17, lon: 52.64 }, // beach camping by Jebel Dhanna
   { id: 'sila', lat: 24.08, lon: 51.76 }, // Sila, on the coast in the far west
+  { id: 'delma', lat: 24.49, lon: 52.31 }, // Delma Island
   { id: 'al-dhafra', lat: 23.65, lon: 53.70 }, // the region's own map point
 ];
 
@@ -212,6 +220,12 @@ export function isSavedForecast(saved) {
   if (!towns || typeof towns !== 'object' || Array.isArray(towns)) return false;
   const ids = Object.keys(towns);
   return ids.length > 0 && ids.every((id) => townById(id) !== null && isDays(towns[id]));
+}
+
+// Was it saved with every town in it? A forecast saved before places were
+// added has fewer, so the Plan tab asks again (when there is signal).
+export function hasAllTowns(saved) {
+  return TOWNS.every((town) => Array.isArray(saved?.towns?.[town.id]));
 }
 
 // Was it saved with the wind in it? Every day read by this version has a

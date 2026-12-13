@@ -14,7 +14,7 @@
 // violation form, both from the authorities' own pages, as something the
 // family can use themselves. We have no agreement with any of them.
 //
-// No GPS: the area is picked from a fixed list of 6 places.
+// No GPS: the area is picked from a fixed list of places.
 //
 // Not open before consent: it keeps a short list on this phone (area,
 // kinds, amount, date; never the landmark) under "refillcamp.reports", and

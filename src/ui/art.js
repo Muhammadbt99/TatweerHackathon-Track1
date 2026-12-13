@@ -65,9 +65,25 @@ export function jug(prefix, { x = 0, y = 0, scale = 1, level = 1 } = {}) {
     line(JUG.body, INK.waterDeep, 3.5, 1),
     svg('rect', { x: 35, y: 1, width: 30, height: 17, rx: 4, fill: INK.waterDeep }),
     svg('rect', { x: 31, y: 13, width: 38, height: 7, rx: 3, fill: '#04466f' }),
-    line('M41 5v7', '#fff', 3, 0.5));
+    line('M41 5v7', '#fff', 3, 0.5),
+    // Filling: a stream from a tap above, and bubbles rising (scene.css).
+    svg('g', { class: 'jug-filler', 'aria-hidden': 'true' },
+      svg('path', { class: 'jug-stream', d: 'M50 -70V60', fill: 'none', stroke: '#bfe6fb', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+      svg('g', { class: 'jug-bubbles', fill: '#ffffff', 'fill-opacity': 0.75 },
+        svg('circle', { cx: 34, cy: 190, r: 4 }), svg('circle', { cx: 58, cy: 200, r: 3 }), svg('circle', { cx: 70, cy: 185, r: 2.5 }))));
+  let shown = null;
+  let fillTimer;
   function setLevel(share) {
     const full = Math.min(1, Math.max(0, share));
+    // Water going up (not the first drawing at full): show it filling.
+    if (shown !== null && full > shown + 0.001) {
+      group.classList.remove('is-filling');
+      group.getBoundingClientRect?.(); // restart the animation
+      group.classList.add('is-filling');
+      clearTimeout(fillTimer);
+      fillTimer = setTimeout(() => group.classList.remove('is-filling'), 1800);
+    }
+    shown = full;
     water.style.transform = `translateY(${r1((1 - full) * (JUG.height - JUG.fullY))}px)`;
   }
   setLevel(level);

@@ -35,7 +35,7 @@ import { t, formatNumber, formatDate, languageInfo } from '../../strings.js';
 import {
   TOWNS, HOT_LINE_C, WIND_LINE_KMH, FORECAST_DAYS, FRESH_HOURS, SAVED_KEY, PICK_KEY, townById, townForRegion, dubaiToday,
   tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
-  isSavedForecast, isFresh, hasWind, isSavedPick, addDays,
+  isSavedForecast, isFresh, hasWind, hasAllTowns, isSavedPick, addDays,
 } from './forecast.js';
 import {
   HISTORY_YEARS, MAX_AHEAD_DAYS, getLongRange, tripDays, USUAL_KEY, savedUsual, rememberUsual, usualIsFresh,
@@ -485,7 +485,7 @@ function render(ctx) {
     watchForm(box.closest('form'));
     apply();
     // A young forecast saved by version 2.4.1 has no wind in it: fetch again.
-    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved))) fetchAll();
+    if (!ctx.isDemo && !view.busy && !view.tried && !(saved && isFresh(saved) && hasWind(saved) && hasAllTowns(saved))) fetchAll();
   }, 0);
   return box;
 }
@@ -626,6 +626,56 @@ export default {
       url: 'https://en.wikipedia.org/wiki/Liwa_Oasis',
       where: 'Infobox point "Mezairaa": 23°07′56″N 53°47′48″E (23.13231, 53.79662), rounded. GeoNames "Muzayri‘" (23.1436, 53.7880) is within 1.5 km. The article says Moreeb Dune is "22 kilometres (14 miles) south of Muzayri‘"',
       checked: CHECKED,
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.tal-moreeb.label',
+      valueKey: 'weather.src.tal-moreeb.value',
+      noteKey: 'weather.src.tal-moreeb.note',
+      source: 'Wikipedia: Moreeb Dune',
+      url: 'https://en.wikipedia.org/wiki/Moreeb_Dune',
+      where: 'Infobox: 22°58′46.8″N 53°47′10.4″E (22.979667, 53.786222), rounded',
+      checked: '2026-12-13',
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.hameem.label',
+      valueKey: 'weather.src.hameem.value',
+      noteKey: 'weather.src.hameem.note',
+      source: 'GeoNames (checked with Open-Meteo place search)',
+      url: 'https://www.geonames.org/search.html?q=Hamim&country=AE',
+      where: '"Ḩamīm", Al Dhafra: 22.95805, 54.29721, rounded',
+      checked: '2026-12-13',
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.ghayathi.label',
+      valueKey: 'weather.src.ghayathi.value',
+      noteKey: 'weather.src.ghayathi.note',
+      source: 'GeoNames (checked with Open-Meteo place search)',
+      url: 'https://www.geonames.org/search.html?q=Ghayathi&country=AE',
+      where: '"Ghayathi", Al Dhafra: 23.8425, 52.81, rounded',
+      checked: '2026-12-13',
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.jebel-dhanna.label',
+      valueKey: 'weather.src.jebel-dhanna.value',
+      noteKey: 'weather.src.jebel-dhanna.note',
+      source: 'GeoNames (checked with Open-Meteo place search)',
+      url: 'https://www.geonames.org/search.html?q=Jebel%20Dhanna&country=AE',
+      where: '"Jebel Dhanna", Al Dhafra: 24.1651, 52.642, rounded',
+      checked: '2026-12-13',
+      basis: 'source',
+    },
+    {
+      labelKey: 'weather.src.delma.label',
+      valueKey: 'weather.src.delma.value',
+      noteKey: 'weather.src.delma.note',
+      source: 'GeoNames (checked with Open-Meteo place search)',
+      url: 'https://www.geonames.org/search.html?q=Dalma&country=AE',
+      where: '"Dalma Island" town, Al Dhafra: 24.49049, 52.31183, rounded',
+      checked: '2026-12-13',
       basis: 'source',
     },
     {

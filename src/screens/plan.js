@@ -42,8 +42,9 @@ function planFacts(r) {
   ]);
 }
 
-// "How we worked it out": every step of the sum, with its source.
-function working(plan, r) {
+// "How we worked it out": every step of the sum, with its source. Shown on
+// the Numbers and sources page (src/screens/sources.js), not on the Plan tab.
+export function working(plan, r) {
   const cite = (key) => t(`const.${key}.cite`);
   const row = (words, litres, className) => h('li', { class: className }, h('span', {}, words), h('b', {}, t('common.litres', { n: formatNumber(litres) })));
   return [
@@ -62,7 +63,6 @@ function working(plan, r) {
       refills: formatNumber(r.drinkingJugRefills, 0), refillCost: formatMoney(r.costJugRefillsAED), newJugs: formatMoney(r.costNewJugsAED),
     })),
     h('p', { class: 'hint' }, t('plan.workingPrices', { date: formatDate(CONSTANTS.priceSmallBottle.checked) })),
-    h('a', { class: 'link', href: '#sources' }, t('plan.seeSources')),
   ];
 }
 
@@ -83,7 +83,6 @@ export default {
     const answer = h('div', { class: 'answer', 'aria-live': 'polite' });
     const under = h('div');
     const minimum = h('p', { class: 'minimum' });
-    const workingBody = h('div');
 
     const ongoing = trip && !trip.end;
     // Normal or Hot. No buttons: the forecast sets it (Hot if a trip day is over 30 °C).
@@ -107,7 +106,9 @@ export default {
             trip && !trip.end && button({ id: 'plan-edit-before', label: t('plan.editBefore'), kind: 'quiet', onClick: editBefore }),
           ],
         }),
-        fold({ id: 'plan-working', label: t('plan.workingTitle'), children: workingBody })));
+      ),
+      // Every number and sum is on one page, so the Plan tab stays short.
+      h('a', { id: 'plan-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link'))));
 
     // Reads the form, or gives null if a number is missing or wrong.
     function readPlan() {
@@ -149,7 +150,6 @@ export default {
           h('span', {}, t('plan.litres', { n: formatNumber(r.totalLitres) }))));
       fill(under, planFacts(r));
       minimum.textContent = t(plan.weather === 'hot' ? 'plan.minimumHot' : 'plan.minimum');
-      fill(workingBody, working(plan, r));
       ctx.scene.setPlan(plan, r);
       return { plan, result: r };
     }

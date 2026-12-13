@@ -14,6 +14,7 @@ import { jug, jugDefs, bottle, bottleOutline, BOTTLE, JUG } from '../ui/art.js';
 import { LAND, TIMES, land } from './land.js';
 import { person, familySpots, seated, SEATS } from './people.js';
 import { tent, fire, jugLevels, jugSpots, bottleCounts, bottleSpots } from './camp.js';
+import { animals } from './animals.js';
 
 const TENT = { x: 706, y: 524 };
 const MAX_NIGHT_BOTTLES = 24;
@@ -39,12 +40,12 @@ export function lyingBottle({ x, y, turn, scale }, { outline = false, className 
 export function createScene() {
   const jugLayer = svg('g');
   const family = svg('g');
-  const morning = painting('morning', svg('defs', {}, jugDefs('scenejug')), family, jugLayer);
+  const morning = painting('morning', svg('defs', {}, jugDefs('scenejug')), animals('morning'), family, jugLayer);
   const seats = svg('g');
   const nightBottles = svg('g');
   const night = painting('night', fire(), seats, nightBottles);
   const resultBottles = svg('g');
-  const sunrise = painting('sunrise', resultBottles);
+  const sunrise = painting('sunrise', animals('sunrise'), resultBottles);
 
   const layers = { morning, night, sunrise };
   const root = h('div', { class: 'scene', 'aria-hidden': 'true', dir: 'ltr' },
@@ -80,7 +81,7 @@ export function createScene() {
         const scale = spot.width / JUG.width;
         const one = jug('scenejug', { x: spot.x, y: spot.y, scale, level: levelsBefore[i] ?? 0 });
         const shadow = svg('path', { d: `M${r1(spot.x + spot.width)} ${r1(spot.y + spot.width * 2 - 4)}q${r1(-spot.width * 1.2)} 12 ${r1(-spot.width * 2)} ${r1(spot.width * 0.22)}q${r1(spot.width * 0.7)} -${r1(spot.width * 0.04)} ${r1(spot.width * 2)} -${r1(spot.width * 0.16)}z`, fill: '#6b2a0c', 'fill-opacity': 0.28 });
-        const node = svg('g', {}, shadow, svg('g', { class: i >= before && 'pops', style: { '--i': String(Math.min(12, i - before)) } }, one.group));
+        const node = svg('g', {}, shadow, svg('g', { class: i >= before && 'pops', style: { '--i': String(Math.max(0, Math.min(12, i - before))) } }, one.group));
         return { node, setLevel: one.setLevel, level: levelsBefore[i] ?? 0 };
       });
       jugLayer.replaceChildren(...jugs.map((j) => j.node));

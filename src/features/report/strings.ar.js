@@ -57,8 +57,13 @@ export default {
   'report.cleared': 'مُسحت القائمة.',
   'report.privacy': 'نحفظ على هذا الهاتف المنطقة والأنواع والكمية والتاريخ فقط. ولا نحفظ العلامة المميزة أبدًا. زر «احذف كل بياناتي» يحذفها.',
 
-  // --- the areas (the weather check's 6 places) ---
-  'report.area.liwa': 'ليوا / تل مرعب',
+  // --- the areas (the weather check's places) ---
+  'report.area.liwa': 'واحة ليوا',
+  'report.area.tal-moreeb': 'تل مرعب',
+  'report.area.hameem': 'حميم',
+  'report.area.ghayathi': 'غياثي',
+  'report.area.jebel-dhanna': 'جبل الظنة',
+  'report.area.delma': 'جزيرة دلما',
   'report.area.madinat-zayed': 'مدينة زايد',
   'report.area.ruwais': 'الرويس',
   'report.area.mirfa': 'المرفأ',

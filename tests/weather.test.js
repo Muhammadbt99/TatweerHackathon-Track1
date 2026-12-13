@@ -25,6 +25,8 @@ const fixtureUrl = new URL('./fixtures/open-meteo-liwa-2026-12-08.json', import.
 const fixture = () => JSON.parse(readFileSync(fixtureUrl, 'utf8'));
 const allTownsUrl = new URL('./fixtures/open-meteo-all-towns-2026-12-12.json', import.meta.url);
 const allTowns = () => JSON.parse(readFileSync(allTownsUrl, 'utf8'));
+// The recording was made with the first 6 places (12 Dec 2026), in this order.
+const RECORDED_TOWNS = ['liwa', 'madinat-zayed', 'ruwais', 'mirfa', 'sila', 'al-dhafra'].map((id) => townById(id));
 const liwa = townById('liwa');
 
 // --- the feature ------------------------------------------------------------------
@@ -106,11 +108,13 @@ test('the forecast address sends only the town\'s map point, no personal data', 
   });
   assert.equal(forecastUrl(liwa), 'https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.8&daily=temperature_2m_max%2Cwind_gusts_10m_max&timezone=Asia%2FDubai&forecast_days=16');
   // The all-towns sample answer was saved from exactly this address.
-  assert.equal(forecastUrl(), 'https://api.open-meteo.com/v1/forecast?latitude=23.13%2C23.65%2C24.11%2C24.1%2C24.08%2C23.65&longitude=53.8%2C53.65%2C52.73%2C53.49%2C51.76%2C53.7&daily=temperature_2m_max%2Cwind_gusts_10m_max&timezone=Asia%2FDubai&forecast_days=16');
+  assert.equal(forecastUrl(), 'https://api.open-meteo.com/v1/forecast?latitude=23.13%2C22.98%2C22.96%2C23.65%2C23.84%2C24.1%2C24.11%2C24.17%2C24.08%2C24.49%2C23.65&longitude=53.8%2C53.79%2C54.3%2C53.65%2C52.81%2C53.49%2C52.73%2C52.64%2C51.76%2C52.31%2C53.7&daily=temperature_2m_max%2Cwind_gusts_10m_max&timezone=Asia%2FDubai&forecast_days=16');
 });
 
 test('every town has a fixed map point in Al Dhafra (2 decimals), words and a source row', () => {
-  assert.deepEqual(TOWNS.map((town) => town.id), ['liwa', 'madinat-zayed', 'ruwais', 'mirfa', 'sila', 'al-dhafra']);
+  assert.deepEqual(TOWNS.map((town) => town.id), [
+    'liwa', 'tal-moreeb', 'hameem', 'madinat-zayed', 'ghayathi', 'mirfa', 'ruwais', 'jebel-dhanna', 'sila', 'delma', 'al-dhafra',
+  ]);
   for (const town of TOWNS) {
     for (const value of [town.lat, town.lon]) assert.equal(Math.round(value * 100) / 100, value, `${town.id} is rounded to 2 decimals`);
     assert.ok(town.lat > 22.5 && town.lat < 24.5 && town.lon > 51.5 && town.lon < 55, `${town.id} is in Al Dhafra`);
@@ -173,8 +177,8 @@ test('reads the saved real answer: 16 days of highest temperatures', () => {
 });
 
 test('reads the real all-towns answer: temperatures and the strongest gust of each day', () => {
-  const byTown = parseForecasts(allTowns());
-  assert.deepEqual(Object.keys(byTown), TOWNS.map((town) => town.id));
+  const byTown = parseForecasts(allTowns(), RECORDED_TOWNS);
+  assert.deepEqual(Object.keys(byTown), RECORDED_TOWNS.map((town) => town.id));
   assert.deepEqual(byTown.liwa[0], { date: '2026-12-12', maxC: 23.8, gustKmh: 41.4 });
   assert.deepEqual(byTown.mirfa[8], { date: '2026-12-20', maxC: 20.8, gustKmh: 53.3 });
   // The last day had no numbers at all in this answer: kept as unknown.
@@ -289,12 +293,12 @@ test('the warning names every windy trip day and the strongest gust', () => {
   assert.deepEqual(two.days.map((d) => d.date), ['2026-12-20', '2026-12-21']);
   assert.deepEqual(two.strongest, day('2026-12-20', 53.3));
   // The real answer: Al Mirfa, on the coast, 19-21 Dec.
-  const mirfa = parseForecasts(allTowns()).mirfa;
+  const mirfa = parseForecasts(allTowns(), RECORDED_TOWNS).mirfa;
   const wind = windWarning(tripForecast(mirfa, tripDates('2026-12-19', 3)));
   assert.deepEqual(wind.days.map((d) => d.date), ['2026-12-20', '2026-12-21']);
   assert.equal(wind.strongest.gustKmh, 53.3);
   // Liwa the same days: no gust reaches 50 km/h, so no warning.
-  assert.equal(windWarning(tripForecast(parseForecasts(allTowns()).liwa, tripDates('2026-12-19', 3))), null);
+  assert.equal(windWarning(tripForecast(parseForecasts(allTowns(), RECORDED_TOWNS).liwa, tripDates('2026-12-19', 3))), null);
 });
 
 test('the wind warning is advice only: Normal / Hot is the same with or without wind', () => {
@@ -318,7 +322,7 @@ test('a forecast saved by version 2.4.1 (no wind) is still shown, with no warnin
   assert.equal(windWarning(trip), null);
   assert.equal(chooseWeather(trip).weather, 'normal', 'the temperatures still work');
   // A new forecast has the wind (even when Open-Meteo had no number for a day).
-  const now = { fetchedAt: '2026-12-12T10:00:00.000Z', towns: parseForecasts(allTowns()) };
+  const now = { fetchedAt: '2026-12-12T10:00:00.000Z', towns: parseForecasts(allTowns(), RECORDED_TOWNS) };
   assert.equal(isSavedForecast(now), true);
   assert.equal(hasWind(JSON.parse(JSON.stringify(now))), true, 'null gusts survive saving');
   assert.equal(isSavedForecast({ ...now, towns: { liwa: [{ date: '2026-12-12', maxC: 23.8, gustKmh: 'strong' }] } }), false);

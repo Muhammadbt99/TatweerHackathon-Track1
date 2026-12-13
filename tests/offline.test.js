@@ -66,3 +66,12 @@ describe('the real internet check', async () => {
     assert.equal(asked.options.cache, 'no-store');
   });
 });
+
+describe('more places', async () => {
+  const { hasAllTowns, TOWNS } = await import('../src/features/weather/forecast.js');
+  test('a forecast saved before the new places were added is asked for again', () => {
+    const old = { towns: Object.fromEntries(['liwa', 'madinat-zayed', 'ruwais', 'mirfa', 'sila', 'al-dhafra'].map((id) => [id, []])) };
+    assert.equal(hasAllTowns(old), false);
+    assert.equal(hasAllTowns({ towns: Object.fromEntries(TOWNS.map((town) => [town.id, []])) }), true);
+  });
+});

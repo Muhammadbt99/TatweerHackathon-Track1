@@ -1,10 +1,15 @@
-// Sources (#sources): every number in the app, with a link to where it
-// comes from, where to look in it, and the date we checked.
+// Numbers and sources (#sources): the one page with every number. At the
+// top, the family's own sums (how the plan was worked out, and the trip's
+// rates); then every number in the app, with a link to where it comes from,
+// where to look in it, and the date we checked. The other screens only link
+// here, so they stay short.
 
 import { t, formatNumber, formatMoney, formatDate } from '../strings.js';
 import { CONSTANTS } from '../constants.js';
 import { planWater } from '../plan.js';
 import { h } from '../ui/dom.js';
+import { working } from './plan.js';
+import { tripNumbers } from './result.js';
 
 export const SOURCE_GROUPS = [
   { id: 'water', keys: ['drinkingNormal', 'drinkingHot', 'cooking', 'washing', 'reserve'] },
@@ -58,6 +63,21 @@ const featureItem = (row) => sourceItem({
   row,
 });
 
+// The family's own sums: the plan (theirs, or the example), and the
+// finished trip's numbers.
+function yourNumbers(ctx) {
+  const trip = ctx.state?.trip;
+  const plan = { people: 4, days: 2, weather: 'normal', cooking: true, washing: true, extraLitresPerPersonDay: 0, ...trip?.plan };
+  return [
+    h('section', { id: 'numbers-plan', class: 'source-group numbers-mine' },
+      h('h2', {}, t(trip ? 'numbers.yourPlan' : 'numbers.examplePlan')),
+      working(plan, planWater(plan))),
+    trip?.end && h('section', { id: 'numbers-trip', class: 'source-group numbers-mine' },
+      h('h2', {}, t('numbers.yourTrip')),
+      tripNumbers(trip)),
+  ];
+}
+
 export default {
   id: 'sources',
   time: 'morning',
@@ -73,6 +93,7 @@ export default {
     return [
       h('div', { class: 'sky' }, h('h1', {}, t('nav.sources')), h('p', { class: 'lede' }, t('sources.lede'))),
       h('div', { class: 'panel' },
+        yourNumbers(ctx),
         groupedConstantKeys().map((g) => h('section', { class: 'source-group' },
           h('h2', {}, t(`sources.group.${g.id}`)),
           h('ul', {}, g.keys.map(constantItem)))),

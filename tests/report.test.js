@@ -128,7 +128,7 @@ test('the message has the area, the kinds, the amount, the date and the landmark
     const text = buildMessage(SPOT);
     assert.equal(text, [
       'Rubbish left behind in Al Dhafra',
-      'Where: Liwa / Tal Moreeb',
+      'Where: Liwa Oasis',
       'Near: Behind the big dune, past the second car park',
       'What: Bags, Food packs',
       'How much: About one bag\'s worth',
@@ -139,7 +139,7 @@ test('the message has the area, the kinds, the amount, the date and the landmark
     // No landmark: no "Near:" line, and nothing else goes missing.
     const plain = buildMessage({ ...SPOT, note: '   ' });
     assert.doesNotMatch(plain, /Near:/);
-    for (const part of ['Liwa / Tal Moreeb', 'Bags, Food packs', 'About one bag\'s worth', '12 Dec 2026']) assert.ok(plain.includes(part), part);
+    for (const part of ['Liwa Oasis', 'Bags, Food packs', 'About one bag\'s worth', '12 Dec 2026']) assert.ok(plain.includes(part), part);
   });
 });
 
@@ -159,7 +159,7 @@ test('every area, kind and amount gives a whole message in both languages', asyn
   }
   await inLanguage('ar', () => {
     const text = buildMessage(SPOT);
-    assert.match(text, /ليوا \/ تل مرعب/);
+    assert.match(text, /واحة ليوا/);
     assert.match(text, /12 ديسمبر 2026/);
     assert.match(text, /أكياس، أغلفة طعام/);
   });

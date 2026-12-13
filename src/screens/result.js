@@ -75,6 +75,18 @@ function compareBox(r) {
 }
 
 // "4 people (planned 5), 2 days"
+// The trip's own numbers, for the Numbers and sources page.
+export function tripNumbers(trip) {
+  const r = tripResults(trip);
+  const { scale } = bottleCounts({ expected: oldHabitBottles(r), now: r.bottlesCounted });
+  return [
+    r.beforePerPersonDay !== null && r.nowPerPersonDay !== null && h('p', {}, t('result.rates', { before: formatNumber(r.beforePerPersonDay, 2), now: formatNumber(r.nowPerPersonDay, 2) })),
+    h('p', {}, tripSizeText(r, trip.plan)),
+    h('p', {}, t(r.countSource === 'rubbish' ? 'result.countRubbish' : r.countSource === 'counter' ? 'result.countCounter' : 'result.countMissing'),
+      scale > 1 && ` ${t('result.scale', { n: scale })}`),
+  ];
+}
+
 export function tripSizeText(r, plan) {
   const part = (key, n, planned) => {
     const words = plural(key, n);
@@ -141,15 +153,13 @@ export default {
           id: 'result-more',
           label: t('result.details'),
           children: [
-            r.beforePerPersonDay !== null && r.nowPerPersonDay !== null && h('p', {}, t('result.rates', { before: formatNumber(r.beforePerPersonDay, 2), now: formatNumber(r.nowPerPersonDay, 2) })),
-            h('p', {}, tripSizeText(r, trip.plan)),
-            h('p', {}, t(r.countSource === 'rubbish' ? 'result.countRubbish' : r.countSource === 'counter' ? 'result.countCounter' : 'result.countMissing'),
-              scale > 1 && ` ${t('result.scale', { n: scale })}`),
             button({ id: 'r-change', label: t('result.change'), kind: 'soft', iconName: 'count', onClick: () => finishTrip(ctx) }),
             button({ id: 'r-row', label: t('result.copyRow'), kind: 'soft', iconName: 'copy', onClick: () => copyText(ctx, toCsvRow(trip, r), t('result.rowCopied')) }),
             fold({ id: 'result-preview', label: t('result.preview'), children: h('p', { class: 'preview', dir: 'auto' }, toShareText(trip, r)) }),
           ],
-        })),
+        }),
+        // The rates and how they were counted are on the Numbers page.
+        h('a', { id: 'result-numbers', class: 'link numbers-link', href: '#sources' }, icon('chart'), h('span', {}, t('numbers.link')))),
     ];
   },
 };
