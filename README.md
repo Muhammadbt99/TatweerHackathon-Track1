@@ -22,7 +22,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 |---|---|
 | **What we protect** | Al Dhafra's desert camping areas, and the camels and wildlife that live on them. |
 | **What threatens it** | Rubbish left at camps, including plastic bottles, which are found in the plastic that kills camels. |
-| **What we do** | Lend families a kit (two big refillable jugs, a pump and steel cups) so fewer small bottles reach camp, and help them take every rubbish bag home. The app sizes the order, counts bottles against their last trip, and checks the bags before they drive home. |
+| **What we do** | A shared kit (two big refillable jugs, a pump and steel cups), lent by a group of families or a shop, so fewer small bottles reach camp, and help them take every rubbish bag home. The app sizes the order, counts bottles against their last trip, and checks the bags before they drive home. |
 
 **Others pick rubbish up after the trip. We stop some of it arriving.**
 
@@ -91,7 +91,7 @@ We asked people who live near the camping area or camp there often: "What are th
 
 ## 3. The solution
 
-**The kit:** two 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. We lend it, and it comes back for the next family. The water company refills and checks the jugs.
+**The kit:** two 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. It is shared: a group of families, a shop or a school keeps a few kits and lends them, and each kit comes back for the next family. The water company refills and checks the jugs.
 
 **The app:**
 
@@ -128,7 +128,7 @@ We count real bottles, because published evidence is weak: a river refill statio
 
 - A family that **borrows** a kit saves about AED 36 from the first trip.
 - A family that **buys** a kit is ahead after **3 to 5 trips**.
-- **Lost kits:** we lend to people we know first, with a refundable AED 50 deposit (deposits cut losses in a festival cup study).
+- **Lost kits:** whoever lends the kits can take a refundable AED 50 deposit (deposits cut losses in a festival cup study).
 
 **Known problems**
 
@@ -139,16 +139,17 @@ We count real bottles, because published evidence is weak: a river refill statio
 ## 6. Scalability
 
 - **More families:** each phone does its own maths, so more users cost nothing.
-- **More kits:** ten kits cost about AED 1,100–1,850, and each is used again and again.
+- **More kits:** any group of families or shop can start lending kits. Ten kits cost about AED 1,100–1,850, and each is used again and again.
 - **More places:** beach camping, school trips, sports days and majlis gatherings.
 
 | Route | Why it fits |
 |---|---|
+| Groups of families | Families who camp together share a few kits between them and pass them on |
 | Liwa festival app | Visitors already book camping spots in it, so a booking could offer a kit |
 | Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste |
 | EAD Murshed Youth Rangers (14–17) | Students could look after their school's kits |
 | Schools | A school keeps 2–3 kits and lends them like library books. A teacher who tested the app said it would have stopped their over-packing |
-| Water shops | A shop owner who tested the app wants to use it at the counter to sell the right amount |
+| Water shops | A shop that sells refills can lend kits too. A shop owner who tested the app wants to use it at the counter to sell the right amount |
 
 **What if:** 1,000 families making one trip like our example would use about 60,000 fewer small bottles. We have no agreements with anyone yet.
 
