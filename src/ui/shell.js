@@ -1,6 +1,7 @@
 // The frame around every screen: the scene behind, the name and the menu
 // button at the top, the three tabs at the bottom, and short messages.
 
+import { soundOn, setSoundOn } from './sound.js';
 import { t, availableLanguages, languageInfo, getLanguage } from '../strings.js';
 import { APP_VERSION } from '../constants.js';
 import { h, svg, byId } from './dom.js';
@@ -51,6 +52,7 @@ export function createShell({ ctx, root, onLanguage }) {
           h('div', { class: 'menu-list' },
             // No row for the hidden "count rubbish at a spot" screen: see src/ui/routes.js.
             ctx.features.menuItems.map((item) => row(`feature-${item.screen}`, item.iconName ?? 'chart', t(item.labelKey))),
+            row('sound', soundOn() ? 'sound' : 'mute', t(soundOn() ? 'nav.soundOn' : 'nav.soundOff')),
             row('sources', 'book', t('nav.sources')),
             row('saved', 'lock', t('start.whatSaved')),
             row('delete', 'trash', t('delete.button'), 'is-danger')),
@@ -61,6 +63,7 @@ export function createShell({ ctx, root, onLanguage }) {
       },
     });
     if (choice?.startsWith('feature-')) ctx.go(choice.slice('feature-'.length));
+    else if (choice === 'sound') { setSoundOn(!soundOn()); toast(t(soundOn() ? 'nav.soundNowOn' : 'nav.soundNowOff')); }
     else if (choice === 'sources') ctx.go(choice);
     else if (choice === 'saved') openSaved();
     else if (choice === 'delete') deleteAll();

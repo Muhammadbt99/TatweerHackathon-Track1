@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.8.4';
+const CACHE_VERSION = 'refillcamp-2.9.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -161,6 +161,7 @@ const APP_FILES = [
   './src/ui/send.js',
   './src/ui/sheet.js',
   './src/ui/shell.js',
+  './src/ui/sound.js',
   './src/ui/storage.js',
   './src/ui/tally.js',
 ];

@@ -1,6 +1,7 @@
 // Reading numbers from boxes, and showing red messages next to them.
 // Shared by every screen with a form.
 
+import { play } from './sound.js';
 import { t } from '../strings.js';
 import { byId } from './dom.js';
 
@@ -56,6 +57,7 @@ export function radioValue(form, name) {
 
 // Puts the cursor in the first box with a problem, so it is easy to fix.
 export function focusFirstError(form) {
+  play('oops');
   const bad = form.querySelector('[aria-invalid="true"]');
   if (bad) bad.focus();
 }

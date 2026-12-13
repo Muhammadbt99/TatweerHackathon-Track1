@@ -1,0 +1,73 @@
+// Checks on the first page and the first-trip answer: the first page opens
+// every time the app does, a finished trip fills the next "last trip", and a
+// first-time camper gets their own honest sentence instead of a percentage.
+import { describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createTrip, tripResults, lastTripFromApp } from '../src/trip.js';
+import { planWater } from '../src/plan.js';
+import { pickScreen } from '../src/ui/routes.js';
+import { setLanguage, t } from '../src/strings.js';
+import en from '../src/lang/en.js';
+import ar from '../src/lang/ar.js';
+
+const plan = { people: 4, days: 2, weather: 'normal', cooking: true, washing: true, extraLitresPerPersonDay: 0 };
+function trip({ baseline, end = null, bottles = 6 }) {
+  const made = createTrip({ code: 'RC-4F7K', plan, planResult: planWater(plan), now: '2026-12-12T08:00:00.000Z' });
+  made.baseline = baseline;
+  made.counters = { bottlesOpened: bottles, jugFills: 0 };
+  made.end = end;
+  return made;
+}
+
+describe('the first page on every opening', () => {
+  const finished = trip({ baseline: null, end: { actualPeople: 4, actualDays: 2, bottlesInRubbish: 6 } });
+  test('opening the app shows the first page, even after consent and with a link', () => {
+    for (const link of ['', 'plan', 'camp', 'result', 'history']) {
+      assert.equal(pickScreen(link, { consent: true, trip: finished, extraIds: ['history'], opening: true }), 'start');
+    }
+  });
+  test('sources and open screens still open straight away', () => {
+    assert.equal(pickScreen('sources', { consent: true, trip: finished, opening: true }), 'sources');
+    assert.equal(pickScreen('kits', { consent: true, trip: null, extraIds: ['kits'], openIds: ['kits'], opening: true }), 'kits');
+  });
+  test('after the first page: the link asked for, or the most useful tab', () => {
+    assert.equal(pickScreen('plan', { consent: true, trip: finished }), 'plan');
+    assert.equal(pickScreen('', { consent: true, trip: finished }), 'result');
+    assert.equal(pickScreen('', { consent: true, trip: null }), 'plan');
+  });
+  test('the demo opens straight on its screen', () => {
+    assert.match(readFileSync(new URL('../src/ui/router.js', import.meta.url), 'utf8'), /opening: !ctx\.isDemo/);
+  });
+});
+
+describe('lastTripFromApp', () => {
+  test('a finished trip fills the next last trip with its counted numbers', () => {
+    const done = trip({ baseline: { campRegion: 'liwa' }, end: { actualPeople: 3, actualDays: 2, bottlesInRubbish: 5 } });
+    assert.deepEqual(lastTripFromApp(done), { people: 3, days: 2, bottles: 5, sureness: 'counted', campRegion: 'liwa', otherDrinks: null });
+  });
+  test('no trip, or one not finished: nothing to fill in', () => {
+    assert.equal(lastTripFromApp(null), null);
+    assert.equal(lastTripFromApp(trip({ baseline: null })), null);
+  });
+});
+
+describe('a first camping trip', () => {
+  const first = { people: null, days: null, bottles: null, sureness: 'first', campRegion: null, otherDrinks: null };
+  const end = { actualPeople: 4, actualDays: 2, bottlesInRubbish: 6 };
+  for (const [code, words] of [['en', en], ['ar', ar]]) {
+    test(`${code}: its own sentence, no percentage, and words for every new key`, () => {
+      setLanguage(code);
+      const r = tripResults(trip({ baseline: first, end }));
+      assert.equal(r.changePct, null);
+      assert.equal(r.sentence, t('result.sentenceFirstTrip'));
+      for (const key of ['before.first', 'before.firstHint', 'before.fromApp', 'result.sentenceFirstTrip', 'sureness.first',
+        'start.continue', 'start.lastTrip', 'start.openTrip']) assert.ok(words[key], `${code} ${key}`);
+    });
+  }
+  test('"I don\'t remember" keeps its old sentence', () => {
+    setLanguage('en');
+    const r = tripResults(trip({ baseline: { ...first, sureness: 'forgot' }, end }));
+    assert.equal(r.sentence, t('result.sentenceNoBefore'));
+  });
+});

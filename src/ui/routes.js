@@ -16,12 +16,14 @@ function homeTab(trip) {
 
 // extraIds: screens added by features. openIds: feature screens that work
 // before consent (nothing personal is saved on them, e.g. a demo-day screen
-// or the Team results board).
-export function pickScreen(link, { consent, trip, extraIds = [], openIds = [] }) {
+// or the Team results board). opening: the app has just been opened or
+// reloaded, so the first page (what is saved, the two ticks, the last trip)
+// shows every time, even after consent.
+export function pickScreen(link, { consent, trip, extraIds = [], openIds = [], opening = false }) {
   const wanted = OLD_LINKS[link] ?? HIDDEN[link] ?? link;
   if (wanted === 'sources') return wanted; // judges can read the sources first
   if (openIds.includes(wanted)) return wanted;
-  if (!consent) return 'start';
+  if (!consent || opening) return 'start';
   if (wanted === 'start' || !(SCREEN_IDS.includes(wanted) || extraIds.includes(wanted))) return homeTab(trip);
   return wanted;
 }

@@ -5,7 +5,7 @@
 import { t, plural, formatNumber, formatMoney, formatDate } from '../strings.js';
 import { CONSTANTS, LIMITS } from '../constants.js';
 import { planWater } from '../plan.js';
-import { newTripCode, createTrip } from '../trip.js';
+import { newTripCode, createTrip, lastTripFromApp } from '../trip.js';
 import { jugScale } from '../scene/camp.js';
 import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -182,7 +182,8 @@ export default {
       }
       // The finished trip can't be sent after this, so check first.
       if (trip && !await askSure({ title: t('plan.startNew'), text: t('result.newTripText'), yes: t('result.newTripYes') })) return;
-      const baseline = await askLastTrip(null, t('plan.start'));
+      const fromApp = lastTripFromApp(trip);
+      const baseline = await askLastTrip(fromApp, t('plan.start'), Boolean(fromApp));
       if (!baseline) return; // closed the sheet: no trip yet
       if (trip) ctx.state.pastTrips.push(trip);
       ctx.state.trip = createTrip({ code: uniqueTripCode(ctx), plan: ready.plan, planResult: ready.result });

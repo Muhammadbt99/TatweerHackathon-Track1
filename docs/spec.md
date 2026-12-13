@@ -1,4 +1,4 @@
-# Refill Camp: build spec (version 2.8.4)
+# Refill Camp: build spec (version 2.9.0)
 
 This file says what the app should do. If the code and this page disagree, fix one of them and say so.
 

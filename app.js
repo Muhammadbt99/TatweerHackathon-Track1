@@ -11,6 +11,7 @@
 // Safety rule: text is always put on the page as text, never as HTML
 // (see src/ui/dom.js), so nothing a user types can turn into code.
 
+import { setupSound, listenForTaps } from './src/ui/sound.js';
 import { t } from './src/strings.js';
 import { createStore } from './src/store.js';
 import { createKeyStore } from './src/ui/storage.js';
@@ -73,6 +74,7 @@ const ctx = {
     return ok;
   },
   go: (id) => router.go(id),
+  continueFromStart: () => router.continueFromStart(),
   back: (fallback) => router.back(fallback),
   refresh: () => router.refresh(),
   toast: (text) => shell.toast(text),
@@ -104,6 +106,8 @@ await addFeatureStyles(ctx.features.styles);
 shell.build();
 // Shown inside another page (the demo's phone): hide the scrollbar (base.css).
 if (window.self !== window.top) document.documentElement.classList.add('is-framed');
+setupSound(keys);
+listenForTaps(byId('app'));
 router.start();
 // The app never scrolls sideways. If a phone tries (for example to show a
 // focused box), put it straight back, so the screen can't slide off.

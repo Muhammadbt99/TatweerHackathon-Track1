@@ -65,12 +65,17 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     }
   }
 
-  function route({ moveFocus = true } = {}) {
+  // The link the app was opened with, kept while the first page shows.
+  let afterStart = '';
+  const options = (opening = false) => ({
+    consent: ctx.hasConsent(), trip: ctx.state.trip, opening,
+    extraIds: screens.map((s) => s.id), openIds: screens.filter((s) => s.open).map((s) => s.id),
+  });
+
+  function route({ moveFocus = true, opening = false } = {}) {
     const wanted = location.hash.replace('#', '');
-    const id = pickScreen(wanted, {
-      consent: ctx.hasConsent(), trip: ctx.state.trip,
-      extraIds: screens.map((s) => s.id), openIds: screens.filter((s) => s.open).map((s) => s.id),
-    });
+    const id = pickScreen(wanted, options(opening));
+    if (id === 'start' && wanted !== 'start') afterStart = wanted;
     // Fix the address bar without adding an extra Back step.
     if (id !== wanted) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
     show(id, moveFocus);
@@ -83,7 +88,15 @@ export function createRouter({ ctx, mount, screens, onShow }) {
 
   function start() {
     window.addEventListener('hashchange', () => route());
-    route({ moveFocus: false });
+    // The demo's phones open straight on the screen they show.
+    route({ moveFocus: false, opening: !ctx.isDemo });
+  }
+
+  // From the first page on to where the family was going.
+  function continueFromStart() {
+    const id = pickScreen(afterStart, options());
+    afterStart = '';
+    go(id);
   }
 
   // Back to where the family came from (or the fallback when they came by a link).
@@ -91,5 +104,5 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     go(lastId && lastId !== currentId && lastId !== 'start' ? lastId : fallback);
   }
 
-  return { go, back, start, refresh: () => show(currentId, false), get current() { return currentId; } };
+  return { go, back, start, continueFromStart, refresh: () => show(currentId, false), get current() { return currentId; } };
 }

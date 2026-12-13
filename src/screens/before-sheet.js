@@ -6,19 +6,24 @@ import { t } from '../strings.js';
 import { LIMITS } from '../constants.js';
 import { CAMP_REGIONS } from '../trip.js';
 import { h } from '../ui/dom.js';
-import { button, stepper, choices } from '../ui/components.js';
+import { button, stepper, choices, tickBox } from '../ui/components.js';
 import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError } from '../ui/forms.js';
 import { openSheet } from '../ui/sheet.js';
 
 // Shows the sheet. Ends with the answers, or null if it was closed.
-export function askLastTrip(old, saveLabel) {
+// fromApp: the numbers came from the trip this app saved last time.
+export function askLastTrip(old, saveLabel, fromApp = false) {
   return openSheet({
     title: t('before.title'),
     render: (close) => {
       const people = stepper({ id: 'b-people', label: t('before.people'), value: old?.people, ...LIMITS.people, iconName: 'people' });
       const days = stepper({ id: 'b-days', label: t('before.days'), value: old?.days, ...LIMITS.days, iconName: 'calendar' });
       const bottles = stepper({ id: 'b-bottles', label: t('before.bottles'), value: old?.bottles, ...LIMITS.bottles, maxLength: 4, iconName: 'bottle' });
-      const form = h('form', { id: 'form-before', class: 'stack', novalidate: true },
+      // A first-timer has no last trip: one tick hides the questions.
+      const isFirst = old?.sureness === 'first';
+      const first = tickBox({ id: 'b-first', label: t('before.first'), hint: t('before.firstHint'), checked: isFirst });
+      const questions = h('div', { class: 'stack', hidden: isFirst },
+        fromApp && h('p', { id: 'b-from-app', class: 'hint' }, t('before.fromApp')),
         h('div', { class: 'pair' }, people.root, days.root),
         h('div', {}, bottles.root, h('p', { class: 'hint' }, t('before.bottlesHint'))),
         choices({
@@ -28,9 +33,19 @@ export function askLastTrip(old, saveLabel) {
         choices({
           name: 'region', legend: t('before.campRegion'), value: old?.campRegion, grid: true,
           options: CAMP_REGIONS.map((value) => ({ value, label: t(`region.${value}`) })),
-        }),
+        }));
+      const forgotButton = button({ id: 'b-forgot', label: t('before.forgot'), kind: 'quiet', onClick: forgot });
+      forgotButton.hidden = isFirst;
+      const form = h('form', { id: 'form-before', class: 'stack', novalidate: true },
+        questions,
+        first,
         button({ id: 'b-save', label: saveLabel, type: 'submit', iconEnd: 'arrow' }),
-        button({ id: 'b-forgot', label: t('before.forgot'), kind: 'quiet', onClick: forgot }));
+        forgotButton);
+      const firstBox = first.querySelector('input');
+      firstBox.addEventListener('change', () => {
+        questions.hidden = firstBox.checked;
+        forgotButton.hidden = firstBox.checked;
+      });
 
       const region = () => radioValue(form, 'region');
 
@@ -41,6 +56,10 @@ export function askLastTrip(old, saveLabel) {
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
+        if (firstBox.checked) {
+          close({ people: null, days: null, bottles: null, sureness: 'first', campRegion: null, otherDrinks: null });
+          return;
+        }
         const p = readWholeNumber(people.input, LIMITS.people);
         const d = readWholeNumber(days.input, LIMITS.days);
         const n = readWholeNumber(bottles.input, LIMITS.bottles);

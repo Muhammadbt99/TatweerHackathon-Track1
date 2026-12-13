@@ -1,6 +1,7 @@
 // The Camp tab: a starry night with two big things to tap. Kids use this,
 // so the pictures and the numbers say everything. Every tap is saved.
 
+import { play as playSound } from '../ui/sound.js';
 import { t, plural, formatNumber } from '../strings.js';
 import { tapCounter, localDate, goalProgress } from '../trip.js';
 import { DEMO_TODAY } from '../store.js';
@@ -94,7 +95,7 @@ export default {
       const label = t(c.labelKey);
       const number = h('output', { class: 'tap-number', id: `t-${c.id}`, 'aria-live': 'polite' });
       const art = h('span', { class: 'tap-art' }, c.art());
-      const undo = h('button', { type: 'button', class: 'tap-undo', id: `t-${c.id}-undo`, 'aria-label': t('camp.undoLabel', { label }), on: { click: () => tap(-1) } }, icon('undo'));
+      const undo = h('button', { type: 'button', class: 'tap-undo', id: `t-${c.id}-undo`, 'data-sound': 'own', 'aria-label': t('camp.undoLabel', { label }), on: { click: () => tap(-1) } }, icon('undo'));
 
       function show() {
         const total = trip.counters?.[c.key] ?? 0;
@@ -109,16 +110,18 @@ export default {
           goal.update();
           ctx.scene.setCampBottles({ people: trip.plan?.people ?? 3, bottles: trip.counters.bottlesOpened });
         }
+        if (delta < 0) playSound('undo');
         if (delta > 0) {
           play(art, 'is-tapped');
           play(number, 'is-bumped');
+          playSound(c.key === 'jugFills' ? 'pour' : 'pop');
           // A tiny buzz on phones that can, so you feel the tap.
           try { navigator.vibrate?.(12); } catch { /* not allowed here: fine */ }
         }
       }
       show();
       return h('div', { class: ['tap', `tap-${c.id}`] },
-        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
+        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'data-sound': 'own', 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
           h('span', { class: 'tap-plus', 'aria-hidden': 'true' }, icon('plus')),
           art,
           number,

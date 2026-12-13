@@ -177,7 +177,7 @@ export function tripResults(trip) {
     bottlesAvoided,
     claimHeld,
     aedSavedEstimate,
-    sentence: claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }),
+    sentence: claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld, firstTrip: baseline.sureness === 'first' }),
     countSource,
     bottlesCounted: bottlesNow,
     // The last trip as the family typed it, so the screen can show the raw
@@ -241,10 +241,22 @@ export function goalProgress(trip) {
   return { goal, bottles, state };
 }
 
+// A finished trip in this app is the next trip's "last trip": its counted
+// numbers fill the sheet, so a family never types them twice.
+export function lastTripFromApp(trip) {
+  if (!trip?.end) return null;
+  const r = tripResults(trip);
+  if (r.nowPeople === null || r.nowDays === null || r.bottlesCounted === null) return null;
+  return {
+    people: r.nowPeople, days: r.nowDays, bottles: r.bottlesCounted, sureness: 'counted',
+    campRegion: campRegionOrNull(trip.baseline?.campRegion), otherDrinks: null,
+  };
+}
+
 // One honest sentence about the 50% claim, for every possible case.
-function claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld }) {
+function claimSentence({ hasBefore, hasNow, baseBottles, changePct, claimHeld, firstTrip = false }) {
   if (!hasNow) return t('result.sentenceNoNow');
-  if (!hasBefore) return t('result.sentenceNoBefore');
+  if (!hasBefore) return t(firstTrip ? 'result.sentenceFirstTrip' : 'result.sentenceNoBefore');
   if (baseBottles === 0) return t('result.sentenceZeroBefore');
   if (claimHeld) return t('result.sentenceHeld', { n: Math.abs(changePct) });
   if (changePct < 0) return t('result.sentenceFewer', { n: Math.abs(changePct) });

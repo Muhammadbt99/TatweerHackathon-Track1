@@ -37,10 +37,17 @@
 /* The day buttons: a row you swipe, each day a big tap target. */
 .weather-picker {
   display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity;
-  padding: 0.25rem 0.25rem 0.5rem; margin-inline: -0.25rem; scrollbar-width: none;
+  padding: 0.25rem 0.25rem 0.75rem; margin-inline: -0.25rem;
   overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
 }
-.weather-picker::-webkit-scrollbar { display: none; }
+/* A slim bar under the days, in the app's colours, so it is clear there are more. */
+.weather-picker::-webkit-scrollbar { block-size: 8px; }
+.weather-picker::-webkit-scrollbar-track { background: color-mix(in srgb, var(--line) 30%, transparent); border-radius: 99px; margin-inline: 0.25rem; }
+.weather-picker::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d9782f, #a5461a); border-radius: 99px; border: 0; }
+[data-time="night"] .weather-picker::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #ffcf8a, #ffb95f); }
+@supports not selector(::-webkit-scrollbar) {
+  .weather-picker { scrollbar-width: thin; scrollbar-color: #c0602a var(--line); }
+}
 /* position: relative keeps the hidden radio inside its own day. Without it the
    radio sits off to the side, and tapping a later day scrolled the whole page
    sideways until the screen looked blank. */

@@ -1,6 +1,7 @@
 // "Trip finished": one sheet with two short pages. First the family counts
 // its rubbish by tapping, then it says who came and what it thought.
 
+import { play } from '../ui/sound.js';
 import { t } from '../strings.js';
 import { LIMITS } from '../constants.js';
 import { tripLitter } from '../litter.js';
@@ -120,5 +121,6 @@ export async function finishTrip(ctx) {
   ctx.keys.remove(FINISH_DRAFT);
   trip.end = end;
   ctx.save();
+  play('success');
   ctx.go('result');
 }

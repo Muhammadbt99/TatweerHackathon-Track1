@@ -169,6 +169,18 @@ function dayPicker(today, onPick) {
   });
   const dateField = h('div', { id: 'weather-other', class: 'weather-other', hidden: !other },
     h('label', { for: 'weather-other-date', class: 'field-label' }, t('weather.pickDate')), dateInput);
+  // A mouse wheel moves the days sideways (a trackpad already can). Only while
+  // there is room to move, so the page still scrolls at either end.
+  row.addEventListener('wheel', (event) => {
+    if (event.deltaX !== 0 || event.deltaY === 0 || event.ctrlKey) return;
+    const room = row.scrollWidth - row.clientWidth;
+    const pos = Math.abs(row.scrollLeft); // negative in Arabic (right to left)
+    const forward = event.deltaY > 0;
+    if (room <= 0 || (forward && pos >= room - 1) || (!forward && pos <= 0)) return;
+    event.preventDefault();
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    row.scrollLeft += (rtl ? -1 : 1) * event.deltaY;
+  }, { passive: false });
   // Once on the page, bring the picked day into view inside the row only.
   setTimeout(() => {
     const picked = row.querySelector('input:checked')?.closest('.weather-pick');
