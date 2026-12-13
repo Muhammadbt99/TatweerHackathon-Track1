@@ -11,7 +11,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.16.4 works. Tested by 5 people outside our team and at 1 gathering |
+| Status | Version 2.16.4 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
@@ -118,7 +118,14 @@ We count real bottles, because published evidence is weak: a river refill statio
 
 **One family of 5, 2 days:** 60 small bottles for AED 59.40, or 2 jug refills for AED 23.10.
 
-**Result so far:** we held **1 gathering using the app and jugs**. Very little rubbish was left: only disposable spoons, forks and some disposable cups. We used what we saw to fix gaps in the app. The claim compares against a similar gathering **without** jugs, which we have not held yet, so the 50% claim is **not proven yet**.
+**Result so far: two gatherings.**
+
+| | With the app and jugs | Without the app (3 families) |
+|---|---|---|
+| **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
+| **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
+
+We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count, so the exact 50% is **not measured yet**, but the difference is clear.
 
 ## 5. Feasibility
 
