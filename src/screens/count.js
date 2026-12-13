@@ -116,7 +116,7 @@ export default {
       }
       ctx.keys.remove(DRAFT);
       ctx.refresh();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       ctx.toast(t('count.saved'));
     });
 

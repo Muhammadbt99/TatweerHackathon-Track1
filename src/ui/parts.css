@@ -302,3 +302,10 @@ textarea:focus { border-color: var(--water-ink); }
   .is-entering[data-enter="first"] .panel { animation: rail-in 0.6s var(--settle) backwards; }
 }
 @keyframes rail-in { from { transform: translateX(calc(var(--dir) * 3rem)); opacity: 0; } }
+
+/* Every big tappable card (Camp tab) gives the same soft press as a button. */
+:is(.leave-card, .report-card, .pack-card, .nature-card-link) {
+  transition: transform var(--press), background-color 0.2s ease;
+  touch-action: manipulation; user-select: none;
+}
+:is(.leave-card, .report-card, .pack-card, .nature-card-link):active { transform: scale(0.98); }

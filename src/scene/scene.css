@@ -13,6 +13,9 @@
   overflow: hidden;
   z-index: -1;
   background: #b8481a;
+  /* Its own layer, so scrolling the page never repaints the picture. */
+  contain: strict;
+  will-change: transform;
 }
 /* In Arabic the whole picture is mirrored, so the sun stays away from the words. */
 [dir="rtl"] .scene { transform: scaleX(-1); }

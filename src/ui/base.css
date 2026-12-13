@@ -83,6 +83,8 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
+/* In-page jumps glide; a new screen still starts at the top at once (router.js). */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 :root[data-time="night"] { background: #151a26; }
 body { margin: 0; min-block-size: 100vh; min-block-size: 100svh; overflow-x: hidden; }
 h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }

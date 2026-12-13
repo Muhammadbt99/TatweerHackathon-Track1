@@ -58,7 +58,7 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     document.title = t('common.title', { screen: t(screen.titleKey) });
     onShow(id);
     if (moveFocus) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       heading?.focus({ preventScroll: true }); // so screen readers start here
     }
   }
