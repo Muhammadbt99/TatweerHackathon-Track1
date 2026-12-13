@@ -48,8 +48,9 @@ test('the feature is valid and adds one card to the Camp tab, and no screen', ()
   assert.equal(leave.screens, undefined);
 });
 
-test('5 to 7 items, each with a title and a reason in English and Arabic', () => {
-  assert.ok(ITEMS.length >= 5 && ITEMS.length <= 7, `${ITEMS.length} items`);
+// Short enough to finish while packing up. 8 since the camp study added broken gear.
+test('5 to 8 items, each with a title and a reason in English and Arabic', () => {
+  assert.ok(ITEMS.length >= 5 && ITEMS.length <= 8, `${ITEMS.length} items`);
   for (const item of ITEMS) {
     for (const part of ['item', 'why']) {
       const key = `leave.${part}.${item.id}`;

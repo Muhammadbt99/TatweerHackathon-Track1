@@ -7,9 +7,10 @@
 | **Two gatherings** | Normal one 11–12 Dec, jug one 13–14 Dec | **Our claim:** does the kit cut bottles? | [gathering-test.md](gathering-test.md) | [gathering-results.csv](gathering-results.csv) |
 | **App test**, 6 people | By Mon 14 Dec | Can people use the app without help? (Milestone 3) | [usability-test.md](usability-test.md) | [usability-results.csv](usability-results.csv) |
 | **Survey**, about 10 families | 11–14 Dec | What camping families say. Not a rubbish count. | [survey.md](survey.md) | [survey-results.csv](survey-results.csv) |
+| **Camp rubbish study** (done) | December 2026 | What is left at camp spots: a count at 5 camps, and a "top 3" question | [camp-study.md](camp-study.md) | [camp-study.md](camp-study.md), [litter-counts.csv](litter-counts.csv) |
 | **Family camping trips** (bonus) | 11–18 Dec | Does one family use fewer bottles than on its last trip? | This page | `results.csv`, a copy of [results-template.csv](results-template.csv) |
 
-Also here: [consent.md](consent.md) (what people agree to), [tester-sheet.md](tester-sheet.md) (for families on a trip), [feedback.md](feedback.md) (their own words) and [kit-returns.md](kit-returns.md) (how we record kit lends and what "X of N came back" means). `litter-counts.csv` is not used: we dropped the rubbish count at a camping spot on 10 Dec, because nobody could take us to one.
+Also here: [consent.md](consent.md) (what people agree to), [tester-sheet.md](tester-sheet.md) (for families on a trip), [feedback.md](feedback.md) (their own words) and [kit-returns.md](kit-returns.md) (how we record kit lends and what "X of N came back" means). `litter-counts.csv` holds the camp rubbish study's counts, one row per camp ([camp-study.md](camp-study.md)). We dropped our own team count on 10 Dec, because nobody could take us to a camp; a volunteer did the count instead.
 
 ## Rules for every test
 

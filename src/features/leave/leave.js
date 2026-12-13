@@ -58,6 +58,8 @@ export const ITEMS = [
   // Plastic bags can kill animals that eat them (EAD 2023).
   { id: 'rubbish', sources: ['prosecution-2024', 'ead-2022', 'ead-2023'] },
   // Don't leave food scraps (EAD 2023); look for spilled food (Leave No Trace).
+  // Food containers named too: people who know the area put them 1st in
+  // what they see left at camps (evidence/camp-study.md).
   { id: 'food', sources: ['ead-2023', 'lnt'] },
   // Put the fire out completely (Leave No Trace); deal with charcoal residue
   // safely (EAD 2023). Children were burned by coals hidden under sand
@@ -67,6 +69,11 @@ export const ITEMS = [
   // under sand burned children (doctors 2026). Team choice: no page we read
   // says "don't bury" in those words; this item is our reading of the two.
   { id: 'buried', sources: ['prosecution-2024', 'doctors-2026'] },
+  // Pick up all waste and carry it out (Public Prosecution rule 3). Metal and
+  // broken gear named because people who know the area put "pieces of metal
+  // or parts of equipment like tents" 2nd in what they see left at camps
+  // (evidence/camp-study.md).
+  { id: 'gear', sources: ['prosecution-2024'] },
   // Drive out on existing tracks, not over plants or reptile burrows (EAD).
   { id: 'tracks', sources: ['ead-2022', 'ead-2023'] },
   // Look over the camp spot once more for rubbish and spilled food (Leave No Trace).
