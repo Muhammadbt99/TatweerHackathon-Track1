@@ -164,12 +164,12 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 ## 7. Testing
 
-5 people outside our team tested the app and gave feedback:
+5 testers outside our team tried the app and gave feedback:
 
-- 1 Arab family who went camping recently
-- 1 person who camped in Al Dhafra last year
-- 1 person planning a camping trip to Al Dhafra
-- 2 people who camp, but in Dubai, not Al Dhafra
+- 1 went camping recently
+- 1 camped in Al Dhafra last year
+- 1 is planning a camping trip to Al Dhafra
+- 2 camp in Dubai, not Al Dhafra
 
 **Interview videos:** [interviews/](interviews/)
 
