@@ -59,10 +59,3 @@ This is what people **notice**, not a count. Big or shiny things are easier to r
 
 - **Bottles came 3rd in what people notice, and were about 1 in 7 items in the count.** Two methods, the same picture: bottles matter, but food containers come first.
 - **Bottles are the part a family can cut before the trip starts,** by bringing a big jug instead. Food containers and broken gear can only be picked up after. That is why the app does both: the jug plan cuts bottles, and the "Before you drive home" check now asks about food containers, and metal and broken gear, by name.
-
-## What changed in the app because of this
-
-- **"Before you drive home"** got two new checks, from the top 3 answers:
-  - "Food containers packed in a rubbish bag"
-  - "Tent pegs, metal and broken gear picked up"
-- The rubbish count at the end of a trip already asks for **food packaging** and **other** items, as well as bottles.
