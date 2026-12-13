@@ -79,3 +79,13 @@ describe('a first camping trip', () => {
     assert.equal(r.sentence, t('result.sentenceNoBefore'));
   });
 });
+
+test('a new trip skips the last-trip form when a last trip is already known', async () => {
+  const { hasLastTrip } = await import('../src/screens/plan.js');
+  assert.equal(hasLastTrip({ people: 4, days: 2, bottles: 10, sureness: 'counted' }), true);
+  assert.equal(hasLastTrip({ people: null, days: null, bottles: null, sureness: 'first' }), false);
+  assert.equal(hasLastTrip({ people: null, days: null, bottles: null, sureness: 'forgot' }), false);
+  assert.equal(hasLastTrip(null), false);
+  const code = (await import('node:fs')).readFileSync(new URL('../src/screens/plan.js', import.meta.url), 'utf8');
+  assert.match(code, /const baseline = known \?\? await askLastTrip\(/, 'the form opens only when nothing is known');
+});

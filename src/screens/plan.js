@@ -65,6 +65,9 @@ export function working(plan, r) {
   ];
 }
 
+// A real last trip: numbers typed in or counted (not skipped, not "I don't remember").
+export const hasLastTrip = (baseline) => Number.isInteger(baseline?.bottles) && Number.isInteger(baseline?.people) && Number.isInteger(baseline?.days);
+
 export default {
   id: 'plan',
   time: 'morning',
@@ -184,11 +187,12 @@ export default {
       }
       // No "are you sure" question: the finished trip stays in the trip
       // history, so starting a new one loses nothing.
-      // A finished trip fills it in; otherwise the last answer is kept (for
-      // example "first camping trip"), so the family isn't asked from scratch.
-      // The newest finished trip on this phone (this one or an older one).
+      // The last trip is asked only when the app knows none. If there is a
+      // finished trip on this phone (the newest one), or a last trip the
+      // family already typed in, it is used straight away: no form.
       const fromApp = latestFinishedTrip(trip, ctx.state.pastTrips);
-      const baseline = await askLastTrip(fromApp ?? trip?.baseline ?? null, t('plan.start'), Boolean(fromApp));
+      const known = fromApp ?? (hasLastTrip(trip?.baseline) ? trip.baseline : null);
+      const baseline = known ?? await askLastTrip(trip?.baseline ?? null, t('plan.start'));
       if (!baseline) return; // closed the sheet: no trip yet
       if (trip) ctx.state.pastTrips.push(trip);
       ctx.state.trip = createTrip({ code: uniqueTripCode(ctx), plan: ready.plan, planResult: ready.result });
