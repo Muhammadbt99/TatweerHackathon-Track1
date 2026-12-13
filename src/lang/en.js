@@ -124,6 +124,15 @@ export default {
   'camp.seeResult': 'See the result',
   'camp.emptyTitle': 'Your camp is waiting',
   'camp.emptyButton': 'Plan a trip first',
+  'goal.line.one': 'Goal: at most {n} small bottle',
+  'goal.line.other': 'Goal: at most {n} small bottles',
+  'goal.lineNone': 'Goal: no small bottles',
+  'goal.count': '{n} of {max} so far',
+  'goal.barLabel': 'Small bottles against the goal',
+  'goal.under': 'Going well. Use the jug when you can.',
+  'goal.close': 'Getting close. Try the jug first.',
+  'goal.over': 'Over the goal. Keep counting honestly.',
+  'goal.add': 'Add last trip to see a goal',
 
   // Counting rubbish
   'litter.waterBottles': 'Small water bottles',

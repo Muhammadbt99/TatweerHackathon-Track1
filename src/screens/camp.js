@@ -1,15 +1,16 @@
 // The Camp tab: a starry night with two big things to tap. Kids use this,
 // so the pictures and the numbers say everything. Every tap is saved.
 
-import { t, formatNumber } from '../strings.js';
-import { tapCounter, localDate } from '../trip.js';
+import { t, plural, formatNumber } from '../strings.js';
+import { tapCounter, localDate, goalProgress } from '../trip.js';
 import { DEMO_TODAY } from '../store.js';
-import { h } from '../ui/dom.js';
+import { h, fill } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { button } from '../ui/components.js';
 import { jugPour, bottlePop } from '../scene/tap-art.js';
 import { finishTrip } from './finish-sheet.js';
 import { renderWidgets } from '../ui/features.js';
+import { askLastTrip } from './before-sheet.js';
 
 const COUNTERS = [
   { key: 'jugFills', id: 'jug', labelKey: 'camp.jug', art: jugPour },
@@ -21,6 +22,49 @@ function play(node, className) {
   node.classList.remove(className);
   node.getBoundingClientRect();
   node.classList.add(className);
+}
+
+// The goal line and bar under the counters. It compares only with the
+// family's own last trip, and it never says "done": the goal is a limit to
+// stay under until the trip ends, so even the calm state keeps encouraging.
+// With no last trip number there is no bar, only a way to add one.
+export function goalBox(ctx, trip) {
+  const box = h('div', { class: 'goal-box', id: 'camp-goal' });
+
+  async function addLastTrip() {
+    const baseline = await askLastTrip(trip.baseline, t('before.save'));
+    if (!baseline) return;
+    trip.baseline = baseline;
+    ctx.save();
+    ctx.refresh();
+  }
+
+  function show() {
+    const progress = goalProgress(trip);
+    if (!progress) {
+      box.setAttribute('class', 'goal-box');
+      fill(box, button({ id: 'camp-goal-add', label: t('goal.add'), kind: 'quiet', iconName: 'chart', onClick: addLastTrip }));
+      return;
+    }
+    const { goal, bottles, state } = progress;
+    const max = Math.max(1, goal); // a goal of 0 still needs a bar to draw
+    const share = Math.min(1, bottles / max);
+    const words = t(`goal.${state}`);
+    const line = goal === 0 ? t('goal.lineNone') : plural('goal.line', goal);
+    const count = t('goal.count', { n: formatNumber(bottles, 0), max: formatNumber(goal, 0) });
+    box.setAttribute('class', `goal-box is-${state}`);
+    fill(box,
+      h('p', { class: 'goal-line', id: 'camp-goal-line' }, line),
+      h('div', {
+        class: 'goal-track', id: 'camp-goal-bar', role: 'progressbar', 'aria-label': t('goal.barLabel'),
+        'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': Math.min(bottles, max), 'aria-valuetext': `${count}. ${words}`,
+      }, h('span', { class: 'goal-fill', style: { 'inline-size': `${Math.round(share * 100)}%` } })),
+      h('p', { class: 'goal-note', id: 'camp-goal-note' },
+        h('b', {}, count), ' ', h('span', {}, words)));
+  }
+  show();
+  box.update = show;
+  return box;
 }
 
 export default {
@@ -45,6 +89,7 @@ export default {
     // Example mode uses the example trip's last day.
     const today = () => (ctx.isDemo ? DEMO_TODAY : localDate(new Date().toISOString()));
 
+    const goal = goalBox(ctx, trip);
     const cards = COUNTERS.map((c) => {
       const label = t(c.labelKey);
       const number = h('output', { class: 'tap-number', id: `t-${c.id}`, 'aria-live': 'polite' });
@@ -60,7 +105,10 @@ export default {
         tapCounter(trip, c.key, delta, today());
         ctx.save(); // saved straight away, on every tap
         show();
-        if (c.key === 'bottlesOpened') ctx.scene.setCampBottles({ people: trip.plan?.people ?? 3, bottles: trip.counters.bottlesOpened });
+        if (c.key === 'bottlesOpened') {
+          goal.update();
+          ctx.scene.setCampBottles({ people: trip.plan?.people ?? 3, bottles: trip.counters.bottlesOpened });
+        }
         if (delta > 0) {
           play(art, 'is-tapped');
           play(number, 'is-bumped');
@@ -82,6 +130,7 @@ export default {
       h('div', { class: 'sky' }, h('h1', {}, t('camp.title'))),
       h('div', { class: 'panel is-open' },
         h('div', { class: 'taps' }, cards),
+        goal,
         trip.end
           ? button({ id: 'camp-result', label: t('camp.seeResult'), kind: 'soft', iconEnd: 'arrow', onClick: () => ctx.go('result') })
           : button({ id: 'camp-finish', label: t('camp.finish'), kind: 'soft', iconEnd: 'arrow', onClick: () => finishTrip(ctx) }),
