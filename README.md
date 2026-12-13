@@ -46,11 +46,32 @@ Every number below has its source in [docs/sources.md](docs/sources.md).
 
 **The law leaves bottles out.** The UAE's 2026 single-use plastic ban covers cups, cutlery, plates, straws, foam boxes and bags, but not water bottles.
 
-**Our own count (December 2026).** No one has published what desert camp rubbish is made of, so we checked:
+### Our case study: camp rubbish in Al Dhafra (December 2026)
 
-- **5 camp spots, picked at random from about 12:** about 40 items per camp, and **about 1 in 7 (13.7%) were plastic water bottles or caps**. Most lay within 5 m of the camp, so campers left it. The same range as UAE coastal clean-ups (about 1 in 6).
-- **"Top 3" question** to people who live near or camp there often: 1) food containers, 2) metal and broken gear, 3) plastic water bottles.
-- **Limits:** one volunteer, 5 camps, one visit. The true bottle share could be anywhere from 9% to 19%.
+No one has published what desert camp rubbish is made of, so we checked ourselves, in two ways.
+
+**1. A rubbish count**
+
+| | |
+|---|---|
+| **Where** | Camping area in Al Dhafra |
+| **Who counted** | A volunteer, a friend of the team (not a team member) |
+| **Which camps** | 5 camp spots, picked at random from about 12 passed |
+| **The rule** | Count all rubbish within about 10 m of each camp |
+
+- **About 40 rubbish items per camp** (about 200 in all).
+- **About 1 in 7 items (13.7%) were plastic water bottles or caps.** UAE coastal clean-ups found about 1 in 6.
+- **Most rubbish lay within about 5 m of the camp,** so campers left it; it did not blow in.
+
+**2. A "top 3" question**
+
+We asked people who live near the camping area or camp there often: "What are the top 3 rubbish items you notice at the camp spots?"
+
+1. Food containers
+2. Metal and broken gear, such as tent parts
+3. Plastic water bottles
+
+**Limits:** one volunteer, 5 camps, one visit, so the true bottle share could be anywhere from 9% to 19%. The "top 3" is what people notice, not a count.
 
 **Bottles are a real part of camp rubbish, not most of it, and the one part a family can cut before the trip starts.**
 
