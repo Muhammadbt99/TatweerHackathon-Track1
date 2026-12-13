@@ -66,17 +66,12 @@ export function jug(prefix, { x = 0, y = 0, scale = 1, level = 1 } = {}) {
     svg('rect', { x: 35, y: 1, width: 30, height: 17, rx: 4, fill: INK.waterDeep }),
     svg('rect', { x: 31, y: 13, width: 38, height: 7, rx: 3, fill: '#04466f' }),
     line('M41 5v7', '#fff', 3, 0.5),
-    // Filling (scene.css): a bottle above the jug tips over, the stream runs
-    // from its mouth into the jug, and bubbles rise. The bottle turns round
-    // its mouth (at 50, -62), so the stream always starts at the mouth.
+    // Filling (scene.css): the water rises with a wobble, bubbles come up
+    // and a soft shine passes over the jug. Nothing pours from above.
     svg('g', { class: 'jug-filler', 'aria-hidden': 'true' },
-      svg('path', { class: 'jug-stream', d: 'M50 -60V60', fill: 'none', stroke: '#bfe6fb', 'stroke-width': 9, 'stroke-linecap': 'round' }),
-      svg('g', { transform: 'translate(50 -62)' },
-        svg('g', { class: 'jug-pourer' },
-          // Drawn with its mouth at (0, 0) and its body below it.
-          svg('path', { d: 'M-5 0h10v9c0 3 8 4 8 10v40c0 3-2 5-5 5h-16c-3 0-5-2-5-5V19c0-6 8-7 8-10z', fill: '#a9dbf7', stroke: INK.waterDeep, 'stroke-width': 3, 'stroke-linejoin': 'round' }),
-          svg('rect', { x: -6, y: 4, width: 12, height: 5, rx: 1.5, fill: INK.waterDeep }),
-          svg('path', { d: 'M-6 30h12', stroke: '#fff', 'stroke-width': 3, 'stroke-opacity': 0.6, 'stroke-linecap': 'round' }))),
+      // The clip is on a group that never moves, so the shine stays inside the jug.
+      svg('g', { 'clip-path': `url(#${prefix}-inside)` },
+        svg('path', { class: 'jug-shine', d: 'M30 40h18L28 196H10z', fill: '#ffffff', 'fill-opacity': 0.55 })),
       svg('g', { class: 'jug-bubbles', fill: '#ffffff', 'fill-opacity': 0.75 },
         svg('circle', { cx: 34, cy: 190, r: 4 }), svg('circle', { cx: 58, cy: 200, r: 3 }), svg('circle', { cx: 70, cy: 185, r: 2.5 }))));
   let shown = null;

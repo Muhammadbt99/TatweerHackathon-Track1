@@ -194,20 +194,14 @@
 /* While it fills: water pours in from above, the surface wobbles, bubbles rise. */
 .jug-filler { opacity: 0; pointer-events: none; }
 .is-filling .jug-filler { animation: filler 1.7s ease both calc(var(--i, 0) * 0.15s); }
-.jug-stream { transform-box: fill-box; transform-origin: 50% 0%; }
-.is-filling .jug-stream { animation: stream 1.7s ease both calc(var(--i, 0) * 0.15s); }
-.is-filling .jug-bubbles circle { animation: bubble 1.2s ease-in both calc(var(--i, 0) * 0.15s + 0.3s); }
-.is-filling .jug-bubbles circle:nth-child(2) { animation-delay: calc(var(--i, 0) * 0.15s + 0.55s); }
-.is-filling .jug-bubbles circle:nth-child(3) { animation-delay: calc(var(--i, 0) * 0.15s + 0.8s); }
+.is-filling .jug-shine { animation: shine 1.4s ease-out both calc(var(--i, 0) * 0.15s + 0.2s); }
+.is-filling .jug-bubbles circle { animation: bubble 1.2s ease-in both calc(var(--i, 0) * 0.15s + 0.1s); }
+.is-filling .jug-bubbles circle:nth-child(2) { animation-delay: calc(var(--i, 0) * 0.15s + 0.35s); }
+.is-filling .jug-bubbles circle:nth-child(3) { animation-delay: calc(var(--i, 0) * 0.15s + 0.6s); }
 .is-filling .jug-water ellipse { animation: wobble 0.45s ease-in-out 3 calc(var(--i, 0) * 0.15s); transform-box: fill-box; transform-origin: center; }
 @keyframes filler { 0%, 100% { opacity: 0; } 10%, 80% { opacity: 1; } }
-/* The bottle tips from lying on its side to mouth-down, pours, and tips
-   back. It turns round its mouth (the top middle of its own box). */
-.jug-pourer { transform-box: fill-box; transform-origin: 50% 0%; transform: rotate(-80deg); }
-.is-filling .jug-pourer { animation: pour 1.7s ease-in-out both calc(var(--i, 0) * 0.15s); }
-@keyframes pour { 0%, 100% { transform: rotate(-80deg); } 22%, 78% { transform: rotate(-130deg); } }
-/* The stream starts only once the bottle is tipped, and its tail falls in last. */
-@keyframes stream { 0%, 20% { transform: scaleY(0); } 34%, 76% { transform: scaleY(1); } 92%, 100% { transform: translateY(60px) scaleY(0); } }
+/* The shine sweeps across the jug, inside its outline. */
+@keyframes shine { from { transform: translateX(-40px); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(90px); opacity: 0; } }
 @keyframes bubble { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-110px); opacity: 0; } }
 @keyframes wobble { 50% { transform: scaleX(0.9) translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) {
