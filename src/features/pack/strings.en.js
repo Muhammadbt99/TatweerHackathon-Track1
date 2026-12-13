@@ -19,8 +19,18 @@ export default {
   'pack.hint.cups': 'One for each person on the trip.',
   'pack.item.handle': 'The jug carry handle',
   'pack.item.bags': 'Rubbish bags, to take all your rubbish home',
+  'pack.item.bagsN': 'Rubbish bags: {n}',
+  'pack.hint.bags': 'One for each day, plus one spare.',
   'pack.item.shade': 'A cover or shade for the jugs, away from the sun and parked cars.',
   'pack.reminder': 'Small bottles are not banned. The plan is a minimum plus {pct}% for spills: bring more if you need it.',
+
+  // --- bag in, bag out ---
+  'pack.promise.title': 'Our promise: every bag goes home',
+  'pack.promise.button': 'We promise',
+  'pack.promise.done': 'Promise made. Every bag goes home.',
+  'pack.src.bags.label': 'Rubbish bags to pack',
+  'pack.src.bags.value': '1 per day, plus {v} spare',
+  'pack.src.bags.note': 'Our own rule. We found no published number.',
 
   // --- no trip yet ---
   'pack.emptyTitle': 'No trip yet',

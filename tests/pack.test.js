@@ -46,11 +46,11 @@ const byId = (list, id) => list.find((item) => item.id === id);
 
 // --- the feature itself -----------------------------------------------------------------
 
-test('the packing list is a valid feature with a screen, a menu row and two widgets', () => {
+test('the packing list is a valid feature with a screen, a menu row and widgets', () => {
   assert.deepEqual(featureProblems(pack), []);
   assert.deepEqual(pack.screens.map((s) => s.id), ['pack']);
   assert.deepEqual(pack.menuItems.map((m) => m.screen), ['pack']);
-  assert.equal(pack.campWidgets.length, 1);
+  assert.deepEqual(pack.campWidgets.map((w) => w.id), ['pack-promise', 'pack-camp']);
   assert.equal(pack.planWidgets.length, 1);
 });
 
@@ -73,8 +73,9 @@ test('the list comes from the plan: jugs and litres from planResult, cups from p
   assert.equal(byId(list, 'jugs').vars.litres, CONSTANTS.jugLitres.value);
   assert.equal(byId(list, 'jugs').vars.total, trip.planResult.totalLitres);
   assert.equal(byId(list, 'cups').vars.n, trip.plan.people);
-  // No other numbers: the pump, handle, bags and shade have none.
-  for (const id of ['pump', 'handle', 'bags', 'shade']) assert.deepEqual(byId(list, id).vars, {}, id);
+  // No other numbers: the pump, handle and shade have none. The bags are days + 1.
+  for (const id of ['pump', 'handle', 'shade']) assert.deepEqual(byId(list, id).vars, {}, id);
+  assert.deepEqual(byId(list, 'bags').vars, { n: trip.plan.days + 1 });
 });
 
 test('the words show the plan\'s numbers', () => {
@@ -84,7 +85,7 @@ test('the words show the plan\'s numbers', () => {
   inLanguage('en', () => {
     assert.deepEqual(itemWords(byId(list, 'jugs')), { label: 'Big jugs (18.9 L each), filled: 6', hint: '104.5 L of water in all, from your plan.' });
     assert.equal(itemWords(byId(list, 'cups')).label, 'Steel cups: 5');
-    assert.equal(itemWords(byId(list, 'bags')).hint, null);
+    assert.deepEqual(itemWords(byId(list, 'bags')), { label: 'Rubbish bags: 3', hint: 'One for each day, plus one spare.' });
     assert.match(reminderWords(), /not banned/);
     assert.match(reminderWords(), new RegExp(`${Math.round(CONSTANTS.reserve.value * 100)}% for spills`));
   });

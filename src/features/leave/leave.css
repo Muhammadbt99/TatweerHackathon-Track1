@@ -24,3 +24,10 @@
 .leave-sources h3 { font-size: 1.05rem; margin-block: 1rem 0.25rem; }
 .leave-sources li { display: flex; flex-direction: column; padding-block-end: 0.5rem; }
 .leave-sources .link { min-block-size: 2.5rem; }
+
+/* --- bags in the car (the stepper under the rubbish tick) ---------------- */
+.leave-bags { display: flex; flex-direction: column; gap: 0.5rem; padding-block-end: 0.75rem; padding-inline-start: 2.75rem; }
+.leave-bags-line { font-weight: 600; }
+.leave-bags-stepper { display: flex; align-items: center; gap: 0.75rem; }
+.leave-bags-number { min-inline-size: 2rem; text-align: center; font-size: 1.25rem; font-weight: 700; }
+.leave-bags-thanks { color: var(--water-ink); font-weight: 600; }

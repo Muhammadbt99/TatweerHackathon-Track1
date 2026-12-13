@@ -86,6 +86,7 @@ const APP_FILES = [
   './src/features/order/strings.ar.js',
   './src/features/order/strings.en.js',
   './src/features/order/words.js',
+  './src/features/pack/bags.js',
   './src/features/pack/index.js',
   './src/features/pack/list.js',
   './src/features/pack/pack.css',

@@ -19,6 +19,7 @@ import { openSheet } from '../../ui/sheet.js';
 import { t, formatNumber, formatDate } from '../../strings.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
+import { bagsToPack, loadBags, saveBags, allBagsBack } from '../pack/bags.js';
 import { ITEMS, SOURCES, loadTicks, saveTick, allDone } from './leave.js';
 
 // This feature's words. Keys are written without "leave." so the core
@@ -40,6 +41,36 @@ function sourceList() {
       h('span', { class: 'hint', dir: 'ltr', lang: 'en' }, s.site),
       h('span', { class: 'hint' }, say('checked', { date: formatDate(s.checked) }))))),
     h('p', { class: 'hint' }, say('teamChoice')));
+}
+
+// "Bags in the car: 2 of 3 packed" with a small [-] N [+]. The tick above it
+// stays the family's own call. Nothing here when the trip has no days.
+function bagsStepper(ctx, code) {
+  const packed = bagsToPack(ctx.trip?.plan?.days);
+  if (packed === null) return null;
+  const line = h('p', { class: 'leave-bags-line', 'aria-live': 'polite' });
+  const thanks = h('p', { class: 'leave-bags-thanks', role: 'status' });
+  const minus = h('button', { type: 'button', class: 'stepper-btn', id: 'leave-bags-less', 'aria-label': say('bags.less') }, icon('minus'));
+  const plus = h('button', { type: 'button', class: 'stepper-btn', id: 'leave-bags-more', 'aria-label': say('bags.more') }, icon('plus'));
+  const number = h('output', { class: 'leave-bags-number', id: 'leave-bags-number' });
+  function show() {
+    const { back } = loadBags(ctx.keys, code, packed);
+    number.textContent = formatNumber(back, 0);
+    line.textContent = say('bags.line', { back: formatNumber(back, 0), total: formatNumber(packed, 0) });
+    minus.setAttribute('aria-disabled', String(back <= 0));
+    plus.setAttribute('aria-disabled', String(back >= packed));
+    thanks.textContent = allBagsBack(back, packed) ? say('bags.thanks') : '';
+    thanks.hidden = !thanks.textContent;
+  }
+  function move(delta) {
+    const { back } = loadBags(ctx.keys, code, packed);
+    if (!saveBags(ctx.keys, code, { back: back + delta }, packed)) ctx.toast(say('saveFailed'));
+    show();
+  }
+  minus.addEventListener('click', () => move(-1));
+  plus.addEventListener('click', () => move(1));
+  show();
+  return h('div', { class: 'leave-bags' }, line, h('div', { class: 'leave-bags-stepper' }, minus, number, plus), thanks);
 }
 
 async function openCheck(ctx, code) {
@@ -64,7 +95,7 @@ async function openCheck(ctx, code) {
           }
           showDone();
         });
-        return h('li', {}, box);
+        return h('li', {}, box, item.id === 'rubbish' && bagsStepper(ctx, code));
       }));
       showDone();
       return [h('p', {}, say('intro')), list, done, sourceList()];
