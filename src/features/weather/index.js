@@ -36,7 +36,7 @@ import {
   tripDates, dateProblem, getForecasts, tripForecast, chooseWeather, isHot, roundC, isWindy, roundKmh, windWarning,
   isSavedForecast, isFresh, hasWind, isSavedPick, addDays,
 } from './forecast.js';
-import { HISTORY_YEARS, getLongRange, tripDays } from './history.js';
+import { HISTORY_YEARS, MAX_AHEAD_DAYS, getLongRange, tripDays } from './history.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 
@@ -157,7 +157,7 @@ function dayPicker(today, onPick) {
       }),
       h('span', { class: 'weather-pick-face' }, icon('calendar'), h('span', { class: 'weather-pick-top' }, t('weather.otherDate')))));
   const dateInput = h('input', {
-    id: 'weather-other-date', type: 'date', min: addDays(last, 1), form: 'weather-none',
+    id: 'weather-other-date', type: 'date', min: addDays(last, 1), max: addDays(today, MAX_AHEAD_DAYS), form: 'weather-none',
     value: other ? view.start : '',
     on: { keydown: noEnter, change: (event) => { if (event.target.value) onPick(event.target.value); } },
   });
@@ -279,7 +279,8 @@ function trip(ctx) {
   const plan = ctx.planForm.read();
   if (!plan) return { problem: 'noPlan' };
   const problem = dateProblem(view.start, dubaiToday());
-  if (problem === 'tooFar') return usualTrip(ctx, plan); // too far for a forecast: past years
+  if (problem === 'tooFar' && view.start > addDays(dubaiToday(), MAX_AHEAD_DAYS)) return { problem: 'tooFarAhead' };
+  if (problem === 'tooFar') return usualTrip(ctx, plan); // too far for a forecast: the long-range estimate
   if (problem) return { problem };
   const saved = savedForecast(ctx);
   const forecast = saved?.towns?.[view.town];
@@ -334,7 +335,7 @@ function apply({ byFamily = false } = {}) {
     if (now.choice.weather) ctx.planForm.setWeather(now.choice.weather);
     view.picked = now.choice.weather;
   }
-  const problemVars = { n: FORECAST_DAYS, date: view.start ? formatDate(view.start) : '' };
+  const problemVars = { n: FORECAST_DAYS, date: view.start ? formatDate(view.start) : '', last: formatDate(addDays(dubaiToday(), MAX_AHEAD_DAYS)) };
   answerBox.replaceChildren(...[
     view.busy && !now.shown && h('p', { class: 'hint' }, t('weather.checking')),
     view.usualBusy && !now.shown && h('p', { class: 'hint' }, t('weather.checkingUsual')),

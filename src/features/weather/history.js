@@ -14,6 +14,9 @@ import { addDays } from './forecast.js';
 export const SEASONAL_URL = 'https://seasonal-api.open-meteo.com/v1/seasonal';
 export const HISTORY_URL = 'https://archive-api.open-meteo.com/v1/archive';
 
+// Team choice: a trip can start at most this many days ahead (about 2 months).
+export const MAX_AHEAD_DAYS = 60;
+
 // Team choice: 5 years smooths out one odd year and is still recent.
 export const HISTORY_YEARS = 5;
 // A day needs at least this many past years with a number.

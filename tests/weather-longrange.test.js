@@ -1,8 +1,9 @@
 // Weather for trips too far ahead for a forecast: the long-range model, then past years.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
-  yearsBack, seasonalUrl, historyUrl, modelDays, pastDays, tripDays, getLongRange, HISTORY_YEARS, MIN_RUNS,
+  MAX_AHEAD_DAYS, yearsBack, seasonalUrl, historyUrl, modelDays, pastDays, tripDays, getLongRange, HISTORY_YEARS, MIN_RUNS,
 } from '../src/features/weather/history.js';
 
 const town = { id: 'liwa', lat: 23.14, lon: 53.79 };
@@ -86,4 +87,11 @@ describe('asking', () => {
     const result = await getLongRange(town, dates, { fetchFn: async () => { throw new Error('down'); }, isOnline: () => true });
     assert.deepEqual(result, { ok: false, problem: 'offline' });
   });
+});
+
+test('trips can start at most about 2 months ahead (the date box says so too)', () => {
+  assert.equal(MAX_AHEAD_DAYS, 60);
+  const code = readFileSync(new URL('../src/features/weather/index.js', import.meta.url), 'utf8');
+  assert.match(code, /max: addDays\(today, MAX_AHEAD_DAYS\)/);
+  assert.match(code, /problem: 'tooFarAhead'/);
 });
