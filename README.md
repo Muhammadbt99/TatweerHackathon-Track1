@@ -169,7 +169,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 - 1 went camping recently
 - 1 camped in Al Dhafra last year
 - 1 is planning a camping trip to Al Dhafra
-- 2 camp in Dubai, not Al Dhafra
+- 2 camped in Dubai, not Al Dhafra
 
 **Interview videos:** [interviews/](interviews/)
 
