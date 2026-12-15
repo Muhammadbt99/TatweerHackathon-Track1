@@ -11,7 +11,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.18.3 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
+| Status | Version 2.18.4 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
@@ -43,7 +43,7 @@ Every number below has its source in [docs/sources.md](docs/sources.md).
 - A Liwa camp owner hired 60 people for two weeks to clear "piles of trash" left by campers (CNN, 2022).
 - Of 25 news and official reports about Al Dhafra (2022–26), 9 mention rubbish left at camps.
 
-**It harms camels.** Over 300 of more than 30,000 camels examined since 2008 died from plastic. The plastic includes "parts of plastic bottles and caps", and the study names campers as a source (Wernery and others, 2021).
+**It harms camels.** 300 of more than 30,000 camels examined since 2008 died from rubbish they swallowed, mostly plastic bags and ropes. The plastic includes "parts of plastic bottles and caps", and the study names campers as a source (Wernery and others, 2021).
 
 **The law leaves bottles out.** The UAE's 2026 single-use plastic ban covers cups, cutlery, plates, straws, foam boxes and bags, but not water bottles.
 

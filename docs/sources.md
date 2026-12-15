@@ -44,7 +44,7 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 |---|---|
 | Plastic in camels' stomachs includes "parts of plastic bottles and caps" (mostly bags and rope). | Wernery and others (2021), *Journal of Camel Practice and Research* 28(1), 53–58, page 54: <https://www.camelsandcamelids.com/uploads/journal-manuscript/PG%20053-058%20Fatalities%20in%20dromedary.pdf> |
 | "Desert recreation from campers, hunters, and falconers are responsible for significant loss of plastic waste." | Same paper |
-| Over 300 of more than 30,000 camels examined since 2008 died from plastic (about 1%). | Same paper; Eriksen and others (2021), *Journal of Arid Environments* 185: <https://doi.org/10.1016/j.jaridenv.2020.104374> |
+| 300 of more than 30,000 camels examined since 2008 died from rubbish they swallowed, mostly plastic bags and ropes (about 1%). | Same paper; Eriksen and others (2021), *Journal of Arid Environments* 185: <https://doi.org/10.1016/j.jaridenv.2020.104374> |
 
 ## The law
 

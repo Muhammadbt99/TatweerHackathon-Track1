@@ -65,7 +65,7 @@ export default {
   'nav.soundOff': 'Sounds: off (tap to turn on)',
   'nav.soundNowOn': 'Sounds on',
   'nav.soundNowOff': 'Sounds off',
-  'offline.bar': 'Offline mode: weather may be out of date',
+  'offline.bar': 'No internet: the app still works offline',
   'offline.back': 'Back online',
   'start.needBoth': 'Please tick both boxes to start.',
   'start.whatSaved': 'What is saved',

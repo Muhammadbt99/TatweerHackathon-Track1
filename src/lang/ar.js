@@ -82,7 +82,7 @@ export default {
   'nav.soundOff': 'الأصوات: متوقفة (اضغطوا لتشغيلها)',
   'nav.soundNowOn': 'الأصوات تعمل',
   'nav.soundNowOff': 'الأصوات متوقفة',
-  'offline.bar': 'بدون إنترنت: قد لا يكون الطقس حديثًا',
+  'offline.bar': 'لا يوجد إنترنت: التطبيق يعمل دون اتصال',
   'offline.back': 'عاد الاتصال بالإنترنت',
   'start.needBoth': 'يُرجى وضع علامة في المربعين للبدء.',
   'start.whatSaved': 'ما الذي يُحفظ',
