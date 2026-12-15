@@ -180,7 +180,6 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 | Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone |
 | Picking the first day of the trip was fiddly | 7 big day buttons plus "Other date", and the weather forecast loads by itself |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly |
-| At the gathering with the app, only disposable spoons, forks and cups were left | "Before you drive home" got a photo of the clean camp spot and help with where to drop the bags |
 
 ## 8. Run it yourself
 
