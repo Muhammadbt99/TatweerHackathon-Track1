@@ -171,7 +171,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 - 1 is planning a camping trip to Al Dhafra
 - 2 camped in Dubai, not Al Dhafra
 
-**Interview videos:** [interviews/](interviews/)
+**Interview videos** (each tester using the app on a video call, names hidden): [interviews folder](interviews/)
 
 ## 8. Run it yourself
 
