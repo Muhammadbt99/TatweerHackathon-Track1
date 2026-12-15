@@ -173,6 +173,15 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 **Interview videos** (each tester using the app on a video call, names hidden): [interviews folder](interviews/)
 
+**What we learned, and what we changed**
+
+| What we saw | What we changed |
+|---|---|
+| Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone |
+| Picking the first day of the trip was fiddly | 7 big day buttons plus "Other date", and the weather forecast loads by itself |
+| The rubbish report was too long | It is much shorter and opens WhatsApp directly |
+| At the gathering with the app, only disposable spoons, forks and cups were left | "Before you drive home" got a photo of the clean camp spot and help with where to drop the bags |
+
 ## 8. Run it yourself
 
 1. **Download it:** click the green **Code** button at the top of this page, then **Download ZIP**, and unzip it. Or, with Git:
