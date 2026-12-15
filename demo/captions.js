@@ -40,28 +40,30 @@ export const CAPTIONS = {
     'scene.camp.text': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Jug fills so far: {fills}. Small bottles: {opened}. A bar shows the goal from their last trip.',
     'scene.camp.plain': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Every tap is saved, even with no signal.',
 
+    'scene.pack.title': 'Pack the kit',
+    'scene.pack.text': 'Before leaving home, a packing list made from the plan: the big jugs, the pump, a steel cup for each person, a rubbish bag for each day, and shade for the jugs.',
+
+    'scene.leave.title': 'Before you drive home',
+    'scene.leave.text': 'A last check: every rubbish bag in the car, fire out, nothing buried. It shows where to drop the bags and the AED 1,000 fine for throwing rubbish from a car, and takes a photo of the clean spot.',
+
+    'scene.emergency.title': 'Emergency numbers',
+    'scene.emergency.text': 'One tap to call police 999, ambulance 998 or fire 997, plus search and rescue and roadside help. The page opens with no internet; the call needs phone signal.',
+
+    'scene.kits.title': 'Kit library',
+    'scene.kits.text': 'A group of families or a shop that lends kits sees each kit, who has it, the deposits held and any kit that came back broken. These kits are made-up examples.',
+
     'scene.report.title': 'Report a rubbish spot',
     'scene.report.text': 'Saw rubbish left at a camp spot? Pick the area, the kind and how much. The app writes a short message, and the family sends it themselves. No photo, no location.',
 
     'scene.result.title': 'See the result',
-    'scene.result.text': '{pct} fewer small water bottles than the family\'s last trip, counted per person per day. The goal is at least 50% fewer.',
-    'scene.result.plain': 'The app compares this trip with the family\'s last trip, per person per day. The goal is at least 50% fewer small water bottles.',
+    'scene.result.text': '{pct} fewer small water bottles than the family\'s last trip, counted per person per day. The goal is at least 50% fewer. Badges show what they did, like taking every bag home.',
+    'scene.result.plain': 'The app compares this trip with the family\'s last trip, per person per day. The goal is at least 50% fewer small water bottles. Badges show what they did, like taking every bag home.',
 
-    'scene.plastic.title': 'Plastic saved',
-    'scene.plastic.text': 'That is {fewer} fewer small bottles than the old habit. The Result tab also shows it as grams of plastic the family did not throw away.',
-    'scene.plastic.plain': 'The Result tab shows the bottles the family did not use as grams of plastic they did not throw away.',
 
-    'scene.station.title': 'Refill station counter',
-    'scene.station.text': 'At our stall we tap once for each big jug poured out. Jugs so far: {jugs}. That is {litres} litres, the same water as {bottles} small bottles.',
-    'scene.station.plain': 'At our stall we tap once for each big jug poured out. The screen shows the litres, and the same water as small bottles.',
 
-    'scene.avalanche.title': 'Bottle Avalanche',
-    'scene.avalanche.text': 'How many small plastic bottles would a family drink on one trip? Pick the people and days, and watch them pile up.',
 
     'scene.nature.title': 'What we protect',
     'scene.nature.text': 'Camels, Arabian oryx, sea turtles and dugongs live in Al Dhafra. The app shows how plastic left behind harms them, with a source for every fact.',
-    'scene.board.title': 'Team results',
-    'scene.board.text': 'Every test result in one place: only numbers, no names. The rows here are made-up examples. Real results are added after each test.',
 
     'scene.try.title': 'Try it on your phone',
     'scene.try.text': 'Scan the code to open Refill Camp. It works offline, in English and Arabic, and a family\'s numbers stay on their own phone.',
@@ -94,28 +96,30 @@ export const CAPTIONS = {
     'scene.camp.text': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. التعبئات حتى الآن: {fills}. العبوات الصغيرة: {opened}. وشريطٌ يُظهر الهدف من رحلتهم السابقة.',
     'scene.camp.plain': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. تُحفظ كل ضغطة، حتى بلا شبكة.',
 
+    'scene.pack.title': 'جهّزوا العُدّة',
+    'scene.pack.text': 'قبل الخروج من البيت، قائمة تجهيز من الخطة: الجالونات الكبيرة، والمضخة، وكوب معدني لكل شخص، وكيس قمامة لكل يوم، وغطاء يحمي الجالونات من الشمس.',
+
+    'scene.leave.title': 'قبل أن تعودوا إلى البيت',
+    'scene.leave.text': 'فحص أخير: كل أكياس القمامة في السيارة، والنار مطفأة، ولا شيء مدفون. يبيّن أين تضعون الأكياس، وغرامة 1,000\u00A0درهم لرمي القمامة من السيارة، ويلتقط صورة للمكان نظيفًا.',
+
+    'scene.emergency.title': 'أرقام الطوارئ',
+    'scene.emergency.text': 'بضغطة واحدة اتصلوا بالشرطة 999 أو الإسعاف 998 أو الدفاع المدني 997، وكذلك البحث والإنقاذ والمساعدة على الطريق. تفتح الصفحة بلا إنترنت، أما الاتصال فيحتاج شبكة الهاتف.',
+
+    'scene.kits.title': 'إعارة العُدد',
+    'scene.kits.text': 'مجموعة العائلات أو المتجر الذي يعير العُدد يرى كل عُدّة ومن معه، والتأمينات المحفوظة، وأي عُدّة عادت مكسورة. هذه العُدد أمثلة مختلَقة.',
+
     'scene.report.title': 'الإبلاغ عن مكان فيه قمامة',
     'scene.report.text': 'رأيتم قمامة متروكة في مكان تخييم؟ اختاروا المنطقة ونوع القمامة وكميتها. يكتب التطبيق رسالة قصيرة، وترسلونها بأنفسكم. بلا صورة وبلا موقع.',
 
     'scene.result.title': 'النتيجة',
-    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل.',
-    'scene.result.plain': 'يقارن التطبيق هذه الرحلة برحلة العائلة السابقة، لكل شخص في اليوم. الهدف: عبوات ماء صغيرة أقل بنسبة 50% على الأقل.',
+    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل. وتُظهر الأوسمة ما فعلته العائلة، مثل إعادة كل الأكياس إلى البيت.',
+    'scene.result.plain': 'يقارن التطبيق هذه الرحلة برحلة العائلة السابقة، لكل شخص في اليوم. الهدف: عبوات ماء صغيرة أقل بنسبة 50% على الأقل. وتُظهر الأوسمة ما فعلته العائلة، مثل إعادة كل الأكياس إلى البيت.',
 
-    'scene.plastic.title': 'بلاستيك أقل',
-    'scene.plastic.text': 'أي {fewer} عبوة صغيرة أقل من العادة السابقة. وتعرضها شاشة النتيجة أيضًا بالغرامات: وزن البلاستيك الذي لم ترمه العائلة.',
-    'scene.plastic.plain': 'تعرض شاشة النتيجة العبوات التي تجنّبتها العائلة بالغرامات: وزن البلاستيك الذي لم ترمه.',
 
-    'scene.station.title': 'عدّاد محطة التعبئة',
-    'scene.station.text': 'في ركننا نضغط مرة لكل جالون كبير نفرّغه. الجالونات حتى الآن: {jugs}. أي {litres}\u00A0لتر، وهو ماء {bottles} عبوة صغيرة.',
-    'scene.station.plain': 'في ركننا نضغط مرة لكل جالون كبير نفرّغه. تعرض الشاشة اللترات، والماء نفسه بعدد العبوات الصغيرة.',
 
-    'scene.avalanche.title': 'سيل العبوات',
-    'scene.avalanche.text': 'كم عبوة ماء بلاستيكية صغيرة ستشرب عائلة في رحلة واحدة؟ اختاروا عدد الأشخاص والأيام، وشاهدوها تتكدّس.',
 
     'scene.nature.title': 'ما نحميه',
     'scene.nature.text': 'تعيش في منطقة الظفرة الإبل والمها العربي والسلاحف البحرية والأطوم. يعرض التطبيق كيف يؤذيها البلاستيك المتروك، مع مصدر لكل معلومة.',
-    'scene.board.title': 'نتائج الفريق',
-    'scene.board.text': 'كل نتائج تجاربنا في مكان واحد: أرقام فقط، بلا أسماء. السطور هنا أمثلة مختلَقة للتوضيح، وتُضاف النتائج الحقيقية بعد كل تجربة.',
 
     'scene.try.title': 'جرّبوه على هواتفكم',
     'scene.try.text': 'امسحوا الرمز لفتح Refill Camp. يعمل بلا إنترنت، بالعربية والإنجليزية، وتبقى أرقام العائلة على هاتفها.',

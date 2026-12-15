@@ -135,9 +135,9 @@ test('the words fill in the numbers, or fall back to the plain words', () => {
   assert.equal(say('ar', 'ui.step', { n: 3, total: 10 }), 'الخطوة 3 من 10');
   assert.equal(say('en', 'ui.step', { n: 3 }), null, 'a missing number gives null');
   assert.equal(say('en', 'no.such.key'), null);
-  const full = sceneText('en', 'station', { jugs: '2', litres: '37.8', bottles: '75' });
-  assert.match(full, /Jugs so far: 2\. That is 37\.8 litres, the same water as 75 small bottles\./);
-  assert.equal(sceneText('en', 'station', { jugs: '2' }), CAPTIONS.en['scene.station.plain']);
+  const full = sceneText('en', 'camp', { fills: '3', opened: '1' });
+  assert.match(full, /Jug fills so far: 3\. Small bottles: 1\./);
+  assert.equal(sceneText('en', 'camp', { fills: '3' }), CAPTIONS.en['scene.camp.plain']);
   assert.equal(sceneText('ar', 'report'), CAPTIONS.ar['scene.report.text']);
 });
 

@@ -2,11 +2,11 @@
 //
 // A QR code made on a laptop running the app at localhost would hold
 // "http://localhost:8090/...", which no other phone can open. So on a local
-// address we use the public one (GitHub Pages) instead. Anywhere else (the
+// address we use the public one (track1.technebula.org) instead. Anywhere else (the
 // public site, or another host the team moves to) the page's own address
 // is right.
 
-export const PUBLIC_URL = 'https://muhammadbt99.github.io/TatweerHackathon-Track1/';
+export const PUBLIC_URL = 'https://track1.technebula.org/';
 
 const LOCAL = /^(localhost|127(\.\d+){3}|\[::1\]|.+\.localhost|.+\.test)$/i;
 

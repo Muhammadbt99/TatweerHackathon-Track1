@@ -12,7 +12,9 @@
 //
 // Safety: the app always runs with ?demo=1 (example data, never saved or
 // sent), and the demo only presses the buttons in SAFE_TARGETS. Nothing
-// that sends, shares, prints, copies or opens a sheet is ever pressed.
+// that sends, shares, prints or copies is ever pressed. The one sheet it
+// opens is "Before you drive home": only tick boxes, kept in memory in
+// example mode, and it closes by itself when the next scene starts.
 
 export const DEFAULT_SECONDS = 8;
 
@@ -20,11 +22,16 @@ export const STEP_KINDS = ['tap', 'tick', 'scroll', 'wait'];
 
 // The only things the demo may press in the app.
 export const SAFE_TARGETS = [
+  '#pack-jugs',
+  '#pack-pump',
+  '#pack-cups',
   '#t-jug-add',
   '#t-bottle-add',
-  '#station-add-jug',
-  '#station-add-cup',
-  '#av-show',
+  '#leave-open',
+  '#leave-rubbish',
+  '#leave-food',
+  '#leave-fire',
+  '#leave-buried',
   'input[name="report-area"][value="liwa"]',
   '#report-kind-waterBottles',
   '#report-kind-bags',
@@ -59,6 +66,20 @@ export const SCENES = [
     read: { places: { from: '#weather-town option', as: 'count' } },
   },
   {
+    id: 'pack',
+    hash: 'pack',
+    seconds: 9,
+    steps: [
+      { do: 'scroll', to: 'top' },
+      { do: 'wait', ms: 1200 },
+      { do: 'tick', target: '#pack-jugs' },
+      { do: 'wait', ms: 700 },
+      { do: 'tick', target: '#pack-pump' },
+      { do: 'wait', ms: 700 },
+      { do: 'tick', target: '#pack-cups' },
+    ],
+  },
+  {
     id: 'camp',
     hash: 'camp',
     seconds: 9,
@@ -73,6 +94,43 @@ export const SCENES = [
       fills: { from: '#t-jug', as: 'number' },
       opened: { from: '#t-bottle', as: 'number' },
     },
+  },
+  {
+    id: 'leave',
+    hash: 'camp',
+    seconds: 12,
+    steps: [
+      { do: 'scroll', to: '#leave-open' },
+      { do: 'wait', ms: 1000 },
+      { do: 'tap', target: '#leave-open', times: 1 },
+      { do: 'wait', ms: 1500 },
+      { do: 'tick', target: '#leave-rubbish' },
+      { do: 'wait', ms: 1200 },
+      { do: 'tick', target: '#leave-food' },
+      { do: 'wait', ms: 700 },
+      { do: 'tick', target: '#leave-fire' },
+      { do: 'wait', ms: 700 },
+      { do: 'tick', target: '#leave-buried' },
+    ],
+  },
+  {
+    id: 'emergency',
+    hash: 'emergency',
+    seconds: 8,
+    steps: [{ do: 'scroll', to: 'top' }],
+  },
+  {
+    id: 'result',
+    hash: 'result',
+    seconds: 10,
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 2500 }, { do: 'scroll', to: '#leave-result' }],
+    read: { pct: { from: '.sky .giant', as: 'text' } },
+  },
+  {
+    id: 'kits',
+    hash: 'kits',
+    seconds: 9,
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 2000 }, { do: 'scroll', to: '#kit-K-01' }],
   },
   {
     id: 'report',
@@ -91,52 +149,6 @@ export const SCENES = [
       { do: 'wait', ms: 500 },
       { do: 'scroll', to: '.report-preview' },
     ],
-  },
-  {
-    id: 'result',
-    hash: 'result',
-    seconds: 8,
-    steps: [{ do: 'scroll', to: 'top' }],
-    read: { pct: { from: '.sky .giant', as: 'text' } },
-  },
-  {
-    id: 'plastic',
-    hash: 'result',
-    seconds: 8,
-    steps: [{ do: 'wait', ms: 500 }, { do: 'scroll', to: '#plastic-saved' }],
-    read: { fewer: { from: '.panel .facts .fact strong', as: 'number' } },
-  },
-  {
-    id: 'station',
-    hash: 'station',
-    seconds: 9,
-    steps: [
-      { do: 'scroll', to: 'top' },
-      { do: 'wait', ms: 1000 },
-      { do: 'scroll', to: '#station-board' },
-      { do: 'tap', target: '#station-add-jug', times: 2, gap: 1100 },
-      { do: 'wait', ms: 500 },
-      { do: 'tap', target: '#station-add-cup', times: 3, gap: 500 },
-    ],
-    read: {
-      jugs: { from: '#station-jugs', as: 'number' },
-      litres: { from: '#station-litres', as: 'number' },
-      bottles: { from: '#station-bottles', as: 'number' },
-    },
-  },
-  {
-    id: 'avalanche',
-    hash: 'avalanche',
-    // The show itself takes about 7 seconds (src/features/avalanche/motion.js),
-    // then people need a moment to see the jugs that replace the pile.
-    seconds: 12,
-    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 800 }, { do: 'tap', target: '#av-show', times: 1 }],
-  },
-  {
-    id: 'board',
-    hash: 'board',
-    seconds: 8,
-    steps: [{ do: 'scroll', to: 'top' }],
   },
   {
     id: 'try',
