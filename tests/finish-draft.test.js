@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { startingCounts, FINISH_DRAFT } from '../src/screens/finish-sheet.js';
+import { startingCounts, campBottles, FINISH_DRAFT } from '../src/screens/finish-sheet.js';
 import { createKeyStore } from '../src/ui/storage.js';
 
 const trip = { code: 'RC-4F7K', end: null };
@@ -51,4 +51,22 @@ test('the sheet saves on every tap and removes the draft once the trip is finish
   const code = readFileSync(new URL('../src/screens/finish-sheet.js', import.meta.url), 'utf8');
   assert.match(code, /createTally\(\{ values, onChange \}\)/);
   assert.match(code, /ctx\.keys\.remove\(FINISH_DRAFT\)/);
+});
+
+// The audit found the count started empty even after tapping bottles at camp.
+test('small bottles tapped at camp fill in the count when there is no draft yet', () => {
+  const trip = { code: 'T1', counters: { bottlesOpened: 3, jugFills: 5 } };
+  assert.equal(startingCounts(trip, null).waterBottles, 3);
+  assert.equal(campBottles(trip), 3);
+});
+
+test('a draft or an earlier finish wins over the camp taps', () => {
+  const trip = { code: 'T1', counters: { bottlesOpened: 3 } };
+  assert.equal(startingCounts(trip, { code: 'T1', counts: { waterBottles: 7 } }).waterBottles, 7);
+  assert.equal(startingCounts({ ...trip, end: { bottlesInRubbish: 1 } }, null).waterBottles, 1);
+});
+
+test('no bottles tapped at camp: the count starts empty, never 0', () => {
+  assert.equal(startingCounts({ code: 'T1', counters: { bottlesOpened: 0 } }, null).waterBottles, null);
+  assert.equal(campBottles({}), null);
 });

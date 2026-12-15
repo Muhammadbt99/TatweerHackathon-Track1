@@ -168,6 +168,7 @@ export default {
   'finish.otherName': 'What was the “Other” rubbish?',
   'finish.otherNameExample': 'For example: tent pegs',
   'finish.countHint': 'Tap once for each one you throw away.',
+  'finish.fromCamp': 'Small water bottles start at {n}, from your taps at camp. Change it if needed.',
   'finish.next': 'Next',
   'finish.notCounted': 'We didn\'t count',
   'finish.zeroTitle': 'No small water bottles at all?',

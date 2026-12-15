@@ -197,6 +197,7 @@ export default {
   'finish.otherName': 'ما نوع النفايات في «غير ذلك»؟',
   'finish.otherNameExample': 'مثلًا: أوتاد الخيمة',
   'finish.countHint': 'اضغطوا مرة لكل قطعة ترمونها.',
+  'finish.fromCamp': 'بدأ عدد عبوات الماء الصغيرة عند {n} من ضغطاتكم في المخيم. غيّروه إن لزم.',
   'finish.next': 'التالي',
   'finish.notCounted': 'لم نعدّها',
   'finish.zeroTitle': 'ألا توجد أي عبوة ماء صغيرة؟',

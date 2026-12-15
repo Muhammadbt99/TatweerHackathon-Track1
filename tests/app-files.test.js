@@ -245,5 +245,5 @@ test('a folder address without the slash goes to the address with the slash', ()
   const sw = read('sw.js');
   assert.match(sw, /response\.redirected && request\.mode === 'navigate'/);
   assert.match(sw, /Response\.redirect\(response\.url, 302\)/);
-  assert.match(read('demo/index.html'), /if \(!location\.pathname\.endsWith\('\/'\)\) location\.replace/);
+  assert.match(read('demo/index.html'), /\/demo\$\/\.test\(location\.pathname\)\) location\.replace/);
 });

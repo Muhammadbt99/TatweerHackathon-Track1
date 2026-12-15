@@ -2,7 +2,7 @@
 // its rubbish by tapping, then it says who came and what it thought.
 
 import { play } from '../ui/sound.js';
-import { t } from '../strings.js';
+import { t, formatNumber } from '../strings.js';
 import { LIMITS } from '../constants.js';
 import { tripLitter, otherName, OTHER_NAME_LENGTH } from '../litter.js';
 import { h, fill } from '../ui/dom.js';
@@ -17,17 +17,27 @@ import { openSheet } from '../ui/sheet.js';
 export const FINISH_DRAFT = 'finishDraft';
 
 // Where the tiles start: this trip's unfinished taps, else the counts it was
-// finished with (when changing them later), else empty.
+// finished with (when changing them later), else the small bottles tapped on
+// the Camp tab (the app already knows them), else empty.
 export function startingCounts(trip, draft) {
   if (draft && draft.code === trip?.code && draft.counts && typeof draft.counts === 'object') return draft.counts;
-  return tripLitter(trip?.end);
+  const counts = tripLitter(trip?.end);
+  const opened = campBottles(trip);
+  if (!trip?.end && opened !== null) counts.waterBottles = opened;
+  return counts;
+}
+
+// Small bottles tapped at camp, or null if none were tapped.
+export function campBottles(trip) {
+  const n = trip?.counters?.bottlesOpened;
+  return Number.isInteger(n) && n > 0 ? n : null;
 }
 
 const NOT_COUNTED = { waterBottles: null, juiceSoda: null, bags: null, foodPacks: null, charcoalWood: null, other: null };
 
 // Page 1. `next` gets the six counts (null = not counted), and the name of
 // the "Other" rubbish if they gave one.
-function countPage(values, next, onChange, oldName) {
+function countPage(values, next, onChange, oldName, fromCamp = null) {
   const tally = createTally({ values, onChange });
   const foot = h('div', { class: 'sheet-foot' });
 
@@ -63,7 +73,8 @@ function countPage(values, next, onChange, oldName) {
       button({ id: 'f-skip', label: t('finish.notCounted'), kind: 'quiet', onClick: () => next({ ...NOT_COUNTED }) }));
   }
   buttons();
-  return [h('p', { class: 'sheet-lede' }, t('finish.countHint')), tally.root, nameButton, nameField, foot];
+  const campNote = fromCamp === null ? null : h('p', { class: 'hint', id: 'f-from-camp' }, t('finish.fromCamp', { n: formatNumber(fromCamp, 0) }));
+  return [h('p', { class: 'sheet-lede' }, t('finish.countHint')), campNote, tally.root, nameButton, nameField, foot];
 }
 
 // Page 2. `finish` gets the other answers. Who came and for how many days
@@ -71,7 +82,7 @@ function countPage(values, next, onChange, oldName) {
 // finish, when the counts are changed later).
 function aboutPage(trip, finish) {
   const end = trip.end;
-  const jugs = stepper({ id: 'a-jugs', label: t('finish.jugsUsed'), value: end?.jugsUsed, ...LIMITS.jugs, iconName: 'jug' });
+  const jugs = stepper({ id: 'a-jugs', label: t('finish.jugsUsed'), value: end?.jugsUsed ?? trip.planResult?.jugs, ...LIMITS.jugs, iconName: 'jug' });
   const yes = { value: 'yes', label: t('common.yes') };
   const no = { value: 'no', label: t('common.no') };
   const form = h('form', { id: 'form-about', class: 'stack', novalidate: true },
@@ -109,10 +120,13 @@ function aboutPage(trip, finish) {
 export async function finishTrip(ctx) {
   const trip = ctx.state.trip;
   const saveDraft = (counts) => ctx.keys.set(FINISH_DRAFT, { code: trip.code, counts });
+  const draft = ctx.keys.get(FINISH_DRAFT);
+  // Say so when the small bottles were filled in from the Camp tab.
+  const fromCamp = !trip.end && draft?.code !== trip.code ? campBottles(trip) : null;
   const end = await openSheet({
     title: t('finish.countTitle'),
     className: 'is-tall',
-    render: (close, show) => countPage(startingCounts(trip, ctx.keys.get(FINISH_DRAFT)), (counts) => {
+    render: (close, show) => countPage(startingCounts(trip, draft), (counts) => {
       show(t('finish.aboutTitle'), aboutPage(trip, (answers) => close({
         refillPlace: trip.end?.refillPlace ?? '', // asked in version 1; kept if it is there
         annoying: trip.end?.annoying ?? '',
@@ -122,7 +136,7 @@ export async function finishTrip(ctx) {
         litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other, otherName: counts.otherName ?? null },
         finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
       })));
-    }, saveDraft, otherName(trip.end)),
+    }, saveDraft, otherName(trip.end), fromCamp),
   });
   if (!end) return;
   ctx.keys.remove(FINISH_DRAFT);

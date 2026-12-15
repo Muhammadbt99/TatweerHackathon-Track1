@@ -64,7 +64,11 @@ function bagsStepper(ctx, code) {
   minus.addEventListener('click', () => move(-1));
   plus.addEventListener('click', () => move(1));
   show();
-  return h('div', { class: 'leave-bags' }, line, h('div', { class: 'leave-bags-stepper' }, minus, number, plus), thanks);
+  const root = h('div', { class: 'leave-bags' }, line, h('div', { class: 'leave-bags-stepper' }, minus, number, plus), thanks);
+  // Ticking "every bag is in the car" means every bag: fill the count too,
+  // so the page never says "All done" next to "0 of 3 packed".
+  const fillUp = () => move(packed - loadBags(ctx.keys, code, packed).back);
+  return { root, fillUp };
 }
 
 // Where the bags go once they are in the car. There is no published map of
@@ -124,6 +128,7 @@ async function openCheck(ctx, code) {
         done.hidden = !all;
       };
       const ticked = loadTicks(ctx.keys, code);
+      const bags = bagsStepper(ctx, code);
       const list = h('ul', { class: 'leave-list' }, ITEMS.map((item) => {
         const box = tickBox({ id: `leave-${item.id}`, label: say(`item.${item.id}`), hint: say(`why.${item.id}`), checked: ticked.includes(item.id) });
         const input = box.querySelector('input');
@@ -132,10 +137,11 @@ async function openCheck(ctx, code) {
             input.checked = !input.checked;
             ctx.toast(say('saveFailed'));
           }
+          if (item.id === 'rubbish' && input.checked) bags?.fillUp();
           saveRecord(ctx.keys, code, { checkDone: allDone(loadTicks(ctx.keys, code)) });
           showDone();
         });
-        return h('li', {}, box, item.id === 'rubbish' && [bagsStepper(ctx, code), dropHelp()]);
+        return h('li', {}, box, item.id === 'rubbish' && [bags?.root, dropHelp()]);
       }));
       showDone();
       return [h('p', {}, say('intro')), list, done, photoBox(ctx, code)];
