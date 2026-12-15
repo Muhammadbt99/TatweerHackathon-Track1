@@ -238,3 +238,12 @@ test('the fonts are ours: in fonts/, with their licences, and small', () => {
   const total = woff2.reduce((sum, name) => sum + statSync(new URL(`fonts/${name}`, root)).size, 0);
   assert.ok(total < 150 * 1024, `fonts are ${Math.round(total / 1024)} KB; keep them under 150 KB`);
 });
+
+// ".../demo" without the slash once showed the demo with no styles, because
+// the service worker hid GitHub's move to ".../demo/".
+test('a folder address without the slash goes to the address with the slash', () => {
+  const sw = read('sw.js');
+  assert.match(sw, /response\.redirected && request\.mode === 'navigate'/);
+  assert.match(sw, /Response\.redirect\(response\.url, 302\)/);
+  assert.match(read('demo/index.html'), /if \(!location\.pathname\.endsWith\('\/'\)\) location\.replace/);
+});

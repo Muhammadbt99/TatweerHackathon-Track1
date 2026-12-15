@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.18.1';
+const CACHE_VERSION = 'refillcamp-2.18.2';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -210,6 +210,16 @@ async function fetchAndSave(request) {
   // We fetch by address (not the original request), because a page
   // request can't be given extra options like cache: 'no-cache'.
   let response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+  if (response.redirected && request.mode === 'navigate') {
+    // For example ".../demo" moved to ".../demo/". Send the browser to the
+    // new address too: a page shown at the old one looks for its files in
+    // the wrong folder and appears with no styles.
+    if (response.ok) {
+      const cache = await caches.open(CACHE_VERSION);
+      await cache.put(withoutSearch(response.url), response.clone());
+    }
+    return Response.redirect(response.url, 302);
+  }
   if (response.redirected) {
     // Some browsers refuse a redirected answer for a page, so copy it.
     response = new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers: response.headers });
@@ -229,6 +239,11 @@ async function fromCache(request) {
   if (match) return match;
   if (request.mode !== 'navigate') return undefined;
   const url = new URL(request.url);
+  // Offline, ".../demo" (no slash at the end): go to ".../demo/" if we have it.
+  if (!url.pathname.endsWith('/') && !url.pathname.split('/').pop().includes('.')) {
+    const folder = new URL(`${url.pathname}/`, url);
+    if (await cache.match(new URL('index.html', folder).href)) return Response.redirect(folder.href + url.search, 302);
+  }
   if (url.pathname.endsWith('/')) {
     const folderPage = await cache.match(new URL('index.html', url).href);
     if (folderPage) return folderPage;
