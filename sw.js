@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.17.0';
+const CACHE_VERSION = 'refillcamp-2.18.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -52,6 +52,11 @@ const APP_FILES = [
   './src/features/board/strings.ar.js',
   './src/features/board/strings.en.js',
   './src/features/board/view.js',
+  './src/features/emergency/emergency.css',
+  './src/features/emergency/index.js',
+  './src/features/emergency/numbers.js',
+  './src/features/emergency/strings.ar.js',
+  './src/features/emergency/strings.en.js',
   './src/features/history/history.css',
   './src/features/history/history.js',
   './src/features/history/index.js',
