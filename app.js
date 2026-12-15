@@ -24,6 +24,7 @@ import { byId } from './src/ui/dom.js';
 import { createScene } from './src/scene/scene.js';
 import { SCREENS } from './src/screens/index.js';
 import { FEATURES } from './src/features/registry.js';
+import { watchForUpdates } from './src/ui/updates.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -117,10 +118,12 @@ window.addEventListener('scroll', () => { if (window.scrollX !== 0) window.scrol
 
 // Offline support: the service worker keeps a copy of the app's own files.
 // updateViaCache 'none' makes the phone check for a new sw.js every time.
+// New versions load by themselves (src/ui/updates.js): no hard refresh needed.
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {
     // Not fatal: the app still works online (for example on plain http).
   });
+  watchForUpdates({ sw: navigator.serviceWorker, doc: document, win: window, reload: () => window.location.reload() });
 }
 
 // Lets automated checks (and curious judges) see that the app started.
