@@ -14,6 +14,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Status | Version 2.18.2 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
+| Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
 <img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the big jugs to bring">
@@ -171,13 +172,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 - 1 is planning a camping trip to Al Dhafra
 - 2 camped in Dubai, not Al Dhafra
 
-**Interview videos** (each tester using the app on a video call, names hidden). All of them are in the [interviews folder](interviews/), or open one:
-
-- [Tester 1](interviews/Tatweer%20Track%201%20Test%201.mp4)
-- [Tester 2](interviews/Tatweer%20Track%201%20Test%202.mp4)
-- [Tester 3](interviews/Tatweer%20Track%201%20Test%203.mp4)
-- [Tester 4](interviews/Tatweer%20Track%201%20Test%204.mp4)
-- [Tester 5](interviews/Tatweer%20Track%201%20Test%205.mp4)
+**Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
 
 **What we learned, and what we changed**
 
