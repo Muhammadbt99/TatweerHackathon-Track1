@@ -28,3 +28,29 @@
 .leave-bags-stepper { display: flex; align-items: center; gap: 0.75rem; }
 .leave-bags-number { min-inline-size: 2rem; text-align: center; font-size: 1.25rem; font-weight: 700; }
 .leave-bags-thanks { color: var(--water-ink); font-weight: 600; }
+
+/* --- where to drop the bags ---------------------------------------------- */
+.leave-drop {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  margin-block-end: 0.75rem; margin-inline-start: 2.75rem; padding: 0.75rem 1rem;
+  border-radius: 1rem; background: var(--water-soft);
+}
+.leave-drop-title { font-weight: 700; }
+.leave-drop-map { align-self: stretch; }
+
+/* --- leave it clean: the photo ------------------------------------------- */
+.leave-photo { display: flex; flex-direction: column; gap: 0.6rem; padding-block-start: 0.75rem; }
+.leave-photo .hint { display: flex; gap: 0.4rem; align-items: flex-start; }
+.leave-photo-img {
+  inline-size: 100%; max-block-size: 16rem; object-fit: cover;
+  border-radius: 1rem; box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* --- badges (Result tab and trip history) -------------------------------- */
+.badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.7rem; border-radius: 999px;
+  background: var(--water-soft); color: var(--water-ink); font-size: 0.9rem; font-weight: 600;
+}
+.badge svg { inline-size: 1rem; block-size: 1rem; }

@@ -41,6 +41,13 @@ export const SOURCES = [
     checked: '2026-12-11',
   },
   {
+    id: 'police-2026',
+    title: 'Throwing waste from vehicles in Abu Dhabi: Dh1,000 fine, six black points as police step up surveillance',
+    site: 'Gulf News, 19 Jun 2026 (Abu Dhabi Police)',
+    url: 'https://gulfnews.com/uae/crime/abu-dhabi-police-warn-motorists-against-throwing-waste-from-vehicles-dh1000-fine-and-six-black-points-1.500579897',
+    checked: '2026-12-15',
+  },
+  {
     id: 'lnt',
     title: 'Leave No Trace Seven Principles',
     site: 'U.S. National Park Service',
@@ -55,8 +62,9 @@ export const SOURCES = [
 // source (and says why in a comment).
 export const ITEMS = [
   // Pick up all waste and carry it out (Public Prosecution rule 3, EAD 2022).
-  // Plastic bags can kill animals that eat them (EAD 2023).
-  { id: 'rubbish', sources: ['prosecution-2024', 'ead-2022', 'ead-2023'] },
+  // Plastic bags can kill animals that eat them (EAD 2023). Where the bags
+  // go: never out of the car, AED 1,000 and 6 black points (police 2026).
+  { id: 'rubbish', sources: ['prosecution-2024', 'ead-2022', 'ead-2023', 'police-2026'] },
   // Don't leave food scraps (EAD 2023); look for spilled food (Leave No Trace).
   // Food containers named too: people who know the area put them 1st in
   // what they see left at camps (README, section 1).

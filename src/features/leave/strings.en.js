@@ -41,4 +41,25 @@ export default {
   'leave.src.doctors-2026': 'Before you drive home: UAE doctors, winter camping health risks (2026)',
   'leave.src.lnt': 'Before you drive home: Leave No Trace, seven principles',
   'leave.src.value': 'Used for the list. The last item is our own choice.',
+  // --- where the bags go (under the bags stepper) ---
+  'leave.drop.title': 'Where to drop the bags',
+  'leave.drop.how': 'Put them in a public bin on your way home, or in your own bin at home. Never leave them by the road.',
+  'leave.drop.fine': 'Throwing rubbish out of a car in Abu Dhabi can mean a fine of AED 1,000 and 6 black points (Abu Dhabi Police, 2026).',
+  'leave.drop.map': 'Find bins on the map',
+  'leave.drop.query': 'waste bin',
+  // --- leave it clean: one photo ---
+  'leave.photo.title': 'Leave it clean: take a photo',
+  'leave.photo.why': 'One photo of the empty camp spot, to remember you left it clean.',
+  'leave.photo.take': 'Take a photo',
+  'leave.photo.again': 'Take it again',
+  'leave.photo.alt': 'The camp spot, left clean',
+  'leave.photo.private': 'Point it at the ground, not at people. It stays on this phone, with no location in it.',
+  'leave.photo.failed': 'This photo could not be opened.',
+  'leave.photo.saveFailed': 'This photo could not be saved on this phone.',
+  // --- badges (Result tab and trip history) ---
+  'leave.badge.title': 'Badges for this trip',
+  'leave.badge.fewer': 'Fewer bottles than last trip',
+  'leave.badge.goal': 'Goal reached: 50% fewer',
+  'leave.badge.bags': 'Every bag home',
+  'leave.badge.clean': 'Camp left clean',
 };

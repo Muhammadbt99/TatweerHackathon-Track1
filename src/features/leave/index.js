@@ -14,13 +14,16 @@
 
 import { h } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
-import { tickBox } from '../../ui/components.js';
+import { tickBox, button } from '../../ui/components.js';
 import { openSheet } from '../../ui/sheet.js';
 import { t, formatNumber } from '../../strings.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 import { bagsToPack, loadBags, saveBags, allBagsBack } from '../pack/bags.js';
 import { ITEMS, SOURCES, loadTicks, saveTick, allDone } from './leave.js';
+import { loadRecord, saveRecord, tripBadges } from './record.js';
+import { shrinkPhoto } from './photo.js';
+import { badgeList } from './badges.js';
 
 // This feature's words. Keys are written without "leave." so the core
 // check on t('...') keys (which only knows registered features) skips them;
@@ -55,12 +58,58 @@ function bagsStepper(ctx, code) {
   function move(delta) {
     const { back } = loadBags(ctx.keys, code, packed);
     if (!saveBags(ctx.keys, code, { back: back + delta }, packed)) ctx.toast(say('saveFailed'));
+    saveRecord(ctx.keys, code, { bagsHome: allBagsBack(loadBags(ctx.keys, code, packed).back, packed) });
     show();
   }
   minus.addEventListener('click', () => move(-1));
   plus.addEventListener('click', () => move(1));
   show();
   return h('div', { class: 'leave-bags' }, line, h('div', { class: 'leave-bags-stepper' }, minus, number, plus), thanks);
+}
+
+// Where the bags go once they are in the car. There is no published map of
+// bins for campers, so: the rule (no rubbish out of the car, with the
+// police fine) and a map search the family opens themselves. The search
+// words go to the map site only when they tap it; no location is added here.
+function dropHelp() {
+  const href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(say('drop.query'))}`;
+  return h('div', { class: 'leave-drop', id: 'leave-drop' },
+    h('p', { class: 'leave-drop-title' }, say('drop.title')),
+    h('p', {}, say('drop.how')),
+    h('p', { class: 'hint' }, say('drop.fine')),
+    h('a', { class: 'btn btn-soft leave-drop-map', id: 'leave-drop-map', href, target: '_blank', rel: 'noopener noreferrer' },
+      icon('globe'), h('span', { class: 'btn-label' }, say('drop.map'))));
+}
+
+// "Leave it clean": one photo of the empty camp spot, kept on this phone.
+function photoBox(ctx, code) {
+  const box = h('section', { class: 'leave-photo', id: 'leave-photo', 'aria-labelledby': 'leave-photo-title' });
+  const input = h('input', { type: 'file', accept: 'image/*', capture: 'environment', id: 'leave-photo-input', class: 'visually-hidden' });
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const photo = await shrinkPhoto(file);
+      if (!saveRecord(ctx.keys, code, { photo, photoAt: new Date().toISOString() })) ctx.toast(say('photo.saveFailed'));
+    } catch {
+      ctx.toast(say('photo.failed'));
+    }
+    show();
+  });
+  function show() {
+    const { photo } = loadRecord(ctx.keys, code);
+    box.replaceChildren(
+      h('h3', { id: 'leave-photo-title' }, say('photo.title')),
+      photo
+        ? h('img', { class: 'leave-photo-img', id: 'leave-photo-img', src: photo, alt: say('photo.alt') })
+        : h('p', { class: 'hint' }, say('photo.why')),
+      input,
+      button({ id: 'leave-photo-take', kind: 'soft', iconName: 'picture', label: say(photo ? 'photo.again' : 'photo.take'), onClick: () => input.click() }),
+      h('p', { class: 'hint' }, icon('lock'), h('span', {}, say('photo.private'))));
+  }
+  show();
+  return box;
 }
 
 async function openCheck(ctx, code) {
@@ -83,12 +132,13 @@ async function openCheck(ctx, code) {
             input.checked = !input.checked;
             ctx.toast(say('saveFailed'));
           }
+          saveRecord(ctx.keys, code, { checkDone: allDone(loadTicks(ctx.keys, code)) });
           showDone();
         });
-        return h('li', {}, box, item.id === 'rubbish' && bagsStepper(ctx, code));
+        return h('li', {}, box, item.id === 'rubbish' && [bagsStepper(ctx, code), dropHelp()]);
       }));
       showDone();
-      return [h('p', {}, say('intro')), list, done];
+      return [h('p', {}, say('intro')), list, done, photoBox(ctx, code)];
     },
   });
 }
@@ -111,11 +161,25 @@ function renderCard(ctx) {
   icon('arrow', { className: 'leave-go' }));
 }
 
+// On the Result tab: this trip's badges and its "leave it clean" photo.
+function renderResult(ctx) {
+  const code = ctx.trip?.code;
+  if (!code) return null;
+  const record = loadRecord(ctx.keys, code);
+  const badges = tripBadges(ctx.results ?? null, record);
+  if (badges.length === 0 && !record.photo) return null;
+  return h('section', { class: 'leave-result stack', id: 'leave-result', 'aria-labelledby': 'leave-result-title' },
+    h('h2', { id: 'leave-result-title' }, say('badge.title')),
+    badges.length > 0 && badgeList(badges),
+    record.photo && h('img', { class: 'leave-photo-img', src: record.photo, alt: say('photo.alt') }));
+}
+
 export default {
   id: 'leave',
   strings: { en, ar },
   styles: [new URL('./leave.css', import.meta.url).href],
   campWidgets: [{ id: 'leave', render: renderCard }],
+  resultsWidgets: [{ id: 'leave-result', render: renderResult }],
   // The checklist's sources are on the Numbers and sources page, not in the
   // sheet, so packing up stays short. The last item is a team choice.
   sources: SOURCES.map((s) => ({

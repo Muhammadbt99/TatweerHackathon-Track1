@@ -34,3 +34,10 @@
 
 .history-privacy, .history-widget p { display: flex; gap: 0.5rem; align-items: flex-start; }
 .history-privacy .icon, .history-widget p .icon { margin-block-start: 0.1rem; flex: none; }
+
+/* Each trip's "leave it clean" photo (from the Before you drive home check). */
+.history-photo {
+  inline-size: 100%; max-block-size: 12rem; object-fit: cover;
+  margin-block-start: 0.5rem; border-radius: 0.9rem; box-shadow: 0 0 0 1px var(--rule);
+}
+.history-trip .badges { margin-block-start: 0.5rem; }
