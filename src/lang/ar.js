@@ -211,6 +211,7 @@ export default {
   'finish.useAgain': 'هل ستستخدمون Refill\u00A0Camp مرة أخرى؟',
   'finish.comment': 'هل تودّون إخبارنا بشيء؟ (اختياري)',
   'finish.commentHint': 'يُرجى عدم كتابة أسماء أو أرقام هواتف.',
+  'finish.commentContact': 'يبدو أن هذا رقم هاتف أو بريد إلكتروني. احذفوه من فضلكم، فالتعليق يُرسل مع رحلتكم.',
   'finish.see': 'شاهدوا النتيجة',
 
   // Result

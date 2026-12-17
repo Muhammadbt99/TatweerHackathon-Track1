@@ -6,6 +6,7 @@
 
 import { LITTER_KINDS } from '../../litter.js';
 import { t, formatDate } from '../../strings.js';
+import { PHONE, EMAIL } from '../../contact.js';
 
 // The areas: the same fixed places as the weather check
 // (src/features/weather/forecast.js TOWNS; a test checks they match).
@@ -50,12 +51,9 @@ export function daysBefore(day, n) {
   return new Date(Date.UTC(y, m - 1, d - n)).toISOString().slice(0, 10);
 }
 
-// Phone numbers (7 or more digits, maybe with spaces or dashes, in 0-9 or
-// Arabic digits) and email addresses are taken out of the note: the hint
-// already asks for none, this catches one typed by mistake.
-const DIGIT = '[0-9٠-٩۰-۹]';
-const PHONE = new RegExp(`\\+?${DIGIT}(?:[ \\-]?${DIGIT}){6,}`, 'g');
-const EMAIL = /\S+@\S+/g;
+// Phone numbers and email addresses are taken out of the note
+// (src/contact.js): the hint already asks for none, this catches one typed
+// by mistake.
 
 // The note as it goes into the message: one line, no phone numbers or
 // emails, at most NOTE_MAX letters. Empty text gives ''.

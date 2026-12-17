@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.21.0';
+const CACHE_VERSION = 'refillcamp-2.21.1';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -33,6 +33,7 @@ const APP_FILES = [
   './index.html',
   './manifest.webmanifest',
   './src/constants.js',
+  './src/contact.js',
   './src/features/avalanche/avalanche.css',
   './src/features/avalanche/index.js',
   './src/features/avalanche/motion.js',

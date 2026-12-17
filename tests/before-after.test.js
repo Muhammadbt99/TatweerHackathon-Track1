@@ -129,3 +129,15 @@ test('rubbish shares are whole numbers that add up to exactly 100', () => {
   }
   assert.deepEqual(litterParts({ waterBottles: 6, bags: 1, foodPacks: 1 }).map((p) => p.pct), [75, 13, 12]);
 });
+
+// --- phone numbers and emails in comments (src/contact.js) ---
+import { hasContact } from '../src/contact.js';
+
+test('comments with a phone number or email are spotted, plain ones are not', () => {
+  for (const text of ['call 050 123 4567', '+971501234567', 'رقمي ٠٥٠١٢٣٤٥٦٧', 'mail me a@b.com', '050-123\n4567']) {
+    assert.equal(hasContact(text), true, text);
+  }
+  for (const text of ['', 'We used 3 jugs over 2 days', 'Great trip, 12 bottles', 'الرحلة كانت جميلة']) {
+    assert.equal(hasContact(text), false, text);
+  }
+});

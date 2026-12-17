@@ -182,6 +182,7 @@ export default {
   'finish.useAgain': 'Would you use Refill Camp again?',
   'finish.comment': 'Anything to tell us? (optional)',
   'finish.commentHint': 'Please don\'t write names or phone numbers.',
+  'finish.commentContact': 'This looks like a phone number or email. Please take it out: the comment is sent with your trip.',
   'finish.see': 'See the result',
 
   // Result

@@ -10,6 +10,7 @@ import { button, stepper, choices, textField } from '../ui/components.js';
 import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError } from '../ui/forms.js';
 import { createTally } from '../ui/tally.js';
 import { openSheet } from '../ui/sheet.js';
+import { hasContact } from '../contact.js';
 
 // The tiles tapped so far, saved as they change, so closing the sheet by
 // mistake loses nothing. Kept with the trip code, so a new trip never starts
@@ -79,18 +80,36 @@ function countPage(values, next, onChange, oldName, fromCamp = null) {
 
 // Page 2. `finish` gets the other answers. Who came and for how many days
 // are not asked again: they come from the plan (or the trip's earlier
-// finish, when the counts are changed later).
-function aboutPage(trip, finish) {
-  const end = trip.end;
+// finish, when the counts are changed later). `back` goes to page 1; the
+// answers typed so far are kept in `kept` for when they come back.
+function aboutPage(trip, finish, back, kept) {
+  const end = { ...trip.end, ...kept };
   const jugs = stepper({ id: 'a-jugs', label: t('finish.jugsUsed'), value: end?.jugsUsed ?? trip.planResult?.jugs, ...LIMITS.jugs, iconName: 'jug' });
   const yes = { value: 'yes', label: t('common.yes') };
   const no = { value: 'no', label: t('common.no') };
   const form = h('form', { id: 'form-about', class: 'stack', novalidate: true },
     jugs.root,
-    choices({ name: 'refilled', legend: t('finish.refilled'), options: [yes, no], value: end ? (end.refilledDuringTrip ? 'yes' : 'no') : null }),
+    choices({ name: 'refilled', legend: t('finish.refilled'), options: [yes, no], value: typeof end.refilledDuringTrip === 'boolean' ? (end.refilledDuringTrip ? 'yes' : 'no') : null }),
     choices({ name: 'again', legend: t('finish.useAgain'), options: [yes, { value: 'maybe', label: t('common.maybe') }, no], value: end?.useAgain }),
     textField({ id: 'a-comment', label: t('finish.comment'), hint: t('finish.commentHint'), value: end?.other ?? '' }),
-    button({ id: 'a-save', label: t('finish.see'), type: 'submit', iconEnd: 'arrow' }));
+    h('p', { id: 'a-comment-error', class: 'field-error', role: 'alert', hidden: true }),
+    button({ id: 'a-save', label: t('finish.see'), type: 'submit', iconEnd: 'arrow' }),
+    button({ id: 'a-back', label: t('common.back'), kind: 'quiet', iconName: 'back', onClick: () => { keep(); back(); } }));
+  const comment = form.querySelector('#a-comment');
+  comment.addEventListener('input', () => setFieldError(comment, null));
+
+  // What is typed so far, so Back and then Next shows it again.
+  function keep() {
+    const j = readWholeNumber(jugs.input, LIMITS.jugs);
+    const refilled = radioValue(form, 'refilled');
+    Object.assign(kept, {
+      jugsUsed: j.error ? undefined : j.value,
+      refilledDuringTrip: refilled ? refilled === 'yes' : undefined,
+      useAgain: radioValue(form, 'again') ?? undefined,
+      other: comment.value,
+    });
+    for (const key of Object.keys(kept)) if (kept[key] === undefined) delete kept[key];
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -100,7 +119,12 @@ function aboutPage(trip, finish) {
     setFieldError(jugs.input, j.error ?? null);
     setMessage('refilled-error', refilled ? null : t('err.choose'));
     setMessage('again-error', again ? null : t('err.choose'));
-    if (j.error || !refilled || !again) {
+    // The comment is sent with the trip, so it must not carry a phone
+    // number or email (names can't be spotted; the hint asks for none).
+    const contact = hasContact(comment.value);
+    setFieldError(comment, contact ? t('finish.commentContact') : null);
+    if (j.error || !refilled || !again || contact) {
+      if (contact) play('oops');
       focusFirstError(form);
       return;
     }
@@ -110,7 +134,7 @@ function aboutPage(trip, finish) {
       jugsUsed: j.value,
       refilledDuringTrip: refilled === 'yes',
       useAgain: again,
-      other: form.querySelector('#a-comment').value.trim().slice(0, 500),
+      other: comment.value.trim().slice(0, 500),
     });
   });
   return form;
@@ -123,20 +147,25 @@ export async function finishTrip(ctx) {
   const draft = ctx.keys.get(FINISH_DRAFT);
   // Say so when the small bottles were filled in from the Camp tab.
   const fromCamp = !trip.end && draft?.code !== trip.code ? campBottles(trip) : null;
+  const kept = {}; // page 2 answers, kept when they go back to page 1
+  let latest = startingCounts(trip, draft);
   const end = await openSheet({
     title: t('finish.countTitle'),
     className: 'is-tall',
-    render: (close, show) => countPage(startingCounts(trip, draft), (counts) => {
-      show(t('finish.aboutTitle'), aboutPage(trip, (answers) => close({
-        refillPlace: trip.end?.refillPlace ?? '', // asked in version 1; kept if it is there
-        annoying: trip.end?.annoying ?? '',
-        ...answers,
-        bottlesInRubbish: counts.waterBottles,
-        otherDrinksInRubbish: counts.juiceSoda,
-        litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other, otherName: counts.otherName ?? null },
-        finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
-      })));
-    }, saveDraft, otherName(trip.end), fromCamp),
+    render: function page1(close, show) {
+      return countPage(latest, (counts) => {
+        latest = counts;
+        show(t('finish.aboutTitle'), aboutPage(trip, (answers) => close({
+          refillPlace: trip.end?.refillPlace ?? '', // asked in version 1; kept if it is there
+          annoying: trip.end?.annoying ?? '',
+          ...answers,
+          bottlesInRubbish: counts.waterBottles,
+          otherDrinksInRubbish: counts.juiceSoda,
+          litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other, otherName: counts.otherName ?? null },
+          finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
+        }), () => show(t('finish.countTitle'), page1(close, show)), kept));
+      }, (counts) => { latest = counts; saveDraft(counts); }, latest.otherName ?? otherName(trip.end), fromCamp);
+    },
   });
   if (!end) return;
   ctx.keys.remove(FINISH_DRAFT);
