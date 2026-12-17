@@ -39,12 +39,12 @@
 .pack-promise.is-made { justify-content: flex-start; background: var(--water-soft); color: var(--water-ink); box-shadow: none; font-weight: 600; }
 
 /* Add your own: a text box and a button on one line; own rows have a remove button. */
-.pack-own { display: grid; gap: 0.4rem; }
+.pack-own { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; min-inline-size: 0; }
 .pack-own .hint { margin: 0; }
-.pack-own-line { display: flex; gap: 0.5rem; align-items: stretch; }
+.pack-own-line { display: flex; gap: 0.5rem; align-items: stretch; min-inline-size: 0; }
 .pack-own-line input { flex: 1; min-inline-size: 0; min-block-size: 3rem; padding: 0.5rem 0.85rem; border: 1.5px solid var(--line); border-radius: 0.9rem; font: inherit; background: var(--field); color: inherit; }
 .pack-own-line input:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-.pack-own-line .btn { flex: none; inline-size: auto; }
+.pack-own-line .btn { flex: none; inline-size: auto; padding-inline: 1rem; }
 .pack-own-row { display: flex; align-items: center; gap: 0.5rem; border-block-end: 1px solid var(--rule); }
 .pack-own-row .tick { flex: 1; border-block-end: 0; }
 .pack-own-remove { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 2.75rem; block-size: 2.75rem; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }

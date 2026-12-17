@@ -23,7 +23,7 @@ function renderPlastic(ctx) {
 export default {
   id: 'plastic',
   strings: { en, ar },
-  resultsWidgets: [{ id: 'plastic', render: renderPlastic }],
+  resultsWidgets: [{ id: 'plastic', order: -30, render: renderPlastic }],
   sources: [
     {
       value: BOTTLE_GRAMS,

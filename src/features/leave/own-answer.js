@@ -10,6 +10,7 @@ import { button, stepper } from '../../ui/components.js';
 import { t, formatNumber } from '../../strings.js';
 import { toAsciiDigits } from '../../ui/forms.js';
 import { loadRecord, saveRecord, ownAvoided, MAX_WOULD_HAVE } from './record.js';
+import { play } from '../../ui/sound.js';
 
 const say = (key, vars) => t(`leave.${key}`, vars);
 
@@ -17,6 +18,7 @@ const say = (key, vars) => t(`leave.${key}`, vars);
 export function answerLine(wouldHave, used) {
   const n = ownAvoided(wouldHave, used);
   if (n === null) return say('own.noCount', { would: formatNumber(wouldHave, 0) });
+  if (n === 0) return say('own.noneSaved', { would: formatNumber(wouldHave, 0), used: formatNumber(used, 0) });
   return say('own.result', { n: formatNumber(n, 0), would: formatNumber(wouldHave, 0), used: formatNumber(used, 0) });
 }
 
@@ -36,14 +38,22 @@ export function ownAnswer(ctx, code) {
       return;
     }
     const field = stepper({ id: 'leave-own-number', label: say('own.ask'), value: wouldHave, min: 0, max: MAX_WOULD_HAVE, maxLength: 3 });
+    field.input.addEventListener('input', () => {
+      field.input.removeAttribute('aria-invalid');
+      field.root.querySelector('.field-error').hidden = true;
+    });
     const save = button({
       id: 'leave-own-save', label: say('own.save'), kind: 'soft', iconName: 'check',
       onClick: () => {
         const raw = toAsciiDigits(field.input.value).trim();
         const n = /^\d+$/.test(raw) ? Number(raw) : null;
+        const error = field.root.querySelector('.field-error');
         if (n === null || n > MAX_WOULD_HAVE) {
+          error.textContent = say('own.needNumber');
+          error.hidden = false;
+          field.input.setAttribute('aria-invalid', 'true');
           field.input.focus();
-          ctx.toast(say('own.needNumber'));
+          play('oops');
           return;
         }
         if (!saveRecord(ctx.keys, code, { wouldHave: n })) ctx.toast(say('saveFailed'));

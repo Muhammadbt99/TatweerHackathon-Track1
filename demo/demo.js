@@ -239,7 +239,9 @@ function showStep() {
   [...$('ticks').children].forEach((tick, i) => {
     tick.classList.toggle('is-done', i < index);
     tick.classList.toggle('is-now', i === index);
-    if (i === index) tick.firstChild.style.inlineSize = `${Math.min(100, (100 * elapsed) / sceneMs())}%`;
+    // Every bar gets its own width, so a step skipped with Next shows full.
+    const pct = i < index ? 100 : i > index ? 0 : Math.min(100, (100 * elapsed) / sceneMs());
+    tick.firstChild.style.inlineSize = `${pct}%`;
   });
 }
 

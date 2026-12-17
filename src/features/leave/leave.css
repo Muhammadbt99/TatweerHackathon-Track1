@@ -56,13 +56,16 @@
 .badge svg { inline-size: 1rem; block-size: 1rem; }
 
 /* --- strong wind today (top of the Camp tab) ------------------------------ */
+/* The same navy card as the rest of the Camp tab, with a warm warning edge. */
 .leave-wind {
-  padding: 0.75rem 1rem; border-radius: 1.25rem;
-  background: var(--plastic-soft); color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--plastic-ink);
+  display: flex; gap: 0.65rem; align-items: flex-start;
+  padding: 0.6rem 0.9rem; border-radius: 1.25rem;
+  background: rgb(12 24 42 / 0.82); color: #fff3e0;
+  box-shadow: inset 0 0 0 2px var(--action);
 }
-.leave-wind h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-.leave-wind p { margin: 0; }
+.leave-wind-icon { flex: none; inline-size: 1.35rem; block-size: 1.35rem; color: var(--action); margin-block-start: 0.1rem; }
+.leave-wind h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.leave-wind p { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.35; }
 
 /* --- the camp spot on arrival (Camp tab) ---------------------------------- */
 .leave-arrive {
@@ -70,22 +73,31 @@
   background: rgb(12 24 42 / 0.72); color: #fff3e0;
   box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.45);
 }
-.leave-arrive h3 { margin: 0; font-size: 1.05rem; }
+.leave-arrive h3 { margin: 0; }
+/* Once taken: one short row with a small picture. */
+.leave-photo.is-compact { flex-direction: row; align-items: center; gap: 0.75rem; padding-block: 0.6rem; }
+.leave-photo-thumb { inline-size: 3.5rem; block-size: 3.5rem; flex: none; object-fit: cover; border-radius: 0.75rem; }
+.leave-photo-words { flex: 1; min-inline-size: 0; }
+.leave-photo-words h3 { font-size: 1rem; }
+.leave-photo-saved { display: flex; align-items: center; gap: 0.3rem; margin: 0.15rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.leave-photo-saved .icon, .leave-photo-saved svg { inline-size: 1rem; block-size: 1rem; }
+.leave-photo.is-compact .btn { inline-size: auto; flex: none; padding-inline: 0.8rem; white-space: nowrap; color: inherit; font-size: 0.95rem; }
 .leave-arrive .hint { color: inherit; opacity: 0.85; }
 .leave-arrive .leave-photo-img { max-block-size: 10rem; }
 
 /* --- before and after (Result tab) ---------------------------------------- */
-.leave-pair h3 { margin: 0; font-size: 1.05rem; }
+.leave-pair h3 { margin: 0; }
 .leave-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .leave-pair-shot { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
 .leave-pair-shot .leave-photo-img { aspect-ratio: 3 / 4; max-block-size: none; }
 .leave-pair-shot figcaption { font-size: 0.9rem; font-weight: 600; text-align: center; }
 .leave-pair-empty {
-  aspect-ratio: 3 / 4; display: grid; place-items: center;
+  aspect-ratio: 3 / 4; display: grid; place-items: center; align-content: center; gap: 0.4rem;
+  font-size: 0.9rem; color: var(--muted);
   border-radius: 1rem; box-shadow: 0 0 0 1px var(--rule); color: var(--rule);
 }
 .leave-pair-preview { inline-size: 100%; block-size: auto; border-radius: 1rem; }
 
 /* --- your own answer (Result tab) ----------------------------------------- */
-.leave-own h3 { margin: 0; font-size: 1.05rem; }
+.leave-own h3 { margin: 0; }
 .leave-own-line { font-weight: 600; margin: 0; }

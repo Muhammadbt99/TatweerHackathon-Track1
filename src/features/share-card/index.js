@@ -87,5 +87,5 @@ export default {
   id: 'share-card',
   strings: { en, ar },
   styles: [new URL('./share-card.css', import.meta.url).href],
-  resultsWidgets: [{ id: 'share-card', render: renderShareCard }],
+  resultsWidgets: [{ id: 'share-card', order: 10, render: renderShareCard }],
 };

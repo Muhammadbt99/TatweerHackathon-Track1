@@ -7,12 +7,19 @@ import { LIMITS } from '../constants.js';
 import { CAMP_REGIONS } from '../trip.js';
 import { h } from '../ui/dom.js';
 import { button, stepper, choices, tickBox } from '../ui/components.js';
-import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError } from '../ui/forms.js';
+import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError, toAsciiDigits } from '../ui/forms.js';
 import { openSheet } from '../ui/sheet.js';
+
+// What was typed when the sheet was closed without saving, so opening it
+// again (in this visit) does not start from nothing. Kept in memory only.
+let draft = null;
 
 // Shows the sheet. Ends with the answers, or null if it was closed.
 // fromApp: the numbers came from the trip this app saved last time.
 export function askLastTrip(old, saveLabel, fromApp = false) {
+  let form = null;
+  const fromDraft = !old && draft;
+  if (fromDraft) old = draft.values;
   return openSheet({
     title: t('before.title'),
     render: (close) => {
@@ -22,7 +29,7 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
       // Skipped unless they tick "Add your last trip". Once they have added
       // one (or the app counted one), it is ticked and filled in next time:
       // the answer is kept with the trip, on this phone.
-      const adding = Boolean(old) && old.sureness !== 'first';
+      const adding = fromDraft ? draft.adding : Boolean(old) && old.sureness !== 'first';
       const add = tickBox({ id: 'b-add', label: t('before.add'), hint: t('before.addHint'), checked: adding });
       const questions = h('div', { class: 'stack', hidden: !adding },
         fromApp && h('p', { id: 'b-from-app', class: 'hint' }, t('before.fromApp')),
@@ -38,7 +45,7 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
         }));
       const forgotButton = button({ id: 'b-forgot', label: t('before.forgot'), kind: 'quiet', onClick: forgot });
       forgotButton.hidden = !adding;
-      const form = h('form', { id: 'form-before', class: 'stack', novalidate: true },
+      form = h('form', { id: 'form-before', class: 'stack', novalidate: true },
         add,
         questions,
         button({ id: 'b-save', label: saveLabel, type: 'submit', iconEnd: 'arrow' }),
@@ -81,5 +88,21 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
       });
       return form;
     },
+  }).then((answer) => {
+    draft = answer === null && form ? readDraft(form) : null;
+    return answer;
   });
+}
+
+// The form as typed, in the shape askLastTrip fills it from.
+function readDraft(form) {
+  const value = (id) => toAsciiDigits(form.querySelector(`#${id}`)?.value ?? '').trim();
+  const number = (id) => (/^\d+$/.test(value(id)) ? Number(value(id)) : null);
+  return {
+    adding: Boolean(form.querySelector('#b-add')?.checked),
+    values: {
+      people: number('b-people'), days: number('b-days'), bottles: number('b-bottles'),
+      sureness: radioValue(form, 'sureness') ?? null, campRegion: radioValue(form, 'region') ?? null,
+    },
+  };
 }

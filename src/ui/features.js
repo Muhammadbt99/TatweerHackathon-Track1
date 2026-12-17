@@ -97,6 +97,9 @@ export function loadFeatures(features) {
     loaded.styles.push(...(feature.styles ?? []));
     loaded.sources.push(...(feature.sources ?? []));
   }
+  // A widget may carry `order` (default 0): lower comes first. Same order:
+  // the order of FEATURES (sort is stable).
+  for (const slot of WIDGET_SLOTS) loaded[slot].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   return loaded;
 }
 

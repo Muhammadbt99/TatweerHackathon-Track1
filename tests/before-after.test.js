@@ -54,14 +54,16 @@ test('bottles avoided by your own answer: what you would have opened, minus what
   assert.equal(ownAvoided(null, 8), null, 'no answer yet');
 });
 
-test('the before and after picture: two photos inside the picture, one above the other', () => {
-  const boxes = pairLayout();
-  assert.equal(boxes.length, 2);
-  for (const b of boxes) {
-    assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.w <= PAIR_WIDTH && b.y + b.h <= PAIR_HEIGHT, 'inside');
-    assert.ok(b.labelY > b.y + b.h && b.labelY < PAIR_HEIGHT, 'label under the photo');
+test('the before and after picture: a title, then two photos side by side, inside the picture', () => {
+  const L = pairLayout();
+  assert.equal(L.photos.length, 2);
+  for (const b of L.photos) {
+    assert.ok(b.x >= 0 && b.y > L.titleY && b.x + b.w <= PAIR_WIDTH && b.y + b.h <= PAIR_HEIGHT, 'inside, under the title');
+    assert.ok(b.labelY > b.y + b.h && b.labelY < L.footerY, 'label under the photo, above the footer');
+    assert.equal(Math.round(b.h / b.w * 3), 4, '3 by 4, like a phone photo');
   }
-  assert.ok(boxes[1].y > boxes[0].labelY, 'second photo starts below the first label');
+  assert.ok(L.photos[1].x >= L.photos[0].x + L.photos[0].w, 'side by side, not overlapping');
+  assert.equal(L.photos[0].y, L.photos[1].y);
 });
 
 test('a photo is cut from its middle to fill its box, keeping its shape', () => {
@@ -113,4 +115,17 @@ test('the town: the one picked in the weather box, else the usual camping area',
   assert.equal(campTown(null, { baseline: { campRegion: 'liwa' } }), 'liwa');
   assert.equal(campTown(null, { baseline: { campRegion: 'dubai' } }), null);
   assert.equal(campTown({ town: 'nowhere', start: '2026-12-17' }, null), null);
+});
+
+// --- rubbish shares always add up to 100 (src/litter.js) ---
+import { wholeShares, litterParts } from '../src/litter.js';
+
+test('rubbish shares are whole numbers that add up to exactly 100', () => {
+  assert.deepEqual(wholeShares([{ count: 6 }, { count: 1 }, { count: 1 }]), [75, 13, 12]);
+  assert.deepEqual(wholeShares([{ count: 1 }, { count: 1 }, { count: 1 }]), [34, 33, 33]);
+  for (const counts of [[3, 3, 1], [7, 2, 2, 1], [1], [5, 5]]) {
+    const sum = wholeShares(counts.map((count) => ({ count }))).reduce((a, b) => a + b, 0);
+    assert.equal(sum, 100, `counts ${counts}`);
+  }
+  assert.deepEqual(litterParts({ waterBottles: 6, bags: 1, foodPacks: 1 }).map((p) => p.pct), [75, 13, 12]);
 });

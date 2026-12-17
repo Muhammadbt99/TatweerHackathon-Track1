@@ -115,6 +115,9 @@ router.start();
 // The app never scrolls sideways. If a phone tries (for example to show a
 // focused box), put it straight back, so the screen can't slide off.
 window.addEventListener('scroll', () => { if (window.scrollX !== 0) window.scrollTo(0, window.scrollY); }, { passive: true });
+// After a reload, start each page at the top (the browser would put it back
+// where it was, which hides the title under a half-scrolled page).
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 // Offline support: the service worker keeps a copy of the app's own files.
 // updateViaCache 'none' makes the phone check for a new sw.js every time.

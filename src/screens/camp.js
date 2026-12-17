@@ -94,9 +94,12 @@ export default {
       function show() {
         const total = trip.counters?.[c.key] ?? 0;
         number.textContent = formatNumber(total, 0);
-        undo.disabled = total === 0;
+        undo.disabled = total === 0 || Boolean(trip.end);
       }
       function tap(delta) {
+        // A finished trip's counts are its result: they change only through
+        // "Change these numbers" on the Result tab.
+        if (trip.end) return;
         tapCounter(trip, c.key, delta, today());
         ctx.save(); // saved straight away, on every tap
         show();
@@ -115,7 +118,7 @@ export default {
       }
       show();
       return h('div', { class: ['tap', `tap-${c.id}`] },
-        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'data-sound': 'own', 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
+        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'data-sound': 'own', disabled: Boolean(trip.end), 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
           h('span', { class: 'tap-plus', 'aria-hidden': 'true' }, icon('plus')),
           art,
           number,
@@ -124,17 +127,19 @@ export default {
     });
 
     return [
-      h('div', { class: 'sky' }, h('h1', {}, t('camp.title'))),
+      h('div', { class: 'sky' }, h('h1', {}, t(trip.end ? 'camp.endedTitle' : 'camp.title'))),
       h('div', { class: 'panel is-open' },
         // Warnings for right now (for example strong wind) come first.
         renderWidgets(ctx.features?.campAlerts ?? [], { ...ctx, trip }),
-        h('div', { class: 'taps' }, cards),
+        h('div', { class: ['taps', trip.end && 'is-ended'] }, cards),
+        trip.end && h('p', { class: 'camp-ended', id: 'camp-ended' }, t('camp.endedNote')),
         goal,
+        // Extra features (photos, the drive-home check, packing...) in the
+        // order a trip happens, then the one main button at the end.
+        renderWidgets(ctx.features?.campWidgets ?? [], { ...ctx, trip }),
         trip.end
-          ? button({ id: 'camp-result', label: t('camp.seeResult'), kind: 'soft', iconEnd: 'arrow', onClick: () => ctx.go('result') })
-          : button({ id: 'camp-finish', label: t('camp.finish'), kind: 'soft', iconEnd: 'arrow', onClick: () => finishTrip(ctx) }),
-        // Extra features (for example night counting) can add something here.
-        renderWidgets(ctx.features?.campWidgets ?? [], { ...ctx, trip })),
+          ? button({ id: 'camp-result', label: t('camp.seeResult'), iconEnd: 'arrow', onClick: () => ctx.go('result') })
+          : button({ id: 'camp-finish', label: t('camp.finish'), iconEnd: 'arrow', onClick: () => finishTrip(ctx) })),
     ];
   },
 };

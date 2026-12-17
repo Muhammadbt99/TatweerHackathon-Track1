@@ -46,7 +46,7 @@ test('the feature is valid and adds the arrival photo and one card to the Camp t
   assert.equal(leave.id, 'leave');
   assert.deepEqual(leave.campWidgets.map((w) => w.id), ['leave-arrive', 'leave']);
   assert.deepEqual(leave.campAlerts.map((w) => w.id), ['leave-wind']);
-  assert.deepEqual(leave.resultsWidgets.map((w) => w.id), ['leave-own', 'leave-result']);
+  assert.deepEqual(leave.resultsWidgets.map((w) => w.id), ['leave-result', 'leave-own']);
   assert.equal(leave.screens, undefined);
 });
 

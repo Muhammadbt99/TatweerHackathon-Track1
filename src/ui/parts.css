@@ -207,7 +207,7 @@ textarea:focus { border-color: var(--water-ink); }
 .sheet .round-button .icon { transition: transform 0.3s var(--settle); }
 .sheet-body { display: flex; flex-direction: column; gap: 1rem; padding-block-start: 0.25rem; }
 .sheet-lede { font-size: 1.0625rem; margin-block-start: -0.5rem; }
-.sheet-foot { position: sticky; inset-block-end: calc(-1.5rem - env(safe-area-inset-bottom)); margin: 0 -1.25rem calc(-1.5rem - env(safe-area-inset-bottom)); padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.25rem; background: var(--card); }
+.sheet-foot { position: sticky; inset-block-end: calc(-1.5rem - env(safe-area-inset-bottom)); margin: 0 -1.25rem calc(-1.5rem - env(safe-area-inset-bottom)); padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.25rem; background: var(--card); box-shadow: 0 -12px 16px -12px rgb(42 21 8 / 0.28); }
 .ask { font: 700 1.25rem/1.2 var(--head); text-align: center; padding-block-end: 0.75rem; }
 
 .menu-list { display: flex; flex-direction: column; }

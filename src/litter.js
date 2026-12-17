@@ -42,11 +42,30 @@ export function sharePct(part, total) {
 // [{ kind, count, pct }]. Kinds with none are left out.
 export function litterParts(counts) {
   const total = litterTotal(counts);
-  return LITTER_KINDS
+  const parts = LITTER_KINDS
     .map((kind) => ({ kind, count: countOrNull(counts?.[kind]) ?? 0 }))
     .filter((part) => part.count > 0)
-    .map((part) => ({ ...part, pct: sharePct(part.count, total) }))
     .sort((a, b) => b.count - a.count);
+  const shares = wholeShares(parts);
+  return parts.map((part, i) => ({ ...part, pct: total > 0 ? shares[i] : null }));
+}
+
+// Whole percents that always add up to exactly 100: round each down, then
+// give the missing points to the parts with the biggest remainders
+// (75 + 13 + 13 = 101 becomes 75 + 13 + 12). parts: [{ count }].
+export function wholeShares(parts) {
+  const total = parts.reduce((sum, p) => sum + p.count, 0);
+  if (total <= 0) return parts.map(() => null);
+  const raw = parts.map((p) => (100 * p.count) / total);
+  const shares = raw.map(Math.floor);
+  let left = 100 - shares.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, i] of order) {
+    if (left <= 0) break;
+    shares[i] += 1;
+    left -= 1;
+  }
+  return shares;
 }
 
 // --- counting rubbish at a public spot -----------------------------------------

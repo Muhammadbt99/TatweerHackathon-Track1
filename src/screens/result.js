@@ -147,8 +147,10 @@ export default {
         litterParts(tripLitter(trip.end)).length > 0 && h('section', { class: 'made-of' }, h('h2', {}, t('result.madeOf')), rubbishBar(tripLitter(trip.end), otherName(trip.end))),
         h('div', { class: 'stack actions' },
           noBaseline && button({ id: 'r-add-before', label: t('result.addBefore'), kind: 'soft', iconName: 'calendar', onClick: addLastTrip }),
-          button({ id: 'r-send', label: t('result.send'), iconName: 'share', onClick: () => sendText(ctx, toShareText(trip, r)) }),
+          // Features first (plastic, badges and photos, your guess, history,
+          // the share picture), then the one main button: send the result.
           renderWidgets(ctx.features.resultsWidgets, { ...ctx, isDemo: ctx.isDemo, toast: ctx.toast, trip, results: r }),
+          button({ id: 'r-send', label: t('result.send'), iconName: 'share', onClick: () => sendText(ctx, toShareText(trip, r)) }),
           button({ id: 'r-new', label: t('result.newTrip'), kind: 'quiet', onClick: () => ctx.go('plan') })),
         fold({
           id: 'result-more',

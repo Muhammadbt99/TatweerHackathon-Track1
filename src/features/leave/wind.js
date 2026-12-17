@@ -41,13 +41,10 @@ export function windCard(ctx) {
   const town = campTown(ctx.keys.get(PICK_KEY, null), ctx.trip);
   const gust = windToday(ctx.keys.get(SAVED_KEY, null), town, dubaiToday());
   if (gust === null) return null;
-  return h('section', { class: 'safety leave-wind', id: 'leave-wind', role: 'note', 'aria-labelledby': 'leave-wind-title' },
-    icon('warn'),
-    h('div', {},
-      h('h3', { id: 'leave-wind-title' }, t('leave.wind.title')),
-      h('p', {}, t('leave.wind.text', {
-        speed: t('weather.kmh', { n: formatNumber(roundKmh(gust), 0) }),
-        town: t(`weather.town.${town}`),
-        km: formatNumber(PLASTIC_WIND_KM, 0),
-      }))));
+  const speed = t('weather.kmh', { n: formatNumber(roundKmh(gust), 0) });
+  return h('section', { class: 'leave-wind', id: 'leave-wind', role: 'note', 'aria-labelledby': 'leave-wind-title' },
+    icon('warn', { className: 'leave-wind-icon' }),
+    h('div', { class: 'leave-wind-words' },
+      h('h3', { id: 'leave-wind-title' }, t('leave.wind.title', { speed })),
+      h('p', {}, t('leave.wind.text', { km: formatNumber(PLASTIC_WIND_KM, 0) }))));
 }

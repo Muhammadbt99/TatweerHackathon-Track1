@@ -25,6 +25,7 @@ import { loadRecord, saveRecord, tripBadges } from './record.js';
 import { photoBox, photoPair } from './camp-photos.js';
 import { ownAnswer } from './own-answer.js';
 import { windCard } from './wind.js';
+import { play } from '../../ui/sound.js';
 import { badgeList } from './badges.js';
 
 // This feature's words. Keys are written without "leave." so the core
@@ -93,8 +94,11 @@ async function openCheck(ctx, code) {
     className: 'leave-sheet',
     render: () => {
       const done = h('p', { class: 'leave-done', role: 'status' });
+      let wasDone = allDone(loadTicks(ctx.keys, code));
       const showDone = () => {
         const all = allDone(loadTicks(ctx.keys, code));
+        if (all && !wasDone) play('done'); // the last tick: a small chime
+        wasDone = all;
         done.textContent = all ? say('done') : '';
         done.hidden = !all;
       };
@@ -142,7 +146,7 @@ function renderCard(ctx) {
 function renderArrival(ctx) {
   const code = ctx.trip?.code;
   if (!code || ctx.trip?.end) return null;
-  return photoBox(ctx, code, 'arrival', { className: 'leave-arrive' });
+  return photoBox(ctx, code, 'arrival', { className: 'leave-arrive', compact: true });
 }
 
 // On the Result tab: this trip's badges and its photos, before and after.
@@ -170,7 +174,9 @@ export default {
   styles: [new URL('./leave.css', import.meta.url).href],
   campAlerts: [{ id: 'leave-wind', render: windCard }],
   campWidgets: [{ id: 'leave-arrive', render: renderArrival }, { id: 'leave', render: renderCard }],
-  resultsWidgets: [{ id: 'leave-own', render: renderOwn }, { id: 'leave-result', render: renderResult }],
+  // Result tab, in this order: the plastic line (-30), badges and photos,
+  // your guess, the trip history (0), then the share picture (10).
+  resultsWidgets: [{ id: 'leave-result', order: -20, render: renderResult }, { id: 'leave-own', order: -10, render: renderOwn }],
   // The checklist's sources are on the Numbers and sources page, not in the
   // sheet, so packing up stays short. The last item is a team choice.
   sources: SOURCES.map((s) => ({

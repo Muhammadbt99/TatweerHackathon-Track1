@@ -21,7 +21,8 @@
 // The box never saves the plan: the plan's own button does that as usual.
 // The forecast is kept on this phone ("refillcamp.forecast"), so it still
 // shows with no signal at camp, with the time it was checked. Example mode
-// (?demo=1) asks the website too, and keeps the answer in memory only.
+// (?demo=1) never goes online: the example has no forecast (its words say
+// so), so the example plan stays the same whatever today's weather is.
 //
 // The box sits inside the plan's <form>, so: every button is type="button",
 // Enter in its boxes does not send the form, and its own input/change
@@ -352,6 +353,11 @@ function usualTrip(ctx, plan) {
 async function fetchUsual(key, townId, dates) {
   const town = townById(townId);
   if (!town) return;
+  if (lastCtx?.isDemo) { // example mode never goes online
+    view.usualProblem = 'usualOffline';
+    apply({ byFamily: view.usualByFamily });
+    return;
+  }
   view.usualBusy = true;
   view.usualProblem = null;
   let result;
@@ -510,6 +516,11 @@ if (typeof window !== 'undefined') {
 // On its own: when the Plan tab opens, or when the signal comes back.
 async function fetchAll({ byFamily = false } = {}) {
   if (view.busy || !lastCtx) return;
+  if (lastCtx.isDemo) { // example mode: no forecast, as the demo says
+    view.problem = 'offline';
+    apply({ byFamily });
+    return;
+  }
   const ctx = lastCtx;
   view.busy = true;
   view.tried = true;
