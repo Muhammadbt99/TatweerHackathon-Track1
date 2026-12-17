@@ -354,7 +354,7 @@ async function fetchUsual(key, townId, dates) {
   const town = townById(townId);
   if (!town) return;
   if (lastCtx?.isDemo) { // example mode never goes online
-    view.usualProblem = 'usualOffline';
+    view.usualProblem = 'example';
     apply({ byFamily: view.usualByFamily });
     return;
   }
@@ -397,7 +397,8 @@ function apply({ byFamily = false } = {}) {
   answerBox.replaceChildren(...[
     view.busy && !now.shown && h('p', { class: 'hint' }, t('weather.checking')),
     view.usualBusy && !now.shown && h('p', { class: 'hint' }, t('weather.checkingUsual')),
-    now.problem && h('p', { id: 'weather-problem', class: 'safety' }, icon('warn'), h('span', {}, t(`weather.problem.${now.problem}`, problemVars))),
+    now.problem && h('p', { id: 'weather-problem', class: now.problem === 'example' ? 'hint weather-example' : 'safety' },
+      icon(now.problem === 'example' ? 'sun' : 'warn'), h('span', {}, t(`weather.problem.${now.problem}`, problemVars))),
     now.shown && forecastView(now.shown),
   ].filter(Boolean));
 }
@@ -517,7 +518,7 @@ if (typeof window !== 'undefined') {
 async function fetchAll({ byFamily = false } = {}) {
   if (view.busy || !lastCtx) return;
   if (lastCtx.isDemo) { // example mode: no forecast, as the demo says
-    view.problem = 'offline';
+    view.problem = 'example';
     apply({ byFamily });
     return;
   }

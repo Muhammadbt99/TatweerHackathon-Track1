@@ -41,6 +41,7 @@ export default {
   'weather.problem.past': 'Pick today or a later day.',
   'weather.problem.tooFar': 'Forecasts only go about {n} days ahead. Check again closer to the trip.',
   'weather.problem.offline': 'No forecast without signal. Try again later.',
+  'weather.problem.example': 'Example mode stays offline. With signal, the forecast for this place shows here, with a warning before strong wind.',
   'weather.problem.error': 'No forecast came back. Try again later.',
   'weather.lastSaved': 'Here is the last forecast you checked.',
 

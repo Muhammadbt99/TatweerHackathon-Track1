@@ -100,8 +100,8 @@ describe('goalProgress states', () => {
     assert.equal(goalProgress(null), null);
   });
 
-  test('the example trip shows a calm goal of 18 with 9 so far', () => {
-    assert.deepEqual(goalProgress(makeDemoState().trip), { goal: 18, bottles: 9, state: 'under' });
+  test('the example trip shows a calm goal of 18 with 7 so far (the demo taps an 8th)', () => {
+    assert.deepEqual(goalProgress(makeDemoState().trip), { goal: 18, bottles: 7, state: 'under' });
   });
 });
 

@@ -29,10 +29,15 @@ function tripsOf(saved) {
     ? saved.trips : {};
 }
 
+// The example trip (code RC-DEMO, which no real trip can have) starts with
+// an example guess, so the Result tab shows that answer in example mode.
+export const DEMO_CODE = 'RC-DEMO';
+const DEMO_START = Object.freeze({ ...EMPTY, wouldHave: 30 });
+
 // This trip's record. Unknown trip, or broken data, reads as nothing done.
 export function readRecord(saved, code) {
   const r = code ? tripsOf(saved)[code] : null;
-  if (!r || typeof r !== 'object') return { ...EMPTY };
+  if (!r || typeof r !== 'object') return { ...(code === DEMO_CODE ? DEMO_START : EMPTY) };
   const photo = isPhoto(r.photo) ? r.photo : null;
   const arrival = isPhoto(r.arrival) ? r.arrival : null;
   return {

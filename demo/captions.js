@@ -44,7 +44,7 @@ export const CAPTIONS = {
     'scene.pack.text': 'Before leaving home, a packing list made from the plan: the big jugs, the pump, a steel cup for each person, a rubbish bag for each day, and shade for the jugs.',
 
     'scene.leave.title': 'Before you drive home',
-    'scene.leave.text': 'A last check: every rubbish bag in the car, fire out, nothing buried. It shows where to drop the bags and the AED 1,000 fine for throwing rubbish from a car, and takes a photo of the clean spot.',
+    'scene.leave.text': 'A last check: every rubbish bag in the car, fire out, nothing buried. It shows where to drop the bags and the AED 1,000 fine for throwing rubbish from a car. A photo of the camp spot on arrival and another before leaving show it side by side on the Result tab.',
 
     'scene.emergency.title': 'Emergency numbers',
     'scene.emergency.text': 'One tap to call police 999, ambulance 998 or fire 997, plus search and rescue and roadside help. The page opens with no internet; the call needs phone signal.',
@@ -56,7 +56,7 @@ export const CAPTIONS = {
     'scene.report.text': 'Saw rubbish left at a camp spot? Pick the area, the kind and how much. The app writes a short message, and the family sends it themselves. No photo, no location.',
 
     'scene.result.title': 'See the result',
-    'scene.result.text': '{pct} fewer small water bottles than the family\'s last trip, counted per person per day. The goal is at least 50% fewer. Badges show what they did, like taking every bag home.',
+    'scene.result.text': '{pct} fewer small water bottles than the family\'s last trip, counted per person per day. The goal is at least 50% fewer. Badges show what they did, and the family\'s own guess of what the jugs saved sits next to it.',
     'scene.result.plain': 'The app compares this trip with the family\'s last trip, per person per day. The goal is at least 50% fewer small water bottles. Badges show what they did, like taking every bag home.',
 
 
@@ -85,7 +85,7 @@ export const CAPTIONS = {
     'ui.frameTitle': 'Refill Camp يعمل وحده ببيانات مثال',
 
     'scene.plan.title': 'خطّطوا للماء',
-    'scene.plan.text': 'عائلة المثال: الأشخاص {people}، الأيام {days}. يقول التطبيق: أحضروا {jugs} جالون كبير، فيها {litres}\u00A0لتر. ماء الشرب وحده كان سيملأ {bottles} عبوة بلاستيكية صغيرة.',
+    'scene.plan.text': 'عائلة المثال: الأشخاص {people}، الأيام {days}. يقول التطبيق: عدد الجالونات الكبيرة {jugs}، فيها {litres}\u00A0لتر. ماء الشرب وحده كان سيملأ {bottles} عبوة بلاستيكية صغيرة.',
     'scene.plan.plain': 'اختاروا عدد الأشخاص والأيام، فيخبركم التطبيق كم جالونًا كبيرًا تحضرون، وكم عبوة بلاستيكية صغيرة كان سيملأ هذا الماء.',
 
     'scene.weather.title': 'الطقس والرياح',
@@ -100,7 +100,7 @@ export const CAPTIONS = {
     'scene.pack.text': 'قبل الخروج من البيت، قائمة تجهيز من الخطة: الجالونات الكبيرة، والمضخة، وكوب معدني لكل شخص، وكيس قمامة لكل يوم، وغطاء يحمي الجالونات من الشمس.',
 
     'scene.leave.title': 'قبل أن تعودوا إلى البيت',
-    'scene.leave.text': 'فحص أخير: كل أكياس القمامة في السيارة، والنار مطفأة، ولا شيء مدفون. يبيّن أين تضعون الأكياس، وغرامة 1,000\u00A0درهم لرمي القمامة من السيارة، ويلتقط صورة للمكان نظيفًا.',
+    'scene.leave.text': 'فحص أخير: كل أكياس القمامة في السيارة، والنار مطفأة، ولا شيء مدفون. يبيّن أين تضعون الأكياس، وغرامة 1,000\u00A0درهم لرمي القمامة من السيارة. وصورة لمكان المخيم عند الوصول وأخرى قبل المغادرة تظهران جنبًا إلى جنب في تبويب النتيجة.',
 
     'scene.emergency.title': 'أرقام الطوارئ',
     'scene.emergency.text': 'بضغطة واحدة اتصلوا بالشرطة 999 أو الإسعاف 998 أو الدفاع المدني 997، وكذلك البحث والإنقاذ والمساعدة على الطريق. تفتح الصفحة بلا إنترنت، أما الاتصال فيحتاج شبكة الهاتف.',
@@ -112,7 +112,7 @@ export const CAPTIONS = {
     'scene.report.text': 'رأيتم قمامة متروكة في مكان تخييم؟ اختاروا المنطقة ونوع القمامة وكميتها. يكتب التطبيق رسالة قصيرة، وترسلونها بأنفسكم. بلا صورة وبلا موقع.',
 
     'scene.result.title': 'النتيجة',
-    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل. وتُظهر الأوسمة ما فعلته العائلة، مثل إعادة كل الأكياس إلى البيت.',
+    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل. وتُظهر الأوسمة ما فعلته العائلة، وبجانبها تخمين العائلة لما وفّرته الجالونات.',
     'scene.result.plain': 'يقارن التطبيق هذه الرحلة برحلة العائلة السابقة، لكل شخص في اليوم. الهدف: عبوات ماء صغيرة أقل بنسبة 50% على الأقل. وتُظهر الأوسمة ما فعلته العائلة، مثل إعادة كل الأكياس إلى البيت.',
 
 

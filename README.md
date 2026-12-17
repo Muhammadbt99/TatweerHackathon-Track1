@@ -11,7 +11,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.21.1 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
+| Status | Version 2.21.2 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Our survey | **41 of 50** people said they would use the app |

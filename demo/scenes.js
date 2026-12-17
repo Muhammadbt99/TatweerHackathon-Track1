@@ -122,8 +122,8 @@ export const SCENES = [
   {
     id: 'result',
     hash: 'result',
-    seconds: 10,
-    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 2500 }, { do: 'scroll', to: '#leave-result' }],
+    seconds: 12,
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 3000 }, { do: 'scroll', to: '#leave-result' }, { do: 'wait', ms: 2500 }, { do: 'scroll', to: '#leave-own' }],
     read: { pct: { from: '.sky .giant', as: 'text' } },
   },
   {

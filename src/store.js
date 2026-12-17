@@ -83,11 +83,13 @@ export function makeDemoState() {
   });
   // otherDrinks: juice and soda bottles and cans (extra info, not in the claim).
   trip.baseline = { people: 4, days: 2, bottles: 36, sureness: 'good-guess', campRegion: 'liwa', otherDrinks: 14 };
-  trip.counters = { bottlesOpened: 9, jugFills: 41 };
-  // The same taps, day by day (5 + 4 bottles, 22 + 19 jug fills).
+  // 7 small bottles tapped so far: the self-running demo taps one more, so
+  // the Camp tab then agrees with the 8 empties counted in the rubbish.
+  trip.counters = { bottlesOpened: 7, jugFills: 41 };
+  // The same taps, day by day (4 + 3 bottles, 22 + 19 jug fills).
   trip.counterDays = {
-    '2026-12-12': { bottlesOpened: 5, jugFills: 22 },
-    [DEMO_TODAY]: { bottlesOpened: 4, jugFills: 19 },
+    '2026-12-12': { bottlesOpened: 4, jugFills: 22 },
+    [DEMO_TODAY]: { bottlesOpened: 3, jugFills: 19 },
   };
   trip.end = {
     actualPeople: 4,

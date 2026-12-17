@@ -177,3 +177,5 @@
 .weather-wind-speed { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .weather-wind { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
 .weather-wind path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.weather-example { display: flex; gap: 0.6rem; line-height: 1.35; margin: 0; }
+.weather-example .icon { flex: none; color: var(--water); }

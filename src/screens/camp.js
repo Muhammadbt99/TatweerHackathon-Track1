@@ -84,6 +84,9 @@ export default {
     // Example mode uses the example trip's last day.
     const today = () => (ctx.isDemo ? DEMO_TODAY : localDate(new Date().toISOString()));
 
+    // A finished trip's counts are locked. The example trip is finished (so
+    // the Result tab has numbers) but its Camp tab still shows counting.
+    const locked = Boolean(trip.end) && !ctx.isDemo;
     const goal = goalBox(ctx, trip);
     const cards = COUNTERS.map((c) => {
       const label = t(c.labelKey);
@@ -94,12 +97,12 @@ export default {
       function show() {
         const total = trip.counters?.[c.key] ?? 0;
         number.textContent = formatNumber(total, 0);
-        undo.disabled = total === 0 || Boolean(trip.end);
+        undo.disabled = total === 0 || locked;
       }
       function tap(delta) {
         // A finished trip's counts are its result: they change only through
         // "Change these numbers" on the Result tab.
-        if (trip.end) return;
+        if (locked) return;
         tapCounter(trip, c.key, delta, today());
         ctx.save(); // saved straight away, on every tap
         show();
@@ -118,7 +121,7 @@ export default {
       }
       show();
       return h('div', { class: ['tap', `tap-${c.id}`] },
-        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'data-sound': 'own', disabled: Boolean(trip.end), 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
+        h('button', { type: 'button', class: 'tap-button', id: `t-${c.id}-add`, 'data-sound': 'own', disabled: locked, 'aria-label': t('camp.add', { label }), on: { click: () => tap(1) } },
           h('span', { class: 'tap-plus', 'aria-hidden': 'true' }, icon('plus')),
           art,
           number,
@@ -127,12 +130,12 @@ export default {
     });
 
     return [
-      h('div', { class: 'sky' }, h('h1', {}, t(trip.end ? 'camp.endedTitle' : 'camp.title'))),
+      h('div', { class: 'sky' }, h('h1', {}, t(locked ? 'camp.endedTitle' : 'camp.title'))),
       h('div', { class: 'panel is-open' },
         // Warnings for right now (for example strong wind) come first.
         renderWidgets(ctx.features?.campAlerts ?? [], { ...ctx, trip }),
-        h('div', { class: ['taps', trip.end && 'is-ended'] }, cards),
-        trip.end && h('p', { class: 'camp-ended', id: 'camp-ended' }, t('camp.endedNote')),
+        h('div', { class: ['taps', locked && 'is-ended'] }, cards),
+        locked && h('p', { class: 'camp-ended', id: 'camp-ended' }, t('camp.endedNote')),
         goal,
         // Extra features (photos, the drive-home check, packing...) in the
         // order a trip happens, then the one main button at the end.

@@ -158,9 +158,9 @@
 
 /* --- result --------------------------------------------------------------------------- */
 .screen-result .answer-words { font: 600 1.2rem/1.25 var(--text); word-spacing: normal; max-inline-size: 10.5rem; }
-/* A tight halo in the sky colour, so a dune or sun line behind the words
-   never looks like it crosses them out. */
-.screen-result .answer-words { text-shadow: 0 0 2px rgb(255 240 214 / 0.95), 0 0 6px rgb(255 240 214 / 0.9), 0 0 12px rgb(255 240 214 / 0.7); }
+/* A tight halo in the sky colour, so a dune, sun or bird line behind the
+   words never looks like it crosses them out (not at night). */
+:root:not([data-time="night"]) .answer-words { text-shadow: 0 0 2px rgb(255 240 214 / 0.95), 0 0 6px rgb(255 240 214 / 0.9), 0 0 12px rgb(255 240 214 / 0.7); }
 .goal { display: flex; align-items: center; gap: 0.75rem; font-size: 1.0625rem; line-height: 1.35; }
 .goal .icon { inline-size: 2.75rem; block-size: 2.75rem; padding: 0.6rem; border-radius: 50%; background: var(--rule); }
 .goal.is-held .icon { background: #05588e; color: #fff; stroke-width: 3; }
