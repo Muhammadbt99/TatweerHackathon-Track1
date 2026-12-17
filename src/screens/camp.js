@@ -126,6 +126,8 @@ export default {
     return [
       h('div', { class: 'sky' }, h('h1', {}, t('camp.title'))),
       h('div', { class: 'panel is-open' },
+        // Warnings for right now (for example strong wind) come first.
+        renderWidgets(ctx.features?.campAlerts ?? [], { ...ctx, trip }),
         h('div', { class: 'taps' }, cards),
         goal,
         trip.end

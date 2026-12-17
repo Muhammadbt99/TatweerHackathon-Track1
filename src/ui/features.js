@@ -10,6 +10,7 @@
 //                                            them later (on a tap), not inside render.
 //   sourcesNotes   [{ id, render(ctx) }]     a credit line on the Numbers and sources page
 //   campWidgets    [{ id, render(ctx) }]     something on the Camp tab, under the taps
+//   campAlerts     [{ id, render(ctx) }]     a warning at the top of the Camp tab, above the taps
 //                                            (only when there is a trip; ctx.trip is it)
 //   screens        [screen]                  whole screens of its own, opened by
 //                                            "#<screen id>" (same shape as src/screens/*.js;
@@ -30,7 +31,7 @@ import { h } from './dom.js';
 const isList = (x) => x === undefined || Array.isArray(x);
 
 // The places on the core screens where a feature can add a widget.
-export const WIDGET_SLOTS = ['resultsWidgets', 'planWidgets', 'sourcesNotes', 'campWidgets'];
+export const WIDGET_SLOTS = ['resultsWidgets', 'planWidgets', 'sourcesNotes', 'campWidgets', 'campAlerts'];
 
 // Checks one feature. Returns a list of problems in plain words (empty = fine).
 export function featureProblems(feature) {
@@ -79,7 +80,7 @@ export function featureProblems(feature) {
 // Collects every feature's additions into one object the screens can use.
 // Problems are returned (and shown in the console) instead of crashing.
 export function loadFeatures(features) {
-  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], sourcesNotes: [], campWidgets: [], styles: [], screens: [], menuItems: [], sources: [], problems: [] };
+  const loaded = { ids: [], resultsWidgets: [], planWidgets: [], sourcesNotes: [], campWidgets: [], campAlerts: [], styles: [], screens: [], menuItems: [], sources: [], problems: [] };
   for (const feature of features) {
     const problems = featureProblems(feature);
     if (problems.length > 0) {

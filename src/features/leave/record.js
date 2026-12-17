@@ -1,20 +1,27 @@
-// What each trip left behind it: the "leave it clean" photo, whether the
-// "Before you drive home" check was all ticked, and whether every rubbish
-// bag came home. Kept per trip code, so the trip history can show it for
+// What each trip left behind it: the camp spot photos (on arrival, and
+// "leave it clean" before driving home), whether the "Before you drive
+// home" check was all ticked, whether every rubbish bag came home, and the
+// family's own answer to "Without the jugs, how many small bottles would
+// you have opened?". Kept per trip code, so the trip history can show it for
 // old trips too, and turned into badges there and on the Result tab.
 // Pure rules, no page code, so they are tested.
 //
 // Saved with ctx.keys under "camps" as { trips: { CODE: record } }, where
-// a record is { checkDone, bagsHome, photo, photoAt }. photo is a small
-// JPEG (a data: address, made on the phone by photo.js, with no location
-// in it). Only the newest MAX_PHOTOS photos are kept, so the phone never
-// fills up. Example mode (?demo=1) keeps it in memory (ctx.keys does).
+// a record is { checkDone, bagsHome, photo, photoAt, arrival, arrivalAt,
+// wouldHave }. photo (leaving) and arrival are small JPEGs (data: addresses,
+// made on the phone by photo.js, with no location in them). Only the newest
+// MAX_PHOTOS trips keep their photos, so the phone never fills up.
+// wouldHave is a whole number from 0 to MAX_WOULD_HAVE, or null. Example mode (?demo=1) keeps it in memory (ctx.keys does).
 
 export const SAVED_KEY = 'camps';
-export const MAX_PHOTOS = 10;
+export const MAX_PHOTOS = 6;
+export const MAX_WOULD_HAVE = 999;
 export const MAX_TRIPS = 60;
 
-const EMPTY = Object.freeze({ checkDone: false, bagsHome: false, photo: null, photoAt: null });
+const EMPTY = Object.freeze({
+  checkDone: false, bagsHome: false, photo: null, photoAt: null, arrival: null, arrivalAt: null, wouldHave: null,
+});
+const isCount = (n) => Number.isInteger(n) && n >= 0 && n <= MAX_WOULD_HAVE;
 const isPhoto = (x) => typeof x === 'string' && x.startsWith('data:image/jpeg;base64,');
 
 function tripsOf(saved) {
@@ -27,25 +34,32 @@ export function readRecord(saved, code) {
   const r = code ? tripsOf(saved)[code] : null;
   if (!r || typeof r !== 'object') return { ...EMPTY };
   const photo = isPhoto(r.photo) ? r.photo : null;
+  const arrival = isPhoto(r.arrival) ? r.arrival : null;
   return {
     checkDone: r.checkDone === true,
     bagsHome: r.bagsHome === true,
     photo,
     photoAt: photo && typeof r.photoAt === 'string' ? r.photoAt : null,
+    arrival,
+    arrivalAt: arrival && typeof r.arrivalAt === 'string' ? r.arrivalAt : null,
+    wouldHave: isCount(r.wouldHave) ? r.wouldHave : null,
   };
 }
 
-// What to save after a change ({ checkDone }, { bagsHome } or { photo, photoAt }).
+// What to save after a change ({ checkDone }, { bagsHome }, { photo, photoAt },
+// { arrival, arrivalAt } or { wouldHave }).
 // Keeps at most MAX_PHOTOS photos (the newest) and MAX_TRIPS trips.
 export function withRecord(saved, code, change) {
   const trips = {};
   for (const [c] of Object.entries(tripsOf(saved))) trips[c] = readRecord(saved, c);
   trips[code] = { ...readRecord(saved, code), ...change };
-  if (!isPhoto(trips[code].photo)) { trips[code].photo = null; trips[code].photoAt = null; }
+  trips[code] = readRecord({ trips }, code); // drops anything that is not a photo or a count
 
-  const withPhoto = Object.keys(trips).filter((c) => trips[c].photo)
-    .sort((a, b) => String(trips[b].photoAt ?? '').localeCompare(String(trips[a].photoAt ?? '')));
-  for (const c of withPhoto.slice(MAX_PHOTOS)) trips[c] = { ...trips[c], photo: null, photoAt: null };
+  // Newest first, by the later of the two photo times.
+  const newest = (c) => [trips[c].photoAt, trips[c].arrivalAt].map((x) => String(x ?? '')).sort().pop();
+  const withPhoto = Object.keys(trips).filter((c) => trips[c].photo || trips[c].arrival)
+    .sort((a, b) => newest(b).localeCompare(newest(a)));
+  for (const c of withPhoto.slice(MAX_PHOTOS)) trips[c] = { ...trips[c], photo: null, photoAt: null, arrival: null, arrivalAt: null };
 
   const codes = Object.keys(trips);
   for (const c of codes.slice(0, Math.max(0, codes.length - MAX_TRIPS))) if (c !== code) delete trips[c];
@@ -78,4 +92,13 @@ export function tripBadges(results, record) {
     clean: rec.checkDone === true,
   };
   return BADGES.filter((id) => earned[id]);
+}
+
+// "About N fewer small bottles, by your own answer": what the family says
+// they would have opened without the jugs, minus what this trip used.
+// Kept apart from the app's own estimate (bottlesAvoided in src/trip.js).
+// Null when either number is missing. Never below 0.
+export function ownAvoided(wouldHave, used) {
+  if (!isCount(wouldHave) || !Number.isInteger(used) || used < 0) return null;
+  return Math.max(0, wouldHave - used);
 }

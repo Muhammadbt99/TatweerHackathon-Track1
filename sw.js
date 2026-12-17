@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.19.0';
+const CACHE_VERSION = 'refillcamp-2.20.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -69,13 +69,16 @@ const APP_FILES = [
   './src/features/kits/strings.ar.js',
   './src/features/kits/strings.en.js',
   './src/features/leave/badges.js',
+  './src/features/leave/camp-photos.js',
   './src/features/leave/index.js',
   './src/features/leave/leave.css',
   './src/features/leave/leave.js',
+  './src/features/leave/own-answer.js',
   './src/features/leave/photo.js',
   './src/features/leave/record.js',
   './src/features/leave/strings.ar.js',
   './src/features/leave/strings.en.js',
+  './src/features/leave/wind.js',
   './src/features/nature/cards.js',
   './src/features/nature/drawings.js',
   './src/features/nature/index.js',

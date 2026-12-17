@@ -54,3 +54,38 @@
   background: var(--water-soft); color: var(--water-ink); font-size: 0.9rem; font-weight: 600;
 }
 .badge svg { inline-size: 1rem; block-size: 1rem; }
+
+/* --- strong wind today (top of the Camp tab) ------------------------------ */
+.leave-wind {
+  padding: 0.75rem 1rem; border-radius: 1.25rem;
+  background: var(--plastic-soft); color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--plastic-ink);
+}
+.leave-wind h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.leave-wind p { margin: 0; }
+
+/* --- the camp spot on arrival (Camp tab) ---------------------------------- */
+.leave-arrive {
+  padding: 0.75rem 1rem; border-radius: 1.25rem;
+  background: rgb(12 24 42 / 0.72); color: #fff3e0;
+  box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.45);
+}
+.leave-arrive h3 { margin: 0; font-size: 1.05rem; }
+.leave-arrive .hint { color: inherit; opacity: 0.85; }
+.leave-arrive .leave-photo-img { max-block-size: 10rem; }
+
+/* --- before and after (Result tab) ---------------------------------------- */
+.leave-pair h3 { margin: 0; font-size: 1.05rem; }
+.leave-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.leave-pair-shot { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.leave-pair-shot .leave-photo-img { aspect-ratio: 3 / 4; max-block-size: none; }
+.leave-pair-shot figcaption { font-size: 0.9rem; font-weight: 600; text-align: center; }
+.leave-pair-empty {
+  aspect-ratio: 3 / 4; display: grid; place-items: center;
+  border-radius: 1rem; box-shadow: 0 0 0 1px var(--rule); color: var(--rule);
+}
+.leave-pair-preview { inline-size: 100%; block-size: auto; border-radius: 1rem; }
+
+/* --- your own answer (Result tab) ----------------------------------------- */
+.leave-own h3 { margin: 0; font-size: 1.05rem; }
+.leave-own-line { font-weight: 600; margin: 0; }

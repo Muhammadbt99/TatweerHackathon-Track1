@@ -26,7 +26,9 @@ function memoryStorage() {
 }
 
 test('a trip with nothing saved has nothing done and no photo', () => {
-  assert.deepEqual(readRecord(null, 'RC-1'), { checkDone: false, bagsHome: false, photo: null, photoAt: null });
+  assert.deepEqual(readRecord(null, 'RC-1'), {
+    checkDone: false, bagsHome: false, photo: null, photoAt: null, arrival: null, arrivalAt: null, wouldHave: null,
+  });
   assert.deepEqual(readRecord({ trips: { 'RC-1': 'junk' } }, 'RC-1').photo, null);
   assert.deepEqual(readRecord({ trips: [] }, 'RC-1').checkDone, false);
   assert.equal(readRecord({ trips: { 'RC-1': { checkDone: true } } }, null).checkDone, false, 'no trip code, nothing');

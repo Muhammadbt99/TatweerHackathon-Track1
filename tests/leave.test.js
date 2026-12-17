@@ -41,10 +41,12 @@ function fakeStorage() {
 const { en, ar } = leave.strings;
 const folder = new URL('../src/features/leave/', import.meta.url);
 
-test('the feature is valid and adds one card to the Camp tab, and no screen', () => {
+test('the feature is valid and adds the arrival photo and one card to the Camp tab, and no screen', () => {
   assert.deepEqual(featureProblems(leave), []);
   assert.equal(leave.id, 'leave');
-  assert.deepEqual(leave.campWidgets.map((w) => w.id), ['leave']);
+  assert.deepEqual(leave.campWidgets.map((w) => w.id), ['leave-arrive', 'leave']);
+  assert.deepEqual(leave.campAlerts.map((w) => w.id), ['leave-wind']);
+  assert.deepEqual(leave.resultsWidgets.map((w) => w.id), ['leave-own', 'leave-result']);
   assert.equal(leave.screens, undefined);
 });
 

@@ -22,7 +22,9 @@ import ar from './strings.ar.js';
 import { bagsToPack, loadBags, saveBags, allBagsBack } from '../pack/bags.js';
 import { ITEMS, SOURCES, loadTicks, saveTick, allDone } from './leave.js';
 import { loadRecord, saveRecord, tripBadges } from './record.js';
-import { shrinkPhoto } from './photo.js';
+import { photoBox, photoPair } from './camp-photos.js';
+import { ownAnswer } from './own-answer.js';
+import { windCard } from './wind.js';
 import { badgeList } from './badges.js';
 
 // This feature's words. Keys are written without "leave." so the core
@@ -85,37 +87,6 @@ function dropHelp() {
       icon('globe'), h('span', { class: 'btn-label' }, say('drop.map'))));
 }
 
-// "Leave it clean": one photo of the empty camp spot, kept on this phone.
-function photoBox(ctx, code) {
-  const box = h('section', { class: 'leave-photo', id: 'leave-photo', 'aria-labelledby': 'leave-photo-title' });
-  const input = h('input', { type: 'file', accept: 'image/*', capture: 'environment', id: 'leave-photo-input', class: 'visually-hidden' });
-  input.addEventListener('change', async () => {
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-    try {
-      const photo = await shrinkPhoto(file);
-      if (!saveRecord(ctx.keys, code, { photo, photoAt: new Date().toISOString() })) ctx.toast(say('photo.saveFailed'));
-    } catch {
-      ctx.toast(say('photo.failed'));
-    }
-    show();
-  });
-  function show() {
-    const { photo } = loadRecord(ctx.keys, code);
-    box.replaceChildren(
-      h('h3', { id: 'leave-photo-title' }, say('photo.title')),
-      photo
-        ? h('img', { class: 'leave-photo-img', id: 'leave-photo-img', src: photo, alt: say('photo.alt') })
-        : h('p', { class: 'hint' }, say('photo.why')),
-      input,
-      button({ id: 'leave-photo-take', kind: 'soft', iconName: 'picture', label: say(photo ? 'photo.again' : 'photo.take'), onClick: () => input.click() }),
-      h('p', { class: 'hint' }, icon('lock'), h('span', {}, say('photo.private'))));
-  }
-  show();
-  return box;
-}
-
 async function openCheck(ctx, code) {
   await openSheet({
     title: say('title'),
@@ -144,7 +115,7 @@ async function openCheck(ctx, code) {
         return h('li', {}, box, item.id === 'rubbish' && [bags?.root, dropHelp()]);
       }));
       showDone();
-      return [h('p', {}, say('intro')), list, done, photoBox(ctx, code)];
+      return [h('p', {}, say('intro')), list, done, photoBox(ctx, code, 'leaving')];
     },
   });
 }
@@ -167,25 +138,39 @@ function renderCard(ctx) {
   icon('arrow', { className: 'leave-go' }));
 }
 
-// On the Result tab: this trip's badges and its "leave it clean" photo.
+// On the Camp tab, first: one photo of the camp spot when they arrive.
+function renderArrival(ctx) {
+  const code = ctx.trip?.code;
+  if (!code || ctx.trip?.end) return null;
+  return photoBox(ctx, code, 'arrival', { className: 'leave-arrive' });
+}
+
+// On the Result tab: this trip's badges and its photos, before and after.
 function renderResult(ctx) {
   const code = ctx.trip?.code;
   if (!code) return null;
   const record = loadRecord(ctx.keys, code);
   const badges = tripBadges(ctx.results ?? null, record);
-  if (badges.length === 0 && !record.photo) return null;
+  if (badges.length === 0 && !record.photo && !record.arrival) return null;
   return h('section', { class: 'leave-result stack', id: 'leave-result', 'aria-labelledby': 'leave-result-title' },
     h('h2', { id: 'leave-result-title' }, say('badge.title')),
     badges.length > 0 && badgeList(badges),
-    record.photo && h('img', { class: 'leave-photo-img', src: record.photo, alt: say('photo.alt') }));
+    photoPair(ctx, record));
+}
+
+// On the Result tab: "Without the jugs, how many would you have opened?"
+function renderOwn(ctx) {
+  const code = ctx.trip?.code;
+  return code ? ownAnswer(ctx, code) : null;
 }
 
 export default {
   id: 'leave',
   strings: { en, ar },
   styles: [new URL('./leave.css', import.meta.url).href],
-  campWidgets: [{ id: 'leave', render: renderCard }],
-  resultsWidgets: [{ id: 'leave-result', render: renderResult }],
+  campAlerts: [{ id: 'leave-wind', render: windCard }],
+  campWidgets: [{ id: 'leave-arrive', render: renderArrival }, { id: 'leave', render: renderCard }],
+  resultsWidgets: [{ id: 'leave-own', render: renderOwn }, { id: 'leave-result', render: renderResult }],
   // The checklist's sources are on the Numbers and sources page, not in the
   // sheet, so packing up stays short. The last item is a team choice.
   sources: SOURCES.map((s) => ({
