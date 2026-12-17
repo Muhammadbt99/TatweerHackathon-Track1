@@ -14,6 +14,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Status | Version 2.21.0 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
+| Our survey | **41 of 50** people said they would use the app |
 | Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
@@ -173,6 +174,20 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 - 2 camped in Dubai, not Al Dhafra
 
 **Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
+
+**Our survey:** we asked 50 people, and **41 of 50** said they would use the app.
+
+**What each tester said** (short notes from the video transcripts, in their words where quoted)
+
+| Tester | What they liked | What they asked for |
+|---|---|---|
+| 1 | The art, and that the page turns right to left in Arabic. "Really nice, very cool." "I would use it." | Sound effects ("feels very bland" without them), a clear "this is my first time" choice, taps that look more like buttons on a laptop, a back button on the sources page. Thought saving AED 4 is small for one trip. |
+| 2 | The lists: "I like having some lists to tell me, hey, did you do this?" The money saved and how well the trip went. The picture to share. "It's very interactive, so it's more encouraging." | A way to undo a wrong tap, your own items on the checklist, maybe a leaderboard. Would use it on a phone, not a laptop. |
+| 3 | "I really like the animations." "It's really user friendly." The packing list and its print option. "Okay, I loved it." | Move the numbers and sources out of the way into their own corner ("I'm not a big numbers person"). Add your own items to the checklist. |
+| 4 | The choice for a first ever trip, night counting, the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
+| 5 | "This is a good thing for people like me who haven't camped." "The design is very nice, it's very immersive." The animals in the back show the damage. | A simpler Plan tab with the sources moved lower down, and a friendly competition with other families. |
+
+What we changed after these notes: sound effects on taps, ticks and the result; an undo button on each counter; "add your own" items on the packing list; the sources behind one short "How we worked it out" link. Still open: a leaderboard (we keep everything on the phone, with no accounts).
 
 **What we learned, and what we changed**
 
