@@ -83,27 +83,25 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
-/* Our own scrollbar: a rounded sand-and-brown pill that floats on the page.
-   Chrome, Edge and Safari use the ::-webkit-scrollbar rules (they ignore them
-   once scrollbar-color is set, so that is only given to Firefox below). */
-::-webkit-scrollbar { inline-size: 12px; block-size: 12px; }
-::-webkit-scrollbar-track { background: rgb(255 243 224 / 0.35); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(#d9782f, #a5461a);
-  border: 3px solid transparent; background-clip: padding-box; border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(#e8893c, #8f3a12); border: 2px solid transparent; background-clip: padding-box; }
+/* Our own scrollbar: a slim rounded pill in each theme's own colours, quiet
+   until it is used. Day screens: the hint brown on the sand. Night screens:
+   soft firelight on the navy. Chrome, Edge and Safari use the
+   ::-webkit-scrollbar rules (they ignore them once scrollbar-color is set,
+   so that is only given to Firefox below). */
+:root { --scroll-thumb: rgb(105 67 31 / 0.38); --scroll-thumb-hover: rgb(105 67 31 / 0.6); --scroll-track: rgb(255 243 224 / 0.25); }
+:root[data-time="night"] { --scroll-thumb: rgb(255 207 138 / 0.42); --scroll-thumb-hover: rgb(255 207 138 / 0.68); --scroll-track: rgb(5 10 25 / 0.25); }
+::-webkit-scrollbar { inline-size: 10px; block-size: 10px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 2px solid transparent; background-clip: padding-box; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--scroll-thumb-hover); border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-corner { background: transparent; }
-[data-time="night"] ::-webkit-scrollbar-track { background: rgb(5 10 25 / 0.35); }
-[data-time="night"] ::-webkit-scrollbar-thumb { background: linear-gradient(#ffcf8a, #ffb95f); border: 3px solid transparent; background-clip: padding-box; }
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-width: thin; scrollbar-color: #b9561f rgb(255 243 224 / 0.35); }
-  [data-time="night"] { scrollbar-color: #ffb95f rgb(5 10 25 / 0.35); }
+  html { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
 }
-/* Inside the demo page's phone: the same pill, slimmer, like a phone's. */
-html.is-framed ::-webkit-scrollbar { inline-size: 7px; }
-html.is-framed ::-webkit-scrollbar-track { background: transparent; }
-html.is-framed ::-webkit-scrollbar-thumb { border-width: 1px; }
+/* Inside the demo page's phone: no scrollbar at all, like a real phone
+   (the page still scrolls). */
+html.is-framed, html.is-framed * { scrollbar-width: none; }
+html.is-framed ::-webkit-scrollbar { display: none; }
 /* In-page jumps glide; a new screen still starts at the top at once (router.js). */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 :root[data-time="night"] { background: #151a26; }

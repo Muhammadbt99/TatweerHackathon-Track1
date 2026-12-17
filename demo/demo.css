@@ -242,3 +242,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The demo page shows no scrollbar of its own (it still scrolls on small
+   screens): only the phone and the words are on show. */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }

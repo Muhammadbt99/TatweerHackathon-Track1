@@ -42,11 +42,11 @@
 }
 /* A slim bar under the days, in the app's colours, so it is clear there are more. */
 .weather-picker::-webkit-scrollbar { block-size: 8px; }
-.weather-picker::-webkit-scrollbar-track { background: color-mix(in srgb, var(--line) 30%, transparent); border-radius: 99px; margin-inline: 0.25rem; }
-.weather-picker::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d9782f, #a5461a); border-radius: 99px; border: 0; }
-[data-time="night"] .weather-picker::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #ffcf8a, #ffb95f); }
+.weather-picker::-webkit-scrollbar-track { background: color-mix(in srgb, var(--line) 25%, transparent); border-radius: 99px; margin-inline: 0.25rem; }
+.weather-picker::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; border: 0; }
+.weather-picker::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
 @supports not selector(::-webkit-scrollbar) {
-  .weather-picker { scrollbar-width: thin; scrollbar-color: #c0602a var(--line); }
+  .weather-picker { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) color-mix(in srgb, var(--line) 25%, transparent); }
 }
 /* position: relative keeps the hidden radio inside its own day. Without it the
    radio sits off to the side, and tapping a later day scrolled the whole page
