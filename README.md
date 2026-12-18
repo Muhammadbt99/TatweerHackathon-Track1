@@ -34,6 +34,15 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 <img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip">
 </p>
 
+### For judges: a 2-minute tour
+
+1. **Watch the demo** (1 minute, plays by itself): <https://track1.technebula.org/demo/>
+2. **Open the app on a phone**: <https://track1.technebula.org/> → tick the two boxes → Start → **Plan**: change people and days; the jugs and the "instead of N small bottles" change with them.
+3. **Start the trip** (leave "Add your last trip" unticked to skip the questions) → **Camp**: tap the jug and the bottle; a goal bar fills.
+4. **Trip finished** → tap the rubbish pictures → a few short questions → **Result**: bottles per person per day, badges, a picture to share.
+5. Switch to **Arabic** in the menu ⋯, or turn on airplane mode: it all still works.
+6. **Evidence**: our 5 testers on video ([Google Drive](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)) and what we changed (§7).
+
 Every number below has its source in [docs/sources.md](docs/sources.md).
 
 ## 1. The problem
