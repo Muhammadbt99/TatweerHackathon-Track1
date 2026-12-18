@@ -11,7 +11,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.21.3 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
+| Status | Version 2.21.4 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Our survey | **41 of 50** people said they would use the app |
@@ -93,7 +93,9 @@ We asked people who live near the camping area or camp there often: "What are th
 
 ## 3. The solution
 
-**The kit:** two 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. It is shared: a group of families, a shop or a school keeps a few kits and lends them, and each kit comes back for the next family. The water company can refill and check the jugs, as it does for homes.
+**The kit:** 18.9 L water-company jugs, a manual pump, steel cups and a carry handle. Two jugs hold the drinking water for a family of 4–5 on a 2-day trip. The Plan tab adds jugs for cooking, washing and wudu, and for hot days, so its number is often higher (a family of 4 for 2 days: 4 jugs on a normal day, 5 when hot). The water company can refill and check the jugs, as it does for homes.
+
+**Who runs it:** the families who camp together, with **one volunteer kit keeper**. The keeper stores the kits, lends them out, checks each one when it comes back, holds the deposits, and keeps the list in the app's kit library (menu → Kit library). Families book a kit with the keeper, take it on the trip and bring it back.
 
 **The app:**
 
@@ -139,7 +141,16 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 - A family that **borrows** a kit saves about AED 36 from the first trip.
 - A family that **buys** a kit is ahead after **3 to 5 trips**.
-- **Lost kits:** whoever lends the kits can take a refundable AED 50 deposit (deposits cut losses in a festival cup study).
+- **Lost kits:** the kit keeper takes a refundable AED 50 deposit (deposits cut losses in a festival cup study).
+
+**Who runs it, who pays, who benefits**
+
+| | |
+|---|---|
+| **Runs it** | One volunteer kit keeper for a group of families. About 15 minutes per loan: hand over, check it back, rinse, note it in the kit library |
+| **Pays** | The group of families shares the kits (about AED 120–185 each, once). Each family pays its own refills, which cost less than the small bottles it replaces |
+| **Benefits** | Families save money from the first borrowed trip. Al Dhafra gets fewer bottles carried into camps, and every bag checked home. Camels and wildlife meet less plastic |
+| **Starting size** | 3 kits for a group of about 10 families: about AED 360–555 in all
 
 **Known problems**
 
@@ -155,14 +166,14 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 | Route | Why it fits |
 |---|---|
-| Groups of families | Families who camp together share a few kits between them and pass them on |
+| Groups of families | Families who camp together share a few kits, run by one volunteer kit keeper. A new group copies the same set-up |
 | Liwa festival app | Visitors already book camping spots in it, so a booking could offer a kit |
 | Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste |
 | EAD Murshed Youth Rangers (14–17) | Students could look after their school's kits |
 | Schools | A school keeps 2–3 kits and lends them like library books. |
 | Water shops | A shop that sells refills can lend kits too. |
 
-**What if:** 1,000 families making one trip like our example would use about 60,000 fewer small bottles. We have no agreements with anyone yet.
+**What if:** 1,000 families making one trip like our example would use about 60,000 fewer small bottles. That is about 100 kit-keeper groups of 10 families. We have no agreements with anyone yet.
 
 ## 7. Testing
 
@@ -196,6 +207,8 @@ What we changed after these notes: sound effects on taps, ticks and the result; 
 | Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone |
 | Picking the first day of the trip was fiddly | 7 big day buttons plus "Other date", and the weather forecast loads by itself |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly |
+
+**What we keep private, and why:** the raw survey answers, the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
 
 ## 8. Run it yourself
 

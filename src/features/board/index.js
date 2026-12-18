@@ -207,5 +207,7 @@ export default {
     },
     render: renderBoard,
   }],
-  menuItems: [{ screen: 'board', iconName: 'chart', labelKey: 'board.menu' }],
+  // Not in the menu until real results are in evidence/: an empty page
+  // would look like no testing happened. It still opens at #board.
+  menuItems: [],
 };

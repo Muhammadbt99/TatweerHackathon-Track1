@@ -515,10 +515,10 @@ describe('the words on the board', () => {
 describe('the board feature', () => {
   withBoardWords();
 
-  it('is registered, opens before consent, and has a menu row', () => {
+  it('is registered, opens before consent, and stays out of the menu until results exist', () => {
     assert.ok(FEATURES.includes(board));
     assert.deepEqual(board.screens.map((s) => [s.id, s.open]), [['board', true]]);
-    assert.deepEqual(board.menuItems, [{ screen: 'board', iconName: 'chart', labelKey: 'board.menu' }]);
+    assert.deepEqual(board.menuItems, []);
     assert.equal(pickScreen('board', { consent: false, trip: null, extraIds: ['board'], openIds: ['board'] }), 'board');
   });
 
