@@ -11,7 +11,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
 | Team TechNebula | **Muhammad** and **Abdullah** |
 | School | GEMS Westminster School Sharjah |
-| Status | Version 2.21.4 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
+| Status | Version 2.21.5 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
 | Our survey | **41 of 50** people said they would use the app |
@@ -105,6 +105,21 @@ We asked people who live near the camping area or camp there often: "What are th
 | **Camp** | Tap "Filled from a jug" or "Opened a small bottle". A goal bar shows how many small bottles they can open and still beat the last trip. Packing list and a "before you drive home" bag check. |
 | **Result** | Count the rubbish by tapping pictures, then see last trip's bottles next to this trip's, per person per day. |
 
+**Also in the app** (menu ⋯):
+
+| Feature | What it does |
+|---|---|
+| Camp spot photos | A photo on arrival and one before leaving, side by side on the Result tab, shared as one picture |
+| Before you drive home | Every bag in the car, fire out, nothing buried; where to drop the bags |
+| Weather and wind | Forecast for 11 places in Al Dhafra; a warning to tie bags shut on windy days |
+| Packing list | Built from the plan: jugs, pump, a cup for each person, a bag for each day |
+| Kit library | For the kit keeper: each kit, who has it, deposits held, QR stickers to print |
+| Check a water order | For shops and group trips: is the order enough water for the trip? |
+| Refill station counter | For a stall or event: tap each time a big jug is emptied |
+| Report a rubbish spot | Writes a short message to send to the authorities, with no photo or location |
+| Bottle Avalanche, What we protect | Watch a family's small bottles pile up; the camels and wildlife plastic harms, with sources |
+| Your trips, Emergency numbers | Every past trip and its badges; one tap to call 999, 998, 997 |
+
 It works offline, in English and Arabic, with no account and no location.
 
 **The plan:** per person per day, 3 L for drinking (4.5 L when hot), 3 L for cooking and 2 L for washing and wudu, plus 10% for spills (WHO figures).
@@ -113,6 +128,16 @@ It works offline, in English and Arabic, with no account and no location.
 <img src="docs/screenshots/v2-rubbish-390.png" width="200" alt="Counting rubbish by tapping six pictures">
 <img src="docs/screenshots/v2-result-390-ar.png" width="200" alt="Result tab in Arabic">
 </p>
+
+**How this is different**
+
+| What exists | What it does | What it leaves out |
+|---|---|---|
+| Home jug delivery | Big jugs for homes | Families don't take them camping: nobody plans how many, and there is no pump, cups or way to share kits |
+| Dubai Can refill stations | Free refills in Dubai streets and parks | No stations at the family camps away from the Liwa festival |
+| Camp clean-up and checkout apps | Rubbish counted or checked after the trip | The bottles are already at camp. We cut them before the trip |
+
+Refill Camp joins the three steps no one joins: **plan the water in jugs, lend the kit through a volunteer, and count the bottles against the family's own last trip.**
 
 ## 4. Testable claim
 
@@ -129,7 +154,7 @@ We count real bottles, because published evidence is weak: a river refill statio
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count, so the exact 50% is **not measured yet**, but the difference is clear.
+We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count. By our own pre-registered rules, the 50% claim is **not tested yet**: this is early evidence only.
 
 ## 5. Feasibility
 
@@ -173,7 +198,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 | Schools | A school keeps 2–3 kits and lends them like library books. |
 | Water shops | A shop that sells refills can lend kits too. |
 
-**What if:** 1,000 families making one trip like our example would use about 60,000 fewer small bottles. That is about 100 kit-keeper groups of 10 families. We have no agreements with anyone yet.
+**What if:** 1,000 families making one trip like our example would use 60,000 small bottles. At our 50% goal, that is about 30,000 fewer. That is about 100 kit-keeper groups of 10 families. We have no agreements with anyone yet.
 
 ## 7. Testing
 

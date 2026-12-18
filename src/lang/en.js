@@ -55,7 +55,7 @@ export default {
   'steps.short.plan': 'Plan',
   'steps.short.count': 'Count at camp',
   'steps.short.result': 'Your result',
-  'start.parentOk': 'A parent or guardian agrees to this test',
+  'start.parentOk': 'A parent or guardian says yes to using the app',
   'start.understood': 'I understand: only numbers and short answers stay on this phone, and nothing is sent unless I press Send',
   'start.begin': 'Start',
   'start.continue': 'Continue',

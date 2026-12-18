@@ -72,7 +72,7 @@ export default {
   'steps.short.plan': 'الخطة',
   'steps.short.count': 'العدّ في المخيم',
   'steps.short.result': 'نتيجتكم',
-  'start.parentOk': 'وليّ الأمر موافق على هذه التجربة',
+  'start.parentOk': 'وليّ الأمر موافق على استخدام التطبيق',
   'start.understood': 'أفهم أن الأرقام والإجابات القصيرة فقط تبقى على هذا الهاتف، وأنه لا يُرسَل شيء إلا إذا ضغطتُ «إرسال»',
   'start.begin': 'لنبدأ',
   'start.continue': 'متابعة',
