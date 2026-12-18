@@ -48,6 +48,8 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 
 ### For judges: a 2-minute tour
 
+**Pitch:** [video, 90 seconds](docs/pitch/refill-camp-video.mp4) · [slides (PDF)](docs/pitch/refill-camp-pitch.pdf) · [slides (PowerPoint)](docs/pitch/refill-camp-pitch.pptx)
+
 1. **Watch the demo** (1 minute, plays by itself): <https://track1.technebula.org/demo/>
 2. **Open the app on a phone**: <https://track1.technebula.org/> → tick the two boxes → Start → **Plan**: change people and days; the jugs and the "instead of N small bottles" change with them.
 3. **Start the trip** (leave "Add your last trip" unticked to skip the questions) → **Camp**: tap the jug and the bottle; a goal bar fills.
