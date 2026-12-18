@@ -34,6 +34,18 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 <img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip">
 </p>
 
+### Where to find each judging point
+
+| Criterion | Where |
+|---|---|
+| Working MVP | The live app and demo (links above); the tour below; every feature in §3 |
+| Problem and fit | §1 (news, the camel study, our own camp rubbish count) and §2 (who it is for) |
+| Evidence from real users | §7: 5 testers on video, our survey, the two gatherings, and a table of what we changed after each request |
+| Novelty | "How this is different" in §3 |
+| Feasibility and impact | §5 (kit costs, who runs it, who pays, who benefits) and §6 (how it grows) |
+
+**What is real and what is example:** the app, the 5 tester videos, the survey and the camp rubbish count are real. The demo and `?demo=1` use one made-up example family, and the kits shown in the Kit library there are made-up too. The two gatherings were watched, not counted. No partner has agreed yet.
+
 ### For judges: a 2-minute tour
 
 1. **Watch the demo** (1 minute, plays by itself): <https://track1.technebula.org/demo/>
@@ -236,11 +248,16 @@ What we changed after these notes: sound effects on taps, ticks and the result; 
 
 **What we learned, and what we changed**
 
-| What we saw | What we changed |
-|---|---|
-| Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone |
-| Picking the first day of the trip was fiddly | 7 big day buttons plus "Other date", and the weather forecast loads by itself |
-| The rubbish report was too long | It is much shorter and opens WhatsApp directly |
+| What we saw | What we changed | Version |
+|---|---|---|
+| Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone | 2.9.0, 2.12.0 |
+| Picking the first day of the trip was fiddly (tester 1) | 7 big day buttons plus "Other date", and the weather forecast loads by itself | 2.7.3, 2.16.0 |
+| Wanted a "this is my first time" choice (testers 1 and 5) | A first camping trip needs no last trip: the questions are skipped | 2.9.0, 2.16.0 |
+| Wanted their own items on the checklist (testers 2 and 3) | "Add your own" on the packing list, kept for every trip | 2.14.0 |
+| Too many numbers and sources on the Plan tab (testers 3 and 5) | Every number and source moved to one "How we worked it out" page, with a Back button | 2.13.0, 2.15.1 |
+| "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.21.0 |
+| What if I tap by mistake? (tester 2) | An undo button on each counter | Camp tab |
+| The rubbish report was too long | It is much shorter and opens WhatsApp directly | Report a rubbish spot |
 
 **What we keep private, and why:** the raw survey answers, the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
 
