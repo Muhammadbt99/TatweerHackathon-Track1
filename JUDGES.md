@@ -19,9 +19,9 @@ A shared jug kit and a free phone app that cut the small plastic bottles familie
 | Criterion | Points | Our proof | Where |
 |---|---|---|---|
 | **Working MVP** | 30 | Live in English and Arabic, works offline. More than 600 automatic tests run on every push. All 5 testers finished a trip | [1](#1-it-works), [2](#2-how-it-works), [3](#3-technical-notes) |
-| **Problem and fit** | 20 | A count of about 200 rubbish items at 5 Al Dhafra camps: 1 in 7 were water bottles or caps. The 2026 plastic ban leaves bottles out | [7](#7-the-problem-in-al-dhafra) |
+| **Problem and fit** | 20 | A count of about 200 rubbish items at 5 Al Dhafra camps: 1 in 7 were water bottles or caps. The 2026 plastic ban leaves bottles out. A UAE outdoor company told us campers leave far more than bottles | [7](#7-the-problem-in-al-dhafra) |
 | **Evidence from real users** | 20 | Two gatherings: 19 small bottles without the app, 4 with it. 5 testers on video. A survey of 50 people | [6](#6-results-with-people) |
-| **Novelty** | 15 | Cuts bottles before the trip, and learns why each one was opened | [4](#4-what-is-new) |
+| **Novelty** | 15 | Cuts bottles before the trip, learns why each one was opened, and estimates the water, jugs and rubbish bags before you go | [4](#4-what-is-new) |
 | **Feasibility and impact** | 15 | AED 120–185 a kit, one volunteer, free app, and a planner to start a group | [8](#8-cost-and-impact) |
 
 **On this page:** [1. It works](#1-it-works) · [2. How it works](#2-how-it-works) · [3. Technical notes](#3-technical-notes) · [4. What is new](#4-what-is-new) · [5. What is real](#5-what-is-real) · [6. Results with people](#6-results-with-people) · [7. The problem](#7-the-problem-in-al-dhafra) · [8. Cost and impact](#8-cost-and-impact)
@@ -159,6 +159,7 @@ We found nothing else that joins these steps for a family camping trip ([what we
 | **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 78% fewer. Held on 10 and 13 December 2026. Someone we know counted the bottles exactly. Early evidence from one pair. [What we saw](docs/testing.md#two-gatherings) |
 | **5 testers on video** | All 5 planned a trip and reached its result. [What each one did, said, and what we changed](docs/testing.md) |
 | **Survey of 50 people** | Of the 47 who camp, 12 would borrow a jug kit and 20 might. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv) |
+| **A UAE outdoor company** | Liked the demo, called it a good start, and told us all the rubbish must go home, not only bottles. [What they said, and what the app does](docs/testing.md#feedback-from-an-outdoor-company) |
 | **Rubbish count at 5 camps** | About 1 in 7 items were plastic water bottles or caps. [How we counted](docs/camp-rubbish.md) |
 
 We wrote our claim and a full test plan on 10 December: [the dated version](https://github.com/Muhammadbt99/TatweerHackathon-Track1/blob/prereg-2026-12-10/evidence/gathering-test.md).
@@ -177,6 +178,7 @@ We wrote our claim and a full test plan on 10 December: [the dated version](http
 
 - **Rubbish is left at desert camps.** One Liwa camp owner hired 60 people for two weeks to clear "piles of trash" (CNN, 2022).
 - **We had it counted.** A volunteer counted about 200 items at 5 random camps: about 1 in 7 were plastic water bottles or caps. [How](docs/camp-rubbish.md)
+- **People who know camping see it too.** A UAE company that runs outdoor trips told us campers leave all kinds of rubbish, not only bottles. So before the trip the app estimates the water and jugs for the number of people and days, and the rubbish bags for the number of days. Before leaving, it checks the bags all go home. [Their feedback](docs/testing.md#feedback-from-an-outdoor-company)
 - **It harms camels.** 300 of more than 30,000 camels examined since 2008 died from rubbish they swallowed.
 - **The law leaves bottles out.** The UAE's 2026 single-use plastic ban does not cover water bottles.
 
