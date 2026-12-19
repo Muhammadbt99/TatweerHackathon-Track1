@@ -24,6 +24,7 @@ On **19 December 2026** we ran these five web searches and read the result summa
 2. **It learns why a small bottle was opened.** After each tap the app asks "Why a small bottle?": jug too far, jug empty, for a guest, wanted it cold, or a child wanted their own. The Result tab shows the reasons, and the next plan opens with **one thing to change**. After that trip, the app shows how often the same reason came up, then and now.
 3. **It is made for hosting.** Add the guests you expect and the plan adds water for gahwa and tea, the packing list adds their cups, and you can send a welcome: "We have water, gahwa and cups for everyone."
 4. **It compares a family only with itself.** Same family, last trip and this trip, per person per day.
-5. **Anyone can copy it.** "Start a kit group" turns a number of families into kits, cost and two ready messages, one for the families and one for a water shop.
+5. **Anyone can copy it.** "Start a kit group" turns a number of families into kits, cost, a sheet to print, and two ready messages, one for the families and one for a water shop.
+6. **Children help.** They tap the jug and the bottle, and Camp crew gives them small, safe jobs.
 
-Points 2, 3 and 5 were added on 19 December, after our testers tried the app. **No family has tried them yet.**
+Points 2, 3, 5 and 6 (Camp crew) were added on 19 December, after our testers tried the app. **No family has tried them yet.**

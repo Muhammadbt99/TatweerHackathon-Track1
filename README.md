@@ -40,11 +40,13 @@
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.22.0):
+Since 15 December (version 2.19.0 to 2.23.0):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
-- **New: "Start a kit group".** Pick how many families; see the kits, the cost and messages ready to send. (We added these three on 19 December, after the tests. No family has tried them yet.)
+- **New: "Start a kit group".** Pick how many families; see the kits, the cost messages ready to send, and a [sheet to print](docs/feasibility.md#start-a-group-from-the-app) for each kit.
+- **New: Camp crew.** Five small camp jobs for children, like filling cups and checking the shade.
+- We added these four on 19 December, after the tests. **No family has tried them yet.**
 - **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
 - **Fuller sounds** for taps, pouring and results. A tester asked for sound; there is an off switch.
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
@@ -75,7 +77,7 @@ Bottles are not most of the rubbish, but they are the part a family can cut befo
 | **Plan** | Pick people and days. See how many jugs to bring, instead of how many small bottles. |
 | **Camp** | Tap each jug fill and each small bottle, and say why it was opened. Before driving home, check that every bag is in the car. |
 | **Result** | Count the rubbish, and see this trip's bottles next to the last trip's. Get one thing to change next time. |
-| **Also** | Weather and wind warnings, a packing list, before and after photos, water and cups for guests, and a kit library for the kit keeper. |
+| **Also** | Weather and wind warnings, a packing list, before and after photos, water and cups for guests, camp jobs for children, and a kit library for the kit keeper. |
 
 No account, no location. [Every feature](docs/features.md).
 
@@ -133,6 +135,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.22.0 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.0 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

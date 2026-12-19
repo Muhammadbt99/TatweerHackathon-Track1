@@ -18,6 +18,6 @@ export default {
   'crew.job.look': 'Last look',
   'crew.what.look': 'Walks around the camp spot with an adult before you leave.',
 
-  'crew.honest': 'This is a new idea. No family has tried it yet. We never ask for names.',
+  'crew.honest': 'No names are asked for or saved.',
   'crew.result': 'Camp crew: {done} of {total} jobs done',
 };

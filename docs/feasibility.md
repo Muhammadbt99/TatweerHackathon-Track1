@@ -42,6 +42,8 @@ Menu → **Start a kit group**. Pick how many families, and the app shows the ki
 | 20 | 6 | AED 346.08 | AED 18 | 10 borrowed trips |
 | 40 | 12 | AED 692.16 | AED 18 | 20 borrowed trips |
 
+**The kit sheet:** the same screen prints one page to keep with each kit. It lists what is inside and how to look after it, with a table for lending by hand: family code, day out, day back, all parts back, deposit back. So a keeper or shop can start with no phone.
+
 These sums use only shop prices we checked: jugs AED 15.00, pump AED 27.68. Cups and a handle come from home or are bought on top. "Paid back" counts trips where a family of 5 borrows a kit for 2 days and saves about AED 36. **No group has used it yet.**
 
 ## Known problems

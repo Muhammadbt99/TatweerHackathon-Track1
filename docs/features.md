@@ -25,7 +25,8 @@
 |---|---|
 | Why a small bottle? | After each small bottle, tap one of five reasons, or skip. The Result tab shows the reasons and one change for next time; the next plan starts with it; after that trip you see how often the reason came up, then and now |
 | Guests | Add the guests you expect: the plan adds 1 L each (our own choice) and the packing list adds their cups. A welcome message to send, and a count of who came |
-| Start a kit group | Pick how many families: kits needed, cost of jugs and pumps, trips until they pay for themselves, four steps, and messages for the families and a water shop |
+| Start a kit group | Pick how many families: kits needed, cost of jugs and pumps, trips until they pay for themselves, four steps, messages for the families and a water shop, and a one-page kit sheet to print |
+| Camp crew | Five small jobs for children to tick: fill the cups, mark the cups, check the shade, tie the bags, and a last look with an adult. Children never lift full jugs or touch fire, glass or unknown rubbish |
 | Camp spot photos | A photo on arrival and one before leaving, side by side on the Result tab, shared as one picture |
 | Before you drive home | Every bag in the car, fire out, nothing buried; where to drop the bags |
 | Weather and wind | Forecast for 11 places in Al Dhafra; a warning to tie bags shut on windy days |
@@ -52,7 +53,7 @@ It works offline, in English and Arabic, with no account and no location.
 |---|---|
 | **Works today** | Everything in the tables above, offline, in English and Arabic. The forecast needs signal once, then it is kept |
 | **Example only** | The demo family, its trip, guests, reasons and kits. The app says "Example data" on those screens |
-| **Built, not yet tried by a family** | "Why a small bottle?", Guests and Start a kit group (added 19 December, after the tests) |
+| **Built, not yet tried by a family** | "Why a small bottle?", Guests, Camp crew and Start a kit group (added 19 December, after the tests) |
 | **Our own choices, not sourced** | 1 L for each guest, 3 kits for about 10 families, AED 50 deposit, one bag a day plus a spare |
 | **Not built** | Counting bottles from a photo (we tested 4 free tools; the best got 2 of 8 photos right), a map of camps, booking a kit online, an online account |
 | **Not done yet** | A kit group or partner running it, and the test of our 50% claim |
