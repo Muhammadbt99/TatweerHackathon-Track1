@@ -1,8 +1,8 @@
 # Our survey: questions and results
 
-50 adults answered, 11–14 December 2026: 29 on WhatsApp, 21 in person. All answered in English.
+50 adults answered, 11–14 December 2026: 29 on WhatsApp, 21 in person. All answered in English. **All 50 also went through the Refill Camp app.**
 
-**How we asked:** five questions, about one minute, no names, and any question could be skipped. Questions 1 to 3 came first. Questions 4 and 5, which mention water and jugs, came only after a reply, so they could not steer the rubbish answers.
+**How we asked:** five questions, about one minute, no names, and any question could be skipped. Questions 1 to 3 came first. Questions 4 and 5, which mention water and jugs, came only after a reply.
 
 **How we wrote the answers down:** they were voice recorded, then turned into text with AI.
 
@@ -79,7 +79,7 @@ Of the 20 who mostly drink from small bottles: **10 yes**, 7 maybe, 3 no.
 ## How we asked
 
 - We asked people we could reach.
-- The survey asked about the kit, not the app. It said "free kit" and did not mention the AED 50 deposit you get back.
+- All 50 went through the app, but the five questions were about camping and the kit, so the answers here are not ratings of the app. It said "free kit" and did not mention the AED 50 deposit you get back.
 - 32 of the 50 usually camp around Liwa or Tal Moreeb.
 - The rubbish answers are what people remember, not a count.
 

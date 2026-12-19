@@ -74,7 +74,7 @@ A UAE trekking company that runs trips in Liwa looked at the app and answered us
 
 ## Survey
 
-50 people, with every question and total: [survey.md](survey.md).
+50 people, who all also went through the app, with every question and total: [survey.md](survey.md).
 
 ## What we keep private
 
