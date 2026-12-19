@@ -35,11 +35,11 @@
 **[All our proof in one file: JUDGES.md](JUDGES.md)** · [2-minute tour](docs/features.md#a-2-minute-tour) · [Slides](docs/pitch/refill-camp-pitch.pdf) ([PowerPoint](docs/pitch/refill-camp-pitch.pptx))
 
 > [!NOTE]
-> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits. [What is live and what is example data](JUDGES.md#5-what-is-real).
+> **What is real and what is example:** the app, the tester videos, the survey, the two gatherings and the rubbish count are real. The demo uses a made-up family and made-up kits. [What is live and what is example data](JUDGES.md#5-what-is-real).
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.23.4):
+Since 15 December (version 2.19.0 to 2.23.5):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
@@ -100,7 +100,7 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Result: about 79% fewer.** We compared two gatherings of about 12 people each. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. That beats our 50% goal. We wrote the claim down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
+> **Early evidence from our first two gatherings: about 78% fewer.** People who were there told us what they saw at two gatherings of about 12 people each. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. Our goal was 50%. We wrote the claim and a full test plan down on 10 December ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
@@ -132,8 +132,8 @@ cd TatweerHackathon-Track1
 python tools/serve.py . 8080
 ```
 
-Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
+Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/) 22: `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.4 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.5 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

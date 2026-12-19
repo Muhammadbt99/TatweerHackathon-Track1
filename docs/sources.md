@@ -65,7 +65,7 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 | Programme | Source |
 |---|---|
 | Liwa festival app: visitors book camping spots in it. | Khaleej Times: <https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app> |
-| Tadweer at Tal Mureeb: a Sustainability Zone and camp walkthroughs on waste. | Tadweer: <https://www.tadweer.ae/media/tadweer-group-champions-behavioural-change-to-unlock-the-value-of-waste-at-liwa-international-festival---tel-mureeb> |
+| Tadweer at Tal Moreeb: a Sustainability Zone and camp walkthroughs on waste. | Tadweer: <https://www.tadweer.ae/media/tadweer-group-champions-behavioural-change-to-unlock-the-value-of-waste-at-liwa-international-festival---tel-mureeb> |
 | EAD Murshed Youth Rangers: volunteering for students aged 14–17. | EAD: <https://www.ead.gov.ae/en/Media-Centre/News/Four-Unique-Community-Volunteering-Opportunities> |
 
 ## Team maths
@@ -80,7 +80,7 @@ Uses only the prices and WHO figures above, and our own count.
 | Saved per trip | 59.40 − 23.10 | AED 36.30 |
 | Saved per bottle avoided | 0.99 − (11.55 × 0.5 ÷ 18.9) | about AED 0.68 |
 | Kit cost | 30 + 27.68 + 50 + 10 to 30 + 27.68 + 90 + 35 | about AED 120–185 |
-| Trips for a bought kit to pay back | 117.68 ÷ 36.30 to 182.68 ÷ 36.30 | about 3–5 trips |
+| Trips for a bought kit to pay back | 117.68 ÷ 36.30 to 182.68 ÷ 36.30 | 4–6 trips (3.2 and 5.03, rounded up) |
 | Water per litre | 11.55 ÷ 18.9 (jug); 0.99 ÷ 0.5 (small bottle) | AED 0.61; AED 1.98 |
 | Brisbane River study | (775 − 592) ÷ 775 | about 24% fewer |
 | 1,000 families, one such trip each | 1,000 × 60 | 60,000 small bottles; 30,000 fewer at our 50% goal. Lower cases: [feasibility.md](feasibility.md#impact-low-middle-and-high) |

@@ -184,9 +184,8 @@ function renderBoard(ctx) {
         h('p', { class: 'board-empty-title' }, v.emptyText),
         h('p', {}, v.willTitle),
         h('ul', {}, v.willShow.map((text) => h('li', {}, text)))),
-      gatheringsSection(ctx, v.gatherings),
-      tripsSection(ctx, v.trips),
-      appTestsSection(ctx, v.appTests),
+      // With no rows, empty tables would only say "0" under our result.
+      !v.empty && [gatheringsSection(ctx, v.gatherings), tripsSection(ctx, v.trips), appTestsSection(ctx, v.appTests)],
       skippedSection(v),
       pasteSection(ctx)),
   ];

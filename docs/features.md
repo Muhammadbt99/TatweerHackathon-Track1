@@ -7,7 +7,7 @@
 1. **Watch the demo** (under 2 minutes, plays by itself): <https://track1.technebula.org/demo/>
 2. **Open the app on a phone**: <https://track1.technebula.org/> → tick the two boxes → Start → **Plan**: change people and days; the jugs and the "instead of N small bottles" change with them.
 3. **Start the trip** (leave "Add your last trip" unticked to skip the questions) → **Camp**: tap the jug and the bottle; a goal bar fills.
-4. **Trip finished** → tap the rubbish pictures → a few short questions → **Result**: bottles per person per day, why small bottles were opened, badges, a picture to share. Open **Plan** again: it starts with one thing to change.
+4. **Trip finished** → tap the rubbish pictures → a few short questions → **Result**: bottles per person per day, why small bottles were opened, badges, a picture to share. Open **Plan** again: it starts with one thing to change, from the reasons you tapped.
 5. Switch to **Arabic** in the menu ⋯, or turn on airplane mode: it all still works.
 6. **Evidence**: our 5 testers on video ([Google Drive](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)) and [what we changed](testing.md).
 
@@ -19,7 +19,7 @@
 | **Camp** | Tap "Filled from a jug" or "Opened a small bottle". A goal bar shows how many small bottles they can open and still beat the last trip. Packing list and a "before you drive home" bag check. |
 | **Result** | Count the rubbish by tapping pictures, then see last trip's bottles next to this trip's, per person per day. |
 
-## Also in the app (menu ⋯)
+## Also in the app (tabs and menu ⋯)
 
 | Feature | What it does |
 |---|---|

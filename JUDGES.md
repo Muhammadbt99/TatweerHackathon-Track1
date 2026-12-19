@@ -14,9 +14,23 @@ A shared jug kit and a free phone app that cut the small plastic bottles familie
 | **[Pitch video](https://track1.technebula.org/pitch/)** · **[Slides](docs/pitch/refill-camp-pitch.pdf)** | Our idea in short |
 | **[5 tester videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** | People outside our team using the app |
 
-**On this page:** [1. It works](#1-it-works) · [2. How it works](#2-how-it-works) · [3. Technical notes](#3-technical-notes) · [4. What is new](#4-what-is-new) · [5. What is real](#5-what-is-real) · [6. Results with people](#6-results-with-people)
+### Your scoring list, and where the proof is
+
+| Criterion | Points | Our proof | Where |
+|---|---|---|---|
+| **Working MVP** | 30 | Live in English and Arabic, works offline. More than 600 automatic tests run on every push. All 5 testers finished a trip | [1](#1-it-works), [2](#2-how-it-works), [3](#3-technical-notes) |
+| **Problem and fit** | 20 | A count of about 200 rubbish items at 5 Al Dhafra camps: 1 in 7 were water bottles or caps. The 2026 plastic ban leaves bottles out | [7](#7-the-problem-in-al-dhafra) |
+| **Evidence from real users** | 20 | Two gatherings: 19 small bottles without the app, 4 with it. 5 testers on video. A survey of 50 people | [6](#6-results-with-people) |
+| **Novelty** | 15 | Cuts bottles before the trip, and learns why each one was opened | [4](#4-what-is-new) |
+| **Feasibility and impact** | 15 | AED 120–185 a kit, one volunteer, free app, and a planner to start a group | [8](#8-cost-and-impact) |
+
+**On this page:** [1. It works](#1-it-works) · [2. How it works](#2-how-it-works) · [3. Technical notes](#3-technical-notes) · [4. What is new](#4-what-is-new) · [5. What is real](#5-what-is-real) · [6. Results with people](#6-results-with-people) · [7. The problem](#7-the-problem-in-al-dhafra) · [8. Cost and impact](#8-cost-and-impact)
 
 ## 1. It works
+
+<p align="center"><a href="https://track1.technebula.org/demo/"><img src="docs/readme/app.webp" width="700" alt="Moving preview of the real app with example data: plan the water, tap at camp, leave it clean, see the result"></a></p>
+
+**See people use it:** [5 tester videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing). **See it run:** [the demo](https://track1.technebula.org/demo/).
 
 | Plan the water | Count at camp | See the result |
 |:---:|:---:|:---:|
@@ -28,7 +42,7 @@ A shared jug kit and a free phone app that cut the small plastic bottles familie
 2. **Plan:** change the people and days. The number of jugs changes with them. Start the trip.
 3. **Camp:** tap the jug and the small bottle. Say why the bottle was opened.
 4. **Trip finished:** count the rubbish, answer a few questions, and see your **Result**.
-5. Open **Plan** again: it starts with one thing to change.
+5. Open **Plan** again: it starts with one thing to change, from the reason you tapped.
 6. Turn on airplane mode, or switch to Arabic in the menu ⋯. It still works.
 
 **The kit** uses things from normal shops: two big refillable jugs, a pump, steel cups and a carry handle. There are no electronics in it. The app is the part we built.
@@ -54,7 +68,7 @@ flowchart TD
 ```
 
 - **Everything is saved on the phone.** There is no account, no server of ours and no database.
-- **Only the weather comes from outside.** The app asks for all 11 places at once, so the request never says where the family is going.
+- **Only the weather comes from outside.** For the next 16 days it asks for all 11 places at once, so the request doesn't say where the family is going. For a later trip it sends the place they picked and the dates. It never sends the phone's location.
 - **Nothing is sent to anyone** unless the family presses Send.
 
 ### How the data is structured
@@ -70,7 +84,7 @@ It is saved in the browser's own storage as JSON, with keys that start `refillca
 | `kits` | The kit keeper's list: each kit, who has it (a family code, not a name) and the deposit |
 | `forecast`, `forecastPick` | The last forecast, so it still shows with no signal, and the place they picked |
 
-"Delete all my data" in the app removes every one of these keys.
+A few more keys hold small settings and drafts, such as the language and the sound switch. "Delete all my data" in the app removes every one of these keys.
 
 ### How the code is structured
 
@@ -107,11 +121,13 @@ Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example da
 | Water plan | Litres per person per day for drinking, cooking and washing, plus guests and 10% for spills, rounded up to whole jugs | [src/plan.js](src/plan.js) |
 | Result | Small bottles ÷ (people × days), this trip next to the last one. It compares whole numbers, so rounding can't turn 49% into 50% | [src/trip.js](src/trip.js) |
 | Offline | A service worker keeps every file on the phone, and takes the newest one when there is signal | [sw.js](sw.js) |
-| Weather | One request for 11 fixed places, kept on the phone. Over 30 °C means a hot-day plan; strong gusts give a wind warning | [src/features/weather](src/features/weather) |
+| Weather | One request for 11 fixed places, kept on the phone. Later trips use a long-range forecast or past years. Over 30 °C, after adding 1 °C to be safe, means a hot-day plan; strong gusts give a wind warning | [src/features/weather](src/features/weather) |
 | Extras | Each feature has its own folder and is added in one list | [src/features/registry.js](src/features/registry.js) |
 | Two languages | Every word is in an English and an Arabic file, and a test checks that they match | [src/lang](src/lang) |
 
-It is plain HTML, CSS and JavaScript with no frameworks, so it loads fast and costs nothing to run.
+It is plain HTML, CSS and JavaScript with no frameworks, so it costs nothing to run.
+
+**How we built it:** step by step from 8 to 19 December, in more than 270 commits ([the history](https://github.com/Muhammadbt99/TatweerHackathon-Track1/commits/main)). Testers tried it on 13 December, and what they asked for shaped the next versions ([each change and its version](docs/testing.md#what-we-changed)).
 
 ## 4. What is new
 
@@ -119,8 +135,8 @@ We found nothing else that joins these steps for a family camping trip ([what we
 
 | What is new | See it in the app | See it in the code |
 |---|---|---|
+| **It learns why a small bottle was opened**, and puts one change on the next plan | Camp tab: tap the small bottle and a reason. Finish the trip, then open Plan again | [src/features/why](src/features/why/why.js) |
 | **It cuts bottles before the trip.** People, days, heat and guests become a number of big jugs | Plan tab | [src/plan.js](src/plan.js) |
-| **It learns why a small bottle was opened**, and puts one change on the next plan | Tap the small bottle on the Camp tab, then look at Result | [src/features/why](src/features/why/why.js) |
 | **A family only races itself:** last trip and this trip, per person per day | Result tab | [src/trip.js](src/trip.js) |
 | **One volunteer can lend kits** to families who camp together, with deposits and QR stickers | Menu ⋯ → Kit library | [src/features/kits](src/features/kits/kits.js) |
 | **Any group can copy it:** kits needed, cost, messages to send and a sheet to print | Menu ⋯ → Start a kit group | [src/features/starter](src/features/starter/numbers.js) |
@@ -140,9 +156,42 @@ We found nothing else that joins these steps for a family camping trip ([what we
 
 | | |
 |---|---|
-| **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 79% fewer. [What we saw](docs/testing.md#two-gatherings) |
+| **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 78% fewer. Early evidence, from what people there saw and told us. [What we saw](docs/testing.md#two-gatherings) |
 | **5 testers on video** | All 5 planned a trip and reached its result. [What each one did, said, and what we changed](docs/testing.md) |
 | **Survey of 50 people** | Of the 47 who camp, 12 would borrow a jug kit and 20 might. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv) |
 | **Rubbish count at 5 camps** | About 1 in 7 items were plastic water bottles or caps. [How we counted](docs/camp-rubbish.md) |
 
-Every number has its source: [docs/sources.md](docs/sources.md). Costs and who runs it: [docs/feasibility.md](docs/feasibility.md).
+We wrote our claim and a full test plan on 10 December: [the dated version](https://github.com/Muhammadbt99/TatweerHackathon-Track1/blob/prereg-2026-12-10/evidence/gathering-test.md).
+
+**What testers changed in the app**
+
+| They said | We changed |
+|---|---|
+| "This is my first trip" | First trips skip the last-trip questions |
+| Let us add our own things | "Add your own" on the packing list |
+| Too many numbers on the Plan tab | All the numbers moved to one page |
+| "Feels very bland" without sound | Sounds for taps, pouring and results |
+| Picking a date was fiddly | 7 big day buttons |
+
+## 7. The problem in Al Dhafra
+
+- **Rubbish is left at desert camps.** One Liwa camp owner hired 60 people for two weeks to clear "piles of trash" (CNN, 2022).
+- **We had it counted.** A volunteer counted about 200 items at 5 random camps: about 1 in 7 were plastic water bottles or caps. [How](docs/camp-rubbish.md)
+- **It harms camels.** 300 of more than 30,000 camels examined since 2008 died from rubbish they swallowed.
+- **The law leaves bottles out.** The UAE's 2026 single-use plastic ban does not cover water bottles.
+
+**Who it is for:** families who camp in the desert in winter and carry all their water in. A bottle is the one piece of rubbish they can cut before leaving home.
+
+Every number has its source: [docs/sources.md](docs/sources.md).
+
+## 8. Cost and impact
+
+| | |
+|---|---|
+| **One kit** | About AED 120–185, used again and again |
+| **A family of 5 that borrows one** | Saves about AED 36 from the first 2-day trip |
+| **Who runs it** | One volunteer kit keeper, about 15 minutes a loan. 3 kits serve about 10 families |
+| **The app** | Free to run, and more users cost nothing |
+| **1,000 families, one 2-day trip** | About 6,400 to 30,000 fewer small bottles at our 50% goal |
+
+The sums, who pays and how it grows: [docs/feasibility.md](docs/feasibility.md).

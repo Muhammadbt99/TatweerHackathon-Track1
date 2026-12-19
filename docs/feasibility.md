@@ -17,7 +17,7 @@
 | **The app** | Free. Plain files on free hosting |
 
 - A family that **borrows** a kit saves about AED 36 from the first trip.
-- A family that **buys** a kit is ahead after **3 to 5 trips**.
+- A family that **buys** a kit is ahead after **4 to 6 trips**.
 - **Lost kits:** the kit keeper takes a refundable AED 50 deposit (deposits cut losses in a festival cup study).
 
 **One family of 5, 2 days:** 60 small bottles for AED 59.40, or 2 jug refills for AED 23.10.
@@ -62,7 +62,7 @@ These sums use only shop prices we checked: jugs AED 15.00, pump AED 27.68. Cups
 |---|---|
 | Groups of families | Families who camp together share a few kits, run by one volunteer kit keeper. A new group copies the same set-up |
 | Liwa festival app | Visitors already book camping spots in it, so a booking could offer a kit |
-| Tadweer at Tal Mureeb | Its teams already walk through camps to talk about waste |
+| Tadweer at Tal Moreeb | Its teams already walk through camps to talk about waste |
 | EAD Murshed Youth Rangers (14–17) | Students could look after their school's kits |
 | Schools | A school keeps 2–3 kits and lends them like library books. |
 | Water shops | A shop that sells refills can lend kits too. |
@@ -77,4 +77,4 @@ For 1,000 families of 5 on one 2-day trip (60 small bottles each if they drink o
 | **Middle** | Mostly drink from small bottles: 20 of 47 | about 25,500 | **about 12,800** |
 | **High** | Every family drinks only from small bottles | 60,000 | **30,000** |
 
-1,000 families is about 100 kit-keeper groups of 10. **These are sums, not results:** they use our 50% goal (our two gatherings showed [about 79% fewer](testing.md#two-gatherings)), and families with a mix of bottles are left out of the low and middle cases.
+1,000 families is about 100 kit-keeper groups of 10. **These are sums, not results:** they use our 50% goal (our two gatherings showed [about 78% fewer](testing.md#two-gatherings)), and families with a mix of bottles are left out of the low and middle cases.

@@ -5,7 +5,7 @@ export const SCREEN_IDS = ['start', 'plan', 'camp', 'result', 'count', 'sources'
 // Links from version 1 (in messages and printed sheets) still work.
 const OLD_LINKS = { welcome: 'plan', before: 'plan', challenge: 'plan', trip: 'camp', after: 'result', results: 'result' };
 
-// "Count rubbish at a spot" is hidden: on 10 Dec 2026 the team dropped that test (nobody could get to a camp). Its code and tests are kept.
+// "Count rubbish at a spot" is hidden: on 10 Dec 2026 the team dropped that test (nobody could get to a camp). The published count of 5 camps was done by a volunteer: docs/camp-rubbish.md. Its code and tests are kept.
 const HIDDEN = { count: 'plan' };
 
 // Opened with no link (or an unknown one): the most useful tab.

@@ -1,4 +1,4 @@
-// OUR REAL RESULTS: the bottles counted at a real gathering, shown under
+// OUR REAL RESULTS: the bottles reported from our two real gatherings, shown under
 // the Bottle Avalanche as "At our gathering: 120 bottles → 8 bottles".
 //
 // While this is null, nothing is shown. To show your results, replace null
