@@ -55,6 +55,8 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 
 ## Two gatherings
 
+Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the small bottles at both. These are exact counts, not guesses.
+
 | | With the app and jugs | Without the app (3 families) |
 |---|---|---|
 | **People** | About 12 | About 12 |
@@ -62,7 +64,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-**Early evidence: about 78% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. We also used what was left at the gathering with the app to fix gaps in the app. All of this is what people saw and told us. We asked the families for photos and they chose not to share any, so we publish only the numbers.
+**Early evidence: about 78% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. We also used what was left at the gathering with the app to fix gaps in the app. The rest, about the rubbish left, is what people saw and told us. We asked the families for photos and they chose not to share any, so we publish only the numbers.
 
 **Why we count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 

@@ -156,7 +156,7 @@ We found nothing else that joins these steps for a family camping trip ([what we
 
 | | |
 |---|---|
-| **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 78% fewer. Early evidence, from what people there saw and told us. [What we saw](docs/testing.md#two-gatherings) |
+| **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 78% fewer. Held on 10 and 13 December 2026. Someone we know counted the bottles exactly. Early evidence from one pair. [What we saw](docs/testing.md#two-gatherings) |
 | **5 testers on video** | All 5 planned a trip and reached its result. [What each one did, said, and what we changed](docs/testing.md) |
 | **Survey of 50 people** | Of the 47 who camp, 12 would borrow a jug kit and 20 might. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv) |
 | **Rubbish count at 5 camps** | About 1 in 7 items were plastic water bottles or caps. [How we counted](docs/camp-rubbish.md) |
