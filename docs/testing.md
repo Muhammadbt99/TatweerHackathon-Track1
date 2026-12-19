@@ -68,6 +68,10 @@ Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the sma
 
 **Why we count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 
+## A trekking company's feedback
+
+A UAE trekking company that runs trips in Liwa looked at the app and answered us on WhatsApp on 19 December 2026. It liked the idea, and said campers should take all of their rubbish home, not only bottles. [Its message, and what the app does about it](../JUDGES.md#what-a-trekking-company-told-us).
+
 ## Survey
 
 50 people, with every question and total: [survey.md](survey.md).

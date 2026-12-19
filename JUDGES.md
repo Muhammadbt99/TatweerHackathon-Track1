@@ -158,6 +158,7 @@ We found nothing else that joins these steps for a family camping trip ([what we
 |---|---|
 | **Two gatherings, about 12 people each** | **19 small bottles without the app, 4 with the app and jugs:** about 78% fewer. Held on 10 and 13 December 2026. Someone we know counted the bottles exactly. Early evidence from one pair. [What we saw](docs/testing.md#two-gatherings) |
 | **5 testers on video** | All 5 planned a trip and reached its result. [What each one did, said, and what we changed](docs/testing.md) |
+| **A trekking company that runs trips in Liwa** | "This is so great! good job!" It told us to think about **all** the rubbish, not only bottles. [Its message](#what-a-trekking-company-told-us) |
 | **Survey of 50 people** | Of the 47 who camp, 12 would borrow a jug kit and 20 might. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv) |
 | **Rubbish count at 5 camps** | About 1 in 7 items were plastic water bottles or caps. [How we counted](docs/camp-rubbish.md) |
 
@@ -172,6 +173,20 @@ We wrote our claim and a full test plan on 10 December: [the dated version](http
 | Too many numbers on the Plan tab | All the numbers moved to one page |
 | "Feels very bland" without sound | Sounds for taps, pouring and results |
 | Picking a date was fiddly | 7 big day buttons |
+
+### What a trekking company told us
+
+We sent the app to a UAE trekking company that runs trips in Liwa. It answered on WhatsApp on 19 December 2026:
+
+<img src="docs/screenshots/feedback-trekking-company.png" width="430" alt="WhatsApp reply, 2:04 PM: This is so great! good job! I would add one thing. Plastic water bottles are only one thing dirtying up the camping areas. How many bin bags do you need to pack your rubbish out? Take all of the rubbish, not just the plastic bottles. But good start!">
+
+| It said | In the app |
+|---|---|
+| How many bin bags do you need? | **Already there.** The packing list says how many: one a day, plus one spare |
+| Take all of the rubbish, not just the bottles | **Already there.** The "before you drive home" check counts every bag back into the car |
+| What else is reusable or recyclable? | **Not yet.** This is our next step |
+
+This is feedback, not a partnership. We left out the company's name because it hasn't told us we can use it.
 
 ## 7. The problem in Al Dhafra
 
