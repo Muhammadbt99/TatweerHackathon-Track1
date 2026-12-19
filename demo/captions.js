@@ -37,7 +37,7 @@ export const CAPTIONS = {
     'scene.weather.plain': 'With signal, the Plan tab gets the forecast for Al Dhafra. It picks Normal or Hot, and warns before a day with strong wind. Example mode stays offline, so no forecast shows here.',
 
     'scene.camp.title': 'Count at camp',
-    'scene.camp.text': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Jug fills so far: {fills}. Small bottles: {opened}. A bar shows the goal from their last trip.',
+    'scene.camp.text': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Jug fills so far: {fills}. Small bottles: {opened}. The app asks why a small bottle was opened: here, the jug was too far away.',
     'scene.camp.plain': 'Kids tap the jug each time they fill a cup from it, and the bottle each time a small bottle is opened. Every tap is saved, even with no signal.',
 
     'scene.pack.title': 'Pack the kit',
@@ -52,11 +52,15 @@ export const CAPTIONS = {
     'scene.kits.title': 'Kit library',
     'scene.kits.text': 'A group of families or a shop that lends kits sees each kit, who has it, the deposits held and any kit that came back broken. These kits are made-up examples.',
 
+    'scene.starter.title': 'Start a kit group',
+    'scene.starter.text': '{families} families need {kits} kits. The app works out the cost, lists the steps, and writes a message for the families and one for a water shop.',
+    'scene.starter.plain': 'Pick how many families. The app works out the kits and the cost, lists the steps, and writes a message for the families and one for a water shop.',
+
     'scene.report.title': 'Report a rubbish spot',
     'scene.report.text': 'Saw rubbish left at a camp spot? Pick the area, the kind and how much. The app writes a short message, and the family sends it themselves. No photo, no location.',
 
     'scene.result.title': 'See the result',
-    'scene.result.text': '{pct} fewer small water bottles than the family\'s last trip, counted per person per day. The goal is at least 50% fewer. Badges show what they did, and the family\'s own guess of what the jugs saved sits next to it.',
+    'scene.result.text': '{pct} fewer small water bottles than their last trip, per person per day. The goal is 50%. Below: why small bottles were opened, and one thing to change on their next plan.',
     'scene.result.plain': 'The app compares this trip with the family\'s last trip, per person per day. The goal is at least 50% fewer small water bottles. Badges show what they did, like taking every bag home.',
 
 
@@ -93,7 +97,7 @@ export const CAPTIONS = {
     'scene.weather.plain': 'عند توفر الشبكة، تجلب شاشة الخطة توقعات الطقس في منطقة الظفرة. تختار «عادي» أو «حار»، وتنبّهكم قبل يوم فيه رياح قوية. وضع المثال لا يتصل بالإنترنت، لذلك لا تظهر توقعات هنا.',
 
     'scene.camp.title': 'عدّوا في المخيم',
-    'scene.camp.text': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. التعبئات حتى الآن: {fills}. العبوات الصغيرة: {opened}. وشريطٌ يُظهر الهدف من رحلتهم السابقة.',
+    'scene.camp.text': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. التعبئات حتى الآن: {fills}. العبوات الصغيرة: {opened}. ثم يسأل التطبيق لماذا فُتحت العبوة الصغيرة: هنا، كان الجالون بعيدًا.',
     'scene.camp.plain': 'يضغط الأطفال على الجالون كل مرة يملؤون منه كوبًا، وعلى العبوة كل مرة تُفتح عبوة صغيرة. تُحفظ كل ضغطة، حتى بلا شبكة.',
 
     'scene.pack.title': 'جهّزوا العُدّة',
@@ -108,11 +112,15 @@ export const CAPTIONS = {
     'scene.kits.title': 'إعارة العُدد',
     'scene.kits.text': 'مجموعة العائلات أو المتجر الذي يعير العُدد يرى كل عُدّة ومن معه، والتأمينات المحفوظة، وأي عُدّة عادت مكسورة. هذه العُدد أمثلة مختلَقة.',
 
+    'scene.starter.title': 'ابدأوا مجموعة لمشاركة العُدد',
+    'scene.starter.text': 'عدد العائلات: {families}. عدد العُدد: {kits}. يحسب التطبيق التكلفة، ويعرض الخطوات، ويكتب رسالة للعائلات وأخرى لمحل بيع الماء.',
+    'scene.starter.plain': 'اختاروا عدد العائلات. يحسب التطبيق العُدد والتكلفة، ويعرض الخطوات، ويكتب رسالة للعائلات وأخرى لمحل بيع الماء.',
+
     'scene.report.title': 'الإبلاغ عن مكان فيه قمامة',
     'scene.report.text': 'رأيتم قمامة متروكة في مكان تخييم؟ اختاروا المنطقة ونوع القمامة وكميتها. يكتب التطبيق رسالة قصيرة، وترسلونها بأنفسكم. بلا صورة وبلا موقع.',
 
     'scene.result.title': 'النتيجة',
-    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل. وتُظهر الأوسمة ما فعلته العائلة، وبجانبها تخمين العائلة لما وفّرته الجالونات.',
+    'scene.result.text': 'عبوات ماء صغيرة أقل بنسبة {pct} من رحلة العائلة السابقة، لكل شخص في اليوم. الهدف: 50% أقل على الأقل. وتحتها أسباب فتح العبوات الصغيرة، وتغيير واحد لخطتهم القادمة.',
     'scene.result.plain': 'يقارن التطبيق هذه الرحلة برحلة العائلة السابقة، لكل شخص في اليوم. الهدف: عبوات ماء صغيرة أقل بنسبة 50% على الأقل. وتُظهر الأوسمة ما فعلته العائلة، مثل إعادة كل الأكياس إلى البيت.',
 
 

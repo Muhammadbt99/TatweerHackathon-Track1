@@ -27,6 +27,7 @@ export const SAFE_TARGETS = [
   '#pack-cups',
   '#t-jug-add',
   '#t-bottle-add',
+  '#why-far',
   '#leave-open',
   '#leave-rubbish',
   '#leave-food',
@@ -82,13 +83,15 @@ export const SCENES = [
   {
     id: 'camp',
     hash: 'camp',
-    seconds: 9,
+    seconds: 12,
     steps: [
       { do: 'scroll', to: 'top' },
       { do: 'wait', ms: 1200 },
       { do: 'tap', target: '#t-jug-add', times: 3, gap: 900 },
       { do: 'wait', ms: 600 },
       { do: 'tap', target: '#t-bottle-add', times: 1 },
+      { do: 'wait', ms: 2600 },
+      { do: 'tap', target: '#why-far', times: 1 },
     ],
     read: {
       fills: { from: '#t-jug', as: 'number' },
@@ -123,7 +126,7 @@ export const SCENES = [
     id: 'result',
     hash: 'result',
     seconds: 12,
-    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 3000 }, { do: 'scroll', to: '#leave-result' }, { do: 'wait', ms: 2500 }, { do: 'scroll', to: '#leave-own' }],
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 3000 }, { do: 'scroll', to: '#leave-result' }, { do: 'wait', ms: 2500 }, { do: 'scroll', to: '#why-result' }],
     read: { pct: { from: '.sky .giant', as: 'text' } },
   },
   {
@@ -131,6 +134,16 @@ export const SCENES = [
     hash: 'kits',
     seconds: 9,
     steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 2000 }, { do: 'scroll', to: '#kit-K-01' }],
+  },
+  {
+    id: 'starter',
+    hash: 'starter',
+    seconds: 10,
+    steps: [{ do: 'scroll', to: 'top' }, { do: 'wait', ms: 3000 }, { do: 'scroll', to: '.starter-steps' }],
+    read: {
+      families: { from: '#starter-families', as: 'value' },
+      kits: { from: '#starter-answer .giant', as: 'number' },
+    },
   },
   {
     id: 'report',

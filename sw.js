@@ -123,6 +123,7 @@ const APP_FILES = [
   './src/features/share-card/strings.en.js',
   './src/features/starter/index.js',
   './src/features/starter/numbers.js',
+  './src/features/starter/sheet.js',
   './src/features/starter/starter.css',
   './src/features/starter/strings.ar.js',
   './src/features/starter/strings.en.js',

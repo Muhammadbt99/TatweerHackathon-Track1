@@ -126,7 +126,7 @@ export default {
   // wrong side in right-to-left text.
   'plan.perDayHint': 'يضيف {n}\u00A0لتر لكل شخص في اليوم',
   'plan.extra': 'لترات إضافية لكل شخص في اليوم',
-  'plan.guests': 'ضيوف سيزورونكم',
+  'plan.guests': 'عدد الضيوف المتوقّعين',
   'plan.guestsHint': 'يضيف {n}\u00A0لتر لكل ضيف للماء والقهوة والشاي. اكتبوا 0 إن لم يكن هناك ضيوف.',
   'plan.rowGuests': 'الضيوف: {n}، ولكل ضيف {each}\u00A0لتر',
   'plan.editBefore': 'تغيير بيانات رحلتكم السابقة',
@@ -379,7 +379,7 @@ export default {
   'const.guestWater.label': 'الماء لكل ضيف',
   'const.guestWater.value': '{v}\u00A0لتر في الزيارة',
   'const.guestWater.cite': 'فريق Refill\u00A0Camp',
-  'const.guestWater.note': 'اختيارنا نحن، للقهوة والشاي والشرب. لم نجد مصدرًا لهذا الرقم.',
+  'const.guestWater.note': 'هذا اختيار الفريق، للقهوة والشاي والشرب. لم نجد مصدرًا لهذا الرقم.',
   'const.reserve.label': 'احتياطي الانسكاب والهدر',
   'const.reserve.value': '{v}% إضافية',
   'const.reserve.cite': 'المذكرة الفنية 9 لمنظمة الصحة العالمية، الإطار 9.2',

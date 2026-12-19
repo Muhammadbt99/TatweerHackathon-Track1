@@ -42,3 +42,14 @@ test('the messages do not claim a partner or a result', () => {
   for (const kind of ['families', 'shop']) assert.doesNotMatch(en[`starter.message.${kind}`], /partner|proved|tested|approved/i);
   assert.match(en['starter.honest'], /No group has used this yet/);
 });
+
+test('the printed kit sheet has words for every part and column, and asks for no names', async () => {
+  const { PARTS, CARE, COLUMNS } = await import('../src/features/starter/sheet.js');
+  const { default: ar } = await import('../src/features/starter/strings.ar.js');
+  for (const words of [en, ar]) {
+    for (const key of [...PARTS.map((x) => `part.${x}`), ...CARE.map((x) => `care.${x}`), ...COLUMNS.map((x) => `col.${x}`)]) {
+      assert.ok(words[`starter.sheet.${key}`], key);
+    }
+  }
+  assert.match(en['starter.sheet.privacy'], /No names or phone numbers/);
+});

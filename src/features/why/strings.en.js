@@ -28,8 +28,8 @@ export default {
   'why.noted': 'Small bottles with a reason: {n} of {all}',
   'why.pick': 'Pick the one to change next time',
   'why.next': 'Next time:',
-  'why.onPlan': 'Pick a different line to change it. It will be on your next plan.',
-  'why.worked': 'Last trip\'s change, “{reason}”. Small bottles for this reason: {before} last trip, {now} this trip.',
+  'why.onPlan': 'Pick another reason if you would rather fix that one. It will be on your next plan.',
+  'why.worked': 'You wanted to fix “{reason}”. Small bottles for that reason: {before} last trip, {now} this trip.',
 
   'why.planTitle': 'One change from your last trip',
   'why.planWhy': 'Last trip, “{reason}”: {n} of {all} small bottles.',

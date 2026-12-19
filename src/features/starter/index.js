@@ -12,6 +12,7 @@ import { facts } from '../../screens/plan.js';
 import { t, plural, formatNumber, formatMoney } from '../../strings.js';
 import { DEPOSIT_AED } from '../kits/kits.js';
 import { FAMILIES, PUMP_AED, starterPlan } from './numbers.js';
+import { printKitSheet } from './sheet.js';
 import en from './strings.en.js';
 import ar from './strings.ar.js';
 
@@ -66,6 +67,9 @@ function render(ctx) {
       under,
       h('h2', { class: 'kits-heading' }, say('steps')),
       h('ol', { class: 'starter-steps' }, [1, 2, 3, 4].map((n) => h('li', {}, say(`step.${n}`, { deposit: num(DEPOSIT_AED) })))),
+      h('h2', { class: 'kits-heading' }, say('sheet.title')),
+      h('p', {}, say('sheet.about')),
+      button({ id: 'starter-print', label: say('sheet.print'), kind: 'soft', iconName: 'print', onClick: printKitSheet }),
       message('families'),
       message('shop'),
       button({ id: 'starter-kits', label: say('openKits'), iconEnd: 'arrow', onClick: () => ctx.go('kits') }),
