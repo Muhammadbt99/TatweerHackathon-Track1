@@ -14,7 +14,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Status | Version 2.21.5 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
-| Our survey | 50 people asked, 47 of them camp. Would they borrow a free jug kit? **12 yes, 20 maybe**, 7 no, 8 already use jugs ([§7](#7-testing)) |
+| Our survey | 50 people asked, 47 of them camp. Would they borrow a free jug kit? **12 yes, 20 maybe**, 7 no, 8 already use jugs. **[All questions and results](docs/survey.md)** |
 | Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
@@ -40,7 +40,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 |---|---|
 | Working MVP | The live app and demo (links above); the tour below; every feature in §3 |
 | Problem and fit | §1 (news, the camel study, our own camp rubbish count) and §2 (who it is for) |
-| Evidence from real users | §7: 5 testers on video, our survey, the two gatherings, and a table of what we changed after each request |
+| Evidence from real users | §7: 5 testers on video, [our survey](docs/survey.md), the two gatherings, and a table of what we changed after each request |
 | Novelty | "How this is different" in §3 |
 | Feasibility and impact | §5 (kit costs, who runs it, who pays, who benefits) and §6 (how it grows) |
 
@@ -234,7 +234,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 **Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
 
-**Our survey** (11–14 December 2026)
+**Our survey** (11–14 December 2026) · **[All questions and results](docs/survey.md)**
 
 50 adults answered five questions, 29 on WhatsApp and 21 in person. 3 don't usually camp, so the results below are from the **47 who do**. 42 of those camp in Al Dhafra: 32 around Liwa and Tal Moreeb, 10 elsewhere in the region.
 

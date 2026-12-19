@@ -1,0 +1,79 @@
+# Our survey: questions and results
+
+50 adults answered, 11–14 December 2026: 29 on WhatsApp, 21 in person. All answered in English.
+
+**How we asked:** five questions, about one minute, no names, and any question could be skipped. Questions 1 to 3 came first. Questions 4 and 5, which mention water and jugs, came only after a reply, so they could not steer the rubbish answers.
+
+**What we publish:** we told people "We only publish the totals", so this page has every total but not the individual answers or comments.
+
+3 people don't usually camp, so they stopped after question 1. Questions 2 to 5 count the **47 who camp**, and the last column shows the **42 who camp in Al Dhafra**.
+
+## 1. Where do you usually camp?
+
+| Answer | All 50 |
+|---|---|
+| Liwa / Tal Moreeb | 32 |
+| Elsewhere in Al Dhafra | 10 |
+| Another emirate | 5 |
+| We don't usually camp | 3 |
+
+## 2. What rubbish do you SEE most often, left at camping places? (up to 3)
+
+| Answer | Campers (47) | In Al Dhafra (42) |
+|---|---|---|
+| Bags | 25 | 24 |
+| Charcoal and wood | 14 | 13 |
+| Food packs | 14 | 13 |
+| Juice and soda bottles or cans | 6 | 5 |
+| Water bottles | 22 | 18 |
+| Something else | 8 | 8 |
+| I see little or no rubbish | 3 | 2 |
+
+People could pick more than one, so these add up to more than 47.
+
+## 3. What does YOUR group throw away most on a trip? (up to 3)
+
+| Answer | Campers (47) | In Al Dhafra (42) |
+|---|---|---|
+| Bags | 6 | 6 |
+| Charcoal and wood | 10 | 9 |
+| Food packs | 24 | 20 |
+| Juice and soda bottles or cans | 5 | 4 |
+| Water bottles | 19 | 16 |
+| Something else | 1 | 1 |
+| I don't know | 3 | 3 |
+
+People could pick more than one, so these add up to more than 47.
+
+## 4. What do you mostly drink water from at camp?
+
+| Answer | Campers (47) | In Al Dhafra (42) |
+|---|---|---|
+| Small bottles | 20 | 18 |
+| Big bottles (1.5 L or more) | 6 | 6 |
+| Big refillable jugs | 8 | 7 |
+| A mix | 11 | 9 |
+| Something else | 2 | 2 |
+
+## 5. If you could borrow a free kit for your next trip (two big refillable water jugs, a pump and cups), would you?
+
+| Answer | Campers (47) | In Al Dhafra (42) |
+|---|---|---|
+| Yes | 12 | 12 |
+| Maybe | 20 | 17 |
+| No | 7 | 6 |
+| We already use jugs | 8 | 7 |
+
+## Who said yes to the kit?
+
+Of the 20 who mostly drink from small bottles: **10 yes**, 7 maybe, 3 no.
+
+## Limits
+
+- These are people we could reach, not a random sample.
+- We did not record how many people did not reply.
+- Saying "yes" is not the same as borrowing a kit.
+- The survey asked about the kit, not the app.
+- The rubbish answers are what people remember, not a count.
+
+What we learned from it is in the [README, section 7](../README.md#7-testing).
