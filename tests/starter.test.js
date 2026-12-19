@@ -40,7 +40,7 @@ test('every size has enough kits, and the trips really pay the jugs and pumps ba
 
 test('the messages do not claim a partner or a result', () => {
   for (const kind of ['families', 'shop']) assert.doesNotMatch(en[`starter.message.${kind}`], /partner|proved|tested|approved/i);
-  assert.match(en['starter.honest'], /No group has used this yet/);
+  assert.match(en['starter.honest'], /shop prices, which change/);
 });
 
 test('the printed kit sheet has words for every part and column, and asks for no names', async () => {

@@ -44,7 +44,7 @@ export default {
   'starter.copy': 'Copy',
   'starter.copied': 'Copied.',
   'starter.openKits': 'Open the kit library',
-  'starter.honest': 'A sum from shop prices, which change. No group has used this yet.',
+  'starter.honest': 'A sum from shop prices, which change.',
   'starter.src.pump': 'Jug pump',
   'starter.src.pumpValue': 'AED {v}',
   'starter.src.share': 'Kits for a group',

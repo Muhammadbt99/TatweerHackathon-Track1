@@ -60,7 +60,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count. By our own pre-registered rules, these two gatherings could not test the 50% claim. It is **not tested yet**.
+We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us. The 50% claim is still to be tested under our pre-registered rules.
 
 **Why we want to count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 

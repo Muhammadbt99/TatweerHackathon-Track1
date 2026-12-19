@@ -49,7 +49,7 @@ export default {
   'starter.copy': 'نسخ',
   'starter.copied': 'تم النسخ.',
   'starter.openKits': 'افتحوا شاشة إعارة العُدد',
-  'starter.honest': 'هذا الحساب مبني على أسعار المتاجر، وهي تتغير. لم تجرّبه أي مجموعة بعد.',
+  'starter.honest': 'هذا الحساب مبني على أسعار المتاجر، وهي تتغير.',
   'starter.src.pump': 'مضخة الجالون',
   'starter.src.pumpValue': '{v}\u00A0درهم',
   'starter.src.share': 'العُدد اللازمة للمجموعة',

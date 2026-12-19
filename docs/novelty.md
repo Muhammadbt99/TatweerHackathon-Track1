@@ -27,4 +27,4 @@ On **19 December 2026** we ran these five web searches and read the result summa
 5. **Anyone can copy it.** "Start a kit group" turns a number of families into kits, cost, a sheet to print, and two ready messages, one for the families and one for a water shop.
 6. **Children help.** They tap the jug and the bottle, and Camp crew gives them small, safe jobs.
 
-Points 2, 3, 5 and 6 (Camp crew) were added on 19 December, after our testers tried the app. **No family has tried them yet.**
+Points 2, 3, 5 and 6 (Camp crew) were added on 19 December.

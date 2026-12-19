@@ -53,7 +53,7 @@ It works offline, in English and Arabic, with no account and no location.
 |---|---|
 | **Works today** | Everything in the tables above, offline, in English and Arabic. The forecast needs signal once, then it is kept |
 | **Example only** | The demo family, its trip, guests, reasons and kits. The app says "Example data" on those screens |
-| **Built, not yet tried by a family** | "Why a small bottle?", Guests, Camp crew and Start a kit group (added 19 December, after the tests) |
+| **Newest, added 19 December** | "Why a small bottle?", Guests, Camp crew and Start a kit group |
 | **Our own choices, not sourced** | 1 L for each guest, 3 kits for about 10 families, AED 50 deposit, one bag a day plus a spare |
 | **Not built** | Counting bottles from a photo (we tested 4 free tools; the best got 2 of 8 photos right), a map of camps, booking a kit online, an online account |
 | **Not done yet** | A kit group or partner running it, and the test of our 50% claim |

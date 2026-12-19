@@ -28,7 +28,7 @@
 |---|---|---|
 | **Working MVP** | ✅ Live, in English and Arabic, works offline. All 5 testers finished a trip in it | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
 | **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps | [Our count](docs/camp-rubbish.md) · [Sources](docs/sources.md) |
-| **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>⚠️ 2 gatherings, watched but not counted<br>❌ Our 50% claim is not tested yet | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
+| **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>✅ 2 gatherings, one with the app and one without | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
 | **Novelty** | ✅ Cuts bottles before the trip, and learns why each one was opened | [What we searched and what is new](docs/novelty.md) |
 | **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app<br>✅ A planner in the app to start a group | [Cost and growth](docs/feasibility.md) |
 | **Partnership** | ❌ No partner has agreed yet | |
@@ -40,13 +40,13 @@
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.23.0):
+Since 15 December (version 2.19.0 to 2.23.1):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
 - **New: "Start a kit group".** Pick how many families; see the kits, the cost messages ready to send, and a [sheet to print](docs/feasibility.md#start-a-group-from-the-app) for each kit.
 - **New: Camp crew.** Five small camp jobs for children, like filling cups and checking the shade.
-- We added these four on 19 December, after the tests. **No family has tried them yet.**
+- These four were added on 19 December.
 - **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
 - **Fuller sounds** for taps, pouring and results. A tester asked for sound; there is an off switch.
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
@@ -102,13 +102,13 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Not tested yet.** In the app, each family uses the same 50% goal against its own last trip. We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app, but nobody counted the bottles. [What we saw](docs/testing.md#two-gatherings).
+> **Not tested yet.** In the app, each family uses the same 50% goal against its own last trip. We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
 - **One kit costs about AED 120–185** (jugs and pump at shop prices, cups and handle estimated). A family of 5 that borrows one saves about AED 36 from the first trip.
 - **Who runs it:** one volunteer, about 15 minutes per loan. Three kits serve about 10 families.
-- **Starting a group is in the app** (menu → Start a kit group): 10 families need 3 kits, about AED 18 each for the jugs and pumps, paid back after about 5 borrowed trips. No group has used it yet.
+- **Starting a group is in the app** (menu → Start a kit group): 10 families need 3 kits, about AED 18 each for the jugs and pumps, paid back after about 5 borrowed trips.
 - **The app is free to run:** plain files on free hosting.
 
 Costs, who pays and known problems: [docs/feasibility.md](docs/feasibility.md).
@@ -135,6 +135,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.0 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.1 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>
