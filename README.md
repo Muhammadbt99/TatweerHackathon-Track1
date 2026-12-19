@@ -14,7 +14,7 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 | Status | Version 2.21.5 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
 | Try the app | **<https://track1.technebula.org/>** |
 | Self-running demo | **<https://track1.technebula.org/demo/>** |
-| Our survey | **41 of 50** people said they would use the app |
+| Our survey | 50 people asked, 47 of them camp. Would they borrow a free jug kit? **12 yes, 20 maybe**, 7 no, 8 already use jugs ([§7](#7-testing)) |
 | Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
 | Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
 
@@ -156,7 +156,7 @@ It works offline, in English and Arabic, with no account and no location.
 
 | What exists | What it does | What it leaves out |
 |---|---|---|
-| Home jug delivery | Big jugs for homes | Families don't take them camping: nobody plans how many, and there is no pump, cups or way to share kits |
+| Home jug delivery | Big jugs for homes | Only 8 of the 47 campers we asked mostly drink from refillable jugs. Delivery doesn't plan how many a trip needs, and there is no pump, cups or way to share kits |
 | Dubai Can refill stations | Free refills in Dubai streets and parks | No stations at the family camps away from the Liwa festival |
 | Camp clean-up and checkout apps | Rubbish counted or checked after the trip | The bottles are already at camp. We cut them before the trip |
 
@@ -234,7 +234,32 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 **Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
 
-**Our survey:** we asked 50 people, and **41 of 50** said they would use the app.
+**Our survey** (11–14 December 2026)
+
+50 adults answered five questions, 29 on WhatsApp and 21 in person. 3 don't usually camp, so the results below are from the **47 who do**. 42 of those camp in Al Dhafra: 32 around Liwa and Tal Moreeb, 10 elsewhere in the region.
+
+*"If you could borrow a free kit for your next trip (two big refillable water jugs, a pump and cups), would you?"*
+
+| Answer | All 47 campers | The 20 who mostly drink from small bottles |
+|---|---|---|
+| **Yes** | 12 | **10** |
+| **Maybe** | 20 | 7 |
+| No | 7 | 3 |
+| We already use jugs | 8 | 0 |
+
+| We also asked | Most common answers, out of 47 |
+|---|---|
+| What do you mostly drink water from at camp? | Small bottles 20 · a mix 11 · big refillable jugs 8 · big bottles 6 · something else 2 |
+| What rubbish do you see most often, left at camping places? (up to 3) | Bags 25 · **water bottles 22** · charcoal and wood 14 · food packs 14 |
+| What does your group throw away most on a trip? (up to 3) | Food packs 24 · **water bottles 19** · charcoal and wood 10 · bags 6 |
+
+**What we learned:**
+
+- Small bottles are the most common way to drink at camp, and the families who use them are the keenest to borrow a kit: half said yes.
+- Most people are not sure yet. "Maybe" was the biggest answer. Their comments raised who washes shared jugs, where to pick the kit up, and space in the car. The kit keeper rinses each kit between loans (§5); pick-up and car space are still open.
+- Water bottles came second in both rubbish questions, not first. Bags and food packs came first, which is why the app also checks every bag home.
+
+**Limits:** these are people we could reach, not a random sample. All of them answered in English, we did not record how many people did not reply, and saying "yes" is not the same as borrowing. The survey asked about the kit, not the app.
 
 **What each tester said** (short notes from the video transcripts, in their words where quoted)
 
@@ -261,7 +286,7 @@ What we changed after these notes: sound effects on taps, ticks and the result; 
 | What if I tap by mistake? (tester 2) | An undo button on each counter | Camp tab |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly | Report a rubbish spot |
 
-**What we keep private, and why:** the raw survey answers, the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
+**What we keep private, and why:** the survey's answer sheet (we promised people we would publish only the totals), the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
 
 ## 8. Run it yourself
 
