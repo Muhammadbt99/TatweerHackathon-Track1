@@ -1,0 +1,7 @@
+/* Camp crew. Uses the app's colours from src/ui/base.css. */
+.crew-safe { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.75rem 1rem; border-radius: 1rem; background: var(--water-soft); color: var(--water-ink); font-weight: 600; }
+.crew-safe .icon { flex: none; margin-block-start: 0.15rem; }
+.crew-list { display: flex; flex-direction: column; }
+.crew-list li { border-block-end: 1px solid var(--rule); }
+.crew-result { display: flex; gap: 0.6rem; align-items: center; }
+.crew-result .icon { flex: none; color: var(--water-ink); }

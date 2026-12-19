@@ -21,5 +21,6 @@ import emergency from './emergency/index.js';
 import why from './why/index.js';
 import guests from './guests/index.js';
 import starter from './starter/index.js';
+import crew from './crew/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, pack, weather, station, plastic, report, nature, emergency, why, guests, starter];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, pack, weather, station, plastic, report, nature, emergency, why, guests, starter, crew];
