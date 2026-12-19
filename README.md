@@ -227,7 +227,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 **Our survey** (11–14 December 2026) · **[All questions and results](docs/survey.md)** · **[Answers, no names (CSV)](survey-answers.csv)**
 
-50 adults answered five questions, 29 on WhatsApp and 21 in person. 3 don't usually camp, so the results below are from the **47 who do**. 42 of those camp in Al Dhafra: 32 around Liwa and Tal Moreeb, 10 elsewhere in the region.
+50 adults answered five questions, 29 on WhatsApp and 21 in person. The answers were voice recorded, then turned into text with AI. 3 don't usually camp, so the results below are from the **47 who do**. 42 of those camp in Al Dhafra: 32 around Liwa and Tal Moreeb, 10 elsewhere in the region.
 
 *"If you could borrow a free kit for your next trip (two big refillable water jugs, a pump and cups), would you?"*
 
