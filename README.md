@@ -64,7 +64,7 @@ Every number below has its source in [docs/sources.md](docs/sources.md).
 
 ### Our case study: camp rubbish in Al Dhafra (December 2026)
 
-No one has published what desert camp rubbish is made of, so we checked ourselves, in two ways.
+No one has published what desert camp rubbish is made of, so we looked into it in two ways.
 
 **1. A rubbish count**
 
@@ -262,7 +262,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 | 4 | The choice for a first ever trip, night counting, the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
 | 5 | "This is a good thing for people like me who haven't camped." "The design is very nice, it's very immersive." The animals in the back show the damage. | A simpler Plan tab with the sources moved lower down, and a friendly competition with other families. |
 
-What we changed after these notes: sound effects on taps, ticks and the result; an undo button on each counter; "add your own" items on the packing list; the sources behind one short "How we worked it out" link. Still open: a leaderboard (we keep everything on the phone, with no accounts).
+**Still open:** a leaderboard, because we keep everything on the phone with no accounts, and making the undo button easier to spot. It was already on each counter, but tester 2 didn't see it.
 
 **What we learned, and what we changed**
 
@@ -270,12 +270,11 @@ What we changed after these notes: sound effects on taps, ticks and the result; 
 |---|---|---|
 | Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone | 2.9.0, 2.12.0 |
 | Picking the first day of the trip was fiddly (tester 1) | 7 big day buttons plus "Other date", and the weather forecast loads by itself | 2.7.3, 2.16.0 |
-| Wanted a "this is my first time" choice (testers 1 and 5) | A first camping trip needs no last trip: the questions are skipped | 2.9.0, 2.16.0 |
+| Wanted a "this is my first time" choice (tester 1) | A first camping trip needs no last trip: the questions are skipped | 2.9.0, 2.16.0 |
 | Wanted their own items on the checklist (testers 2 and 3) | "Add your own" on the packing list, kept for every trip | 2.14.0 |
 | Too many numbers and sources on the Plan tab (testers 3 and 5) | Every number and source moved to one "How we worked it out" page, with a Back button | 2.13.0, 2.15.1 |
 | "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.21.0 |
-| What if I tap by mistake? (tester 2) | An undo button on each counter | Camp tab |
-| The rubbish report was too long | It is much shorter and opens WhatsApp directly | Report a rubbish spot |
+| The rubbish report was too long | It is much shorter and opens WhatsApp directly | 2.16.0 |
 
 **What we keep private, and why:** the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
 
