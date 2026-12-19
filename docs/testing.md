@@ -55,7 +55,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 
 ## Two gatherings
 
-Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the small bottles at both. These are exact counts, not guesses.
+Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the small bottles at both. These are exact counts, not guesses. A family used the app at the 13 December gathering.
 
 | | With the app and jugs | Without the app (3 families) |
 |---|---|---|
