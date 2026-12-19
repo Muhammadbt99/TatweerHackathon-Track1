@@ -38,6 +38,7 @@ export function planWater({
   cooking = true,
   washing = true,
   extraLitresPerPersonDay = 0,
+  guests = 0, // people who visit for an evening, counted once each for the whole trip
   reserve = CONSTANTS.reserve.value,
 } = {}) {
   // 1. Check the inputs. Bad input must never become a wrong plan.
@@ -49,6 +50,7 @@ export function planWater({
   if (typeof cooking !== 'boolean') throw fail('cooking', 'cooking must be true or false');
   if (typeof washing !== 'boolean') throw fail('washing', 'washing must be true or false');
   checkWholeNumber('extraLitresPerPersonDay', extraLitresPerPersonDay, LIMITS.extraLitres);
+  checkWholeNumber('guests', guests, LIMITS.guests);
   if (typeof reserve !== 'number' || !Number.isFinite(reserve) || reserve < 0 || reserve > 0.5) {
     throw fail('reserve', `reserve must be a number from 0 to 0.5 (got ${String(reserve)})`);
   }
@@ -66,7 +68,8 @@ export function planWater({
   const cookingTotalMl = cookingMl * personDays;
   const washingTotalMl = washingMl * personDays;
   const extraTotalMl = extraMl * personDays;
-  const subtotalMl = drinkingTotalMl + cookingTotalMl + washingTotalMl + extraTotalMl;
+  const guestTotalMl = toMl(CONSTANTS.guestWater.value) * guests;
+  const subtotalMl = drinkingTotalMl + cookingTotalMl + washingTotalMl + extraTotalMl + guestTotalMl;
 
   // 4. Add the spill and waste reserve (WHO TN9 Box 9.2: 10%).
   const reserveMl = Math.round(subtotalMl * reserve);
@@ -92,6 +95,7 @@ export function planWater({
   const sourcesUsed = [drinkingKey];
   if (cooking) sourcesUsed.push('cooking');
   if (washing) sourcesUsed.push('washing');
+  if (guests > 0) sourcesUsed.push('guestWater');
   sourcesUsed.push('reserve', 'jugLitres', 'smallBottleLitres',
     'priceSmallBottle', 'priceJugRefill', 'priceEmptyJug');
 
@@ -105,6 +109,7 @@ export function planWater({
     cookingLitres: toLitres(cookingTotalMl),
     washingLitres: toLitres(washingTotalMl),
     extraLitres: toLitres(extraTotalMl),
+    guestLitres: toLitres(guestTotalMl),
     subtotalLitres: toLitres(subtotalMl),
     reserveLitres: toLitres(reserveMl),
     totalLitres: toLitres(totalMl),

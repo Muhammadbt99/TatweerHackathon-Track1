@@ -52,6 +52,7 @@ export function working(plan, r) {
       plan.cooking && row(t('plan.rowCooking', { perDay: formatNumber(r.cookingPerPersonDay), cite: cite('cooking') }), r.cookingLitres),
       plan.washing && row(t('plan.rowWashing', { perDay: formatNumber(r.washingPerPersonDay), cite: cite('washing') }), r.washingLitres),
       r.extraLitres > 0 && row(t('plan.rowExtra', { perDay: formatNumber(r.extraPerPersonDay) }), r.extraLitres),
+      r.guestLitres > 0 && row(t('plan.rowGuests', { n: formatNumber(plan.guests, 0), each: formatNumber(CONSTANTS.guestWater.value) }), r.guestLitres),
       row(t('plan.rowReserve', { pct: Math.round(CONSTANTS.reserve.value * 100), cite: cite('reserve') }), r.reserveLitres),
       row(t('plan.rowTotal'), r.totalLitres, 'is-total')),
     h('p', {}, t('plan.workingJugs', { jugLitres: formatNumber(r.jugLitres) }),
@@ -80,6 +81,7 @@ export default {
     const people = stepper({ id: 'p-people', label: t('plan.people'), value: saved.people, ...LIMITS.people, iconName: 'people' });
     const days = stepper({ id: 'p-days', label: t('plan.days'), value: saved.days, ...LIMITS.days, iconName: 'calendar' });
     const extra = stepper({ id: 'p-extra', label: t('plan.extra'), value: saved.extraLitresPerPersonDay, ...LIMITS.extraLitres, maxLength: 2 });
+    const guests = stepper({ id: 'p-guests', label: t('plan.guests'), value: saved.guests ?? 0, ...LIMITS.guests, maxLength: 2, iconName: 'people' });
     const hint = (key) => t('plan.perDayHint', { n: formatNumber(CONSTANTS[key].value) });
 
     const answer = h('div', { class: 'answer', 'aria-live': 'polite' });
@@ -92,6 +94,7 @@ export default {
     const form = h('form', { id: 'form-plan', class: 'stack', novalidate: true },
       tripSteps('plan'),
       h('div', { class: 'pair' }, people.root, days.root),
+      h('div', { class: 'guests-field' }, guests.root, h('p', { class: 'hint' }, t('plan.guestsHint', { n: formatNumber(CONSTANTS.guestWater.value) }))),
       // Extra features (for example the forecast) can add something here.
       renderWidgets(ctx.features?.planWidgets ?? [], { ...ctx, trip, planForm: { read: readPlan, setWeather } }),
       under,
@@ -121,6 +124,7 @@ export default {
         [people.input, LIMITS.people, {}],
         [days.input, LIMITS.days, {}],
         [extra.input, LIMITS.extraLitres, { optional: true, emptyValue: 0 }],
+        [guests.input, LIMITS.guests, { optional: true, emptyValue: 0 }],
       ].map(([input, limits, options]) => {
         const result = readWholeNumber(input, limits, options);
         setFieldError(input, result.error ?? null);
@@ -134,6 +138,7 @@ export default {
         cooking: form.querySelector('#p-cooking').checked,
         washing: form.querySelector('#p-washing').checked,
         extraLitresPerPersonDay: read[2].value,
+        guests: read[3].value,
       };
     }
 

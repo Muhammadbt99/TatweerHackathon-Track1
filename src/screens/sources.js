@@ -14,7 +14,7 @@ import { working } from './plan.js';
 import { tripNumbers } from './result.js';
 
 export const SOURCE_GROUPS = [
-  { id: 'water', keys: ['drinkingNormal', 'drinkingHot', 'cooking', 'washing', 'reserve'] },
+  { id: 'water', keys: ['drinkingNormal', 'drinkingHot', 'cooking', 'washing', 'guestWater', 'reserve'] },
   { id: 'sizes', keys: ['jugLitres', 'smallBottleLitres'] },
   { id: 'prices', keys: ['priceSmallBottle', 'priceJugRefill', 'priceEmptyJug'] },
   { id: 'claim', keys: ['claimTarget'] },

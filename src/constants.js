@@ -13,7 +13,7 @@
 
 // App version. Bump this AND CACHE_VERSION in sw.js on every release,
 // so phones always pick up the newest files.
-export const APP_VERSION = '2.21.6';
+export const APP_VERSION = '2.22.0';
 
 const WHO_TN9 = {
   source: 'WHO Technical Note 9: How much water is needed in emergencies (prepared for WHO by WEDC)',
@@ -84,6 +84,14 @@ export const CONSTANTS = {
     checked: CHECKED, basis: 'team choice',
   },
 
+  // Water for one guest who visits for an evening: gahwa, tea and drinking.
+  // We found no source for this number, so it is the team's own choice.
+  guestWater: {
+    value: 1, unit: 'L per guest per visit', source: 'Refill Camp team: our own choice', url: '',
+    where: 'Enough for gahwa, tea and two cups of water',
+    checked: '2026-12-19', basis: 'team choice',
+  },
+
   // WHO TN9 Box 9.2 sample calculation: "Assume 10% wastage from spills,
   // leaks and waste". Using it for a family trip is our choice.
   reserve: {
@@ -140,6 +148,7 @@ export const LIMITS = {
   people: { min: 1, max: 30 },
   days: { min: 1, max: 14 },
   extraLitres: { min: 0, max: 20 },
+  guests: { min: 0, max: 60 },
   bottles: { min: 0, max: 5000 },
   jugs: { min: 0, max: 200 },
   minutes: { min: 1, max: 480 },

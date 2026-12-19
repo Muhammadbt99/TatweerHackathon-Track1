@@ -56,6 +56,10 @@
 .trip-steps.is-strip .step-number { inline-size: 1.6rem; block-size: 1.6rem; font-size: 0.85rem; background: var(--field); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
 .trip-steps.is-strip .is-done .step-number,
 .trip-steps.is-strip .is-here .step-number { background: var(--action); color: var(--on-action); box-shadow: none; }
+/* Small phones: only the step you are on has words; the others keep their number. */
+@media (max-width: 23.75rem) {
+  .trip-steps.is-strip li:not(.is-here) .step-words { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .trip-steps.is-strip .is-here { color: var(--water-ink); font-weight: 600; }
 .trip-steps.is-strip .is-here .step-number { box-shadow: 0 0 0 3px var(--water-soft); }
 

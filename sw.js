@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.21.6';
+const CACHE_VERSION = 'refillcamp-2.22.0';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -58,6 +58,11 @@ const APP_FILES = [
   './src/features/emergency/numbers.js',
   './src/features/emergency/strings.ar.js',
   './src/features/emergency/strings.en.js',
+  './src/features/guests/guests.css',
+  './src/features/guests/guests.js',
+  './src/features/guests/index.js',
+  './src/features/guests/strings.ar.js',
+  './src/features/guests/strings.en.js',
   './src/features/history/history.css',
   './src/features/history/history.js',
   './src/features/history/index.js',
@@ -116,6 +121,11 @@ const APP_FILES = [
   './src/features/share-card/share.js',
   './src/features/share-card/strings.ar.js',
   './src/features/share-card/strings.en.js',
+  './src/features/starter/index.js',
+  './src/features/starter/numbers.js',
+  './src/features/starter/starter.css',
+  './src/features/starter/strings.ar.js',
+  './src/features/starter/strings.en.js',
   './src/features/station/counter.js',
   './src/features/station/index.js',
   './src/features/station/station.css',
@@ -127,6 +137,11 @@ const APP_FILES = [
   './src/features/weather/strings.ar.js',
   './src/features/weather/strings.en.js',
   './src/features/weather/weather.css',
+  './src/features/why/index.js',
+  './src/features/why/strings.ar.js',
+  './src/features/why/strings.en.js',
+  './src/features/why/why.css',
+  './src/features/why/why.js',
   './src/lang/ar.js',
   './src/lang/en.js',
   './src/litter-name.js',

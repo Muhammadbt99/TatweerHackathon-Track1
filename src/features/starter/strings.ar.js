@@ -1,0 +1,37 @@
+// DRAFT FOR REVIEW: "Start a kit group" in Arabic, written by the team and
+// not yet checked by a fluent speaker. Words follow docs/arabic-glossary.md.
+// A kit is عُدّة (plural عُدد), as in the kit library.
+
+export default {
+  'starter.title': 'ابدأوا مجموعة لمشاركة العُدد',
+  'starter.families': 'العائلات التي تخيّم معًا',
+  'starter.kits.one': 'عُدّة للمشاركة',
+  'starter.kits.two': 'عُدّتان للمشاركة',
+  'starter.kits.few': 'عُدد للمشاركة',
+  'starter.kits.many': 'عُدّة للمشاركة',
+  'starter.kits.other': 'عُدّة للمشاركة',
+  'starter.contents': 'الجالونات الكبيرة: {jugs}. المضخات: {pumps}.',
+  'starter.cost': 'للجالونات والمضخات، مرة واحدة',
+  'starter.perFamily': 'من كل عائلة',
+  'starter.payback': 'عدد رحلات الإعارة حتى تغطي الجالونات والمضخات ثمنها: {n}. توفّر عائلة من 5 أشخاص نحو {saved}\u00A0درهم في رحلة من يومين.',
+  'starter.notPriced': 'الأكواب ومقبض الحمل ليست ضمن هذا السعر. أحضروها من البيت أو اشتروها.',
+  'starter.steps': 'أربع خطوات',
+  'starter.step.1': 'اختاروا شخصًا بالغًا واحدًا يحتفظ بالعُدد.',
+  'starter.step.2': 'اجمعوا المبلغ، ثم اشتروا الجالونات والمضخات.',
+  'starter.step.3': 'أضيفوا كل عُدّة في شاشة «إعارة العُدد» واطبعوا ملصق رمزها.',
+  'starter.step.4': 'أعيروها مجانًا، مع تأمين قدره {deposit}\u00A0درهم يعود لصاحبه عند إرجاع العُدّة.',
+  'starter.to.families': 'رسالة للعائلات',
+  'starter.to.shop': 'رسالة لمتجر ماء',
+  'starter.message.families': 'لنتشارك عُدد الماء في رحلات التخييم، حتى نتوقف عن شراء العبوات البلاستيكية الصغيرة. عدد العائلات: {families}، وعدد العُدد التي نحتاجها: {kits}. التكلفة نحو {each}\u00A0درهم لكل عائلة، مرة واحدة، للجالونات والمضخات. الإعارة مجانية، مع تأمين قدره {deposit}\u00A0درهم يعود إليكم. من يشاركنا؟',
+  'starter.message.shop': 'السلام عليكم. نحن مجموعة عائلات نخيّم في الصحراء، وعددنا: {families}. نريد أن نتشارك عُدد ماء بدلًا من شراء العبوات البلاستيكية الصغيرة. عدد العُدد: {kits}. نحتاج إلى جالونات كبيرة، عددها: {jugs}، وإلى إعادة تعبئتها قبل رحلاتنا. هل يمكنكم توفيرها، وكم التكلفة؟',
+  'starter.send': 'إرسال',
+  'starter.copy': 'نسخ',
+  'starter.copied': 'تم النسخ.',
+  'starter.openKits': 'افتحوا شاشة إعارة العُدد',
+  'starter.honest': 'هذا حساب من أسعار المتاجر، وهي تتغير. لم تستخدمه أي مجموعة بعد.',
+  'starter.src.pump': 'مضخة الجالون',
+  'starter.src.pumpValue': '{v}\u00A0درهم',
+  'starter.src.share': 'عدد العُدد للمجموعة',
+  'starter.src.shareValue': '3 عُدد لنحو 10 عائلات',
+  'starter.src.shareNote': 'اختيارنا نحن: لا تخيّم كل العائلات في نهاية الأسبوع نفسها.',
+};

@@ -17,6 +17,7 @@ export default {
   'pack.hint.pump': 'So nobody has to tip a heavy jug.',
   'pack.item.cups': 'Steel cups: {n}',
   'pack.hint.cups': 'One for each person on the trip.',
+  'pack.item.guestCups': 'Extra cups for your guests: {n}',
   'pack.item.handle': 'The jug carry handle',
   'pack.item.bags': 'Rubbish bags, to take all your rubbish home',
   'pack.item.bagsN': 'Rubbish bags: {n}',

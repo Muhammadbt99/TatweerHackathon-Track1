@@ -29,19 +29,22 @@
 | **Working MVP** | ✅ Live, in English and Arabic, works offline. All 5 testers finished a trip in it | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
 | **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps | [Our count](docs/camp-rubbish.md) · [Sources](docs/sources.md) |
 | **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>⚠️ 2 gatherings, watched but not counted<br>❌ Our 50% claim is not tested yet | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
-| **Novelty** | ✅ Cuts bottles before the trip, not after it | [How this is different](#how-this-is-different) |
-| **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app | [Cost and growth](docs/feasibility.md) |
+| **Novelty** | ✅ Cuts bottles before the trip, and learns why each one was opened | [What we searched and what is new](docs/novelty.md) |
+| **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app<br>✅ A planner in the app to start a group | [Cost and growth](docs/feasibility.md) |
 | **Partnership** | ❌ No partner has agreed yet | |
 
 ✅ done · ⚠️ partly · ❌ not yet · [2-minute tour](docs/features.md#a-2-minute-tour) · [Slides](docs/pitch/refill-camp-pitch.pdf) ([PowerPoint](docs/pitch/refill-camp-pitch.pptx))
 
 > [!NOTE]
-> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits.
+> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits. [What works, what is an example and what is not built](docs/features.md#what-works-what-is-an-example-what-is-not-built).
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.21.6):
+Since 15 December (version 2.19.0 to 2.22.0):
 
+- **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
+- **New: guests.** The plan adds their water and cups, with a welcome message to send.
+- **New: "Start a kit group".** Pick how many families; see the kits, the cost and messages ready to send. (We added these three on 19 December, after the tests. No family has tried them yet.)
 - **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
 - **Fuller sounds** for taps, pouring and results. A tester asked for sound; there is an off switch.
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
@@ -70,15 +73,15 @@ Bottles are not most of the rubbish, but they are the part a family can cut befo
 | In the app | What it does |
 |---|---|
 | **Plan** | Pick people and days. See how many jugs to bring, instead of how many small bottles. |
-| **Camp** | Tap each jug fill and each small bottle. Before driving home, check that every bag is in the car. |
-| **Result** | Count the rubbish, and see this trip's bottles next to the last trip's. |
-| **Also** | Weather and wind warnings, a packing list, before and after photos, and a kit library for the kit keeper. |
+| **Camp** | Tap each jug fill and each small bottle, and say why it was opened. Before driving home, check that every bag is in the car. |
+| **Result** | Count the rubbish, and see this trip's bottles next to the last trip's. Get one thing to change next time. |
+| **Also** | Weather and wind warnings, a packing list, before and after photos, water and cups for guests, and a kit library for the kit keeper. |
 
 No account, no location. [Every feature](docs/features.md).
 
-| English and Arabic | Count rubbish by tapping pictures | See your result |
+| English and Arabic | Say why a small bottle was opened | See your result |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/v2-plan-390-ar.png" width="230" alt="The Plan tab in Arabic, reading right to left"> | <img src="docs/screenshots/v2-rubbish-390.png" width="230" alt="Counting rubbish by tapping six pictures"> | <img src="docs/screenshots/v2-result-390.png" width="230" alt="Result tab: this trip's small bottles next to the last trip's, example data"> |
+| <img src="docs/screenshots/v2-plan-390-ar.png" width="230" alt="The Plan tab in Arabic, reading right to left"> | <img src="docs/screenshots/v3-why-390.png" width="230" alt="Camp tab: after a small bottle is opened, the app asks why, with five answers to tap"> | <img src="docs/screenshots/v2-result-390.png" width="230" alt="Result tab: this trip's small bottles next to the last trip's, example data"> |
 
 <p align="center"><sub>Screens with numbers from a trip use example data.</sub></p>
 
@@ -90,7 +93,7 @@ No account, no location. [Every feature](docs/features.md).
 | Dubai Can refill stations | Free refills in Dubai streets and parks | No stations at the family camps away from the Liwa festival |
 | Camp clean-up and checkout apps | Rubbish counted or checked after the trip | The bottles are already at camp. We cut them before the trip |
 
-Refill Camp joins the three steps no one joins: **plan the water in jugs, lend the kit through a volunteer, and count the bottles against the family's own last trip.**
+Refill Camp joins three steps: **plan the water in jugs, lend the kit through a volunteer, and count the bottles against the family's own last trip.** Then it asks why each small bottle was opened, and puts one change on the next plan. We searched on 19 December and found nothing that does this: [what we searched](docs/novelty.md).
 
 ## 4. Testable claim
 
@@ -103,6 +106,7 @@ Refill Camp joins the three steps no one joins: **plan the water in jugs, lend t
 
 - **One kit costs about AED 120–185** (jugs and pump at shop prices, cups and handle estimated). A family of 5 that borrows one saves about AED 36 from the first trip.
 - **Who runs it:** one volunteer, about 15 minutes per loan. Three kits serve about 10 families.
+- **Starting a group is in the app** (menu → Start a kit group): 10 families need 3 kits, about AED 18 each for the jugs and pumps, paid back after about 5 borrowed trips. No group has used it yet.
 - **The app is free to run:** plain files on free hosting.
 
 Costs, who pays and known problems: [docs/feasibility.md](docs/feasibility.md).
@@ -129,6 +133,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.21.6 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.22.0 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

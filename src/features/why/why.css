@@ -1,0 +1,39 @@
+/* "Why did we open one?" Uses the app's colours from src/ui/base.css. */
+
+/* --- Camp tab: under the taps, on the night sky ---------------------------- */
+/* scroll-margin: clear of the tab bar at the bottom of a phone. */
+.why-camp {
+  scroll-margin-block: 1rem 6rem;
+  padding: 0.75rem 1rem 1rem; border-radius: 1.25rem;
+  background: rgb(12 24 42 / 0.82); color: #fff3e0;
+  box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.45);
+}
+.why-camp[hidden] { display: none; }
+.why-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.6rem; }
+.why-chip {
+  min-block-size: 2.75rem; padding: 0.35rem 0.9rem; border-radius: 99px;
+  background: rgb(255 243 224 / 0.14); color: inherit; font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px rgb(255 243 224 / 0.5);
+}
+.why-chip:focus-visible { outline: 3px solid #fff3e0; outline-offset: 2px; }
+.why-note { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; outline: none; }
+
+/* --- Result tab ------------------------------------------------------------ */
+.why-rows { display: flex; flex-direction: column; border: 0; margin: 0; padding: 0; }
+.why-row {
+  display: grid; grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: center; gap: 0.6rem;
+  min-block-size: 3rem; border-block-end: 1px solid var(--rule); cursor: pointer;
+}
+.why-row input { inline-size: 1.25rem; block-size: 1.25rem; margin: 0; accent-color: var(--action); }
+.why-bar { block-size: 0.6rem; border-radius: 99px; background: var(--plastic-soft); overflow: hidden; }
+.why-bar > span { display: block; block-size: 100%; border-radius: inherit; background: var(--plastic); }
+.why-row-n { min-inline-size: 1.5rem; text-align: end; font-size: 1.15rem; }
+.why-fix, .why-worked { padding: 0.75rem 1rem; border-radius: 1rem; background: var(--water-soft); color: var(--water-ink); }
+
+/* --- Plan tab -------------------------------------------------------------- */
+.why-plan {
+  display: flex; gap: 0.75rem; padding: 0.75rem 1rem;
+  border-radius: 1.25rem; background: var(--water-soft); color: var(--water-ink);
+}
+.why-plan .hint { color: inherit; font-size: 0.9rem; }
+.why-plan-icon { flex: none; margin-block-start: 0.15rem; }

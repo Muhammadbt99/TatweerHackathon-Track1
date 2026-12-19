@@ -26,6 +26,7 @@ export default {
   'pack.hint.pump': 'حتى لا يضطر أحد إلى إمالة جالون ثقيل.',
   'pack.item.cups': 'أكواب معدنية: {n}',
   'pack.hint.cups': 'كوب لكل شخص في الرحلة.',
+  'pack.item.guestCups': 'أكواب إضافية للضيوف: {n}',
   'pack.item.handle': 'مقبض حمل الجالون',
   'pack.item.bags': 'أكياس للقمامة، لتعيدوا كل القمامة معكم إلى البيت',
   'pack.item.bagsN': 'أكياس القمامة: {n}',

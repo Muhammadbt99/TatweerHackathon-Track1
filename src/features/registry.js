@@ -18,5 +18,8 @@ import plastic from './plastic/index.js';
 import report from './report/index.js';
 import nature from './nature/index.js';
 import emergency from './emergency/index.js';
+import why from './why/index.js';
+import guests from './guests/index.js';
+import starter from './starter/index.js';
 
-export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, pack, weather, station, plastic, report, nature, emergency];
+export const FEATURES = [shareCard, order, board, avalanche, kits, history, leave, pack, weather, station, plastic, report, nature, emergency, why, guests, starter];

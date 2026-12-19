@@ -88,6 +88,10 @@ export default {
     // the Result tab has numbers) but its Camp tab still shows counting.
     const locked = Boolean(trip.end) && !ctx.isDemo;
     const goal = goalBox(ctx, trip);
+    // Features can listen to the taps (ctx.onCampTap in a camp widget), for
+    // example to ask why a small bottle was opened.
+    const listeners = [];
+    const onCampTap = (fn) => listeners.push(fn);
     const cards = COUNTERS.map((c) => {
       const label = t(c.labelKey);
       const number = h('output', { class: 'tap-number', id: `t-${c.id}`, 'aria-live': 'polite' });
@@ -110,6 +114,7 @@ export default {
           goal.update();
           ctx.scene.setCampBottles({ people: trip.plan?.people ?? 3, bottles: trip.counters.bottlesOpened });
         }
+        for (const tell of listeners) tell({ key: c.key, delta, total: trip.counters[c.key] });
         if (delta < 0) playSound('undo');
         if (delta > 0) {
           play(art, 'is-tapped');
@@ -136,10 +141,11 @@ export default {
         renderWidgets(ctx.features?.campAlerts ?? [], { ...ctx, trip }),
         h('div', { class: ['taps', locked && 'is-ended'] }, cards),
         locked && h('p', { class: 'camp-ended', id: 'camp-ended' }, t('camp.endedNote')),
+        renderWidgets(ctx.features?.tapWidgets ?? [], { ...ctx, trip, onCampTap }),
         goal,
         // Extra features (photos, the drive-home check, packing...) in the
         // order a trip happens, then the one main button at the end.
-        renderWidgets(ctx.features?.campWidgets ?? [], { ...ctx, trip }),
+        renderWidgets(ctx.features?.campWidgets ?? [], { ...ctx, trip, onCampTap }),
         trip.end
           ? button({ id: 'camp-result', label: t('camp.seeResult'), iconEnd: 'arrow', onClick: () => ctx.go('result') })
           : button({ id: 'camp-finish', label: t('camp.finish'), iconEnd: 'arrow', onClick: () => finishTrip(ctx) })),

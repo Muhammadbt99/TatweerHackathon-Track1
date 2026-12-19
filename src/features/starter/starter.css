@@ -1,0 +1,6 @@
+/* Start a kit group (#starter). Uses the app's colours from src/ui/base.css. */
+.starter-title { font-size: 1.5rem; }
+#starter-facts { display: flex; flex-direction: column; gap: 0.75rem; }
+.starter-steps { display: flex; flex-direction: column; gap: 0.5rem; padding-inline-start: 1.5rem; list-style: decimal; }
+.starter-message { padding: 0.9rem 1.1rem; border-radius: 1.25rem; background: var(--water-soft); color: var(--water-ink); }
+.starter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }

@@ -31,6 +31,19 @@
 | **Benefits** | Families save money from the first borrowed trip. Al Dhafra gets fewer bottles carried into camps, and every bag checked home. Camels and wildlife meet less plastic |
 | **Starting size** | 3 kits for a group of about 10 families: about AED 360–555 in all |
 
+## Start a group from the app
+
+Menu → **Start a kit group**. Pick how many families, and the app shows the kits, the cost, and messages ready to send to the families and to a water shop.
+
+| Families | Kits | Jugs and pumps | Each family | Paid back after |
+|---|---|---|---|---|
+| 5 | 2 | AED 115.36 | AED 24 | 4 borrowed trips |
+| 10 | 3 | AED 173.04 | AED 18 | 5 borrowed trips |
+| 20 | 6 | AED 346.08 | AED 18 | 10 borrowed trips |
+| 40 | 12 | AED 692.16 | AED 18 | 20 borrowed trips |
+
+These sums use only shop prices we checked: jugs AED 15.00, pump AED 27.68. Cups and a handle come from home or are bought on top. "Paid back" counts trips where a family of 5 borrows a kit for 2 days and saves about AED 36. **No group has used it yet.**
+
 ## Known problems
 
 - Full jugs weigh about 19 kg. The pump means nobody tips them.

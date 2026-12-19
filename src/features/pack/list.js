@@ -39,6 +39,8 @@ export function packList(trip) {
     // The number is plan.people. "One cup for each person" is a team choice,
     // not a sourced figure.
     { id: 'cups', key: 'pack.item.cups', hintKey: 'pack.hint.cups', vars: { n: plan.people } },
+    // One more cup for each guest in the plan, so nobody needs a small bottle.
+    ...(isCount(plan.guests) ? [{ id: 'guest-cups', key: 'pack.item.guestCups', vars: { n: plan.guests } }] : []),
     // In the Refill Camp kit (README, "The Refill Camp kit").
     { id: 'handle', key: 'pack.item.handle', vars: {} },
     // One bag for each day plus one spare: a team choice (bags.js). With no

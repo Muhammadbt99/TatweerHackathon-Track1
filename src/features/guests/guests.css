@@ -1,0 +1,6 @@
+/* Guest night. Uses the app's colours from src/ui/base.css. */
+.guests-field .hint { margin-block-start: 0.35rem; font-size: 0.9rem; }
+.guests-tip { display: flex; gap: 0.6rem; align-items: flex-start; }
+.guests-message { margin: 0; padding: 0.9rem 1.1rem; border-radius: 1.25rem; background: var(--water-soft); color: var(--water-ink); font-weight: 600; }
+.guests-result { display: flex; gap: 0.6rem; align-items: center; }
+.guests-result .icon { flex: none; color: var(--water-ink); }
