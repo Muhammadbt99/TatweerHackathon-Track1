@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md)
 
-No one has published what desert camp rubbish is made of, so we looked into it in two ways.
+We found no published study of what desert camp rubbish is made of, so we looked into it in two ways.
 
 **1. A rubbish count**
 
@@ -25,7 +25,7 @@ We asked people who live near the camping area or camp there often: "What are th
 2. Metal and broken gear, such as tent parts
 3. Plastic water bottles
 
-**Limits:** one volunteer, 5 camps, one visit, so the true bottle share could be anywhere from 9% to 19%. The "top 3" is what people notice, not a count.
+**Limits:** one volunteer, 5 camps, one visit, so the true bottle share could be anywhere from 9% to 19%. The "top 3" is what people notice, not a count. The totals are rounded, and we do not have a camp-by-camp table to publish.
 
 **Bottles are a real part of camp rubbish, not most of it, and the one part a family can cut before the trip starts.**
 
@@ -35,7 +35,7 @@ We asked people who live near the camping area or camp there often: "What are th
 
 - The municipality ran clean-camp campaigns at the Liwa festival in December 2023 and December 2025.
 - A Liwa camp owner hired 60 people for two weeks to clear "piles of trash" left by campers (CNN, 2022).
-- Of 25 news and official reports about Al Dhafra (2022–26), 9 mention rubbish left at camps.
+- Of 25 news and official reports about Al Dhafra (2022–26), 9 mention rubbish left at camps, and none names bottles.
 
 **It harms camels.** 300 of more than 30,000 camels examined since 2008 died from rubbish they swallowed, mostly plastic bags and ropes. The plastic includes "parts of plastic bottles and caps", and the study names campers as a source (Wernery and others, 2021).
 

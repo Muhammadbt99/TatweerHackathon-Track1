@@ -83,4 +83,4 @@ Uses only the prices and WHO figures above, and our own count.
 | Trips for a bought kit to pay back | 117.68 ÷ 36.30 to 182.68 ÷ 36.30 | about 3–5 trips |
 | Water per litre | 11.55 ÷ 18.9 (jug); 0.99 ÷ 0.5 (small bottle) | AED 0.61; AED 1.98 |
 | Brisbane River study | (775 − 592) ÷ 775 | about 24% fewer |
-| 1,000 families, one such trip each | 1,000 × 60 | 60,000 fewer small bottles (estimate) |
+| 1,000 families, one such trip each | 1,000 × 60 | 60,000 small bottles; 30,000 fewer at our 50% goal. Lower cases: [feasibility.md](feasibility.md#impact-low-middle-and-high) |

@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://track1.technebula.org/"><img src="docs/readme/btn-app.png" height="46" alt="Try the app"></a>&nbsp;
   <a href="https://track1.technebula.org/demo/"><img src="docs/readme/btn-demo.png" height="46" alt="Watch the 2-minute demo"></a>&nbsp;
-  <a href="docs/pitch/refill-camp-video.mp4"><img src="docs/readme/btn-video.png" height="46" alt="Watch the pitch video"></a>&nbsp;
+  <a href="https://track1.technebula.org/pitch/"><img src="docs/readme/btn-video.png" height="46" alt="Watch the pitch video"></a>&nbsp;
   <a href="docs/pitch/refill-camp-pitch.pdf"><img src="docs/readme/btn-slides.png" height="46" alt="See the slides"></a>
 </p>
 
@@ -26,7 +26,7 @@
 
 | Criterion | What we have | Proof |
 |---|---|---|
-| **Working MVP** | ✅ Live, in English and Arabic, works offline | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
+| **Working MVP** | ✅ Live, in English and Arabic, works offline. All 5 testers finished a trip in it | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
 | **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps | [Our count](docs/camp-rubbish.md) · [Sources](docs/sources.md) |
 | **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>⚠️ 2 gatherings, watched but not counted<br>❌ Our 50% claim is not tested yet | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
 | **Novelty** | ✅ Cuts bottles before the trip, not after it | [How this is different](#how-this-is-different) |
@@ -40,18 +40,19 @@
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.21.5):
+Since 15 December (version 2.19.0 to 2.21.6):
 
 - **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
-- **Sounds** for taps, pouring and results, which a tester asked for, with an off switch.
+- **Fuller sounds** for taps, pouring and results. A tester asked for sound; there is an off switch.
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
 - **Fixes:** a Back button on the finish form that keeps your answers, finished trips lock their counts, and a smoother demo.
-- **New proof:** [survey of 50 people](docs/survey.md), [what each tester said](docs/testing.md), [pitch video](docs/pitch/refill-camp-video.mp4) and [slides](docs/pitch/refill-camp-pitch.pdf).
+- **New proof:** [survey of 50 people](docs/survey.md), [what each tester said](docs/testing.md), [pitch video and its script](https://track1.technebula.org/pitch/) and [slides](docs/pitch/refill-camp-pitch.pdf).
 - **Clearer plan:** who runs the kits, who pays and who benefits ([details](docs/feasibility.md)).
 
 ## 1. The problem
 
 - **Rubbish is left at desert camps in Al Dhafra.** One Liwa camp owner hired 60 people for two weeks to clear "piles of trash" (CNN, 2022).
+- **Nobody names the bottles.** Of 25 news and official reports we read, 9 mention rubbish left at camps, and none mentions bottles. So we had it counted.
 - **About 1 in 7 rubbish items were plastic water bottles or caps,** in a volunteer's count at 5 random camps. [How we counted](docs/camp-rubbish.md).
 - **It harms camels.** 300 of more than 30,000 examined since 2008 died from rubbish they swallowed. The study names campers as a source.
 - **The law leaves bottles out.** The UAE's 2026 single-use plastic ban does not cover water bottles.
@@ -64,7 +65,7 @@ Bottles are not most of the rubbish, but they are the part a family can cut befo
 
 ## 3. The solution
 
-**The kit:** two big refillable jugs, a pump, steel cups and a carry handle. **One volunteer kit keeper** lends it to families who camp together, for a deposit they get back.
+**The kit:** two big refillable jugs, a pump, steel cups and a carry handle. Two jugs cover a family's drinking water; the app adds more for cooking, washing and hot days. **One volunteer kit keeper** lends it to families who camp together, for a deposit they get back.
 
 | In the app | What it does |
 |---|---|
@@ -96,11 +97,11 @@ Refill Camp joins the three steps no one joins: **plan the water in jugs, lend t
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Not tested yet.** We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app, but nobody counted the bottles. [What we saw](docs/testing.md#two-gatherings).
+> **Not tested yet.** In the app, each family uses the same 50% goal against its own last trip. We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app, but nobody counted the bottles. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
-- **One kit costs about AED 120–185.** A family that borrows one saves about AED 36 from the first trip.
+- **One kit costs about AED 120–185** (jugs and pump at shop prices, cups and handle estimated). A family of 5 that borrows one saves about AED 36 from the first trip.
 - **Who runs it:** one volunteer, about 15 minutes per loan. Three kits serve about 10 families.
 - **The app is free to run:** plain files on free hosting.
 
@@ -108,11 +109,11 @@ Costs, who pays and known problems: [docs/feasibility.md](docs/feasibility.md).
 
 ## 6. Scalability
 
-Each new group of families copies the same set-up, and more users cost nothing. If 1,000 families made one trip like our example, our 50% goal would mean **about 30,000 fewer small bottles**. Schools and water shops could lend kits too.
+Each new group of families copies the same set-up, and more users cost nothing. For 1,000 families on one 2-day trip, our 50% goal would mean **between about 6,400 and 30,000 fewer small bottles**, depending on how many drink from them today ([how we worked it out](docs/feasibility.md#impact-low-middle-and-high)). Schools and water shops could lend kits too.
 
 ## 7. Testing
 
-- **5 people outside our team tried it on video.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
+- **5 people outside our team tried it on video, and all 5 got from planning a trip to its result.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
 - **Survey of 50 people, 47 of them campers.** Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
 - **Limits:** we asked people we could reach, not a random sample, and saying yes is not the same as borrowing. The answers were voice recorded, then turned into text with AI.
 
@@ -128,6 +129,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.21.5 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.21.6 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

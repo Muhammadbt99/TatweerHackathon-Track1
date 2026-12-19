@@ -2,7 +2,7 @@ name: Website
 
 # Puts the app online at https://track1.technebula.org/
 # Only the files the app itself uses are published (the list in sw.js), so our
-# documents, emails and test notes stay in the private repo.
+# documents and notes are not on the site. The pitch page is the one extra.
 
 on:
   push:
@@ -39,6 +39,8 @@ jobs:
           " > files.txt
           test "$(wc -l < files.txt)" -gt 50
           cp --parents $(cat files.txt) sw.js site/
+          mkdir site/pitch
+          cp docs/pitch/index.html docs/pitch/poster.jpg docs/pitch/refill-camp-video.mp4 docs/pitch/refill-camp-pitch.pdf site/pitch/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -81,7 +81,9 @@ Of the 20 who mostly drink from small bottles: **10 yes**, 7 maybe, 3 no.
 - These are people we could reach, not a random sample.
 - We did not record how many people did not reply.
 - Saying "yes" is not the same as borrowing a kit.
-- The survey asked about the kit, not the app.
+- The survey asked about the kit, not the app. It said "free kit" and did not mention the AED 50 deposit you get back.
+- 32 of the 50 usually camp around Liwa or Tal Moreeb. We did not ask if they use the festival's refill stations.
+- **Correction:** on 17 December our README said 41 of 50 people would use the app. The survey did not ask that, so we took it out on 19 December.
 - The rubbish answers are what people remember, not a count.
 
 [← Back to the README](../README.md)

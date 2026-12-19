@@ -7,7 +7,7 @@
 //
 // IMPORTANT: change CACHE_VERSION on every release (and APP_VERSION in
 // src/constants.js), so old saved copies are thrown away.
-const CACHE_VERSION = 'refillcamp-2.21.5';
+const CACHE_VERSION = 'refillcamp-2.21.6';
 
 // Every file the app needs, as paths relative to this file, so it works
 // from any folder (for example a GitHub Pages sub-path).
@@ -278,6 +278,9 @@ self.addEventListener('fetch', (event) => {
   // sources) goes straight to the
   // network, untouched: we never save other websites' answers.
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // The pitch video page: straight to the network. The video is too big to
+  // save on a family's phone, and players ask for it in pieces.
+  if (new URL(request.url).pathname.includes('/pitch/')) return;
   const fromNetwork = fetchAndSave(request);
   // Keep the service worker awake until the new copy is saved.
   event.waitUntil(fromNetwork.catch(() => undefined));

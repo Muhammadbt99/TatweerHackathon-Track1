@@ -13,16 +13,30 @@
 
 **Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
 
+### What each tester did
+
+All 5 tests were on video calls on 13 December 2026, using the live app. This table comes from the recordings.
+
+| Tester | Recording | Planned a trip | Counted at camp | Finished the trip and saw the result | Where they got stuck |
+|---|---|---|---|---|---|
+| 1 | 27 min, laptop then phone, also in Arabic | Yes | Yes, with help | Yes | On a laptop, did not see that the jug and bottle are buttons, and we had to say so. On a phone it "makes a lot more sense". Choosing a date with a mouse, and finding the way back from the sources page |
+| 2 | 9 min | Yes | Yes | Yes, and made the picture to share | Could not find how to take back a wrong tap |
+| 3 | 9 min | Yes | Yes | Yes | Too many numbers on screen |
+| 4 | 8 min | Yes | Yes | Yes, and made the picture to share | Asked how to go back from the numbers page; said it may look complicated to a new user |
+| 5 | 6 min | Yes | Yes | Yes | Found the Plan tab crowded |
+
+**Limit:** someone from our team was on each call and explained things, so this shows the app works from start to finish, not that everyone could use it alone.
+
 ### What each tester said
 
 (short notes from the video transcripts, in their words where quoted)
 
 | Tester | What they liked | What they asked for |
 |---|---|---|
-| 1 | The art, and that the page turns right to left in Arabic. "Really nice, very cool." "I would use it." | Sound effects ("feels very bland" without them), a clear "this is my first time" choice, taps that look more like buttons on a laptop, a back button on the sources page. Thought saving AED 4 is small for one trip. |
+| 1 | The art, and that the page turns right to left in Arabic. "Really nice, very cool." "I would use it." | Sound effects ("feels very bland" without them), a clear "this is my first time" choice, taps that look more like buttons on a laptop, a back button on the sources page. Thought saving AED 4 is small for one trip (that was a small made-up trip; our family of 5 saves about AED 36). |
 | 2 | The lists: "I like having some lists to tell me, hey, did you do this?" The money saved and how well the trip went. The picture to share. "It's very interactive, so it's more encouraging." | A way to undo a wrong tap, your own items on the checklist, maybe a leaderboard. Would use it on a phone, not a laptop. |
 | 3 | "I really like the animations." "It's really user friendly." The packing list and its print option. "Okay, I loved it." | Move the numbers and sources out of the way into their own corner ("I'm not a big numbers person"). Add your own items to the checklist. |
-| 4 | The choice for a first ever trip, night counting, the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
+| 4 | The choice for a first ever trip, night counting (a bigger night view, taken out in 2.16.0), the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
 | 5 | "This is a good thing for people like me who haven't camped." "The design is very nice, it's very immersive." The animals in the back show the damage. | A simpler Plan tab with the sources moved lower down, and a friendly competition with other families. |
 
 **Still open:** a leaderboard, because we keep everything on the phone with no accounts, and making the undo button easier to spot. It was already on each counter, but tester 2 didn't see it.
@@ -36,7 +50,7 @@
 | Wanted a "this is my first time" choice (tester 1) | A first camping trip needs no last trip: the questions are skipped | 2.9.0, 2.16.0 |
 | Wanted their own items on the checklist (testers 2 and 3) | "Add your own" on the packing list, kept for every trip | 2.14.0 |
 | Too many numbers and sources on the Plan tab (testers 3 and 5) | Every number and source moved to one "How we worked it out" page, with a Back button | 2.13.0, 2.15.1 |
-| "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.21.0 |
+| "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.9.0, 2.21.0 |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly | 2.16.0 |
 
 ## Two gatherings
@@ -46,7 +60,7 @@
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count. By our own pre-registered rules, the 50% claim is **not tested yet**: this is early evidence only.
+We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count. By our own pre-registered rules, these two gatherings could not test the 50% claim. It is **not tested yet**.
 
 **Why we want to count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 

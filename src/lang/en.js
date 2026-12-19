@@ -69,7 +69,7 @@ export default {
   'offline.back': 'Back online',
   'start.needBoth': 'Please tick both boxes to start.',
   'start.whatSaved': 'What is saved',
-  'start.saved': 'Only the numbers you tap or type, short answers, and a random trip code. They stay on this phone until you press Send. No names, phone numbers, photos or locations.',
+  'start.saved': 'Only the numbers you tap or type, short answers, and a random trip code. They stay on this phone until you press Send. No names, phone numbers or locations. Camp photos are optional, and stay on this phone unless you share them.',
   'start.savedWeather': 'Weather: the Plan tab gets the forecast for towns in Al Dhafra. It never sends your location.',
   'start.sameWay': 'Always open Refill Camp the same way, for example from your home screen icon. Each browser keeps its own copy.',
 

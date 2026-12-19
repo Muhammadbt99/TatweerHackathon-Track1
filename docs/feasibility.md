@@ -52,4 +52,14 @@
 | Schools | A school keeps 2–3 kits and lends them like library books. |
 | Water shops | A shop that sells refills can lend kits too. |
 
-**What if:** 1,000 families making one trip like our example would use 60,000 small bottles. At our 50% goal, that is about 30,000 fewer. That is about 100 kit-keeper groups of 10 families. We have no agreements with anyone yet.
+## Impact: low, middle and high
+
+For 1,000 families of 5 on one 2-day trip (60 small bottles each if they drink only from small bottles), at our 50% goal:
+
+| Case | Which families we count | Small bottles today | Fewer bottles |
+|---|---|---|---|
+| **Low** | Mostly drink from small bottles **and** said yes to a kit: 10 of 47 in our survey | about 12,800 | **about 6,400** |
+| **Middle** | Mostly drink from small bottles: 20 of 47 | about 25,500 | **about 12,800** |
+| **High** | Every family drinks only from small bottles | 60,000 | **30,000** |
+
+1,000 families is about 100 kit-keeper groups of 10. **These are sums, not results:** the 50% is our goal and is not tested yet, our survey is not a random sample, and families with a mix of bottles are left out of the low and middle cases. We have no agreements with anyone yet.
