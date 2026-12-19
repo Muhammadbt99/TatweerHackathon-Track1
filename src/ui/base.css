@@ -77,6 +77,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  scroll-padding-block: 1rem 6.5rem; /* a box reached with the Tab key stays above the bottom bar */
   font: 400 100%/1.5 var(--text);
   color: var(--ink);
   background: #b8481a;

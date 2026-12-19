@@ -1,5 +1,6 @@
 /* The order check (#order). Colour is never the only sign: the headline
    always says "Enough water", "Too little" or "More than needed". */
+@media (max-width: 59.99rem) { .screen-order .sky { block-size: auto; min-block-size: 47vh; padding-block-end: 2.5rem; } } /* the whole answer shows, also on a sideways phone */
 /* A light card, so the answer reads well over the picture behind it. */
 .order-answer { display: flex; flex-direction: column; gap: 0.25rem; margin-block-start: 1rem; padding: 0.75rem 1rem; inline-size: fit-content; max-inline-size: 100%; border-radius: 1.25rem; background: rgb(255 246 231 / 0.9); box-shadow: 0 0.3rem 1rem var(--shade); }
 .order-headline { font: 700 clamp(2.2rem, 6vh, 3.2rem)/1.05 var(--head); color: var(--giant); }

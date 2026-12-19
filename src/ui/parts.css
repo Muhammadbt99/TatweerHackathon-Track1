@@ -241,6 +241,7 @@ textarea:focus, #f-other-name:focus { border-color: var(--water-ink); }
   .answer-words b { font-size: 2.6rem; }
   .panel, .panel.is-open {
     position: fixed; inset-block: var(--strip) 0; inset-inline-end: 0; inline-size: var(--panel);
+    scroll-padding-block: 1rem 6.5rem;
     padding: 2rem 2rem 6.5rem; border-radius: 2.25rem 0 0 2.25rem; overflow-y: auto;
     background: var(--card); box-shadow: 0 0 3rem var(--shade);
     display: flex; flex-direction: column; justify-content: safe center;
