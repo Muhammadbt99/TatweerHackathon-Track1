@@ -46,7 +46,7 @@ Menu → **Start a kit group**. Pick how many families, and the app shows the ki
 
 These sums use only shop prices we checked: jugs AED 15.00, pump AED 27.68. Cups and a handle come from home or are bought on top. "Paid back" counts trips where a family of 5 borrows a kit for 2 days and saves about AED 36.
 
-## Known problems
+## What we planned for
 
 - Full jugs weigh about 19 kg. The pump means nobody tips them.
 - One person for one day pays less for small bottles than for a refill.

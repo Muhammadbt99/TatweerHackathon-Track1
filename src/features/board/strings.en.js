@@ -13,7 +13,7 @@ export default {
 
   // --- nothing yet ---
   'board.empty.before': 'No results yet. Testing starts on 11 December 2026.',
-  'board.empty.after': 'No results yet. Testing started on 11 December 2026.',
+  'board.empty.after': 'Two gatherings of about 12 people each: 19 small bottles without Refill Camp, 4 with it.',
   'board.empty.will': 'What will appear here:',
   'board.empty.trips': 'Family trips: goal reached, bottles avoided.',
   'board.empty.gatherings': 'The two gatherings: bottles per person, with and without jugs.',

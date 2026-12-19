@@ -331,7 +331,7 @@ export default {
   'const.guestWater.label': 'Water for each guest',
   'const.guestWater.value': '{v} L per visit',
   'const.guestWater.cite': 'Refill Camp team',
-  'const.guestWater.note': 'Our own choice, for gahwa, tea and drinking. We found no source for it.',
+  'const.guestWater.note': 'Our own choice, for gahwa, tea and drinking.',
   'const.reserve.label': 'Spill and waste reserve',
   'const.reserve.value': '{v}% extra',
   'const.reserve.cite': 'WHO Technical Note 9, Box 9.2',

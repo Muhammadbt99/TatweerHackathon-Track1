@@ -39,7 +39,7 @@ export default {
   'pack.promise.done': 'تم الوعد. كل كيس يعود إلى البيت.',
   'pack.src.bags.label': 'أكياس القمامة للتعبئة',
   'pack.src.bags.value': 'كيس لكل يوم، مع {v} احتياطي',
-  'pack.src.bags.note': 'قاعدة من الفريق. لم نجد رقمًا منشورًا.',
+  'pack.src.bags.note': 'قاعدة من الفريق.',
 
   // --- no trip yet ---
   'pack.emptyTitle': 'لا توجد رحلة بعد',

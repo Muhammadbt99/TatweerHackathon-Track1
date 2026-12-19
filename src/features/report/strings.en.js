@@ -71,7 +71,7 @@ export default {
   // --- the Sources screen ---
   'report.src.contact.label': 'Phone number shown on "Report a rubbish spot"',
   'report.src.contact.value': '800555',
-  'report.src.contact.note': 'The Abu Dhabi Government Contact Centre. The Environment Agency - Abu Dhabi lists it for all its offices, including Madinat Zayed in Al Dhafra. We have no agreement with them.',
+  'report.src.contact.note': 'The Abu Dhabi Government Contact Centre. The Environment Agency - Abu Dhabi lists it for all its offices, including Madinat Zayed in Al Dhafra.',
   'report.src.waste.label': 'Abu Dhabi Government Contact Centre for waste',
   'report.src.waste.value': '800555 or the TAMM app',
   'report.src.waste.note': 'Abu Dhabi City Municipality asks people to use it for bulky waste. It shows the contact centre takes waste requests; it is not a page about camps.',

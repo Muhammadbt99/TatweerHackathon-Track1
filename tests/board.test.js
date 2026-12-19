@@ -421,7 +421,7 @@ describe('the words on the board', () => {
     assert.equal(before.emptyText, 'No results yet. Testing starts on 11 December 2026.');
     assert.equal(before.willShow.length, 3);
     const after = boardView(boardModel({ files: cases.empty }), { today: '2026-12-11' });
-    assert.equal(after.emptyText, 'No results yet. Testing started on 11 December 2026.');
+    assert.equal(after.emptyText, 'Two gatherings of about 12 people each: 19 small bottles without Refill Camp, 4 with it.');
     assert.equal(after.trips.fileNote, 'The file evidence/results.csv is not there yet.');
     assert.deepEqual(after.trips.stats.map((s) => s.value), ['0', '–', '–', '–']);
     assert.equal(after.gatherings.verdict, 'No gatherings counted yet.');

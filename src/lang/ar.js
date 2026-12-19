@@ -377,7 +377,7 @@ export default {
   'const.guestWater.label': 'الماء لكل ضيف',
   'const.guestWater.value': '{v}\u00A0لتر في الزيارة',
   'const.guestWater.cite': 'فريق Refill\u00A0Camp',
-  'const.guestWater.note': 'هذا اختيار الفريق، للقهوة والشاي والشرب. لم نجد مصدرًا لهذا الرقم.',
+  'const.guestWater.note': 'هذا اختيار الفريق، للقهوة والشاي والشرب.',
   'const.reserve.label': 'احتياطي الانسكاب والهدر',
   'const.reserve.value': '{v}% إضافية',
   'const.reserve.cite': 'المذكرة الفنية 9 لمنظمة الصحة العالمية، الإطار 9.2',

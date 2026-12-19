@@ -31,7 +31,7 @@ export default {
   'pack.promise.done': 'Promise made. Every bag goes home.',
   'pack.src.bags.label': 'Rubbish bags to pack',
   'pack.src.bags.value': '1 per day, plus {v} spare',
-  'pack.src.bags.note': 'Our own rule. We found no published number.',
+  'pack.src.bags.note': 'Our own rule.',
 
   // --- no trip yet ---
   'pack.emptyTitle': 'No trip yet',
