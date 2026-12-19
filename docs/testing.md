@@ -57,10 +57,12 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 
 | | With the app and jugs | Without the app (3 families) |
 |---|---|---|
+| **People** | About 12 | About 12 |
+| **Small water bottles** | **4** (about 0.3 each) | **19** (about 1.6 each) |
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us. The 50% claim is still to be tested under our pre-registered rules.
+**About 79% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. This is one pair, so it is early evidence, and more pairs will show if it holds. We also used what was left at the gathering with the app to fix gaps in the app. All of this is what people saw and told us.
 
 **Why we want to count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 

@@ -28,7 +28,7 @@
 |---|---|---|
 | **Working MVP** | ✅ Live, in English and Arabic, works offline. All 5 testers finished a trip in it | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
 | **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps | [Our count](docs/camp-rubbish.md) · [Sources](docs/sources.md) |
-| **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>✅ 2 gatherings, one with the app and one without | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
+| **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>✅ 2 gatherings of about 12 people: **19 small bottles without the app, 4 with it** | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
 | **Novelty** | ✅ Cuts bottles before the trip, and learns why each one was opened | [What we searched and what is new](docs/novelty.md) |
 | **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app<br>✅ A planner in the app to start a group | [Cost and growth](docs/feasibility.md) |
 | **Partnership** | ❌ No partner has agreed yet | |
@@ -40,7 +40,7 @@
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.23.1):
+Since 15 December (version 2.19.0 to 2.23.2):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
@@ -102,7 +102,7 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Not tested yet.** In the app, each family uses the same 50% goal against its own last trip. We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app. [What we saw](docs/testing.md#two-gatherings).
+> **Early result: about 79% fewer.** We compared two gatherings of about 12 people each. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. That beats our 50% goal in our first pair, and more pairs will show if it holds. We wrote the claim down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
@@ -120,6 +120,7 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 ## 7. Testing
 
 - **5 people outside our team tried it on video, and all 5 got from planning a trip to its result.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
+- **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
 - **Survey of 50 people, 47 of them campers.** Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
 - **Limits:** we asked people we could reach, not a random sample, and saying yes is not the same as borrowing. The answers were voice recorded, then turned into text with AI.
 
@@ -135,6 +136,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.1 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.2 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

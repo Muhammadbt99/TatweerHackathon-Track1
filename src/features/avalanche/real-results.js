@@ -14,4 +14,10 @@
 // line is left out (the tests check this), so a typo can never show
 // "undefined bottles" to the judges.
 
-export const REAL_RESULTS = null;
+// Two gatherings of about 12 people each (docs/testing.md): one without the
+// app, one with the app and the big jugs.
+export const REAL_RESULTS = {
+  label: { en: 'Two gatherings of about 12 people, without and with Refill Camp', ar: 'تجمّعان في كل منهما نحو 12 شخصًا، بدون Refill\u00A0Camp ومعه' },
+  bottlesBefore: 19,
+  bottlesAfter: 4,
+};
