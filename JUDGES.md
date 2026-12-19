@@ -164,6 +164,14 @@ We found nothing else that joins these steps for a family camping trip ([what we
 
 We wrote our claim and a full test plan on 10 December: [the dated version](https://github.com/Muhammadbt99/TatweerHackathon-Track1/blob/prereg-2026-12-10/evidence/gathering-test.md).
 
+**What is not proven yet, and how we would test it**
+
+| Not proven yet | Next step |
+|---|---|
+| The bottle saving: one pair of gatherings, with different families at each | Repeat over several pairs, ideally the same families with and without the kit |
+| Use without us: our team was on each tester call | Families use the app on their own camping trips |
+| A local partner: none yet | Ask an Al Dhafra camp owner or organisation to run a kit, with a written yes |
+
 **What testers changed in the app**
 
 | They said | We changed |
