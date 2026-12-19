@@ -27,6 +27,17 @@ Tatweer Hackathon Edition 2, Track 1: Environment · Team TechNebula (Muhammad a
 
 **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits.
 
+### Changes since Milestone 3
+
+Since 15 December (version 2.19.0 to 2.21.5):
+
+- **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
+- **Sounds** for taps, pouring and results, which a tester asked for, with an off switch.
+- **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
+- **Fixes:** a Back button on the finish form that keeps your answers, finished trips lock their counts, and a smoother demo.
+- **New proof:** [survey of 50 people](docs/survey.md), [what each tester said](docs/testing.md), [pitch video](docs/pitch/refill-camp-video.mp4) and [slides](docs/pitch/refill-camp-pitch.pdf).
+- **Clearer plan:** who runs the kits, who pays and who benefits ([details](docs/feasibility.md)).
+
 ## 1. The problem
 
 - **Rubbish is left at desert camps in Al Dhafra.** One Liwa camp owner hired 60 people for two weeks to clear "piles of trash" (CNN, 2022).
