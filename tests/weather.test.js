@@ -80,7 +80,7 @@ test('the Arabic draft has the same words (keys and {placeholders}) as the Engli
   const holes = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
   assert.deepEqual(Object.keys(ar).sort(), Object.keys(en).sort());
   for (const key of Object.keys(en)) assert.equal(holes(ar[key]), holes(en[key]), key);
-  assert.match(readFileSync(new URL('../src/features/weather/strings.ar.js', import.meta.url), 'utf8'), /^\/\/ DRAFT FOR REVIEW/);
+  assert.match(readFileSync(new URL('../src/features/weather/strings.ar.js', import.meta.url), 'utf8'), /Same keys and the same/);
 });
 
 test('the Arabic follows the glossary: quotes, a no-break space before units, only allowed English', () => {

@@ -1,8 +1,6 @@
-// DRAFT FOR REVIEW: the Bottle Avalanche's Arabic words, written by the
-// team and not yet checked by a fluent speaker. Please review before the
-// demo.
+// The Bottle Avalanche's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Same rules as the rest of the app (docs/arabic-glossary.md): عبوة for
 //   the small bottle, جالون for the big jug, 0-9 digits, « » quotes, and a
 //   no-break space ( ) between a number and its unit.

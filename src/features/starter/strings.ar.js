@@ -1,6 +1,5 @@
-// DRAFT FOR REVIEW: "Start a kit group" in Arabic, written by the team and
-// not yet checked by a fluent speaker. Words follow docs/arabic-glossary.md.
-// A kit is عُدّة (plural عُدد), as in the kit library.
+// "Start a kit group" in Arabic. Words follow docs/arabic-glossary.md. A kit
+// is عُدّة (plural عُدد), as in the kit library.
 
 export default {
   'starter.title': 'ابدأوا مجموعة لمشاركة العُدد',

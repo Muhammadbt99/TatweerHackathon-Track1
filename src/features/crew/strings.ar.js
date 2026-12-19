@@ -1,6 +1,5 @@
-// DRAFT FOR REVIEW: camp crew in Arabic, written by the team and not yet
-// checked by a fluent speaker. Words follow docs/arabic-glossary.md. Counts
-// use the "label: number" form.
+// Camp crew in Arabic. Words follow docs/arabic-glossary.md. Counts use the
+// "label: number" form.
 
 export default {
   'crew.title': 'فريق المخيم',

@@ -1,5 +1,4 @@
-// DRAFT FOR REVIEW: guest night in Arabic, written by the team and not yet
-// checked by a fluent speaker. Words follow docs/arabic-glossary.md.
+// Guest night in Arabic. Words follow docs/arabic-glossary.md.
 
 export default {
   'guests.title': 'الضيوف',

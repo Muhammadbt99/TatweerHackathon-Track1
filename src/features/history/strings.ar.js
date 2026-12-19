@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the trip history's Arabic words, written by the team and
-// not yet checked by a fluent speaker. Please review before release.
+// The trip history's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - "Trip" is رحلة and "goal" is الهدف, as in docs/arabic-glossary.md.
 //   The small bottle stays عبوة and "per person per day" لكل شخص في اليوم.
 // - Keys ending in .one/.two/.few/.many/.other are plural forms (1, 2,

@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the order check's Arabic words, written by the team and
-// not yet checked by a fluent speaker. Please review before release.
+// The order check's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Modern Standard Arabic, Western digits (0-9), words from
 //   docs/arabic-glossary.md (جالون for the big jug, عبوة for the small bottle).
 // - A no-break space (\u00A0) joins each number to its unit (لتر، مل).

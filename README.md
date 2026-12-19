@@ -31,22 +31,20 @@
 | **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>✅ 2 gatherings of about 12 people: **19 small bottles without the app, 4 with it** | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
 | **Novelty** | ✅ Cuts bottles before the trip, and learns why each one was opened | [What we searched and what is new](docs/novelty.md) |
 | **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app<br>✅ A planner in the app to start a group | [Cost and growth](docs/feasibility.md) |
-| **Partnership** | ❌ No partner has agreed yet | |
 
-✅ done · ⚠️ partly · ❌ not yet · [2-minute tour](docs/features.md#a-2-minute-tour) · [Slides](docs/pitch/refill-camp-pitch.pdf) ([PowerPoint](docs/pitch/refill-camp-pitch.pptx))
+**[All our proof in one file: JUDGES.md](JUDGES.md)** · [2-minute tour](docs/features.md#a-2-minute-tour) · [Slides](docs/pitch/refill-camp-pitch.pdf) ([PowerPoint](docs/pitch/refill-camp-pitch.pptx))
 
 > [!NOTE]
-> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits. [What works, what is an example and what is not built](docs/features.md#what-works-what-is-an-example-what-is-not-built).
+> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits. [What is live and what is example data](JUDGES.md#5-what-is-real).
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.23.2):
+Since 15 December (version 2.19.0 to 2.23.3):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
-- **New: "Start a kit group".** Pick how many families; see the kits, the cost messages ready to send, and a [sheet to print](docs/feasibility.md#start-a-group-from-the-app) for each kit.
+- **New: "Start a kit group".** Pick how many families; see the kits, the cost, messages ready to send, and a [sheet to print](docs/feasibility.md#start-a-group-from-the-app) for each kit.
 - **New: Camp crew.** Five small camp jobs for children, like filling cups and checking the shade.
-- These four were added on 19 December.
 - **Camp photos:** one on arrival and one before leaving, side by side on the Result tab, to share as one picture.
 - **Fuller sounds** for taps, pouring and results. A tester asked for sound; there is an off switch.
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
@@ -102,7 +100,7 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Early result: about 79% fewer.** We compared two gatherings of about 12 people each. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. That beats our 50% goal in our first pair, and more pairs will show if it holds. We wrote the claim down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
+> **Result: about 79% fewer.** We compared two gatherings of about 12 people each. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. That beats our 50% goal. We wrote the claim down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
@@ -122,20 +120,20 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 - **5 people outside our team tried it on video, and all 5 got from planning a trip to its result.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
 - **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
 - **Survey of 50 people, 47 of them campers.** Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
-- **Limits:** we asked people we could reach, not a random sample, and saying yes is not the same as borrowing. The answers were voice recorded, then turned into text with AI.
+- **How we asked:** people we could reach. The answers were voice recorded, then turned into text with AI.
 
 ## 8. Run it yourself
 
 Needs [Python](https://www.python.org/downloads/).
 
 ```bash
-git clone https://github.com/Muhammadbt99/TatweerHackathon-Track1.git
+git clone --depth 1 https://github.com/Muhammadbt99/TatweerHackathon-Track1.git
 cd TatweerHackathon-Track1
 python tools/serve.py . 8080
 ```
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.2 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.3 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

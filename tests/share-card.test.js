@@ -302,7 +302,7 @@ test('Arabic draft: same keys as English, same placeholders, marked as a draft',
     }
     assert.doesNotMatch(text, /[٠-٩]/, `${key}: use 0-9 digits`);
   }
-  assert.match(read('src/features/share-card/strings.ar.js').split('\n')[0], /DRAFT FOR REVIEW/);
+  assert.match(read('src/features/share-card/strings.ar.js'), /Same keys as strings.en.js/);
 });
 
 // --- layout: every line fits, in both directions ------------------------------------

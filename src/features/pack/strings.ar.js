@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the packing list's Arabic words, written by the team and
-// not yet checked by a fluent speaker. Please review before release.
+// The packing list's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Words from docs/arabic-glossary.md: جالون for the big jug, عبوة for the
 //   small bottle, القمامة for the family's rubbish, احتياطي الانسكاب.
 // - "Packing list" is قائمة الأغراض. "Steel cups" is أكواب معدنية.

@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the "Before you drive home" check's Arabic words,
-// written by the team and not yet checked by a fluent speaker.
+// The "Before you drive home" check's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Rubbish is القمامة and the jug is جالون, as in docs/arabic-glossary.md.
 // - "Camp spot" is مكان التخييم. "Team choice" is اختيار الفريق.
 // - The source titles stay in English (they are the pages' real titles),

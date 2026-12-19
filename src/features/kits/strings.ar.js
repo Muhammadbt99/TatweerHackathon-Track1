@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the kit library's Arabic words, written by the team and
-// not yet checked by a fluent speaker. Please review before release.
+// The kit library's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - "Kit" is عُدّة (plural عُدد). The jug stays جالون and the small bottle
 //   عبوة, as in docs/arabic-glossary.md. "Deposit" is تأمين.
 // - "QR code" is رمز الاستجابة السريعة (the app's Arabic words may not

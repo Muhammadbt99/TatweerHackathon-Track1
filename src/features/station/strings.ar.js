@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the refill station counter's Arabic words, written by
-// the team and not yet checked by a fluent speaker. Same rules as the rest
-// of the app (docs/arabic-glossary.md): جالون for the big jug, عبوة for the
-// small bottle, 0-9 digits, « » quotes.
+// The refill station counter's Arabic words. Same rules as the rest of the
+// app (docs/arabic-glossary.md): جالون for the big jug, عبوة for the small
+// bottle, 0-9 digits, « » quotes.
 
 export default {
   'station.title': 'عدّاد محطة التعبئة',

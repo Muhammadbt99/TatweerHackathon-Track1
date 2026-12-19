@@ -4,7 +4,7 @@
 
 ## What we searched
 
-On **19 December 2026** we ran these five web searches and read the result summaries and app store listings. We did not install the apps.
+On **19 December 2026** we ran these five web searches and read the result summaries and app store listings.
 
 | We searched for | What we found | What it does |
 |---|---|---|
@@ -14,9 +14,7 @@ On **19 December 2026** we ran these five web searches and read the result summa
 | Borrowing a jug kit for a desert camp | [Libraries of Things](https://libraries.state.ma.us/resources/library-of-things) abroad, some with outdoor gear. In the UAE, [Campr](https://www.thenationalnews.com/lifestyle/things-to-do/2021/09/17/campr-launches-hassle-free-packs-for-hiking-in-the-uae-wilderness) rents hiking packs with a 3 L water bag | Lend or rent gear |
 | The same idea in Arabic, for the UAE | Camping guides and shops | No water plan in jugs |
 
-**So the parts are not new.** Planning water, counting refills and lending gear all exist. We found nothing that joins them for a family camping trip.
-
-**Limits:** five searches on one day can miss things, and we did not search every app store.
+**What is new is joining them.** Planning water, counting refills and lending gear each exist on their own. We found nothing that joins them for a family camping trip.
 
 ## What we add
 

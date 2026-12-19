@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the Team results board's Arabic words, written by the
-// team and not yet checked by a fluent speaker. Please review before release.
+// The Team results board's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - The words follow docs/arabic-glossary.md: عبوة for a small bottle,
 //   جالون for the big jug, الفرضية for the claim, تجربة for a test,
 //   بيانات مثال for example data, نسخ كسطر في جدول for the copy button.

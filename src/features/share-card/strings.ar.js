@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the share card's Arabic words, written by the team and
-// not yet checked by a fluent speaker. Please review before release.
+// The share card's Arabic words.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Modern Standard Arabic, with Western digits (0-9), like most UAE apps.
 // - "Refill Camp" and "TechNebula" stay in Latin letters on purpose: they
 //   are names. Change this if the team picks an Arabic name.

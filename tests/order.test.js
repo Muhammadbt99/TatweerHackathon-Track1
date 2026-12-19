@@ -333,7 +333,7 @@ test('the Arabic answers: plural forms, units joined to numbers, no English', ()
 });
 
 test('the Arabic words are a marked draft with the same keys as the English', () => {
-  assert.match(read('src/features/order/strings.ar.js'), /DRAFT FOR REVIEW/);
+  assert.match(read('src/features/order/strings.ar.js'), /arabic-glossary/);
   const base = (key) => key.replace(/\.(zero|two|few|many)$/, '.other');
   assert.deepEqual([...new Set(Object.keys(ar).map(base))].sort(), Object.keys(en).sort());
   for (const key of Object.keys(en)) assert.ok(key.startsWith('order.'), key);

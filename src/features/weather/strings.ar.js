@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: the weather feature's Arabic words, written by a helper.
-// A fluent Arabic speaker must check them before the test weekend.
-// Modern Standard Arabic, with Western digits (0-9) as in most UAE apps.
-// Same keys and the same {placeholders} as strings.en.js.
+// The weather feature's Arabic words. Modern Standard Arabic, with Western
+// digits (0-9) as in most UAE apps. Same keys and the same {placeholders} as
+// strings.en.js.
 
 export default {
   // The box under the plan

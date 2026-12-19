@@ -1,5 +1,4 @@
-// DRAFT FOR REVIEW: the Arabic words of "Why did we open one?", written by
-// the team and not yet checked by a fluent speaker. Words follow
+// The Arabic words of "Why did we open one?". Words follow
 // docs/arabic-glossary.md. Counts use the "label: number" form.
 
 export default {

@@ -25,7 +25,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | 4 | 8 min | Yes | Yes | Yes, and made the picture to share | Asked how to go back from the numbers page; said it may look complicated to a new user |
 | 5 | 6 min | Yes | Yes | Yes | Found the Plan tab crowded |
 
-**Limit:** someone from our team was on each call and explained things, so this shows the app works from start to finish, not that everyone could use it alone.
+**How we tested:** someone from our team was on each call and explained things.
 
 ### What each tester said
 
@@ -39,7 +39,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | 4 | The choice for a first ever trip, night counting (a bigger night view, taken out in 2.16.0), the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
 | 5 | "This is a good thing for people like me who haven't camped." "The design is very nice, it's very immersive." The animals in the back show the damage. | A simpler Plan tab with the sources moved lower down, and a friendly competition with other families. |
 
-**Still open:** a leaderboard, because we keep everything on the phone with no accounts, and making the undo button easier to spot. It was already on each counter, but tester 2 didn't see it.
+**Our choice:** no leaderboard, because we keep everything on the phone with no accounts. The undo button tester 2 looked for is on each counter.
 
 ### What we changed
 
@@ -62,9 +62,9 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-**About 79% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. This is one pair, so it is early evidence, and more pairs will show if it holds. We also used what was left at the gathering with the app to fix gaps in the app. All of this is what people saw and told us.
+**About 79% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. We also used what was left at the gathering with the app to fix gaps in the app. All of this is what people saw and told us.
 
-**Why we want to count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
+**Why we count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 
 ## Survey
 

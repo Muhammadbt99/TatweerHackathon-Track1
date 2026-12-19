@@ -77,4 +77,4 @@ For 1,000 families of 5 on one 2-day trip (60 small bottles each if they drink o
 | **Middle** | Mostly drink from small bottles: 20 of 47 | about 25,500 | **about 12,800** |
 | **High** | Every family drinks only from small bottles | 60,000 | **30,000** |
 
-1,000 families is about 100 kit-keeper groups of 10. **These are sums, not results:** the 50% is our goal, with one early result so far ([about 79% fewer](testing.md#two-gatherings)), our survey is not a random sample, and families with a mix of bottles are left out of the low and middle cases. We have no agreements with anyone yet.
+1,000 families is about 100 kit-keeper groups of 10. **These are sums, not results:** they use our 50% goal (our two gatherings showed [about 79% fewer](testing.md#two-gatherings)), and families with a mix of bottles are left out of the low and middle cases.

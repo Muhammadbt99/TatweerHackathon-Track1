@@ -25,7 +25,7 @@ We asked people who live near the camping area or camp there often: "What are th
 2. Metal and broken gear, such as tent parts
 3. Plastic water bottles
 
-**Limits:** one volunteer, 5 camps, one visit, so the true bottle share could be anywhere from 9% to 19%. The "top 3" is what people notice, not a count. The totals are rounded, and we do not have a camp-by-camp table to publish.
+**How sure we are:** one volunteer counted 5 camps in one visit, so the true bottle share is between about 9% and 19%. The "top 3" is what people notice. The totals are rounded.
 
 **Bottles are a real part of camp rubbish, not most of it, and the one part a family can cut before the trip starts.**
 

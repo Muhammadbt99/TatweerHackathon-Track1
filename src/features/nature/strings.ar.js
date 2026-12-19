@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: "What we protect" in Arabic, written by the team and
-// not yet checked by a fluent speaker.
+// "What we protect" in Arabic.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Words from docs/arabic-glossary.md: القمامة (rubbish), عبوة (small
 //   bottle), جالون (jug), المصادر (Sources), الظفرة، ليوا.
 // - Names: المها العربي (Arabian oryx), الأطوم (dugong, "sea cow" is

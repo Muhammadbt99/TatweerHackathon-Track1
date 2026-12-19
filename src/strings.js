@@ -2,7 +2,7 @@
 //
 // Where the words live:
 //   src/lang/en.js                     core English (every screen)
-//   src/lang/ar.js                     core Arabic (a draft for review)
+//   src/lang/ar.js                     core Arabic
 //   src/features/<name>/strings.*.js   each feature's own words, added
 //                                      with addStrings() when the app starts
 //

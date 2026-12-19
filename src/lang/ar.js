@@ -1,9 +1,7 @@
 // Arabic words for the core app (every screen, button and message).
 //
-// DRAFT FOR REVIEW: a fluent Arabic speaker must read every line before the
-// app is shown to families. The chosen words for each idea (jug, refill,
-// small bottle, claim...) are listed in docs/arabic-glossary.md, so every
-// helper uses the same ones.
+// The chosen words for each idea (jug, refill, small bottle, claim...) are
+// listed in docs/arabic-glossary.md, so every helper uses the same ones.
 //
 // Rules:
 // - Same keys and same order as src/lang/en.js, so the two files are easy

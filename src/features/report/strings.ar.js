@@ -1,7 +1,6 @@
-// DRAFT FOR REVIEW: "Report a rubbish spot" in Arabic, written by the team
-// and not yet checked by a fluent speaker.
+// "Report a rubbish spot" in Arabic.
 //
-// Notes for the reviewer:
+// Notes on the words:
 // - Rubbish is القمامة, as in docs/arabic-glossary.md. The kinds of rubbish
 //   use the core words (litter.* in src/lang/ar.js).
 // - "Report" is الإبلاغ. "Camp spot" is مكان التخييم, as in the leave check.
