@@ -31,6 +31,8 @@ export default {
   'why.onPlan': 'Pick another reason if you would rather fix that one. It will be on your next plan.',
   'why.worked': 'You wanted to fix “{reason}”. Small bottles for that reason: {before} last trip, {now} this trip.',
 
+  'why.noReason': 'Small bottles with no reason this trip: {n}.',
+
   'why.planTitle': 'One change from your last trip',
   'why.planWhy': 'Last trip, “{reason}”: {n} of {all} small bottles.',
 };

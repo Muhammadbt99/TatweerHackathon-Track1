@@ -78,9 +78,10 @@ test('then and now: the same reason on both trips, and silent when nobody said w
   const state = { trip: now, pastTrips: [old] };
   assert.equal(didItWork(saved, state), null, 'small bottles with no reason: we cannot say');
   saved = add(saved, now, 'far', 'child');
-  assert.deepEqual(didItWork(saved, state), { reason: 'far', before: 3, now: 1 });
+  assert.deepEqual(didItWork(saved, state), { reason: 'far', before: 3, now: 1, noReason: 0 });
   now.counters.bottlesOpened = 0;
-  assert.deepEqual(didItWork(saved, state), { reason: 'far', before: 3, now: 0 });
+  now.end = { bottlesInRubbish: 0 };
+  assert.deepEqual(didItWork(saved, state), { reason: 'far', before: 3, now: 0, noReason: 0 });
   now.end = null;
   assert.equal(didItWork(saved, state), null, 'not before the trip is finished');
 });
@@ -88,6 +89,29 @@ test('then and now: the same reason on both trips, and silent when nobody said w
 test('the example trip has example reasons, and a new example trip starts empty', () => {
   const { trip: demo } = makeDemoState();
   const w = tripWhy(null, demo);
-  assert.deepEqual([w.noted, w.bottles, w.reason, w.n], [6, demo.counters.bottlesOpened, 'far', 3]);
+  assert.deepEqual([w.noted, w.bottles, w.reason, w.n], [6, demo.end.bottlesInRubbish, 'far', 3]);
   assert.equal(tripWhy(null, { ...demo, end: null }), null);
+});
+
+test('the count made while packing up wins over the taps, so "0 this trip" is never a guess', () => {
+  const old = trip('RC-OLDA', 2, { bottlesInRubbish: 2 });
+  const saved = add(null, old, 'far', 'far');
+  const state = (bottlesOpened, end) => ({ trip: trip('RC-NEWA', bottlesOpened, end), pastTrips: [old] });
+  assert.equal(didItWork(saved, state(0, { bottlesInRubbish: 10 })), null, 'no taps, 10 counted at the end');
+  assert.equal(didItWork(saved, state(0, { bottlesInRubbish: null })), null, 'not counted at all');
+  assert.equal(didItWork(saved, state(0, { bottlesInRubbish: 0 })).now, 0);
+  const partly = state(9, { bottlesInRubbish: 9 });
+  assert.deepEqual(didItWork(add(saved, partly.trip, 'cold'), partly), { reason: 'far', before: 2, now: 0, noReason: 8 });
+  const one = trip('RC-ONEA', 1, { bottlesInRubbish: 10 });
+  assert.deepEqual([tripWhy(add(null, one, 'far'), one).noted, tripWhy(add(null, one, 'far'), one).bottles], [1, 10]);
+});
+
+test('undo takes back the reason of the bottle that is undone, not only the extra ones', () => {
+  const t = trip('RC-AAAA', 2);
+  const saved = add(null, t, 'cold'); // the second bottle got a reason, the first did not
+  t.counters.bottlesOpened = 1;
+  assert.deepEqual(readRecord(trimmed(saved, t, true), t).list, []);
+  assert.deepEqual(readRecord(trimmed(saved, t), t).list, ['cold']);
+  const both = { trips: { 'RC-AAAA': { list: ['far', 'cold'], pick: null } } };
+  assert.deepEqual(readRecord(trimmed(both, t, true), t).list, ['far'], 'only one reason goes');
 });

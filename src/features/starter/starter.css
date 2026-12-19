@@ -1,6 +1,8 @@
 /* Start a kit group (#starter). Uses the app's colours from src/ui/base.css. */
 .starter-title { font-size: 1.5rem; }
 #starter-facts { display: flex; flex-direction: column; gap: 0.75rem; }
+/* A big cost gets its own line on a phone, so it never runs into the next one. */
+#starter-facts .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .starter-steps { display: flex; flex-direction: column; gap: 0.5rem; padding-inline-start: 1.5rem; list-style: decimal; }
 .starter-message { padding: 0.9rem 1.1rem; border-radius: 1.25rem; background: var(--water-soft); color: var(--water-ink); }
 .starter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }

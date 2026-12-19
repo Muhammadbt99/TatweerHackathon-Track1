@@ -19,8 +19,12 @@ const FIRST_PLAN = { people: 4, days: 2, weather: 'normal', cooking: true, washi
 
 // Trip codes must not repeat on this phone.
 function uniqueTripCode(ctx) {
-  if (ctx.isDemo) return 'RC-DEMO'; // an example trip can never look real
-  const used = new Set(ctx.state.pastTrips.map((trip) => trip.code));
+  const used = new Set([ctx.state.trip, ...ctx.state.pastTrips].map((trip) => trip?.code));
+  if (ctx.isDemo) { // an example trip can never look real: RC-DEMO, RC-DEMO2, ...
+    let n = 1;
+    while (used.has(n === 1 ? 'RC-DEMO' : `RC-DEMO${n}`)) n += 1;
+    return n === 1 ? 'RC-DEMO' : `RC-DEMO${n}`;
+  }
   let code = newTripCode();
   for (let tries = 0; used.has(code) && tries < 20; tries += 1) code = newTripCode();
   return code;

@@ -25,8 +25,10 @@ export const messageFor = (kind, p) => say(`message.${kind}`, {
   families: num(p.families), kits: num(p.kits), jugs: num(p.jugs), each: num(Math.ceil(p.perFamilyAed)), deposit: num(DEPOSIT_AED),
 });
 
+let lastFamilies = 10; // kept when the screen is drawn again, for example in another language
+
 function render(ctx) {
-  let plan = starterPlan(10);
+  let plan = starterPlan(lastFamilies);
   const field = stepper({ id: 'starter-families', label: say('families'), value: plan.families, ...FAMILIES, maxLength: 2, iconName: 'people' });
   const answer = h('div', { class: 'answer', id: 'starter-answer', 'aria-live': 'polite' });
   const under = h('div', { id: 'starter-facts' });
@@ -48,6 +50,7 @@ function render(ctx) {
     const read = readWholeNumber(field.input, FAMILIES, {});
     setFieldError(field.input, read.error ?? null);
     if (read.error) return; // keep the last good answer while they type
+    lastFamilies = read.value;
     plan = starterPlan(read.value);
     show();
   });

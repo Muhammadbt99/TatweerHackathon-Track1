@@ -38,8 +38,14 @@ function renderCamp(ctx) {
       box.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
     }, 900);
   };
+  // For each bottle tapped since this screen opened: did it get a reason?
+  const answered = [];
   const hide = () => { box.hidden = true; box.replaceChildren(); };
   const note = (reason) => {
+    // Keep the box as tall as it was for a moment, so the second tap of a
+    // double tap lands on it and not on the card that would slide up.
+    box.style.minBlockSize = `${box.offsetHeight}px`;
+    setTimeout(() => { box.style.minBlockSize = ''; }, 700);
     const line = h('p', { class: 'why-note', id: 'why-note', tabindex: '-1' }, icon('check'), h('span', {}, say(`now.${reason}`)));
     fill(box, line);
     line.focus({ preventScroll: true });
@@ -54,6 +60,7 @@ function renderCamp(ctx) {
           click: () => {
             const next = withReason(load(ctx), trip, reason);
             if (next && !ctx.keys.set(SAVED_KEY, next)) { ctx.showAlert('common.saveFailed'); return; }
+            if (next) answered[answered.length - 1] = true;
             note(reason);
           },
         },
@@ -63,9 +70,9 @@ function renderCamp(ctx) {
 
   ctx.onCampTap?.(({ key, delta }) => {
     if (key !== 'bottlesOpened') return;
-    if (delta > 0) ask();
+    if (delta > 0) { answered.push(false); ask(); }
     else {
-      ctx.keys.set(SAVED_KEY, trimmed(load(ctx), trip));
+      ctx.keys.set(SAVED_KEY, trimmed(load(ctx), trip, answered.pop() === true));
       hide();
     }
   });
@@ -104,7 +111,8 @@ function renderResult(ctx) {
   return h('section', { class: 'why-result stack', id: 'why-result', 'aria-labelledby': 'why-result-title' },
     h('h2', { id: 'why-result-title' }, say('title')),
     worked && h('p', { class: 'why-worked', id: 'why-worked' },
-      say('worked', { reason: say(`reason.${worked.reason}`), before: num(worked.before), now: num(worked.now) })),
+      say('worked', { reason: say(`reason.${worked.reason}`), before: num(worked.before), now: num(worked.now) }),
+      worked.noReason > 0 && [' ', say('noReason', { n: num(worked.noReason) })]),
     why && [
       h('p', { class: 'hint' }, say('noted', { n: num(why.noted), all: num(why.bottles) })),
       list, fix,

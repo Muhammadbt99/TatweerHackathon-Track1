@@ -10,7 +10,8 @@ export const SAVED_KEY = 'why';
 export const REASONS = ['far', 'empty', 'guests', 'cold', 'child'];
 export const MAX_TRIPS = 60;
 
-// The example trip has 7 small bottles tapped (src/store.js): 6 with a reason.
+// The example trip (src/store.js) has 7 small bottles tapped and 8 counted at
+// the end: 6 with a reason.
 const DEMO_CODE = 'RC-DEMO';
 const DEMO_RECORD = Object.freeze({ list: ['far', 'far', 'guests', 'cold', 'far', 'guests'], pick: null });
 
@@ -22,6 +23,14 @@ const bottlesOf = (trip) => {
 function tripsOf(saved) {
   const trips = saved?.trips;
   return trips && typeof trips === 'object' && !Array.isArray(trips) ? trips : {};
+}
+
+// How many small bottles there were in the end. The count made while packing
+// up is the one the result uses, so it wins over the taps. Null: not counted.
+function finalBottles(trip, noted) {
+  const counted = trip?.end?.bottlesInRubbish;
+  if (Number.isInteger(counted) && counted >= 0) return Math.max(counted, noted);
+  return bottlesOf(trip) > 0 ? bottlesOf(trip) : null;
 }
 
 // One trip's record, made safe. Never more reasons than small bottles.
@@ -47,9 +56,15 @@ export function withReason(saved, trip, reason) {
   return withRecord(saved, trip, { ...record, list: [...record.list, reason] });
 }
 
-// After an undo: drop the newest reasons that no longer have a bottle.
-// Without this, a later tap would bring an old reason back.
-export const trimmed = (saved, trip) => withRecord(saved, trip, readRecord(saved, trip));
+// After an undo. dropNewest: the bottle taken back had a reason, so that reason
+// goes too. Then drop any reasons that no longer have a bottle: without this, a
+// later tap would bring an old reason back.
+export function trimmed(saved, trip, dropNewest = false) {
+  const raw = tripsOf(saved)[trip?.code];
+  if (!dropNewest || !Array.isArray(raw?.list)) return withRecord(saved, trip, readRecord(saved, trip));
+  const shorter = { ...raw, list: raw.list.filter((r) => REASONS.includes(r)).slice(0, -1) };
+  return withRecord(saved, trip, readRecord({ trips: { [trip.code]: shorter } }, trip));
+}
 
 export function withPick(saved, trip, reason) {
   const record = readRecord(saved, trip);
@@ -71,7 +86,7 @@ export function tripWhy(saved, trip) {
   const record = readRecord(saved, trip);
   if (record.list.length === 0) return null;
   const reason = chosen(record);
-  return { bottles: bottlesOf(trip), noted: record.list.length, rows: tally(record.list), reason, n: record.list.filter((r) => r === reason).length };
+  return { bottles: finalBottles(trip, record.list.length), noted: record.list.length, rows: tally(record.list), reason, n: record.list.filter((r) => r === reason).length };
 }
 
 // The trip before the one being planned: the finished trip still on the
@@ -82,8 +97,9 @@ export function lastTripForPlan(state) {
 }
 
 // On the Result tab: did last time's change work? Counts for the same reason
-// on the last trip and on this one. Null unless reasons were noted on both
-// trips, or this trip opened no small bottle at all.
+// on the last trip and on this one, and how many small bottles this time have no
+// reason (so nobody reads a low number as a success). Null unless reasons were
+// noted on both trips, or this trip's count is really zero.
 export function didItWork(saved, state) {
   const { trip } = state ?? {};
   const past = Array.isArray(state?.pastTrips) ? state.pastTrips : [];
@@ -92,6 +108,7 @@ export function didItWork(saved, state) {
   const before = tripWhy(saved, last);
   if (!before) return null;
   const now = readRecord(saved, trip).list;
-  if (now.length === 0 && bottlesOf(trip) > 0) return null;
-  return { reason: before.reason, before: before.n, now: now.filter((r) => r === before.reason).length };
+  const all = finalBottles(trip, now.length);
+  if (all === null || (now.length === 0 && all > 0)) return null;
+  return { reason: before.reason, before: before.n, now: now.filter((r) => r === before.reason).length, noReason: all - now.length };
 }
