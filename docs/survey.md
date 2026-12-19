@@ -70,6 +70,12 @@ People could pick more than one, so these add up to more than 47.
 
 Of the 20 who mostly drink from small bottles: **10 yes**, 7 maybe, 3 no.
 
+## What we learned
+
+- Small bottles are the most common way to drink at camp, and the families who use them are the keenest to borrow a kit: half said yes.
+- Most people are not sure yet. "Maybe" was the biggest answer. Their comments raised who washes shared jugs, where to pick the kit up, and space in the car. The kit keeper rinses each kit between loans ([how it runs](feasibility.md)); pick-up and car space are still open.
+- Water bottles came second in both rubbish questions, not first. Bags and food packs came first, which is why the app also checks every bag home.
+
 ## Limits
 
 - These are people we could reach, not a random sample.
@@ -78,4 +84,4 @@ Of the 20 who mostly drink from small bottles: **10 yes**, 7 maybe, 3 no.
 - The survey asked about the kit, not the app.
 - The rubbish answers are what people remember, not a count.
 
-What we learned from it is in the [README, section 7](../README.md#7-testing).
+[← Back to the README](../README.md)

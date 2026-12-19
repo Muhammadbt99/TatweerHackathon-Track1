@@ -32,7 +32,7 @@ Where every number comes from. Anything marked **team choice** or **team maths**
 | A Liwa camp owner hired 60 people for two weeks to clear "piles of trash" left by campers. | CNN, 28 Sep 2022: <https://www.cnn.com/travel/article/abu-dhabi-liwa-nights-glamping> |
 | 1,715 winter camps visited in winter 2021–22 by a municipality awareness campaign (festival, desert and beach camps). | WAM via Emirates News Network, 28 Feb 2022: <https://enn.ae/389487/> |
 | Of 25 news and official reports about Al Dhafra (2022–26), 9 mention rubbish left at camps. None names bottles. | Team count, 9 Dec 2026 |
-| At 5 camp spots in Al Dhafra: about 40 items per camp (about 200 in all), 13.7% plastic water bottles or caps, most within 5 m of the camp. 9–19% is the likely range for 13.7% of about 200 items. | Our case study, December 2026 (README, section 1) |
+| At 5 camp spots in Al Dhafra: about 40 items per camp (about 200 in all), 13.7% plastic water bottles or caps, most within 5 m of the camp. 9–19% is the likely range for 13.7% of about 200 items. | Our case study, December 2026 ([camp-rubbish.md](camp-rubbish.md)) |
 | UAE coastal clean-ups, 2025: 2,426 plastic drink bottles among 15,569 items (about 1 in 6). | Ocean Conservancy 2025–2026 report, page 23: <https://oceanconservancy.org/wp-content/uploads/2026/08/2026-ICC-Report_digital.pdf> |
 | The festival says "refill stations are limited" and tells campers to carry plenty of water. | Liwa International Festival: <https://liwainternationalfestival.ae/en/plan-your-visit> |
 | Campers praised the refill stations at the Moreeb Dune camps. | Aletihad, 30 Dec 2025: <https://en.aletihad.ae/news/culture/4633711/campers-say-well-organised-moreeb-dune-sites-make-for-comfor> |

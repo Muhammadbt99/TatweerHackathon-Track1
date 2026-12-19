@@ -1,0 +1,59 @@
+# Testing: who tried it, what they said, what we changed
+
+[← Back to the README](../README.md)
+
+## 5 testers
+
+5 testers outside our team tried the app and gave feedback:
+
+- 1 went camping recently
+- 1 camped in Al Dhafra last year
+- 1 is planning a camping trip to Al Dhafra
+- 2 camped in Dubai, not Al Dhafra
+
+**Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
+
+### What each tester said
+
+(short notes from the video transcripts, in their words where quoted)
+
+| Tester | What they liked | What they asked for |
+|---|---|---|
+| 1 | The art, and that the page turns right to left in Arabic. "Really nice, very cool." "I would use it." | Sound effects ("feels very bland" without them), a clear "this is my first time" choice, taps that look more like buttons on a laptop, a back button on the sources page. Thought saving AED 4 is small for one trip. |
+| 2 | The lists: "I like having some lists to tell me, hey, did you do this?" The money saved and how well the trip went. The picture to share. "It's very interactive, so it's more encouraging." | A way to undo a wrong tap, your own items on the checklist, maybe a leaderboard. Would use it on a phone, not a laptop. |
+| 3 | "I really like the animations." "It's really user friendly." The packing list and its print option. "Okay, I loved it." | Move the numbers and sources out of the way into their own corner ("I'm not a big numbers person"). Add your own items to the checklist. |
+| 4 | The choice for a first ever trip, night counting, the printable list, the picture to share: "this is actually really good." "I would use it personally." | Make it look simpler for new users, and bigger on a laptop screen. |
+| 5 | "This is a good thing for people like me who haven't camped." "The design is very nice, it's very immersive." The animals in the back show the damage. | A simpler Plan tab with the sources moved lower down, and a friendly competition with other families. |
+
+**Still open:** a leaderboard, because we keep everything on the phone with no accounts, and making the undo button easier to spot. It was already on each counter, but tester 2 didn't see it.
+
+### What we changed
+
+| What we saw | What we changed | Version |
+|---|---|---|
+| Forms asked again for things the app already knew (who came, how many days, the last trip) | Finishing a trip no longer asks who came or for how many days, and a new trip fills in the last trip from the phone | 2.9.0, 2.12.0 |
+| Picking the first day of the trip was fiddly (tester 1) | 7 big day buttons plus "Other date", and the weather forecast loads by itself | 2.7.3, 2.16.0 |
+| Wanted a "this is my first time" choice (tester 1) | A first camping trip needs no last trip: the questions are skipped | 2.9.0, 2.16.0 |
+| Wanted their own items on the checklist (testers 2 and 3) | "Add your own" on the packing list, kept for every trip | 2.14.0 |
+| Too many numbers and sources on the Plan tab (testers 3 and 5) | Every number and source moved to one "How we worked it out" page, with a Back button | 2.13.0, 2.15.1 |
+| "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.21.0 |
+| The rubbish report was too long | It is much shorter and opens WhatsApp directly | 2.16.0 |
+
+## Two gatherings
+
+| | With the app and jugs | Without the app (3 families) |
+|---|---|---|
+| **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
+| **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
+
+We used what was left at the first gathering to fix gaps in the app. Both are what people saw and told us, not a bottle count. By our own pre-registered rules, the 50% claim is **not tested yet**: this is early evidence only.
+
+**Why we want to count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
+
+## Survey
+
+50 people, with every question and total: [survey.md](survey.md).
+
+## What we keep private
+
+The rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
