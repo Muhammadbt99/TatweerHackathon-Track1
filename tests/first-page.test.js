@@ -89,3 +89,11 @@ test('a new trip skips the last-trip form when a last trip is already known', as
   const code = (await import('node:fs')).readFileSync(new URL('../src/screens/plan.js', import.meta.url), 'utf8');
   assert.match(code, /const baseline = known \?\? await askLastTrip\(/, 'the form opens only when nothing is known');
 });
+
+test('the Plan tab keeps its numbers before a trip starts, and ignores a broken draft', async () => {
+  const { readPlanDraft } = await import('../src/screens/plan.js');
+  const plan = { people: 7, days: 3, extraLitresPerPersonDay: 0, guests: 2, cooking: false, washing: true };
+  assert.deepEqual(readPlanDraft({ ...plan, weather: 'hot' }), plan, 'the forecast sets the weather, not the draft');
+  assert.deepEqual(readPlanDraft({ people: 0, days: 1e9, guests: '3', extraLitresPerPersonDay: 0.5, cooking: 'no' }), {});
+  for (const broken of [null, undefined, 'x', 7, []]) assert.deepEqual(readPlanDraft(broken), {});
+});

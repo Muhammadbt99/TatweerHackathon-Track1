@@ -30,6 +30,10 @@ export default {
       button({ id: 'start-begin', label: t(agreed ? 'start.continue' : 'start.begin'), type: 'submit', iconEnd: 'arrow' }),
       button({ label: t('start.whatSaved'), kind: 'quiet', onClick: () => ctx.openSaved() }));
 
+    // The message goes once both boxes are ticked.
+    form.addEventListener('change', () => {
+      if (form.querySelector('#w-parent').checked && form.querySelector('#w-understood').checked) setMessage('w-error', null);
+    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const parentOk = form.querySelector('#w-parent').checked;

@@ -55,6 +55,16 @@ export function radioValue(form, name) {
   return checked ? checked.value : null;
 }
 
+// Takes a red message away as soon as that answer is changed.
+export function clearErrorsWhenFixed(form) {
+  const clear = ({ target }) => {
+    if (target.type === 'radio') setMessage(`${target.name}-error`, null);
+    else if (target.getAttribute?.('aria-invalid') === 'true') setFieldError(target, null);
+  };
+  form.addEventListener('input', clear);
+  form.addEventListener('change', clear);
+}
+
 // Puts the cursor in the first box with a problem, so it is easy to fix.
 export function focusFirstError(form) {
   play('oops');

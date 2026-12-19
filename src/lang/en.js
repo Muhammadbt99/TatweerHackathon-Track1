@@ -224,7 +224,7 @@ export default {
   'result.copyRow': 'Copy as a spreadsheet row',
   'result.preview': 'See exactly what will be sent',
   'result.shared': 'Shared. Thank you!',
-  'result.openedWhatsApp': 'WhatsApp opened. Choose the team chat and press send.',
+  'result.openedWhatsApp': 'WhatsApp opened. Pick a chat and press send.',
   'result.copied': 'Copied. Paste it into a message to share your trip.',
   'result.rowCopied': 'Row copied.',
   'result.copyManual': 'Select this text and copy it.',

@@ -263,7 +263,7 @@ export default {
   'result.copyRow': 'نسخ كسطر في جدول',
   'result.preview': 'شاهدوا بالضبط ما سيُرسَل',
   'result.shared': 'تمت المشاركة. شكرًا لكم!',
-  'result.openedWhatsApp': 'فُتح واتساب. اختاروا محادثة الفريق واضغطوا إرسال.',
+  'result.openedWhatsApp': 'فُتح واتساب. اختاروا محادثة واضغطوا إرسال.',
   'result.copied': 'تم النسخ. الصقوه في رسالة لمشاركة رحلتكم.',
   'result.rowCopied': 'تم نسخ السطر.',
   'result.copyManual': 'حدّدوا هذا النص وانسخوه.',

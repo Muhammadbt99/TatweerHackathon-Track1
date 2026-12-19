@@ -7,12 +7,12 @@ import { LIMITS } from '../constants.js';
 import { tripLitter, otherName, OTHER_NAME_LENGTH } from '../litter.js';
 import { h, fill } from '../ui/dom.js';
 import { button, stepper, choices, textField } from '../ui/components.js';
-import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError } from '../ui/forms.js';
+import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError, clearErrorsWhenFixed } from '../ui/forms.js';
 import { createTally } from '../ui/tally.js';
 import { openSheet } from '../ui/sheet.js';
 import { hasContact } from '../contact.js';
 
-// The tiles tapped so far, saved as they change, so closing the sheet by
+// The tiles tapped and answers given so far, saved as they change, so closing the sheet by
 // mistake loses nothing. Kept with the trip code, so a new trip never starts
 // with an old trip's taps. Removed once the trip is finished.
 export const FINISH_DRAFT = 'finishDraft';
@@ -39,7 +39,7 @@ const NOT_COUNTED = { waterBottles: null, juiceSoda: null, bags: null, foodPacks
 // Page 1. `next` gets the six counts (null = not counted), and the name of
 // the "Other" rubbish if they gave one.
 function countPage(values, next, onChange, oldName, fromCamp = null) {
-  const tally = createTally({ values, onChange });
+  const tally = createTally({ values, onChange: (counts) => onChange(withName(counts)) });
   const foot = h('div', { class: 'sheet-foot' });
 
   // "What was the Other?" is optional: a small button, and the box only
@@ -49,8 +49,9 @@ function countPage(values, next, onChange, oldName, fromCamp = null) {
     h('label', { for: 'f-other-name', class: 'field-label' }, t('finish.otherName')), nameInput);
   const nameButton = button({
     id: 'f-other-add', label: t('finish.otherNameAdd'), kind: 'quiet', iconName: 'plus',
-    onClick: () => { nameField.hidden = false; nameButton.hidden = true; nameInput.focus(); },
+    onClick: () => { nameField.hidden = false; nameButton.hidden = true; nameInput.focus({ preventScroll: true }); nameField.scrollIntoView({ block: 'center' }); },
   });
+  nameInput.addEventListener('input', () => onChange(withName(tally.values())));
   nameButton.hidden = Boolean(oldName);
   const withName = (counts) => ({ ...counts, otherName: nameInput.value.replace(/\s+/g, ' ').trim().slice(0, OTHER_NAME_LENGTH) || null });
 
@@ -82,7 +83,7 @@ function countPage(values, next, onChange, oldName, fromCamp = null) {
 // are not asked again: they come from the plan (or the trip's earlier
 // finish, when the counts are changed later). `back` goes to page 1; the
 // answers typed so far are kept in `kept` for when they come back.
-function aboutPage(trip, finish, back, kept) {
+function aboutPage(trip, finish, back, kept, saveKept) {
   const end = { ...trip.end, ...kept };
   const jugs = stepper({ id: 'a-jugs', label: t('finish.jugsUsed'), value: end?.jugsUsed ?? trip.planResult?.jugs, ...LIMITS.jugs, iconName: 'jug' });
   const yes = { value: 'yes', label: t('common.yes') };
@@ -96,7 +97,10 @@ function aboutPage(trip, finish, back, kept) {
     button({ id: 'a-save', label: t('finish.see'), type: 'submit', iconEnd: 'arrow' }),
     button({ id: 'a-back', label: t('common.back'), kind: 'quiet', iconName: 'back', onClick: () => { keep(); back(); } }));
   const comment = form.querySelector('#a-comment');
-  comment.addEventListener('input', () => setFieldError(comment, null));
+  clearErrorsWhenFixed(form);
+  const keepAndSave = () => { keep(); saveKept(); };
+  form.addEventListener('input', keepAndSave);
+  form.addEventListener('change', keepAndSave);
 
   // What is typed so far, so Back and then Next shows it again.
   function keep() {
@@ -140,15 +144,27 @@ function aboutPage(trip, finish, back, kept) {
   return form;
 }
 
+// Saved page 2 answers, without anything that is not a right answer.
+export function readKept(saved) {
+  const kept = {};
+  const { jugsUsed, refilledDuringTrip, useAgain, other } = saved && typeof saved === 'object' ? saved : {};
+  if (Number.isInteger(jugsUsed) && jugsUsed >= LIMITS.jugs.min && jugsUsed <= LIMITS.jugs.max) kept.jugsUsed = jugsUsed;
+  if (typeof refilledDuringTrip === 'boolean') kept.refilledDuringTrip = refilledDuringTrip;
+  if (['yes', 'maybe', 'no'].includes(useAgain)) kept.useAgain = useAgain;
+  if (typeof other === 'string') kept.other = other.slice(0, 500);
+  return kept;
+}
+
 // Opens the sheet, saves the finished trip, and goes to the Result tab.
 export async function finishTrip(ctx) {
   const trip = ctx.state.trip;
-  const saveDraft = (counts) => ctx.keys.set(FINISH_DRAFT, { code: trip.code, counts });
   const draft = ctx.keys.get(FINISH_DRAFT);
   // Say so when the small bottles were filled in from the Camp tab.
   const fromCamp = !trip.end && draft?.code !== trip.code ? campBottles(trip) : null;
-  const kept = {}; // page 2 answers, kept when they go back to page 1
+  // Page 2 answers, kept when they go back to page 1 or the app reloads.
+  const kept = readKept(draft?.code === trip.code ? draft.kept : null);
   let latest = startingCounts(trip, draft);
+  const saveDraft = () => ctx.keys.set(FINISH_DRAFT, { code: trip.code, counts: latest, kept });
   const end = await openSheet({
     title: t('finish.countTitle'),
     className: 'is-tall',
@@ -163,8 +179,8 @@ export async function finishTrip(ctx) {
           otherDrinksInRubbish: counts.juiceSoda,
           litter: { bags: counts.bags, foodPacks: counts.foodPacks, charcoalWood: counts.charcoalWood, other: counts.other, otherName: counts.otherName ?? null },
           finishedAt: trip.end?.finishedAt ?? new Date().toISOString(),
-        }), () => show(t('finish.countTitle'), page1(close, show)), kept));
-      }, (counts) => { latest = counts; saveDraft(counts); }, latest.otherName ?? otherName(trip.end), fromCamp);
+        }), () => show(t('finish.countTitle'), page1(close, show)), kept, saveDraft));
+      }, (counts) => { latest = counts; saveDraft(); }, latest.otherName ?? otherName(trip.end), fromCamp);
     },
   });
   if (!end) return;

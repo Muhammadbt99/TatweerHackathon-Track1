@@ -52,6 +52,8 @@ function render() {
   const again = button({ id: 'av-again', label: t('avalanche.again'), kind: 'soft', iconName: 'undo', onClick: () => start() });
   again.hidden = true;
   const workingBody = h('div', { class: 'fold-body-inner' });
+  // Made once: replacing it while someone taps it would lose the tap.
+  const sourcesLink = h('a', { class: 'link', href: '#sources' }, t('plan.seeSources'));
 
   const stage = createStage({
     label: t('avalanche.picture'),
@@ -102,8 +104,7 @@ function render() {
     const numbers = avalancheNumbers(picked);
     fill(workingBody,
       h('p', {}, workingLine(lang, numbers)),
-      h('p', { class: 'hint' }, say(lang, 'avalanche.drinkingOnly')),
-      h('a', { class: 'link', href: '#sources' }, t('plan.seeSources')));
+      h('p', { class: 'hint' }, say(lang, 'avalanche.drinkingOnly')));
     return { picked, numbers };
   }
 
@@ -164,7 +165,7 @@ function render() {
         real && h('section', { class: 'avalanche-real' },
           h('h2', {}, t('avalanche.realTitle')),
           h('p', {}, h('bdi', {}, real.label), ': ', real.change)),
-        h('div', { class: 'folds' }, fold({ id: 'av-working', label: t('plan.workingTitle'), children: workingBody })),
+        h('div', { class: 'folds' }, fold({ id: 'av-working', label: t('plan.workingTitle'), children: [workingBody, sourcesLink] })),
         h('p', { class: 'hint' }, t('avalanche.nothingSaved')),
         qrSlot)),
   ];

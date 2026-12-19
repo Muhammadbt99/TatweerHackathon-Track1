@@ -64,6 +64,8 @@ function render(ctx) {
   const groupHint = h('p', { class: 'hint' }, t('order.groupHint'));
   const printButton = button({ id: 'order-print', label: t('order.print'), kind: 'soft', iconName: 'book', onClick: () => window.print() });
   const workingBody = h('div', { class: 'stack' });
+  // Made once: replacing it while someone taps it would lose the tap.
+  const sourcesLink = h('a', { class: 'link', href: '#sources' }, t('plan.seeSources'));
   const sheet = h('div', { class: 'order-print', id: 'order-print-sheet' });
 
   const form = h('form', { id: 'form-order', class: 'stack', novalidate: true },
@@ -99,7 +101,7 @@ function render(ctx) {
           tickBox({ id: 'o-washing', label: t('plan.washing'), checked: last.washing }),
         ],
       }),
-      fold({ id: 'order-working', label: t('plan.workingTitle'), children: workingBody })));
+      fold({ id: 'order-working', label: t('plan.workingTitle'), children: [workingBody, sourcesLink] })));
 
   // Reads the form, or gives null if a number is missing or wrong.
   function readForm() {
@@ -158,8 +160,7 @@ function render(ctx) {
     fill(workingBody,
       sums(sumRows(input.trip, check)),
       ruleWords(check).map((line) => h('p', {}, line)),
-      h('p', { class: 'hint' }, sourcesLine(input.trip)),
-      h('a', { class: 'link', href: '#sources' }, t('plan.seeSources')));
+      h('p', { class: 'hint' }, sourcesLine(input.trip)));
     // Only a group trip has a printed plan (the sheet is empty for a shop).
     fill(sheet, input.trip.mode === 'group' && printSheet(printLines(input.trip, check)));
     ctx.scene.setPlan({ people: Math.min(SCENE_PEOPLE, input.trip.people) }, check.plan);

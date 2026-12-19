@@ -39,6 +39,7 @@ export default {
   'leave.src.ead-2022': 'Before you drive home: Environment Agency Abu Dhabi, protect the desert (2022)',
   'leave.src.prosecution-2024': 'Before you drive home: UAE Public Prosecution, 7 rules for desert camping (2024)',
   'leave.src.doctors-2026': 'Before you drive home: UAE doctors, winter camping health risks (2026)',
+  'leave.src.police-2026': 'Before you drive home: Abu Dhabi Police, fine for throwing waste from a car (2026)',
   'leave.src.lnt': 'Before you drive home: Leave No Trace, seven principles',
   'leave.src.value': 'Used for the list. The last item is our own choice.',
   // --- where the bags go (under the bags stepper) ---

@@ -7,7 +7,7 @@ import { LIMITS } from '../constants.js';
 import { CAMP_REGIONS } from '../trip.js';
 import { h } from '../ui/dom.js';
 import { button, stepper, choices, tickBox } from '../ui/components.js';
-import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError, toAsciiDigits } from '../ui/forms.js';
+import { readWholeNumber, setFieldError, setMessage, radioValue, focusFirstError, clearErrorsWhenFixed, toAsciiDigits } from '../ui/forms.js';
 import { openSheet } from '../ui/sheet.js';
 
 // What was typed when the sheet was closed without saving, so opening it
@@ -56,6 +56,7 @@ export function askLastTrip(old, saveLabel, fromApp = false) {
         forgotButton.hidden = !addBox.checked;
       });
 
+      clearErrorsWhenFixed(form);
       const region = () => radioValue(form, 'region');
 
       // "I don't remember": no bottle number, so no percentage later.

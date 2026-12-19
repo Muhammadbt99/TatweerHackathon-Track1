@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { startingCounts, campBottles, FINISH_DRAFT } from '../src/screens/finish-sheet.js';
+import { startingCounts, campBottles, readKept, FINISH_DRAFT } from '../src/screens/finish-sheet.js';
 import { createKeyStore } from '../src/ui/storage.js';
 
 const trip = { code: 'RC-4F7K', end: null };
@@ -49,7 +49,7 @@ test('the draft is a normal Refill Camp key, so "Delete all my data" removes it'
 
 test('the sheet saves on every tap and removes the draft once the trip is finished', () => {
   const code = readFileSync(new URL('../src/screens/finish-sheet.js', import.meta.url), 'utf8');
-  assert.match(code, /createTally\(\{ values, onChange \}\)/);
+  assert.match(code, /createTally\(\{ values, onChange: /);
   assert.match(code, /ctx\.keys\.remove\(FINISH_DRAFT\)/);
 });
 
@@ -69,4 +69,12 @@ test('a draft or an earlier finish wins over the camp taps', () => {
 test('no bottles tapped at camp: the count starts empty, never 0', () => {
   assert.equal(startingCounts({ code: 'T1', counters: { bottlesOpened: 0 } }, null).waterBottles, null);
   assert.equal(campBottles({}), null);
+});
+
+test('the last questions are kept with the draft, and anything broken in it is left out', () => {
+  const answers = { jugsUsed: 3, refilledDuringTrip: false, useAgain: 'maybe', other: 'Good trip' };
+  assert.deepEqual(readKept(answers), answers);
+  assert.deepEqual(readKept({ jugsUsed: -1, refilledDuringTrip: 'yes', useAgain: '<b>', other: 5 }), {});
+  for (const broken of [null, undefined, 'x', 7, []]) assert.deepEqual(readKept(broken), {});
+  assert.equal(readKept({ other: 'a'.repeat(900) }).other.length, 500);
 });

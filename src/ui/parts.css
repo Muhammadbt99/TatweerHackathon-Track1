@@ -170,8 +170,8 @@
 .tick-box .icon { stroke-width: 3.2; }
 .tick-words { display: flex; flex-direction: column; padding-block-start: 0.2rem; }
 
-textarea { inline-size: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--line); border-radius: 1.25rem; background: var(--field); resize: vertical; transition: border-color 0.2s ease; }
-textarea:focus { border-color: var(--water-ink); }
+textarea, #f-other-name { inline-size: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--line); border-radius: 1.25rem; background: var(--field); resize: vertical; transition: border-color 0.2s ease; }
+textarea:focus, #f-other-name:focus { border-color: var(--water-ink); }
 
 /* --- words that open -------------------------------------------------------------------- */
 .folds { display: flex; flex-direction: column; }
@@ -208,6 +208,7 @@ textarea:focus { border-color: var(--water-ink); }
 .sheet-body { display: flex; flex-direction: column; gap: 1rem; padding-block-start: 0.25rem; }
 .sheet-lede { font-size: 1.0625rem; margin-block-start: -0.5rem; }
 .sheet-foot { position: sticky; inset-block-end: calc(-1.5rem - env(safe-area-inset-bottom)); margin: 0 -1.25rem calc(-1.5rem - env(safe-area-inset-bottom)); padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.25rem; background: var(--card); box-shadow: 0 -12px 16px -12px rgb(42 21 8 / 0.28); }
+.sheet-body .field:has(+ .sheet-foot) input { scroll-margin-block-end: 11rem; } /* stays above the bar that sticks to the bottom */
 .ask { font: 700 1.25rem/1.2 var(--head); text-align: center; padding-block-end: 0.75rem; }
 
 .menu-list { display: flex; flex-direction: column; }

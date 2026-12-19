@@ -204,7 +204,7 @@
 .folds > h2 { font-size: 1.25rem; margin-block-start: 1rem; }
 
 /* --- sources ---------------------------------------------------------------------------- */
-.screen-sources .sky { block-size: 24vh; min-block-size: 11rem; }
+.screen-sources .sky { block-size: auto; min-block-size: max(11rem, 24vh); padding-block-end: 2.5rem; }
 .screen-sources .panel { display: block; overflow-wrap: anywhere; } /* long titles and web addresses wrap, never push the page sideways */
 .source-group h2 { font-size: 1.5rem; margin-block-end: 0.5rem; }
 .source { padding-block: 1rem; border-block-start: 1px solid var(--rule); }

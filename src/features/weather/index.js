@@ -65,6 +65,7 @@ const view = {
   manual: false, // the family changed Normal / Hot by hand: stop changing it
   usual: null, // a trip too far ahead: { key, days, kind: 'model' | 'past' }
   usualBusy: false, // waiting for the archive
+  usualFailed: null, // the trip it got no answer for: never asked again on its own, or it would ask forever
   usualProblem: null, // why there is no usual weather to show
   usualByFamily: false, // the family's own pick started this
 };
@@ -346,6 +347,7 @@ function usualTrip(ctx, plan) {
     view.usual = { key, days: saved.days, kind: saved.kind, savedAt: saved.savedAt };
     return usualTrip(ctx, plan);
   }
+  if (view.usualFailed === key) return { problem: view.usualProblem };
   if (!view.usualBusy) fetchUsual(key, view.town, tripDays(view.start, plan.days));
   return { problem: view.usualBusy ? null : view.usualProblem };
 }
@@ -355,6 +357,7 @@ async function fetchUsual(key, townId, dates) {
   if (!town) return;
   if (lastCtx?.isDemo) { // example mode never goes online
     view.usualProblem = 'example';
+    view.usualFailed = key;
     apply({ byFamily: view.usualByFamily });
     return;
   }
@@ -375,7 +378,10 @@ async function fetchUsual(key, townId, dates) {
     // No signal after all: the saved one is better than nothing.
     const saved = savedUsual(lastCtx.keys.get(USUAL_KEY, null), key);
     view.usual = { key, days: saved.days, kind: saved.kind, savedAt: saved.savedAt };
-  } else view.usualProblem = result.problem === 'offline' ? 'usualOffline' : 'usualError';
+  } else {
+    view.usualProblem = result.problem === 'offline' ? 'usualOffline' : 'usualError';
+    view.usualFailed = key;
+  }
   apply({ byFamily: view.usualByFamily });
 }
 
@@ -428,6 +434,7 @@ function savePick(ctx) {
 
 function render(ctx) {
   lastCtx = ctx;
+  view.usualFailed = null; // opening the Plan tab again may ask once more
   const saved = savedForecast(ctx);
   const pick = ctx.keys.get(PICK_KEY, null);
   const savedPick = isSavedPick(pick) ? pick : null;
@@ -508,6 +515,7 @@ if (typeof window !== 'undefined') {
     view.tried = false;
     view.problem = null;
     view.usualProblem = null;
+    view.usualFailed = null;
     if (view.usual?.savedAt) view.usual = null; // ask for a new estimate too
     if (lastCtx && box?.isConnected) fetchAll();
   });

@@ -17,6 +17,22 @@ import { renderWidgets } from '../ui/features.js';
 // What a new family sees first; they change it to their own numbers.
 const FIRST_PLAN = { people: 4, days: 2, weather: 'normal', cooking: true, washing: true, extraLitresPerPersonDay: 0 };
 
+// The numbers on the Plan tab before a trip starts, saved as they change, so
+// looking at another tab or reloading never puts them back to the start.
+export const PLAN_DRAFT = 'planDraft';
+
+// Only what is right is used: a broken draft can never break the Plan tab.
+export function readPlanDraft(draft) {
+  if (!draft || typeof draft !== 'object') return {};
+  const good = {};
+  const whole = { people: LIMITS.people, days: LIMITS.days, extraLitresPerPersonDay: LIMITS.extraLitres, guests: LIMITS.guests };
+  for (const [key, { min, max }] of Object.entries(whole)) {
+    if (Number.isInteger(draft[key]) && draft[key] >= min && draft[key] <= max) good[key] = draft[key];
+  }
+  for (const key of ['cooking', 'washing']) if (typeof draft[key] === 'boolean') good[key] = draft[key];
+  return good;
+}
+
 // Trip codes must not repeat on this phone.
 function uniqueTripCode(ctx) {
   const used = new Set([ctx.state.trip, ...ctx.state.pastTrips].map((trip) => trip?.code));
@@ -80,7 +96,8 @@ export default {
 
   render(ctx) {
     const trip = ctx.state.trip;
-    const saved = { ...FIRST_PLAN, ...trip?.plan };
+    const ongoing = trip && !trip.end;
+    const saved = { ...FIRST_PLAN, ...trip?.plan, ...(ongoing ? {} : readPlanDraft(ctx.keys.get(PLAN_DRAFT))) };
 
     const people = stepper({ id: 'p-people', label: t('plan.people'), value: saved.people, ...LIMITS.people, iconName: 'people' });
     const days = stepper({ id: 'p-days', label: t('plan.days'), value: saved.days, ...LIMITS.days, iconName: 'calendar' });
@@ -92,7 +109,6 @@ export default {
     const under = h('div');
     const minimum = h('p', { class: 'minimum' });
 
-    const ongoing = trip && !trip.end;
     // Normal or Hot. No buttons: the forecast sets it (Hot if a trip day is over 30 °C).
     let weather = saved.weather === 'hot' ? 'hot' : 'normal';
     const form = h('form', { id: 'form-plan', class: 'stack', novalidate: true },
@@ -176,8 +192,12 @@ export default {
       ctx.toast(t('plan.saved'));
     }
 
-    form.addEventListener('input', update);
-    form.addEventListener('change', update);
+    function changed() {
+      const ready = update();
+      if (ready && !ongoing) ctx.keys.set(PLAN_DRAFT, ready.plan);
+    }
+    form.addEventListener('input', changed);
+    form.addEventListener('change', changed);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const ready = update();
@@ -207,6 +227,7 @@ export default {
       ctx.state.trip = createTrip({ code: uniqueTripCode(ctx), plan: ready.plan, planResult: ready.result });
       ctx.state.trip.baseline = baseline;
       ctx.save();
+      ctx.keys.remove(PLAN_DRAFT);
       ctx.go('camp');
     });
 
