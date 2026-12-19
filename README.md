@@ -101,11 +101,11 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Early evidence from our first two gatherings: about 78% fewer.** We compared two gatherings of about 12 people each, held on 10 and 13 December 2026. Someone we know counted the bottles exactly. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. Our goal was 50%. We wrote the claim and a full test plan down on 10 December ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). This is one pair of gatherings, with different families at each, not a controlled trial, so we treat it as a first signal, not proof. In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
+> **Early evidence from our first two gatherings: about 78% fewer.** We compared two gatherings of about 12 people each, held on 10 and 13 December 2026. Someone we know counted the bottles exactly. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. Our goal was 50%. We wrote the claim and a full test plan down on 10 December ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). We did not follow that plan exactly: the first gathering was on 10 December, not 11 or 12, someone we know counted instead of the team, and we report small bottles only. This is one pair of gatherings, with different families at each, not a controlled trial, so we treat it as a first signal, not proof. In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
-- **One kit costs about AED 120–185** (jugs and pump at shop prices, cups and handle estimated). A family of 5 that borrows one saves about AED 36 from the first trip.
+- **One kit costs about AED 120–185** (jugs and pump at shop prices, cups and handle estimated). A family of 5 now using only small bottles could save about AED 36 on drinking water from the first trip (our estimate).
 - **Who runs it:** one volunteer, about 15 minutes per loan. Three kits serve about 10 families.
 - **Starting a group is in the app** (menu → Start a kit group): 10 families need 3 kits, about AED 18 each for the jugs and pumps, paid back after about 5 borrowed trips.
 - **The app is free to run:** plain files on free hosting.
@@ -118,7 +118,7 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 
 ## 7. Testing
 
-- **5 people outside our team tried it on video, and all 5 got from planning a trip to its result.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
+- **5 people outside our team tried it on video, and all 5 got from planning a trip to its result, one with help.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
 - **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
 - **A UAE trekking company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](JUDGES.md#what-a-trekking-company-told-us).
 - **Survey of 50 people, 47 of them campers.** All 50 also went through the app. Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).

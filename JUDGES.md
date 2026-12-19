@@ -162,7 +162,7 @@ We found nothing else that joins these steps for a family camping trip ([what we
 | **Survey of 50 people** | All 50 also went through the app. Of the 47 who camp, 12 would borrow a jug kit and 20 might. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv) |
 | **Rubbish count at 5 camps** | About 1 in 7 items were plastic water bottles or caps. [How we counted](docs/camp-rubbish.md) |
 
-We wrote our claim and a full test plan on 10 December: [the dated version](https://github.com/Muhammadbt99/TatweerHackathon-Track1/blob/prereg-2026-12-10/evidence/gathering-test.md).
+We wrote our claim and a full test plan on 10 December: [the dated version](https://github.com/Muhammadbt99/TatweerHackathon-Track1/blob/prereg-2026-12-10/evidence/gathering-test.md). We did not follow that plan exactly: the first gathering was on 10 December, not 11 or 12, someone we know counted instead of the team, and we report small bottles only.
 
 **What is not proven yet, and how we would test it**
 
