@@ -117,6 +117,7 @@ export function makeDemoState() {
 //   store.state      -> the data (the app changes it, then calls save)
 //   store.save()     -> write to the phone (does nothing in demo mode)
 //   store.clearAll() -> delete everything (does nothing in demo mode)
+//   store.sync()     -> take in what another tab saved; true if anything changed
 export function createStore({ demo = false, storage = browserStorage() } = {}) {
   if (demo) {
     return {
@@ -124,15 +125,42 @@ export function createStore({ demo = false, storage = browserStorage() } = {}) {
       state: makeDemoState(),
       save: () => false,
       clearAll: () => false,
+      sync: () => false,
     };
   }
+  const read = () => {
+    try { return storage?.getItem(STORAGE_KEY) ?? null; } catch { return null; }
+  };
+  let known = read(); // what this tab last loaded or saved
   const store = {
     isDemo: false,
     state: loadState(storage),
-    save: () => saveState(storage, store.state),
+    save: () => {
+      const ok = saveState(storage, store.state);
+      if (ok) known = read();
+      return ok;
+    },
+    sync: () => {
+      const now = read();
+      if (now === known) return false;
+      known = now;
+      const fresh = loadState(storage);
+      const old = store.state.trip;
+      // The same trip stays the same object, because an open sheet may be
+      // about to write its answers into it.
+      if (old && fresh.trip && old.code === fresh.trip.code) {
+        for (const key of Object.keys(old)) if (!(key in fresh.trip)) delete old[key];
+        fresh.trip = Object.assign(old, fresh.trip);
+      }
+      store.state = fresh;
+      return true;
+    },
     clearAll: () => {
       const ok = clearState(storage);
-      if (ok) store.state = emptyState();
+      if (ok) {
+        store.state = emptyState();
+        known = null;
+      }
       return ok;
     },
   };

@@ -39,7 +39,7 @@
 
 ### Changes since Milestone 3
 
-Since 15 December (version 2.19.0 to 2.23.6):
+Since 15 December (version 2.19.0 to 2.23.7):
 
 - **New: "Why a small bottle?"** After each small bottle, tap the reason. The next plan starts with one thing to change.
 - **New: guests.** The plan adds their water and cups, with a welcome message to send.
@@ -134,6 +134,6 @@ python tools/serve.py . 8080
 
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/) 22: `npm test`.
 
-[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.6 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+[![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.23.7 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
 
 <p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>

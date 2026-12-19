@@ -231,6 +231,14 @@ body {
   .address { font-size: 0.85rem; }
 }
 
+/* Laptops and projectors: the longest scenes must fit above the buttons. */
+@media (min-width: 700px) and (max-height: 860px) {
+  .story { gap: clamp(0.5rem, 1.6vh, 0.9rem); padding-block: 0; }
+  .scene-title { font-size: clamp(1.6rem, min(3.6vw, 6vh), 3rem); }
+  .scene-text { font-size: clamp(1rem, min(1.7vw, 2.8vh), 1.45rem); max-inline-size: 46ch; line-height: 1.4; }
+  [dir="rtl"] .scene-text { line-height: 1.55; }
+}
+
 /* Short screens (a projector at 1280 x 720): a smaller QR code. */
 @media (min-width: 700px) and (max-height: 760px) {
   /* The last scene asks people to scan: the card gets a water-blue ring. */

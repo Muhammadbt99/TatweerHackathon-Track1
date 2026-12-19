@@ -130,3 +130,26 @@ test('a trip saved by an older version (no extra answers, no counterDays) still 
   assert.doesNotMatch(toShareText(state.trip, r), /NaN|Infinity|undefined|null/);
   assert.equal(todayCount(state.trip, 'jugFills', '2026-12-13'), 0);
 });
+
+test('two tabs: each takes in what the other saved, and the same trip stays the same object', () => {
+  const data = new Map();
+  const storage = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v), removeItem: (k) => data.delete(k) };
+  const a = createStore({ storage });
+  a.state.trip = { code: 'RC-AAAA', counters: { bottlesOpened: 0, jugFills: 4 } };
+  a.save();
+  const b = createStore({ storage });
+  assert.equal(b.sync(), false, 'nothing new');
+  const tripInB = b.state.trip;
+  a.state.trip.counters.jugFills = 5;
+  a.state.trip.end = { bottlesInRubbish: 2 };
+  a.save();
+  assert.equal(a.sync(), false, 'its own save is not news');
+  assert.equal(b.sync(), true);
+  assert.equal(b.state.trip, tripInB);
+  assert.equal(b.state.trip.counters.jugFills, 5);
+  assert.deepEqual(b.state.trip.end, { bottlesInRubbish: 2 });
+  a.clearAll();
+  assert.equal(b.sync(), true);
+  assert.equal(b.state.trip, null, 'deleted in one tab is gone in the other');
+  assert.equal(createStore({ demo: true, storage }).sync(), false);
+});

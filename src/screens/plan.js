@@ -223,6 +223,7 @@ export default {
       const known = fromApp ?? (hasLastTrip(trip?.baseline) ? trip.baseline : null);
       const baseline = known ?? await askLastTrip(trip?.baseline ?? null, t('plan.start'));
       if (!baseline) return; // closed the sheet: no trip yet
+      if (ctx.state.trip !== trip) return; // a double tap already started it
       if (trip) ctx.state.pastTrips.push(trip);
       ctx.state.trip = createTrip({ code: uniqueTripCode(ctx), plan: ready.plan, planResult: ready.result });
       ctx.state.trip.baseline = baseline;

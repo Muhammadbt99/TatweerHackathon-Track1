@@ -110,5 +110,7 @@ export function createRouter({ ctx, mount, screens, onShow }) {
     go(lastId && lastId !== currentId && lastId !== 'start' ? lastId : fallback);
   }
 
-  return { go, back, start, continueFromStart, refresh: () => show(currentId, false), get current() { return currentId; } };
+  return { go, back, start, continueFromStart, refresh: () => show(currentId, false),
+    // Draws again, and moves on if this screen no longer fits (its trip is gone).
+    recheck: () => route({ moveFocus: false }), get current() { return currentId; } };
 }

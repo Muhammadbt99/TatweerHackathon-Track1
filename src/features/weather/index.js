@@ -440,7 +440,7 @@ function render(ctx) {
   const savedPick = isSavedPick(pick) ? pick : null;
   const today = dubaiToday();
   if (view.town === null) view.town = firstTown(ctx, savedPick);
-  if (view.start === null) view.start = savedPick && savedPick.start >= today ? savedPick.start : today;
+  if (view.start === null || view.start < today) view.start = savedPick && savedPick.start >= today ? savedPick.start : today;
 
   const townSelect = h('select', {
     id: 'weather-town',
@@ -550,7 +550,7 @@ async function fetchAll({ byFamily = false } = {}) {
   } else {
     view.problem = result.problem;
   }
-  if (lastCtx === ctx) apply({ byFamily });
+  apply({ byFamily }); // the page may have been drawn again while we waited
 }
 
 export default {

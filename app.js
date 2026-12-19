@@ -112,6 +112,11 @@ setupSound(keys);
 watchConnection({ skip: isDemo && window.self !== window.top });
 listenForTaps(byId('app'));
 router.start();
+// The app open in two tabs: take in what the other one saved, so neither
+// writes old numbers over new ones.
+const takeInOtherTab = () => { if (store.sync()) router.recheck(); };
+window.addEventListener('storage', takeInOtherTab);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) takeInOtherTab(); });
 // The app never scrolls sideways. If a phone tries (for example to show a
 // focused box), put it straight back, so the screen can't slide off.
 window.addEventListener('scroll', () => { if (window.scrollX !== 0) window.scrollTo(0, window.scrollY); }, { passive: true });

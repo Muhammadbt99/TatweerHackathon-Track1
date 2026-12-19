@@ -44,7 +44,7 @@ export const CAPTIONS = {
     'scene.pack.text': 'Before leaving home, a packing list made from the plan: the big jugs, the pump, a steel cup for each person, a rubbish bag for each day, and shade for the jugs.',
 
     'scene.leave.title': 'Before you drive home',
-    'scene.leave.text': 'A last check: every rubbish bag in the car, fire out, nothing buried. It shows where to drop the bags and the AED 1,000 fine for throwing rubbish from a car. A photo of the camp spot on arrival and another before leaving show it side by side on the Result tab.',
+    'scene.leave.text': 'A last check: every rubbish bag in the car, fire out, nothing buried. It shows where to drop the bags, and the AED 1,000 fine for throwing rubbish from a car. Photos from arrival and leaving show side by side on the Result tab.',
 
     'scene.emergency.title': 'Emergency numbers',
     'scene.emergency.text': 'One tap to call police 999, ambulance 998 or fire 997, plus search and rescue and roadside help. The page opens with no internet; the call needs phone signal.',
@@ -104,7 +104,7 @@ export const CAPTIONS = {
     'scene.pack.text': 'قبل الخروج من البيت، قائمة تجهيز من الخطة: الجالونات الكبيرة، والمضخة، وكوب معدني لكل شخص، وكيس قمامة لكل يوم، وغطاء يحمي الجالونات من الشمس.',
 
     'scene.leave.title': 'قبل أن تعودوا إلى البيت',
-    'scene.leave.text': 'فحص أخير: كل أكياس القمامة في السيارة، والنار مطفأة، ولا شيء مدفون. يبيّن أين تضعون الأكياس، وغرامة 1,000\u00A0درهم لرمي القمامة من السيارة. وصورة لمكان المخيم عند الوصول وأخرى قبل المغادرة تظهران جنبًا إلى جنب في تبويب النتيجة.',
+    'scene.leave.text': 'فحص أخير: كل أكياس القمامة في السيارة، والنار مطفأة، ولا شيء مدفون. يبيّن أين تضعون الأكياس، وغرامة 1,000\u00A0درهم لرمي القمامة من السيارة. وتظهر صور الوصول والمغادرة جنبًا إلى جنب في تبويب النتيجة.',
 
     'scene.emergency.title': 'أرقام الطوارئ',
     'scene.emergency.text': 'بضغطة واحدة اتصلوا بالشرطة 999 أو الإسعاف 998 أو الدفاع المدني 997، وكذلك البحث والإنقاذ والمساعدة على الطريق. تفتح الصفحة بلا إنترنت، أما الاتصال فيحتاج شبكة الهاتف.',

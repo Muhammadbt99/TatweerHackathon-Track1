@@ -29,7 +29,7 @@
 #menu-button .icon { stroke-width: 3.6; }
 
 .demo-label {
-  position: fixed; inset: 0 0 auto; z-index: 4; block-size: var(--strip);
+  position: fixed; inset: 0 0 auto; z-index: 4; block-size: 1.75rem;
   display: grid; place-items: center;
   background: #2a1508; color: #fff3e0; font-size: 1rem; line-height: 1;
 }
@@ -313,7 +313,7 @@ textarea:focus, #f-other-name:focus { border-color: var(--water-ink); }
 
 /* "Offline mode" strip at the very top, like the demo label. */
 .offline-bar {
-  position: fixed; inset: 0 0 auto; z-index: 5; block-size: var(--strip);
+  position: fixed; inset: 0 0 auto; z-index: 5; block-size: 1.75rem;
   display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0;
   background: #7a2e0e; color: #fff3e0; font-size: 0.9rem; font-weight: 600; line-height: 1;
 }
@@ -321,3 +321,6 @@ textarea:focus, #f-other-name:focus { border-color: var(--water-ink); }
 .offline-bar.is-back { background: #1f6b3a; }
 .offline-bar .icon { inline-size: 1.1rem; block-size: 1.1rem; }
 :root:has(.offline-bar:not([hidden])) { --strip: 1.75rem; }
+/* Example data and no signal: both strips show, one under the other. */
+:root:has(.demo-label):has(.offline-bar:not([hidden])) { --strip: 3.5rem; }
+.demo-label ~ .offline-bar { inset-block-start: 1.75rem; }

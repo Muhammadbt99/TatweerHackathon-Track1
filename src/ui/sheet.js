@@ -7,6 +7,16 @@ import { h, fill } from './dom.js';
 import { icon } from './icons.js';
 import { button } from './components.js';
 
+// A quick double tap must not open a sheet and close it again, or close one
+// and press what is under it.
+const JUST_OPENED_MS = 500;
+const JUST_CLOSED_MS = 350;
+function ignoreTapsBriefly() {
+  const block = (event) => { if (event.isTrusted) { event.preventDefault(); event.stopPropagation(); } };
+  window.addEventListener('click', block, true);
+  setTimeout(() => window.removeEventListener('click', block, true), JUST_CLOSED_MS);
+}
+
 // openSheet({ title, render }) shows a sheet and gives a promise. The
 // promise ends with whatever was passed to close(), or null if the person
 // closed the sheet. render(close, show) returns what goes in the sheet;
@@ -15,6 +25,7 @@ export function openSheet({ title, render, className = '' }) {
   return new Promise((resolve) => {
     let answer = null;
     let finished = false;
+    const openedAt = Date.now();
     const body = h('div', { class: 'sheet-body' });
     const heading = h('h2', { id: 'sheet-title', tabindex: '-1' });
     const dialog = h('dialog', { class: ['sheet', className], 'aria-labelledby': 'sheet-title' },
@@ -42,6 +53,7 @@ export function openSheet({ title, render, className = '' }) {
       window.removeEventListener('popstate', end);
       dialog.close();
       dialog.remove();
+      ignoreTapsBriefly();
       resolve(answer);
     }
 
@@ -49,6 +61,7 @@ export function openSheet({ title, render, className = '' }) {
     dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); }); // Escape
     dialog.addEventListener('close', () => { if (!finished) close(); });
     dialog.addEventListener('click', (event) => { // a tap outside the sheet
+      if (Date.now() - openedAt < JUST_OPENED_MS) return;
       const box = dialog.getBoundingClientRect();
       const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
       if (event.target === dialog && !inside) close();
