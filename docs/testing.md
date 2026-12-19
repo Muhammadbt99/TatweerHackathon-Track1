@@ -25,7 +25,7 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | 4 | 8 min | Yes | Yes | Yes, and made the picture to share | Asked how to go back from the numbers page; said it may look complicated to a new user |
 | 5 | 6 min | Yes | Yes | Yes | Found the Plan tab crowded |
 
-**How we tested:** someone from our team was on each call and explained things.
+**How we tested:** someone from our team was on each call to observe, not to guide. Where a tester needed help (tester 1), the table says so.
 
 ### What each tester said
 
@@ -64,7 +64,7 @@ Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the sma
 | **Rubbish left** | Very little: only disposable spoons, forks and some disposable cups | A lot: charcoal thrown around, plates and water bottles everywhere, and 1 broken chair left behind |
 | **What they said** | The app reminded them to pick everything up and showed what they still had to do | |
 
-**Early evidence: about 78% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. We also used what was left at the gathering with the app to fix gaps in the app. The rest, about the rubbish left, is what people saw and told us. We asked the families for photos and they chose not to share any, so we publish only the numbers.
+**Early evidence: about 78% fewer small bottles per person at the gathering with the app and jugs.** Our goal is at least 50%. This is one pair of gatherings, with different families at each, not a controlled trial, so we treat it as a first signal, not proof. We also used what was left at the gathering with the app to fix gaps in the app. The rest, about the rubbish left, is what people saw and told us. We asked the families for photos and they chose not to share any, so we publish only the numbers.
 
 **Why we count real bottles:** Published evidence is weak: a river refill station saw 24% fewer bottles but it was "not statistically significant", and Dubai Can's "30 million bottles" is litres divided by half a litre, not a count.
 

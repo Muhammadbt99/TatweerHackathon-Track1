@@ -101,7 +101,7 @@ Refill Camp joins three steps: **plan the water in jugs, lend the kit through a 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
 > [!IMPORTANT]
-> **Early evidence from our first two gatherings: about 78% fewer.** We compared two gatherings of about 12 people each, held on 10 and 13 December 2026. Someone we know counted the bottles exactly. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. Our goal was 50%. We wrote the claim and a full test plan down on 10 December ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
+> **Early evidence from our first two gatherings: about 78% fewer.** We compared two gatherings of about 12 people each, held on 10 and 13 December 2026. Someone we know counted the bottles exactly. The one without the app opened **19 small bottles**. The one with the app and jugs opened **4**. Our goal was 50%. We wrote the claim and a full test plan down on 10 December ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). This is one pair of gatherings, with different families at each, not a controlled trial, so we treat it as a first signal, not proof. In the app, each family uses the same 50% goal against its own last trip. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
