@@ -53,18 +53,6 @@ All 5 tests were on video calls on 13 December 2026, using the live app. This ta
 | "Feels very bland" without sound (tester 1) | Sounds for taps, ticks, pouring, the photo and the result, with an off switch | 2.9.0, 2.21.0 |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly | 2.16.0 |
 
-## Feedback from an outdoor company
-
-On 19 December 2026 we sent the demo to a UAE company that runs outdoor trips and asked what they would change. They liked it and called it a good start. Their advice, in short:
-
-| They said | In the app |
-|---|---|
-| Bottles are only one part of what people leave at camps. Everything has to go home | The finish screen counts all the rubbish by type, and the leaving checklist covers every bag, food waste and the fire |
-| Tell people how many rubbish bags they need | Before the trip, the packing list works it out: one for each day, plus one spare. Before leaving, the app checks how many of them are in the car |
-| Show what else can be reused or recycled | The packing list has steel cups and refillable jugs. A fuller reuse and recycling guide is our next idea, thanks to them |
-
-This is one company's advice, not a partnership.
-
 ## Two gatherings
 
 Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the small bottles at both. These are exact counts, not guesses.

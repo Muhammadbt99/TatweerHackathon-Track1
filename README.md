@@ -27,7 +27,7 @@
 | Criterion | What we have | Proof |
 |---|---|---|
 | **Working MVP** | ✅ Live, in English and Arabic, works offline. All 5 testers finished a trip in it | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Every feature](docs/features.md) |
-| **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps<br>✅ Advice from a UAE outdoor company: take home all the rubbish, not only bottles | [Our count](docs/camp-rubbish.md) · [Their advice](docs/testing.md#feedback-from-an-outdoor-company) · [Sources](docs/sources.md) |
+| **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps<br>✅ Advice from a UAE trekking company: take home all the rubbish, not only bottles | [Our count](docs/camp-rubbish.md) · [Their advice](JUDGES.md#what-a-trekking-company-told-us) · [Sources](docs/sources.md) |
 | **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50 people<br>✅ 2 gatherings of about 12 people: **19 small bottles without the app, 4 with it** | [Videos](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing) · [Testing](docs/testing.md) · [Survey](docs/survey.md) |
 | **Novelty** | ✅ Cuts bottles before the trip, and learns why each one was opened<br>✅ An estimate before you go: water and jugs for your number of people and days, and how many rubbish bags to pack. Then it checks the bags all come home | [What we searched and what is new](docs/novelty.md) |
 | **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app<br>✅ A planner in the app to start a group | [Cost and growth](docs/feasibility.md) |
@@ -50,7 +50,7 @@ Since 15 December (version 2.19.0 to 2.23.9):
 - **Strong-wind warning** at the top of the Camp tab, so bags get tied shut.
 - **Fixes:** a Back button on the finish form that keeps your answers, finished trips lock their counts, and a smoother demo.
 - **Sturdier app:** double taps, weak signal, two open tabs, and small and sideways screens all work smoothly, in English and Arabic.
-- **New proof:** two gatherings with [dates and bottle counts](docs/testing.md#two-gatherings), [advice from a UAE outdoor company](docs/testing.md#feedback-from-an-outdoor-company), [survey of 50 people](docs/survey.md), [what each tester said](docs/testing.md), [pitch video and its script](https://track1.technebula.org/pitch/) and [slides](docs/pitch/refill-camp-pitch.pdf).
+- **New proof:** two gatherings with [dates and bottle counts](docs/testing.md#two-gatherings), [advice from a UAE trekking company](JUDGES.md#what-a-trekking-company-told-us), [survey of 50 people](docs/survey.md), [what each tester said](docs/testing.md), [pitch video and its script](https://track1.technebula.org/pitch/) and [slides](docs/pitch/refill-camp-pitch.pdf).
 - **Clearer plan:** who runs the kits, who pays and who benefits ([details](docs/feasibility.md)).
 
 ## 1. The problem
@@ -120,7 +120,7 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 
 - **5 people outside our team tried it on video, and all 5 got from planning a trip to its result.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
 - **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
-- **A UAE outdoor company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](docs/testing.md#feedback-from-an-outdoor-company).
+- **A UAE trekking company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](JUDGES.md#what-a-trekking-company-told-us).
 - **Survey of 50 people, 47 of them campers.** Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
 - **How we asked:** people we could reach. The answers were voice recorded, then turned into text with AI.
 
