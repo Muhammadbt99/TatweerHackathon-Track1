@@ -1,16 +1,26 @@
-# Refill Camp
+<h1 align="center">
+  <a href="https://track1.technebula.org/"><img src="docs/readme/hero.png" width="100%" alt="Refill Camp. Bring the big jug. Take every bag home. A family at a desert camp with four big water jugs, next to two phones showing the app."></a>
+</h1>
 
-**Bring the big jug. Take every bag home.** A shared jug kit and a free phone app that cut the rubbish families leave at desert camps in Al Dhafra, starting with small plastic water bottles.
+<p align="center">A shared jug kit and a free phone app that cut the rubbish families leave at desert camps in Al Dhafra,<br>starting with small plastic water bottles.</p>
 
-▶ **[Try the app](https://track1.technebula.org/)** · **[Watch the 2-minute demo](https://track1.technebula.org/demo/)** · **[Watch the pitch video](docs/pitch/refill-camp-video.mp4)**
+<p align="center">
+  <a href="https://track1.technebula.org/"><img src="docs/readme/btn-app.png" height="46" alt="Try the app"></a>&nbsp;
+  <a href="https://track1.technebula.org/demo/"><img src="docs/readme/btn-demo.png" height="46" alt="Watch the 2-minute demo"></a>&nbsp;
+  <a href="docs/pitch/refill-camp-video.mp4"><img src="docs/readme/btn-video.png" height="46" alt="Watch the pitch video"></a>&nbsp;
+  <a href="docs/pitch/refill-camp-pitch.pdf"><img src="docs/readme/btn-slides.png" height="46" alt="See the slides"></a>
+</p>
 
-| Plan the water | Tap at camp | See your result |
-|---|---|---|
-| <img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: the full plan (drinking, cooking and washing) in big jugs instead of small bottles"> | <img src="docs/screenshots/v2-camp-390.png" width="240" alt="Camp tab: one button for filling from a jug, one for opening a small bottle"> | <img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip"> |
+<p align="center"><b>Tatweer Hackathon Edition 2 · Track 1: Environment</b><br>Team TechNebula (Muhammad and Abdullah), GEMS Westminster School Sharjah</p>
 
-The Camp and Result screenshots use example data.
+<img src="docs/readme/numbers.png" width="100%" alt="1 in 7 rubbish items counted at 5 camps were water bottles or caps. 32 of 47 campers would or might borrow a kit: 12 yes, 20 maybe. 5 people outside our team tested it on video. One kit costs 120 to 185 dirhams, shared by a group of families.">
 
-Tatweer Hackathon Edition 2, Track 1: Environment · Team TechNebula (Muhammad and Abdullah), GEMS Westminster School Sharjah
+### See it work
+
+<p align="center">
+  <a href="https://track1.technebula.org/demo/"><img src="docs/readme/app.webp" width="760" alt="Moving preview of the app: plan the water, tap at camp, leave it clean, see your result"></a><br>
+  <sub>The real app, with example data. <a href="https://track1.technebula.org/demo/">Play the full demo</a>.</sub>
+</p>
 
 ### For the judges
 
@@ -25,7 +35,8 @@ Tatweer Hackathon Edition 2, Track 1: Environment · Team TechNebula (Muhammad a
 
 ✅ done · ⚠️ partly · ❌ not yet · [2-minute tour](docs/features.md#a-2-minute-tour) · [Slides](docs/pitch/refill-camp-pitch.pdf) ([PowerPoint](docs/pitch/refill-camp-pitch.pptx))
 
-**What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits.
+> [!NOTE]
+> **What is real and what is example:** the app, the tester videos, the survey and the rubbish count are real. The demo uses a made-up family and made-up kits.
 
 ### Changes since Milestone 3
 
@@ -64,6 +75,12 @@ Bottles are not most of the rubbish, but they are the part a family can cut befo
 
 No account, no location. [Every feature](docs/features.md).
 
+| English and Arabic | Count rubbish by tapping pictures | See your result |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/v2-plan-390-ar.png" width="230" alt="The Plan tab in Arabic, reading right to left"> | <img src="docs/screenshots/v2-rubbish-390.png" width="230" alt="Counting rubbish by tapping six pictures"> | <img src="docs/screenshots/v2-result-390.png" width="230" alt="Result tab: this trip's small bottles next to the last trip's, example data"> |
+
+<p align="center"><sub>Screens with numbers from a trip use example data.</sub></p>
+
 ### How this is different
 
 | What exists | What it does | What it leaves out |
@@ -78,7 +95,8 @@ Refill Camp joins the three steps no one joins: **plan the water in jugs, lend t
 
 > **"At a gathering that drinks from big refill jugs planned with Refill Camp, people throw away at least 50% fewer single-use plastic water bottles per person than at a similar gathering without jugs."**
 
-**Not tested yet.** We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app, but nobody counted the bottles. [What we saw](docs/testing.md#two-gatherings).
+> [!IMPORTANT]
+> **Not tested yet.** We wrote it down before testing ([git tag](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md)). So far we have watched two gatherings: far less rubbish was left at the one with jugs and the app, but nobody counted the bottles. [What we saw](docs/testing.md#two-gatherings).
 
 ## 5. Feasibility
 
@@ -111,3 +129,5 @@ python tools/serve.py . 8080
 Open <http://localhost:8080/>, or <http://localhost:8080/?demo=1> for example data. To run the tests, with [Node.js](https://nodejs.org/): `npm test`.
 
 [![Tests](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml/badge.svg)](https://github.com/Muhammadbt99/TatweerHackathon-Track1/actions/workflows/test.yml) Version 2.21.5 works. Built with plain HTML, CSS and JavaScript, no frameworks or trackers. An AI assistant (Claude) helped with research, code and writing; the rules say "All AI tools are encouraged".
+
+<p align="center"><b>Bring the big jug. Take every bag home.</b><br><a href="https://track1.technebula.org/">track1.technebula.org</a></p>
