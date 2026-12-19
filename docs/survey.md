@@ -4,7 +4,7 @@
 
 **How we asked:** five questions, about one minute, no names, and any question could be skipped. Questions 1 to 3 came first. Questions 4 and 5, which mention water and jugs, came only after a reply.
 
-**How we wrote the answers down:** they were voice recorded, then turned into text with AI.
+**How we wrote the answers down:** they were voice recorded, then transcribed and summarised with AI.
 
 **The answers:** [survey-answers.csv](../survey-answers.csv) has one row per person, with no names or phone numbers. The letters A, B, C and so on follow the order of the answers in the tables below.
 

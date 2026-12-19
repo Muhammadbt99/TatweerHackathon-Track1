@@ -122,7 +122,7 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 - **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
 - **A UAE trekking company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](JUDGES.md#what-a-trekking-company-told-us).
 - **Survey of 50 people, 47 of them campers.** All 50 also went through the app. Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
-- **How we asked:** people we could reach. The answers were voice recorded, then turned into text with AI.
+- **How we asked:** people we could reach. The answers were voice recorded, then transcribed and summarised with AI.
 
 ## 8. Run it yourself
 
