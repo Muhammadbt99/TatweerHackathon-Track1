@@ -123,7 +123,11 @@ export const OWN_MAX = 20;
 export const OWN_LENGTH = 60;
 
 // Spaces tidied and cut to OWN_LENGTH. Empty text gives ''.
-export const cleanText = (text) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, OWN_LENGTH);
+// Text with nothing to see (only invisible marks) counts as empty.
+export const cleanText = (text) => {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, OWN_LENGTH);
+  return /[\p{L}\p{N}\p{P}\p{S}]/u.test(clean) ? clean : '';
+};
 
 // Saved own things from an older version or a broken write: only good rows stay.
 export function normalizeOwn(saved) {

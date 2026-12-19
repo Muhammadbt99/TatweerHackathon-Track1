@@ -46,7 +46,9 @@
 .pack-own-line input:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
 .pack-own-line .btn { flex: none; inline-size: auto; padding-inline: 1rem; }
 .pack-own-row { display: flex; align-items: center; gap: 0.5rem; border-block-end: 1px solid var(--rule); }
-.pack-own-row .tick { flex: 1; border-block-end: 0; }
+.pack-own-row .tick { flex: 1; min-inline-size: 0; border-block-end: 0; }
+.pack-own-row .tick > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.pack-own-row .tick > .tick-box { min-inline-size: 1.9rem; }
 .pack-own-remove { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 2.75rem; block-size: 2.75rem; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .pack-own-remove:hover { background: var(--rule); }
 .pack-own-remove:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }

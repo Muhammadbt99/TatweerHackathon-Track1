@@ -98,6 +98,7 @@
 .answer { display: flex; align-items: center; gap: 0.9rem; }
 .answer .giant { position: relative; isolation: isolate; }
 .giant { font: 700 clamp(4.5rem, 12.5vh, 7.5rem)/0.95 var(--head); color: var(--giant); letter-spacing: -0.02em; }
+.answer .giant.is-long { font-size: clamp(1.9rem, 10vw, 3.5rem); }
 .giant.is-plastic { color: var(--plastic-ink); }
 .answer-words { display: flex; flex-direction: column; font: 500 1.125rem/1.3 var(--text); }
 .answer-words b { font: 700 1.7rem/1.15 var(--head); }
@@ -146,7 +147,7 @@
 .choices { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 1.75rem; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); }
 .choices.is-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .choice { position: relative; flex: 1 1 auto; display: grid; }
-.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+.choice input { position: absolute; inset: 0; z-index: 1; /* above the face, which moves when pressed: a mouse click must not slip off it */ opacity: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
 .choice-face { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-block-size: 3rem; padding: 0.25rem 0.6rem; border-radius: 1.5rem; font-weight: 500; line-height: 1.2; text-align: center; transition: background-color 0.25s ease, color 0.25s ease, transform var(--press); }
 .choice input:active + .choice-face { transform: scale(0.97); }
 @media (hover: hover) { .choice input:not(:checked):hover + .choice-face { background: var(--water-soft); } }

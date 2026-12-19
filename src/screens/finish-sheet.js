@@ -46,18 +46,30 @@ function countPage(values, next, onChange, oldName, fromCamp = null) {
   // shows once it is tapped (or when a name was given before).
   const nameInput = h('input', { type: 'text', id: 'f-other-name', maxlength: OTHER_NAME_LENGTH, dir: 'auto', autocomplete: 'off', value: oldName ?? '', placeholder: t('finish.otherNameExample') });
   const nameField = h('div', { class: 'field', id: 'f-other-field', hidden: !oldName },
-    h('label', { for: 'f-other-name', class: 'field-label' }, t('finish.otherName')), nameInput);
+    h('label', { for: 'f-other-name', class: 'field-label' }, t('finish.otherName')), nameInput,
+    h('p', { id: 'f-other-name-error', class: 'field-error', role: 'alert', hidden: true }));
   const nameButton = button({
     id: 'f-other-add', label: t('finish.otherNameAdd'), kind: 'quiet', iconName: 'plus',
     onClick: () => { nameField.hidden = false; nameButton.hidden = true; nameInput.focus({ preventScroll: true }); nameField.scrollIntoView({ block: 'center' }); },
   });
-  nameInput.addEventListener('input', () => onChange(withName(tally.values())));
+  nameInput.addEventListener('input', () => {
+    setFieldError(nameInput, null);
+    onChange(withName(tally.values()));
+  });
   nameButton.hidden = Boolean(oldName);
   const withName = (counts) => ({ ...counts, otherName: nameInput.value.replace(/\s+/g, ' ').trim().slice(0, OTHER_NAME_LENGTH) || null });
 
   // "No water bottles" must be a real answer, never a skipped tile: a
   // skipped tile saved as 0 would wrongly say "100% fewer".
   function done() {
+    // The name is sent with the trip, so no phone number or email in it.
+    if (hasContact(nameInput.value)) {
+      setFieldError(nameInput, t('finish.commentContact'));
+      play('oops');
+      nameInput.focus({ preventScroll: true });
+      nameField.scrollIntoView({ block: 'center' }); // the message too, above the bar
+      return;
+    }
     const counts = tally.values();
     if (counts.waterBottles > 0) {
       next(withName(counts));

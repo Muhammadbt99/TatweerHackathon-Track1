@@ -72,6 +72,7 @@ const view = {
 let lastCtx = null; // the newest ctx from the plan screen
 let box = null; // this box on the page now
 let answerBox = null; // the part under the boxes that shows the forecast
+let deletions = 0; // an answer asked for before "Delete all my data" is not saved after it
 const watchedForms = new WeakSet(); // plan forms we already listen to
 
 // --- small helpers for words and dates ------------------------------------------
@@ -361,6 +362,7 @@ async function fetchUsual(key, townId, dates) {
     apply({ byFamily: view.usualByFamily });
     return;
   }
+  const before = deletions;
   view.usualBusy = true;
   view.usualProblem = null;
   let result;
@@ -370,6 +372,7 @@ async function fetchUsual(key, townId, dates) {
     result = { ok: false, problem: 'error' };
   }
   view.usualBusy = false;
+  if (before !== deletions) { apply(); return; }
   if (result.ok) {
     view.usual = { key, days: result.days, kind: result.kind };
     const ctx = lastCtx;
@@ -507,6 +510,10 @@ function showBusy(busy) {
 // Signal lost: redraw so the "may be out of date" note shows. Signal back:
 // ask again straight away, so the forecast is new.
 if (typeof window !== 'undefined') {
+  window.addEventListener('refillcamp:deleted', () => {
+    deletions += 1;
+    Object.assign(view, { town: null, start: null, unsaved: null, picked: undefined, manual: false, usual: null, usualFailed: null, usualProblem: null, usualByFamily: false });
+  });
   window.addEventListener(CONNECTION_EVENT, (event) => {
     if (!event.detail.online) {
       apply();
@@ -531,6 +538,7 @@ async function fetchAll({ byFamily = false } = {}) {
     return;
   }
   const ctx = lastCtx;
+  const before = deletions;
   view.busy = true;
   view.tried = true;
   showBusy(true);
@@ -543,6 +551,10 @@ async function fetchAll({ byFamily = false } = {}) {
   }
   view.busy = false;
   showBusy(false);
+  if (before !== deletions) { // deleted while waiting: ask again only if the Plan tab is open
+    if (box?.isConnected) fetchAll();
+    return;
+  }
   if (result.ok) {
     const forecast = { fetchedAt: new Date().toISOString(), towns: result.byTown };
     view.unsaved = ctx.keys.set(SAVED_KEY, forecast) ? null : forecast;

@@ -46,11 +46,16 @@ if (params.get('lang') === language) keys.set('lang', language);
 const store = createStore({ demo: isDemo });
 
 // Shows a red message at the top of the page (for problems like a full phone).
+let alertKey = null;
 function showAlert(key) {
+  alertKey = key;
   const box = byId('app-alert');
   box.textContent = t(key);
   box.hidden = false;
 }
+
+// A tap puts the message away.
+byId('app-alert').addEventListener('click', (event) => { event.currentTarget.hidden = true; });
 
 // If anything breaks, say so on screen instead of failing silently.
 window.addEventListener('error', () => showAlert('app.error'));
@@ -73,6 +78,7 @@ const ctx = {
     if (isDemo) return true;
     const ok = store.save();
     if (!ok) showAlert('common.saveFailed');
+    else if (alertKey === 'common.saveFailed') byId('app-alert').hidden = true; // saving works again
     return ok;
   },
   go: (id) => router.go(id),

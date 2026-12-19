@@ -108,7 +108,7 @@ export function bottleCounts({ expected, now }) {
   if (!isCount(now) && !isCount(expected)) return { scale: 1, kept: 0, avoided: 0 };
   const compare = isCount(expected) && isCount(now);
   const biggest = compare ? Math.max(expected, now) : (isCount(now) ? now : expected);
-  const scale = BOTTLE_SCALES.find((k) => Math.ceil(biggest / k) <= MAX_BOTTLES) ?? BOTTLE_SCALES[BOTTLE_SCALES.length - 1];
+  const scale = BOTTLE_SCALES.find((k) => Math.ceil(biggest / k) <= MAX_BOTTLES) ?? Math.ceil(biggest / MAX_BOTTLES);
   // A real bottle never disappears from the picture by rounding.
   const pictures = (n) => (n > 0 ? Math.max(1, Math.round(n / scale)) : 0);
   const total = pictures(biggest);

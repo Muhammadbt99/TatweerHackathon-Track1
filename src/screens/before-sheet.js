@@ -13,6 +13,7 @@ import { openSheet } from '../ui/sheet.js';
 // What was typed when the sheet was closed without saving, so opening it
 // again (in this visit) does not start from nothing. Kept in memory only.
 let draft = null;
+if (typeof window !== 'undefined') window.addEventListener('refillcamp:deleted', () => { draft = null; });
 
 // Shows the sheet. Ends with the answers, or null if it was closed.
 // fromApp: the numbers came from the trip this app saved last time.

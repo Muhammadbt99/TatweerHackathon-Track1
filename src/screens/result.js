@@ -138,7 +138,7 @@ export default {
     return [
       h('div', { class: 'sky' },
         h('h1', { class: big && 'answer' }, big
-          ? [h('strong', { class: ['giant', big.look] }, big.number), ' ', h('span', { class: 'answer-words' }, big.words)]
+          ? [h('strong', { class: ['giant', big.look, big.number.length > 5 && 'is-long'] }, big.number), ' ', h('span', { class: 'answer-words' }, big.words)]
           : t('result.title'))),
       h('div', { class: 'panel stack' },
         h('p', { class: ['goal', r.claimHeld && 'is-held'] }, icon(r.claimHeld ? 'check' : 'chart'), h('span', {}, r.sentence)),

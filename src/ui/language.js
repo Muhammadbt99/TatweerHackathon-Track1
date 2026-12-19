@@ -10,8 +10,8 @@ import { icon } from './icons.js';
 // The language to start in: ?lang=ar in the address wins (handy for testing
 // and for sending an Arabic link), then the family's saved choice, then English.
 export function startLanguage({ link = null, saved = null } = {}) {
-  if (LANGUAGES[link]) return link;
-  if (LANGUAGES[saved]) return saved;
+  if (Object.hasOwn(LANGUAGES, link ?? '')) return link;
+  if (Object.hasOwn(LANGUAGES, saved ?? '')) return saved;
   return 'en';
 }
 

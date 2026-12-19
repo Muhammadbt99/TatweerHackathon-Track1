@@ -38,6 +38,7 @@ export function readPasted(keys) {
 
 // What the last "Add rows" did, shown until the page is closed.
 let lastPaste = null;
+if (typeof window !== 'undefined') window.addEventListener('refillcamp:deleted', () => { lastPaste = null; });
 
 function filesFor(ctx) {
   return ctx.isDemo ? EXAMPLE_FILES : { trips: TRIP_FILE, gatherings: GATHERING_FILE, appTests: APP_TEST_FILE };

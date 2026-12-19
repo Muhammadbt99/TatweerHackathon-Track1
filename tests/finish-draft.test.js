@@ -78,3 +78,15 @@ test('the last questions are kept with the draft, and anything broken in it is l
   for (const broken of [null, undefined, 'x', 7, []]) assert.deepEqual(readKept(broken), {});
   assert.equal(readKept({ other: 'a'.repeat(900) }).other.length, 500);
 });
+
+test('the "Other" name is checked for phone numbers before Next, like the comment', () => {
+  const code = readFileSync(new URL('../src/screens/finish-sheet.js', import.meta.url), 'utf8');
+  assert.match(code, /function done\(\) \{[^}]*hasContact\(nameInput\.value\)/);
+});
+
+test('a huge last trip never draws more than 60 bottles', async () => {
+  const { bottleCounts } = await import('../src/scene/camp.js');
+  const { kept, avoided } = bottleCounts({ expected: 2100000, now: 0 });
+  assert.ok(kept + avoided <= 60);
+  assert.equal(bottleCounts({ expected: 36, now: 8 }).scale, 1);
+});

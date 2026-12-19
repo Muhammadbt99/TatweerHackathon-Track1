@@ -95,6 +95,8 @@ export function createShell({ ctx, root, onLanguage }) {
       ctx.showAlert('common.saveFailed');
       return;
     }
+    // What is only remembered until the app closes goes too (see each listener).
+    window.dispatchEvent(new Event('refillcamp:deleted'));
     ctx.go('start');
     ctx.toast(t('delete.done'));
   }
