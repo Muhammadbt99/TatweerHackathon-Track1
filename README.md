@@ -6,19 +6,30 @@
 
 A kit and a phone app that cut the rubbish a family's desert camp leaves behind, starting with small plastic water bottles.
 
-| | |
-|---|---|
-| Hackathon | Tatweer Hackathon Edition 2 · Track 1 (Environment): "Protecting Al Dhafra's water and nature" |
-| Team TechNebula | **Muhammad** and **Abdullah** |
-| School | GEMS Westminster School Sharjah |
-| Status | Version 2.21.5 works. Tested by 5 people outside our team and at 2 gatherings (with and without the app) |
-| Try the app | **<https://track1.technebula.org/>** |
-| Self-running demo | **<https://track1.technebula.org/demo/>** |
-| Our survey | 50 people asked, 47 of them camp. Would they borrow a free jug kit? **12 yes, 20 maybe**, 7 no, 8 already use jugs. **[All questions and results](docs/survey.md)** |
-| Videos of our 5 testers using the app | **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** |
-| Our claim, written before testing | Git tag [`prereg-2026-12-10`](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
+▶ **[Try the app](https://track1.technebula.org/)** · **[Watch the 2-minute demo](https://track1.technebula.org/demo/)** · **[Pitch video](docs/pitch/refill-camp-video.mp4)** · **[Slides](docs/pitch/refill-camp-pitch.pdf)** ([PowerPoint](docs/pitch/refill-camp-pitch.pptx)) · **[Watch 5 people test it](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)** · **[Survey of 50 people](docs/survey.md)**
 
-<img src="docs/screenshots/v2-plan-1280.png" alt="Refill Camp on a laptop: a family by their tent in the desert, with the big jugs to bring">
+Tatweer Hackathon Edition 2, Track 1: Environment ("Protecting Al Dhafra's water and nature") · Team TechNebula: **Muhammad** and **Abdullah**, GEMS Westminster School Sharjah · Version 2.21.5 works
+
+| Plan the water | Tap at camp | See your result |
+|---|---|---|
+| <img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: the full plan (drinking, cooking and washing) in big jugs instead of small bottles"> | <img src="docs/screenshots/v2-camp-390.png" width="240" alt="Camp tab: one button for filling from a jug, one for opening a small bottle"> | <img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip"> |
+
+The Camp and Result screenshots use example data.
+
+### For the judges
+
+| Criterion | What we have | Proof |
+|---|---|---|
+| **Working MVP** | ✅ Live, in English and Arabic, works offline | [App](https://track1.technebula.org/) · [Demo](https://track1.technebula.org/demo/) · [Features](#3-the-solution) |
+| **Problem and fit** | ✅ News, a camel study and a rubbish count at 5 Al Dhafra camps | [Section 1](#1-the-problem) · [Sources](docs/sources.md) |
+| **Evidence from users** | ✅ 5 testers on video, and what we changed<br>✅ Survey of 50: of 47 campers, **12 would borrow a jug kit, 20 might**<br>⚠️ 2 gatherings, watched but not counted<br>❌ Our 50% claim is not tested yet | [Testing](#7-testing) · [Survey results](docs/survey.md) · [Survey answers](survey-answers.csv) · [Claim, written before testing](https://github.com/Muhammadbt99/TatweerHackathon-Track1/tree/prereg-2026-12-10/evidence/gathering-test.md) |
+| **Novelty** | ✅ Cuts bottles before the trip, not after it | [How this is different](#how-this-is-different) |
+| **Feasibility and impact** | ✅ One volunteer, AED 120–185 a kit, free app | [Section 5](#5-feasibility) · [Section 6](#6-scalability) |
+| **Partnership** | ❌ No partner has agreed yet | |
+
+✅ done · ⚠️ partly · ❌ not yet
+
+**What is real and what is example:** the app, the 5 tester videos, the survey and the camp rubbish count are real. The demo and `?demo=1` use one made-up example family, and the kits shown in the Kit library there are made-up too. The two gatherings were watched, not counted. No partner has agreed yet.
 
 | | |
 |---|---|
@@ -28,29 +39,9 @@ A kit and a phone app that cut the rubbish a family's desert camp leaves behind,
 
 **Others pick rubbish up after the trip. We stop some of it arriving.**
 
-<p>
-<img src="docs/screenshots/v2-plan-390.png" width="240" alt="Plan tab: the full plan (drinking, cooking and washing) in big jugs instead of small bottles">
-<img src="docs/screenshots/v2-camp-390.png" width="240" alt="Camp tab: one button for filling from a jug, one for opening a small bottle">
-<img src="docs/screenshots/v2-result-390.png" width="240" alt="Result tab, with example data: 77% fewer small water bottles than last trip">
-</p>
-
-### Where to find each judging point
-
-| Criterion | Where |
-|---|---|
-| Working MVP | The live app and demo (links above); the tour below; every feature in §3 |
-| Problem and fit | §1 (news, the camel study, our own camp rubbish count) and §2 (who it is for) |
-| Evidence from real users | §7: 5 testers on video, [our survey](docs/survey.md), the two gatherings, and a table of what we changed after each request |
-| Novelty | "How this is different" in §3 |
-| Feasibility and impact | §5 (kit costs, who runs it, who pays, who benefits) and §6 (how it grows) |
-
-**What is real and what is example:** the app, the 5 tester videos, the survey and the camp rubbish count are real. The demo and `?demo=1` use one made-up example family, and the kits shown in the Kit library there are made-up too. The two gatherings were watched, not counted. No partner has agreed yet.
-
 ### For judges: a 2-minute tour
 
-**Pitch:** [video, 90 seconds](docs/pitch/refill-camp-video.mp4) · [slides (PDF)](docs/pitch/refill-camp-pitch.pdf) · [slides (PowerPoint)](docs/pitch/refill-camp-pitch.pptx)
-
-1. **Watch the demo** (1 minute, plays by itself): <https://track1.technebula.org/demo/>
+1. **Watch the demo** (under 2 minutes, plays by itself): <https://track1.technebula.org/demo/>
 2. **Open the app on a phone**: <https://track1.technebula.org/> → tick the two boxes → Start → **Plan**: change people and days; the jugs and the "instead of N small bottles" change with them.
 3. **Start the trip** (leave "Add your last trip" unticked to skip the questions) → **Camp**: tap the jug and the bottle; a goal bar fills.
 4. **Trip finished** → tap the rubbish pictures → a few short questions → **Result**: bottles per person per day, badges, a picture to share.
@@ -152,7 +143,7 @@ It works offline, in English and Arabic, with no account and no location.
 <img src="docs/screenshots/v2-result-390-ar.png" width="200" alt="Result tab in Arabic">
 </p>
 
-**How this is different**
+### How this is different
 
 | What exists | What it does | What it leaves out |
 |---|---|---|
@@ -198,7 +189,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 | **Runs it** | One volunteer kit keeper for a group of families. About 15 minutes per loan: hand over, check it back, rinse, note it in the kit library |
 | **Pays** | The group of families shares the kits (about AED 120–185 each, once). Each family pays its own refills, which cost less than the small bottles it replaces |
 | **Benefits** | Families save money from the first borrowed trip. Al Dhafra gets fewer bottles carried into camps, and every bag checked home. Camels and wildlife meet less plastic |
-| **Starting size** | 3 kits for a group of about 10 families: about AED 360–555 in all
+| **Starting size** | 3 kits for a group of about 10 families: about AED 360–555 in all |
 
 **Known problems**
 
