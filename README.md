@@ -234,7 +234,7 @@ We used what was left at the first gathering to fix gaps in the app. Both are wh
 
 **Interview videos** (each tester using the app on a video call, names hidden): **[Google Drive folder](https://drive.google.com/drive/folders/1CtzPigMvbtiNAAsLZG55ET9Zba_oEufj?usp=sharing)**
 
-**Our survey** (11–14 December 2026) · **[All questions and results](docs/survey.md)**
+**Our survey** (11–14 December 2026) · **[All questions and results](docs/survey.md)** · **[Answers, no names (CSV)](survey-answers.csv)**
 
 50 adults answered five questions, 29 on WhatsApp and 21 in person. 3 don't usually camp, so the results below are from the **47 who do**. 42 of those camp in Al Dhafra: 32 around Liwa and Tal Moreeb, 10 elsewhere in the region.
 
@@ -286,7 +286,7 @@ What we changed after these notes: sound effects on taps, ticks and the result; 
 | What if I tap by mistake? (tester 2) | An undo button on each counter | Camp tab |
 | The rubbish report was too long | It is much shorter and opens WhatsApp directly | Report a rubbish spot |
 
-**What we keep private, and why:** the survey's answer sheet (we promised people we would publish only the totals), the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
+**What we keep private, and why:** the rubbish-count sheets, the gathering notes and our outreach drafts hold names, phone numbers or places of real families, so they are kept off GitHub. Earlier versions (like the `prereg-2026-12-10` tag) had these folders while they were still empty templates. Judges can ask the team to see them.
 
 ## 8. Run it yourself
 

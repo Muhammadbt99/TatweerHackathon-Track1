@@ -4,7 +4,7 @@
 
 **How we asked:** five questions, about one minute, no names, and any question could be skipped. Questions 1 to 3 came first. Questions 4 and 5, which mention water and jugs, came only after a reply, so they could not steer the rubbish answers.
 
-**What we publish:** we told people "We only publish the totals", so this page has every total but not the individual answers or comments.
+**The answers:** [survey-answers.csv](../survey-answers.csv) has one row per person, with no names or phone numbers. The letters A, B, C and so on follow the order of the answers in the tables below.
 
 3 people don't usually camp, so they stopped after question 1. Questions 2 to 5 count the **47 who camp**, and the last column shows the **42 who camp in Al Dhafra**.
 
