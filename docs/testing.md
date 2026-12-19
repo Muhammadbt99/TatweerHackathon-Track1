@@ -70,7 +70,7 @@ Held on Thursday 10 and Sunday 13 December 2026. Someone we know counted the sma
 
 ## A trekking company's feedback
 
-A UAE trekking company that runs trips in Liwa looked at the app and answered us on WhatsApp on 19 December 2026. It liked the idea, and said campers should take all of their rubbish home, not only bottles. [Its message, and what the app does about it](../JUDGES.md#what-a-trekking-company-told-us).
+A UAE trekking company that runs trips in Liwa looked at the app and answered us on WhatsApp on 19 December 2026. It liked the idea, and said campers should take all of their rubbish home, not only bottles. [Its message, and what the app does about it](../JUDGES.md#what-a-trekking-company-told-us) · [Proof page](../evidence/trekking-company.md).
 
 ## Survey
 

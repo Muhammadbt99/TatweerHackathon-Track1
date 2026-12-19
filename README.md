@@ -120,7 +120,10 @@ Each new group of families copies the same set-up, and more users cost nothing. 
 
 - **5 people outside our team tried it on video, and all 5 got from planning a trip to its result, one with help.** "It's really user friendly." They asked for a first-trip option, their own packing items and sounds, and we added all three. [What each one said](docs/testing.md).
 - **Two gatherings, about 12 people each:** 19 small bottles without the app, 4 with it. [What we saw](docs/testing.md#two-gatherings).
-- **A UAE trekking company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](JUDGES.md#what-a-trekking-company-told-us).
+- **A UAE trekking company** liked the demo and said every kind of rubbish must go home, not only bottles. The app plans the rubbish bags before the trip and checks them before you leave. [Their advice](JUDGES.md#what-a-trekking-company-told-us). [The proof page](evidence/trekking-company.md).
+
+  <img src="docs/screenshots/feedback-trekking-company.png" width="430" alt="WhatsApp reply from a UAE trekking company: This is so great! good job! Take all of the rubbish, not just the plastic bottles. But good start!">
+
 - **Survey of 50 people, 47 of them campers.** All 50 also went through the app. Would they borrow a free jug kit? **12 yes, 20 maybe,** 7 no, and 8 already use jugs. Of the 20 who mostly drink from small bottles, 10 said yes. [All results](docs/survey.md) · [Answers, no names](survey-answers.csv).
 - **How we asked:** people we could reach. The answers were voice recorded, then transcribed and summarised with AI.
 
